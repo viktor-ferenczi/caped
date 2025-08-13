@@ -59,7 +59,7 @@ func to_json() -> Variant:
 
 
 static func from_json(data: Variant) -> Grid:
-	# FIXME: Hack
+	# FIXME: Hack, remove the need for the grid text format
 	if data is String:
 		return Grid.from_grid_text(data)
 	

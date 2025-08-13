@@ -1,6 +1,8 @@
 extends Object
 class_name Task
 
+const FORMAT_VERSION = 1
+
 enum SizeKind {
 	Same=1,
 	Fixed,
@@ -52,6 +54,8 @@ func get_sort_tuple() -> Array:
 
 func to_json() -> Variant:
 	return {
+		"application": "CAPED",
+		"format_version": FORMAT_VERSION,
 		"tid": tid,
 		"size_kind": size_kind,
 		"color_kind": color_kind,
@@ -63,6 +67,12 @@ func to_json() -> Variant:
 
 
 static func from_json(data: Variant) -> Task:
+	# TODO: User visible error once file loading is implemented
+	assert(data["application"] == "CAPED", "Not CAPED JSON data")
+	
+	# TODO: Upgrade from old file version once FORMAT_VERSION is increased
+	assert(data[	"format_version"] == FORMAT_VERSION, "Unsupported format version %s, current format version is %d" % [data[	"format_version"], FORMAT_VERSION])
+	
 	var task = Task.new()
 	task.tid = data["tid"]
 	task.size_kind = data["size_kind"]

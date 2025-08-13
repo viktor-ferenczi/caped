@@ -22,15 +22,17 @@ size_flags_vertical = 0
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+tooltip_text = "Apply this group if enabled, otherwise copy its input"
 text = "Enable"
 
 [node name="Repeat" type="CheckButton" parent="Options"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+tooltip_text = "Repeat this group as long as it changes its output (max iteration count is configurable)"
 text = "Repeat"
 
-[node name="Label" type="Label" parent="Options"]
+[node name="Spacer" type="Label" parent="Options"]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 size_flags_horizontal = 3

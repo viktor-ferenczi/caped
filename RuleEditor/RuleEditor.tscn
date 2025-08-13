@@ -50,38 +50,44 @@ columns = 4
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+tooltip_text = "Apply this rule if enabled, otherwise copy its input"
 text = "Enable"
 
 [node name="Repeat" type="CheckButton" parent="Options"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+tooltip_text = "Repeat this rule as long as it changes its output (max iteration count is configurable)"
 text = "Repeat"
 
 [node name="Single" type="CheckButton" parent="Options"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+tooltip_text = "Process only the first match on each iteration (the order of evaluation is top to bottom, left to right)"
 text = "Single"
 
-[node name="Placeholder" type="Label" parent="Options"]
+[node name="Spacer" type="Label" parent="Options"]
 layout_mode = 2
 
 [node name="Invert" type="CheckButton" parent="Options"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+tooltip_text = "Invert match"
 text = "Invert"
 
 [node name="Pad" type="CheckButton" parent="Options"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+tooltip_text = "Pad the output once the rule application is finished, adds a line of empty cells along each edge (considers only cell colors, markers are ignored)"
 text = "Pad"
 
 [node name="LabelOutColor" type="Label" parent="Options"]
 layout_mode = 2
 size_flags_horizontal = 0
+tooltip_text = "If specified, then on match set the color of the target cell or make the cell empty"
 text = "Output color"
 
 [node name="OutColor" parent="Options" instance=ExtResource("2_a204j")]
@@ -97,17 +103,20 @@ showing_rule = true
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+tooltip_text = "Enables wrapping around of coordinates while matching, so all cells of the neighborhood are valid (considers outside cells as empty with no marker otherwise)"
 text = "Wrap"
 
 [node name="Crop" type="CheckButton" parent="Options"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+tooltip_text = "Crop the output once the rule application is finished, removes one line of empty cells along each edge (considers only cell colors, markers are ignored)"
 text = "Crop"
 
 [node name="LabelOutMarker" type="Label" parent="Options"]
 layout_mode = 2
 size_flags_horizontal = 0
+tooltip_text = "If specified, then on match set the marker of the target cell or clear the marker"
 text = "Output marker"
 
 [node name="OutMarker" parent="Options" instance=ExtResource("2_a204j")]
@@ -128,6 +137,7 @@ theme_override_constants/separation = 16
 
 [node name="Label" type="Label" parent="Nb"]
 layout_mode = 2
+tooltip_text = "Neighborhood of the target cell to verify to find matches (the center one is the target cell, which has an outline)"
 text = "Neigborhood"
 
 [node name="Nb" parent="Nb" instance=ExtResource("2_a204j")]
@@ -145,6 +155,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
+tooltip_text = "The size of the neigborhood, which can be any odd size from 1x1 to 33x33"
 min_value = 1.0
 max_value = 33.0
 step = 2.0
