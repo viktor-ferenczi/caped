@@ -7,10 +7,10 @@ class_name SampleGrid
 @export var show_output: bool = true
 @export var show_rule: bool = false
 
-@onready var label_input = $LabelInput
+@onready var label_input = $LabelOriginal
 @onready var label_before = $LabelBefore
 @onready var label_after = $LabelAfter
-@onready var label_output = $LabelOutput
+@onready var label_output = $LabelExpected
 
 var samples: Array[Sample]
 var node_id: int

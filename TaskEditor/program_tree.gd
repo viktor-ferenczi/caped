@@ -2,7 +2,7 @@ extends Tree
 class_name ProgramTree
 
 signal rule_selected(node: ProgNode)
-signal delete_pressed(node: ProgNode)
+signal unhandled_key_input(event: InputEvent)
 
 @onready var group_enabled_icon = preload("res://Textures/Icons/GroupEnabled.png")
 @onready var group_disabled_icon = preload("res://Textures/Icons/GroupDisabled.png")
@@ -115,6 +115,10 @@ func notify_rule_selected():
 	rule_selected.emit(node)
 
 
+func _unhandled_key_input(event: InputEvent) -> void:
+	unhandled_key_input.emit(event)
+
+
 func _on_item_selected() -> void:
 	notify_rule_selected()
 
@@ -125,9 +129,3 @@ func _on_item_activated() -> void:
 	node.enable = not node.enable
 	update_node(item, node)
 	notify_rule_selected()
-
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.is_pressed():
-		if event.keycode == KEY_DELETE:
-			delete_pressed.emit()

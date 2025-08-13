@@ -1,6 +1,5 @@
 import math
 import os
-from poplib import POP3_SSL_PORT
 from typing import Tuple, Callable
 
 import numpy as np
@@ -48,7 +47,7 @@ def multiply(a: np.ndarray, b: np.ndarray) -> np.ndarray:
 
 
 def merge(a: np.ndarray, b: np.ndarray) -> np.ndarray:
-    m = b[:,:,3].reshape(S,S,1)
+    m = b[:, :, 3].reshape(S, S, 1)
     return multiply(a, 255 - m) + multiply(b, m)
 
 
@@ -58,7 +57,7 @@ def outline(img: np.ndarray, width: int) -> np.ndarray:
     mask = img[f:r, f:r, 3] != 0
     for y in range(-width, width + 1):
         for x in range(-width, width + 1):
-            img[f+y:r+y, f+x:r+x, 3][mask] = 255
+            img[f + y:r + y, f + x:r + x, 3][mask] = 255
     return img
 
 
@@ -77,18 +76,23 @@ def from_diag(v: int) -> int:
 def is_valid(x: int, y: int) -> bool:
     return 0 <= x < S and 0 <= y < S
 
+
 def in_frame(x: int, y: int, b: int) -> bool:
     r = S - b
     return b <= x < r and b <= y < r
 
+
 def near_hcenter(x: int, y: int, w: int) -> bool:
     return H - w <= y < H + w
+
 
 def near_vcenter(x: int, y: int, w: int) -> bool:
     return H - w <= x < H + w
 
+
 def near_diagonal(x, y, w) -> bool:
     return is_valid(x, y) and from_diag(abs(x - y)) < w
+
 
 def near_antidiagonal(x, y, w) -> bool:
     return is_valid(x, y) and from_diag(abs(x + y - S)) < w
@@ -97,14 +101,18 @@ def near_antidiagonal(x, y, w) -> bool:
 def plus(x: int, y: int, w: int, b: int) -> bool:
     return in_frame(x, y, b) and (near_hcenter(x, y, w) or near_vcenter(x, y, w))
 
+
 def dash(x: int, y: int, w: int, b: int) -> bool:
     return in_frame(x, y, b) and near_hcenter(x, y, w)
+
 
 def diagonal(x, y, w: int, b: int) -> bool:
     return near_diagonal(x, y, w) and near_antidiagonal(x, y, H - b)
 
+
 def antidiagonal(x, y, w: int, b: int) -> bool:
     return near_antidiagonal(x, y, w) and near_diagonal(x, y, H - b)
+
 
 def cross(x, y, w: int, b: int) -> bool:
     return diagonal(x, y, w, b) or antidiagonal(x, y, w, b)
@@ -115,28 +123,24 @@ S_DASH = draw(lambda x, y: dash(2 * x - S, 2 * y, O, O) * 3)
 S_CROSS = draw(lambda x, y: cross(2 * x - S, 2 * y, O, U) * 3)
 
 
-def process(filename: str):
-    original_path = os.path.join(ORIGINALS_DIR, filename)
+def write(name: str, suffix: str, fn: Callable[[np.ndarray], np.ndarray]):
+    original_path = os.path.join(ORIGINALS_DIR, f'{name}.png')
     original = cv2.imread(original_path, cv2.IMREAD_UNCHANGED)
     tx, ty = TARGET_SIZE
-
-    def write(suffix: str, fn: Callable[[], np.ndarray]) -> None:
-        img = fn()
-        img = resize(img, (tx, ty))
-        assert img.shape == (ty, tx, 4), img.shape
-        cv2.imwrite(f'{filename[:-4]}{suffix}.png', img)
-
-    write('Enabled', lambda: multiply(original, ENABLED))
-    write('Disabled', lambda: multiply(original, DISABLED))
-    write('Add', lambda: merge(multiply(original, ENABLED), outline(S_PLUS, V)))
-    write('Del', lambda: merge(multiply(original, ENABLED), outline(S_CROSS, V)))
+    img = fn(original)
+    img = resize(img, (tx, ty))
+    assert img.shape == (ty, tx, 4), img.shape
+    cv2.imwrite(f'{name}{suffix}.png', img)
 
 
 def main():
-    for fn in os.listdir(ORIGINALS_DIR):
-        if not fn.endswith('.png'):
-            continue
-        process(fn)
+    write('Duplicate', '', lambda original: multiply(original, ENABLED))
+
+    for name in ('Rule', 'Group'):
+        write(name, 'Enabled', lambda original: multiply(original, ENABLED))
+        write(name, 'Disabled', lambda original: multiply(original, DISABLED))
+        write(name, 'Add', lambda original: merge(multiply(original, ENABLED), outline(S_PLUS, V)))
+        write(name, 'Del', lambda original: merge(multiply(original, ENABLED), outline(S_CROSS, V)))
 
 
 if __name__ == '__main__':

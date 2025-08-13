@@ -56,6 +56,9 @@ func add_new_rule_at(parent: Group, index: int) -> void:
 
 
 func delete_prognode(node: ProgNode) -> void:
+	if node == null:
+		return
+		
 	var root = task.program.root
 	if node.get_instance_id() == root.get_instance_id():
 		return
@@ -65,6 +68,23 @@ func delete_prognode(node: ProgNode) -> void:
 		return
 		
 	parent.children.remove_at(parent.children.find(node))
+	reload()
+
+
+func duplicate_prognode(node: ProgNode) -> void:
+	if node == null:
+		return
+		
+	var root = task.program.root
+	if node.get_instance_id() == root.get_instance_id():
+		return
+	
+	var parent = root.find_parent(node)
+	if parent == null:
+		return
+		
+	var index = parent.find_child(node)
+	parent.children.insert(index + 1, node.clone())
 	reload()
 
 
@@ -106,44 +126,40 @@ func _on_scroll_item_rect_changed() -> void:
 
 
 func _on_new_group_pressed() -> void:
+	var root = task.program.root
 	var selected = program_tree.get_selected_node()
 	if selected == null:
+		add_new_group(root)
 		return
 		
 	if selected is Group:
 		add_new_group(selected)
 	else:
-		var parent = task.program.root.find_parent(selected)
+		var parent = root.find_parent(selected)
 		if parent != null:
 			assert(parent is Group)
 			add_new_group_at(parent, parent.find_child(selected) + 1)
 
 
 func _on_new_rule_pressed() -> void:
+	var root = task.program.root
 	var selected = program_tree.get_selected_node()
 	if selected == null:
+		add_new_rule(root)
 		return
 		
 	if selected is Group:
 		add_new_rule(selected)
 	else:
-		var parent = task.program.root.find_parent(selected)
+		var parent = root.find_parent(selected)
 		if parent != null:
 			assert(parent is Group)
 			add_new_rule_at(parent, parent.find_child(selected) + 1)
 
 
-func _on_program_tree_delete_pressed(node: ProgNode) -> void:
-	var parent: Group = task.program.root.find_parent(node)
-	if parent == null:
-		return
-	
-	var node_id = node.get_instance_id()
-	for i in range(len(parent.children)):
-		if parent.children[i].get_instance_id() == node_id:
-			parent.children.remove_at(i)
-			reload()
-			break
+func _on_duplicate_pressed() -> void:
+	var selected_node = program_tree.get_selected_node()
+	duplicate_prognode(selected_node)
 
 
 func _on_group_editor_delete(group: Group) -> void:
@@ -152,3 +168,17 @@ func _on_group_editor_delete(group: Group) -> void:
 
 func _on_rule_editor_delete(rule: Rule) -> void:
 	delete_prognode(rule)
+
+
+func _on_program_tree_unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.is_pressed():
+		on_program_tree_keypress(event)
+		
+func on_program_tree_keypress(event: InputEventKey) -> void:
+	var selected_node = program_tree.get_selected_node()
+	match event.keycode:
+		KEY_DELETE:
+			delete_prognode(selected_node)
+		KEY_D:
+			if event.is_command_or_control_pressed():
+				duplicate_prognode(selected_node)

@@ -15,10 +15,10 @@ theme_override_constants/v_separation = 24
 columns = 2
 script = ExtResource("1_bxtip")
 
-[node name="LabelInput" type="Label" parent="."]
+[node name="LabelOriginal" type="Label" parent="."]
 visible = false
 layout_mode = 2
-text = "Original input"
+text = "Original"
 horizontal_alignment = 1
 
 [node name="LabelBefore" type="Label" parent="."]
@@ -33,8 +33,8 @@ layout_mode = 2
 text = "After"
 horizontal_alignment = 1
 
-[node name="LabelOutput" type="Label" parent="."]
+[node name="LabelExpected" type="Label" parent="."]
 visible = false
 layout_mode = 2
-text = "Expected output"
+text = "Expected"
 horizontal_alignment = 1
