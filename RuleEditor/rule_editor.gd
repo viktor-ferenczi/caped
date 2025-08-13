@@ -39,8 +39,8 @@ var copied_color: int = 0xf
 var copied_marker: int = 0xff
 
 
-func load_rule(rule: Rule):	
-	self.rule = rule
+func load_rule(_rule: Rule):	
+	self.rule = _rule
 	cancel_picking()
 	copied_color = 0xf
 	copied_marker = 0xff
@@ -82,7 +82,8 @@ func reload_nb():
 	var s = rule.nb.size.x
 	rule_size.value = s
 	rule_nb_label.text = "Neighborhood of %dx%d" % [s, s]
-	rule_nb.zoom = min(32, int(round(384 / s)))
+	@warning_ignore("integer_division")
+	rule_nb.zoom = min(32, 384 / s)
 	rule_nb.load_grid(rule.nb)
 
 
@@ -104,21 +105,24 @@ func _ready():
 
 
 func _on_rule_size_value_changed(value: float) -> void:
-	var size = Vector2i(value, value)
-	if rule != null and rule.nb.size == size:
+	var s = int(value)
+	var sz = Vector2i(s, s)
+	if rule != null and rule.nb.size == sz:
 		return
 		
-	rule.nb.resize(size)
+	rule.nb.resize(sz)
 	load_rule(rule)
 	changed.emit(rule)
 
 
+@warning_ignore("unused_parameter")
 func _on_out_color_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
 	picker_mode = PickerMode.OutColor
 	picker.prepare_colors()
 	picker.popup()
 
 
+@warning_ignore("unused_parameter")
 func _on_out_color_cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
 	copied_color = rule.nb.get_color(cell_position)
 	copied_marker = 0xff
@@ -127,12 +131,14 @@ func _on_out_color_cell_right_clicked(cell_position: Vector2i, mouse_position: V
 	refresh_notify()
 
 
+@warning_ignore("unused_parameter")
 func _on_out_marker_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
 	picker_mode = PickerMode.OutMarker
 	picker.prepare_markers()
 	picker.popup()
 
 
+@warning_ignore("unused_parameter")
 func _on_out_marker_cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
 	copied_color = 0xf
 	copied_marker = rule.nb.get_marker(cell_position)
@@ -141,6 +147,7 @@ func _on_out_marker_cell_right_clicked(cell_position: Vector2i, mouse_position: 
 	refresh_notify()
 
 
+@warning_ignore("unused_parameter")
 func _on_nb_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
 	var nb = rule_nb.grid
 	if Input.is_key_pressed(KEY_CTRL):
@@ -158,6 +165,7 @@ func _on_nb_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i)
 		picker.popup()
 
 
+@warning_ignore("unused_parameter")
 func _on_nb_cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
 	if Input.is_key_pressed(KEY_CTRL):
 		rule_nb.grid.set_marker(cell_position, 0xff)

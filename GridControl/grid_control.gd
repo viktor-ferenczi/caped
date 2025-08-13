@@ -47,25 +47,26 @@ func update_size():
 		custom_minimum_size = zoom * grid.size
 
 
-func load_grid(grid: Grid):
-	self.grid = grid
+func load_grid(_grid: Grid):
+	self.grid = _grid
 	update_size()
 	load_textures()
 	
 
 func load_textures():
-	var size = grid.size
-	assert(grid.cells.size() == size.x * size.y * 3)
+	var sz = grid.size
+	assert(grid.cells.size() == sz.x * sz.y * 3)
 	
-	var grid_img = Image.create_from_data(size.x, size.y, false, Image.FORMAT_RGB8, grid.cells)
+	var grid_img = Image.create_from_data(sz.x, sz.y, false, Image.FORMAT_RGB8, grid.cells)
 	var grid_tex = ImageTexture.create_from_image(grid_img)
 	
-	material.set_shader_parameter("size", size)
+	material.set_shader_parameter("size", sz)
 	material.set_shader_parameter("grid", grid_tex)
 	material.set_shader_parameter("atlas", atlas_texture_array)
 	material.set_shader_parameter("showing_rule", showing_rule)
 
 
+@warning_ignore("unused_parameter")
 func _process(delta):
 	material.set_shader_parameter("time", (Time.get_ticks_msec() % 3600000) * 1e-3)
 
@@ -92,8 +93,8 @@ func _on_gui_input(event: InputEvent) -> void:
 			on_mouse_button_released(event.position, event.button_index)
 
 
-func on_mouse_move(position: Vector2i) -> void:
-	var p = position / zoom
+func on_mouse_move(mouse_position: Vector2i) -> void:
+	var p = mouse_position / zoom
 	if not grid.is_valid_position(p):
 		return
 		
@@ -113,6 +114,7 @@ func on_mouse_move(position: Vector2i) -> void:
 		load_textures()
 
 	
+@warning_ignore("unused_parameter")
 func on_mouse_button_pressed(mouse_position: Vector2i, button_index: int) -> void:
 	var p = mouse_position / zoom
 	if not grid.is_valid_position(p):

@@ -22,10 +22,10 @@ var size: Vector2i = Vector2i(0, 0)
 var cells: PackedByteArray = PackedByteArray()
 
 
-static func create(size: Vector2i) -> Grid:
+static func create(nb_size: Vector2i) -> Grid:
 	var grid = Grid.new()
-	grid.size = size
-	grid.cells.resize(size.x * size.y * 3)
+	grid.size = nb_size
+	grid.cells.resize(nb_size.x * nb_size.y * 3)
 	return grid
 
 
@@ -73,16 +73,15 @@ static func from_grid_text(text: String) -> Grid:
 	var rows = text.split('\n')
 	var gh = len(rows)
 	var gw = len(rows[0])
-	var size = Vector2i(gw, gh)
-	var grid = Grid.create(size)
-	var cells = grid.cells
+	var grid = Grid.create(Vector2i(gw, gh))
+	var cs = grid.cells
 	var i = 0
 	for row in rows:
 		for c in row:
 			if c >= '0' and c <= '9':
-				cells[i] = int(c)
+				cs[i] = int(c)
 			else:
-				cells[i] = 0xe
+				cs[i] = 0xe
 			i += 3
 	return grid
 
@@ -201,7 +200,7 @@ func is_filled_with(c: int, m: int, f: int, ignore_flags: int = 0) -> bool:
 
 
 func has_same_colors(other: Grid) -> bool:
-	if get_instance_id() == other.get_instance_id():
+	if is_same(self, other):
 		return true
 	
 	if size != other.size:
@@ -215,7 +214,7 @@ func has_same_colors(other: Grid) -> bool:
 
 
 func has_same_content(other: Grid) -> bool:
-	if get_instance_id() == other.get_instance_id():
+	if is_same(self, other):
 		return true
 	
 	if size != other.size:

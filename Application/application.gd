@@ -6,9 +6,9 @@ class_name Application
 static var ui_scale: float = 1.0
 
 func _ready():
-	var screen = DisplayServer.window_get_current_screen()
-	var screen_size = DisplayServer.screen_get_size(screen)
-	#ui_scale = round(screen_size.x / 1920.0 * 8.0) / 8.0
+	#var screen = DisplayServer.window_get_current_screen()
+	#var screen_size = DisplayServer.screen_get_size(screen)
+	#ui_scale = round(screen_size.x / 1920.0 * 8.0) / 8.0  # FIXME: Make it configurable
 	print("UI scale: %.3f" % ui_scale)
 	var root = get_tree().root
 	root.content_scale_factor = ui_scale
@@ -31,6 +31,5 @@ func _on_task_list_task_activated(task: Task) -> void:
 	set_tab_title(tab_count, task.tid)
 	set_tab_metadata(tab_count, task.tid)
 	print("Loading task: " + task.tid)	
-	new_tab.task = task
-	new_tab.reload()
+	new_tab.load_task(task)
 	current_tab = tab_count

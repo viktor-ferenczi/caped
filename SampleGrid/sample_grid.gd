@@ -12,15 +12,30 @@ class_name SampleGrid
 @onready var label_after = $LabelAfter
 @onready var label_output = $LabelExpected
 
-var samples: Array[Sample]
-var node_id: int
+var samples: Array[Sample] = []
+var node_id: int = 0
 var updating_sizes: bool = false
-var max_sample_width: int = 1
+var max_sample_width: int = 0
 
 
-func load_samples(samples: Array[Sample], node_id: int = 0) -> void:
-	self.samples = samples
-	self.node_id = node_id
+func clear():
+	samples.clear()
+	node_id = 0
+	updating_sizes = false
+	max_sample_width = 0
+	remove_grid_controls()
+
+
+func remove_grid_controls() -> void:
+	var children = get_children().slice(4)
+	children.reverse()
+	for child in children:
+		remove_child(child)
+
+
+func load_samples(_samples: Array[Sample], _node_id: int = 0) -> void:
+	self.samples = _samples
+	self.node_id = _node_id
 	
 	if show_rule:
 		assert(node_id != 0)
@@ -31,18 +46,11 @@ func load_samples(samples: Array[Sample], node_id: int = 0) -> void:
 	if cc < 1:
 		return
 
-	clear_grid()
+	remove_grid_controls()
 	columns = cc
 
 	update_labels()
 	add_samples()
-
-
-func clear_grid() -> void:
-	var children = get_children().slice(4)
-	children.reverse()
-	for child in children:
-		remove_child(child)
 
 
 func update_labels() -> void:
@@ -87,7 +95,7 @@ func add_grid(grid: Grid) -> void:
 
 
 func update_sizes(width: int) -> void:
-	if updating_sizes:
+	if updating_sizes or max_sample_width == 0:
 		return
 		
 	updating_sizes = true
@@ -97,7 +105,8 @@ func update_sizes(width: int) -> void:
 	
 	var available = width - padding_and_scrollbar
 	
-	zoom = min(24, max(8, int(available / cell_count)))
+	@warning_ignore("integer_division")
+	zoom = min(24, max(8, available / cell_count))
 	set_zoom_on_grids()
 	
 	updating_sizes = false

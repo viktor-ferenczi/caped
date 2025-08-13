@@ -11,6 +11,7 @@ var output_marker: int = 0xff
 # Additional flags
 var pad: bool = false
 var crop: bool = false
+@warning_ignore("shadowed_global_identifier")
 var wrap: bool = false
 var single: bool = false
 var invert: bool = false
@@ -128,7 +129,6 @@ func apply(input: Grid, markers: Grid) -> Grid:
 
 
 func is_matching(grid: Grid, tp: Vector2i) -> bool:
-	var s = grid.size
 	var h = nb.size / 2
 	var gc: int
 	var gm: int

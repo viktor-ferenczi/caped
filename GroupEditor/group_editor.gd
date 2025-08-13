@@ -12,8 +12,8 @@ signal delete(group: Group)
 var group: Group
 
 
-func load_group(group: Group):	
-	self.group = group
+func load_group(_group: Group):	
+	self.group = _group
 	visible = true
 	reload_flags()
 

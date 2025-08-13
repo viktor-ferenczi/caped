@@ -1,13 +1,13 @@
-extends VBoxContainer
+extends MarginContainer
 class_name TaskList
 
 signal task_activated(task: Task)
 
-@onready var filter = $Filter
-@onready var task_tree = $TreeAndPreview/TaskTree
-@onready var preview_scroll = $TreeAndPreview/Scroll
-@onready var train_preview = $TreeAndPreview/Scroll/Preview/Train/Samples
-@onready var test_preview = $TreeAndPreview/Scroll/Preview/Test/Samples
+@onready var filter = $VBox/TaskFilter
+@onready var task_tree = $VBox/TreeAndPreview/TaskTree
+@onready var preview_scroll = $VBox/TreeAndPreview/Scroll
+@onready var train_preview = $VBox/TreeAndPreview/Scroll/Preview/Train/Samples
+@onready var test_preview = $VBox/TreeAndPreview/Scroll/Preview/Test/Samples
 
 
 func load_task(task: Task) -> void:
@@ -24,7 +24,7 @@ func _ready():
 	refresh_tree()
 
 
-func _on_filter_modified() -> void:
+func _on_task_filter_modified() -> void:
 	refresh_tree()
 
 
@@ -32,6 +32,7 @@ func _on_task_tree_row_count_changed(row_count: int) -> void:
 	filter.update_count(row_count)
 
 
+@warning_ignore("unused_parameter")
 func _on_task_tree_column_title_clicked(column: int, mouse_button_index: int) -> void:
 	filter.set_sort_mode(column, column == filter.sort_column && !filter.sort_reverse)
 

@@ -64,7 +64,7 @@ func load_taskset(filename: String):
 		var task = Task.from_json(task_data)
 		tasks[task.tid] = task
 
-func refresh_tree(filter: TaskListFilter):
+func refresh_tree(filter: TaskFilter):
 	if filter.source_index != current_source:
 		current_source = filter.source_index
 		load_taskset(source_filenames[current_source])

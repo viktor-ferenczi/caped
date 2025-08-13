@@ -4,20 +4,23 @@ class_name Task
 const FORMAT_VERSION = 1
 
 enum SizeKind {
-	Same=1,
+	Any=0,
+	Same,
 	Fixed,
 	Varying,
 }
 
 enum ColorKind {
-	Same=1,
+	Any=0,
+	Same,
 	Fixed,
 	Subset,
 	Varying,
 }
 
 enum ProgramKind {
-	Missing=1,
+	Any=0,
+	Missing,
 	Failed,
 	Worked,
 }
@@ -28,9 +31,9 @@ var train_samples: Array[Sample]
 var test_samples: Array[Sample]
 var program: Program
 
-var size_kind: SizeKind
-var color_kind: ColorKind
-var program_kind: ProgramKind
+var size_kind: SizeKind = SizeKind.Any
+var color_kind: ColorKind = ColorKind.Any
+var program_kind: ProgramKind = ProgramKind.Any
 
 
 func get_train_count() -> int:
@@ -98,11 +101,9 @@ static func save_samples(samples: Array[Sample]) -> Variant:
 	return data
 
 
-func run() -> bool:
+func run() -> void:
 	for sample in train_samples:
-		if not program.run(sample):
-			return false
+		program.run(sample)
+		
 	for sample in test_samples:
-		if not program.run(sample):
-			return false
-	return true
+		program.run(sample)

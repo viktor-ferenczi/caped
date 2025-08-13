@@ -32,19 +32,14 @@ func ensure_initial_rule():
 		root.children.append(Rule.create(Vector2i(3, 3)))
 
 
-func run(sample: Sample) -> bool:
+func run(sample: Sample) -> void:
 	worked = false
 	sample.states.clear()
 	
 	var state = State.new()
-	sample.states[root.get_instance_id()] = state
+	sample.states[root.rt_id] = state
 	
 	state.input = sample.input
 	root.run(sample, state)
 	
-	# Error?
-	if state.output == null:
-		return false
-		
 	worked = state.output.has_same_colors(sample.output)
-	return true

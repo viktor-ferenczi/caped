@@ -11,48 +11,59 @@ class_name TaskEditor
 var task: Task
 
 
-func reload():
-	if run():
-		program_tree.load_root_group(task.program.root)
+func load_task(_task: Task) -> void:
+	self.task = _task
+	program_tree.load_root_group(task.program.root)
+	run()
+
+
+func run() -> void:
+	program_tree.reload()
+	task.run()
 	
-	
-func run() -> bool:
-	if not task.run():
-		print("Maximum iteration count exceeded!")
-		return false
-	return true
+	var node = program_tree.get_selected_node()
+	if node == null:
+		train_preview.clear()
+		test_preview.clear()
+	else:
+		train_preview.load_samples(task.train_samples, node.rt_id)
+		test_preview.load_samples(task.test_samples, node.rt_id)
+		
+	if not program_tree.has_selected_node():
+		program_tree.select_node(task.program.root.children[0])
+		
 
 
 func add_new_group(parent: Group) -> void:
 	var group = Group.new()
 	parent.children.append(group)
-	if run():
-		program_tree.load_root_group(task.program.root)
-		program_tree.select_node(group)
+	run()
+	program_tree.open_node(parent)
+	program_tree.select_node(group)
 
 
 func add_new_group_at(parent: Group, index: int) -> void:
 	var group = Group.new()
 	parent.children.insert(index, group)
-	if run():
-		program_tree.load_root_group(task.program.root)
-		program_tree.select_node(group)
+	run()
+	program_tree.open_node(parent)
+	program_tree.select_node(group)
 
 
 func add_new_rule(parent: Group) -> void:
 	var rule = Rule.create(Vector2i(3, 3))
 	parent.children.append(rule)
-	if run():
-		program_tree.load_root_group(task.program.root)
-		program_tree.select_node(rule)
+	run()
+	program_tree.open_node(parent)
+	program_tree.select_node(rule)
 
 
 func add_new_rule_at(parent: Group, index: int) -> void:
 	var rule = Rule.create(Vector2i(3, 3))
 	parent.children.insert(index, rule)
-	if run():
-		program_tree.load_root_group(task.program.root)
-		program_tree.select_node(rule)
+	run()
+	program_tree.open_node(parent)
+	program_tree.select_node(rule)
 
 
 func delete_prognode(node: ProgNode) -> void:
@@ -60,15 +71,27 @@ func delete_prognode(node: ProgNode) -> void:
 		return
 		
 	var root = task.program.root
-	if node.get_instance_id() == root.get_instance_id():
+	if is_same(node, root):
 		return
 	
 	var parent = root.find_parent(node)
 	if parent == null:
 		return
 		
-	parent.children.remove_at(parent.children.find(node))
-	reload()
+	var child_index = parent.children.find(node)
+	parent.children.remove_at(child_index)
+	
+	if root.children.is_empty():
+		root.children.append(Rule.create(Vector2i(3, 3)))
+		
+	if parent.children.is_empty():
+		program_tree.select_node(parent)
+	elif child_index < len(parent.children):
+		program_tree.select_node(parent.children[child_index])
+	else:
+		program_tree.select_node(parent.children[child_index - 1])
+		
+	run()
 
 
 func duplicate_prognode(node: ProgNode) -> void:
@@ -76,7 +99,7 @@ func duplicate_prognode(node: ProgNode) -> void:
 		return
 		
 	var root = task.program.root
-	if node.get_instance_id() == root.get_instance_id():
+	if is_same(node, root):
 		return
 	
 	var parent = root.find_parent(node)
@@ -85,7 +108,7 @@ func duplicate_prognode(node: ProgNode) -> void:
 		
 	var index = parent.find_child(node)
 	parent.children.insert(index + 1, node.clone())
-	reload()
+	run()
 
 
 func _on_program_tree_rule_selected(node: ProgNode) -> void:
@@ -96,30 +119,23 @@ func _on_program_tree_rule_selected(node: ProgNode) -> void:
 		group_editor.unload()
 		rule_editor.load_rule(node)
 	
-	var id = node.get_instance_id()
-	train_preview.load_samples(task.train_samples, id)
-	test_preview.load_samples(task.test_samples, id)
+	train_preview.load_samples(task.train_samples, node.rt_id)
+	test_preview.load_samples(task.test_samples, node.rt_id)
 	
 	_on_scroll_item_rect_changed()
 
 
+@warning_ignore("unused_parameter")
 func _on_group_editor_changed(group: Group) -> void:
 	run()
-	program_tree.update_selected()
-	train_preview.reload_samples()
-	test_preview.reload_samples()
 
 
+@warning_ignore("unused_parameter")
 func _on_rule_editor_changed(rule: Rule) -> void:
 	run()
-	program_tree.update_selected()
-	train_preview.reload_samples()
-	test_preview.reload_samples()
 
 
 func _on_scroll_item_rect_changed() -> void:
-	if not is_node_ready():
-		return
 	var width = preview_scroll.get_rect().size.x
 	train_preview.update_sizes(width)
 	test_preview.update_sizes(width)

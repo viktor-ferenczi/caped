@@ -9,10 +9,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 3
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 6
+theme_override_constants/draw_relationship_lines = 1
+theme_override_constants/relationship_line_width = 2
+theme_override_constants/parent_hl_line_width = 4
+theme_override_constants/children_hl_line_width = 4
+theme_override_constants/parent_hl_line_margin = 4
 columns = 2
 hide_root = true
+drop_mode_flags = 3
 script = ExtResource("1_7167g")
 
-[connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="item_activated" from="." to="." method="_on_item_activated"]
+[connection signal="item_collapsed" from="." to="." method="_on_item_collapsed"]
 [connection signal="item_selected" from="." to="." method="_on_item_selected"]

@@ -23,6 +23,7 @@ func cancel():
 	hide()
 
 
+@warning_ignore("unused_parameter")
 func _on_grid_control_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
 	var grid: Grid = grid_control.grid
 	
@@ -55,6 +56,7 @@ func prepare_markers() -> void:
 	grid_control.grid.fill(0xc, 0xff, 0)
 	
 	for i in range(216):
+		@warning_ignore("integer_division")
 		var p = Vector2i(i % 16, i / 16)
 		grid_control.grid.set_color(p, 0xb)
 		grid_control.grid.set_marker(p, 1 + i)
@@ -80,6 +82,7 @@ func prepare_nb_cell(limit_to_grid: Grid = null) -> void:
 	grid_control.grid.set_color(Vector2i(13, 0), 0xf)
 
 	for i in range(216):
+		@warning_ignore("integer_division")
 		var p = Vector2i(i % 16, 2 + i / 16)
 		grid_control.grid.set_color(p, 0xb)
 		grid_control.grid.set_marker(p, 1 + i)

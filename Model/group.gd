@@ -75,7 +75,7 @@ func run(sample: Sample, state: State):
 func run_children(sample: Sample, current: Grid) -> Grid:
 	for child in children:
 		var child_state = State.new()
-		sample.states[child.get_instance_id()] = child_state
+		sample.states[child.rt_id] = child_state
 		
 		child_state.input = current
 		if child is Group:
@@ -91,8 +91,7 @@ func run_children(sample: Sample, current: Grid) -> Grid:
 
 
 func find_parent(node: ProgNode) -> Group:
-	var id = node.get_instance_id()
-	if self.get_instance_id() == id:
+	if is_same(self, node):
 		return null
 		
 	var stack: Array[ProgNode] = [self]
@@ -101,7 +100,7 @@ func find_parent(node: ProgNode) -> Group:
 		if parent is not Group:
 			continue
 		for child in parent.children:
-			if child.get_instance_id() == id:
+			if is_same(child, node):
 				return parent
 		stack.append_array(parent.children)
 
@@ -109,8 +108,20 @@ func find_parent(node: ProgNode) -> Group:
 
 
 func find_child(node: ProgNode) -> int:
-	var id = node.get_instance_id()
 	for i in range(len(children)):
-		if children[i].get_instance_id() == id:
+		if is_same(children[i], node):
 			return i
 	return -1
+
+
+func contains_node_at_any_depth(node: ProgNode) -> bool:
+	var stack: Array[ProgNode] = [self]
+	while not stack.is_empty():
+		var parent = stack.pop_back()
+		if parent is not Group:
+			continue
+		for child in parent.children:
+			if is_same(child, node):
+				return true
+		stack.append_array(parent.children)
+	return false

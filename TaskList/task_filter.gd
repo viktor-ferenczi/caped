@@ -1,13 +1,13 @@
 extends HBoxContainer
-class_name TaskListFilter
+class_name TaskFilter
 
 signal modified()
 
 var source_index: int = 0
 
-var size_kind: Task.SizeKind = 0
-var color_kind: Task.ColorKind = 0
-var program_kind: Task.ProgramKind = 0
+var size_kind: Task.SizeKind = Task.SizeKind.Any
+var color_kind: Task.ColorKind = Task.ColorKind.Any
+var program_kind: Task.ProgramKind = Task.ProgramKind.Any
 
 var sort_column: int = 0
 var sort_reverse: bool = false
@@ -32,15 +32,15 @@ func _on_source_selector_item_selected(index: int) -> void:
 	modified.emit()
 
 func _on_size_kind_selector_item_selected(index: int) -> void:
-	size_kind = index
+	size_kind = index as Task.SizeKind
 	modified.emit()
 
 func _on_color_kind_selector_item_selected(index: int) -> void:
-	color_kind = index
+	color_kind = index as Task.ColorKind
 	modified.emit()
 	
 func _on_program_kind_selector_item_selected(index: int) -> void:
-	program_kind = index
+	program_kind = index as Task.ProgramKind
 	modified.emit()
 
 func set_sort_mode(column: int, reverse: bool):
