@@ -1,0 +1,143 @@
+import math
+import os
+from poplib import POP3_SSL_PORT
+from typing import Tuple, Callable
+
+import numpy as np
+import cv2
+
+ORIGINALS_DIR = 'Originals'
+
+TARGET_SIZE = (32, 32)
+
+ENABLED = np.array([124, 210, 132, 255], np.uint8).reshape((1, 1, 4))
+DISABLED = np.array([153, 153, 153, 255], np.uint8).reshape((1, 1, 4))
+
+M = 255
+PALETTE_BGRA = np.array([
+    [0, 0, 0, 0],
+    [0, 0, 0, M],
+    [M, 0, 0, M],
+    [0, 0, M, M],
+    [M, 0, M, M],
+    [0, M, 0, M],
+    [M, M, 0, M],
+    [0, M, M, M],
+    [M, M, M, M],
+], np.uint8)
+
+S = 64
+H = S // 2
+Q = H // 2
+O = Q // 2
+U = O // 2
+V = U // 2
+
+SQRT2 = math.sqrt(2)
+
+TRenderFunction = Callable[[int, int], int]
+
+
+def draw(fn: TRenderFunction) -> np.ndarray:
+    indexed = np.array([[fn(x, y) for x in range(S)] for y in range(S)], np.uint8)
+    return PALETTE_BGRA[indexed]
+
+
+def multiply(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    return ((a.astype(np.uint16) * b.astype(np.uint16)) // 255).astype(np.uint8)
+
+
+def merge(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    m = b[:,:,3].reshape(S,S,1)
+    return multiply(a, 255 - m) + multiply(b, m)
+
+
+def outline(img: np.ndarray, width: int) -> np.ndarray:
+    f = width
+    r = S - f
+    mask = img[f:r, f:r, 3] != 0
+    for y in range(-width, width + 1):
+        for x in range(-width, width + 1):
+            img[f+y:r+y, f+x:r+x, 3][mask] = 255
+    return img
+
+
+def resize(a: np.ndarray, sz: Tuple[int, int]) -> np.ndarray:
+    return cv2.resize(a, sz, interpolation=cv2.INTER_LINEAR_EXACT)
+
+
+def to_diag(v: int) -> int:
+    return int(round(v * SQRT2))
+
+
+def from_diag(v: int) -> int:
+    return int(round(v / SQRT2))
+
+
+def is_valid(x: int, y: int) -> bool:
+    return 0 <= x < S and 0 <= y < S
+
+def in_frame(x: int, y: int, b: int) -> bool:
+    r = S - b
+    return b <= x < r and b <= y < r
+
+def near_hcenter(x: int, y: int, w: int) -> bool:
+    return H - w <= y < H + w
+
+def near_vcenter(x: int, y: int, w: int) -> bool:
+    return H - w <= x < H + w
+
+def near_diagonal(x, y, w) -> bool:
+    return is_valid(x, y) and from_diag(abs(x - y)) < w
+
+def near_antidiagonal(x, y, w) -> bool:
+    return is_valid(x, y) and from_diag(abs(x + y - S)) < w
+
+
+def plus(x: int, y: int, w: int, b: int) -> bool:
+    return in_frame(x, y, b) and (near_hcenter(x, y, w) or near_vcenter(x, y, w))
+
+def dash(x: int, y: int, w: int, b: int) -> bool:
+    return in_frame(x, y, b) and near_hcenter(x, y, w)
+
+def diagonal(x, y, w: int, b: int) -> bool:
+    return near_diagonal(x, y, w) and near_antidiagonal(x, y, H - b)
+
+def antidiagonal(x, y, w: int, b: int) -> bool:
+    return near_antidiagonal(x, y, w) and near_diagonal(x, y, H - b)
+
+def cross(x, y, w: int, b: int) -> bool:
+    return diagonal(x, y, w, b) or antidiagonal(x, y, w, b)
+
+
+S_PLUS = draw(lambda x, y: plus(2 * x - S, 2 * y, O, O) * 8)
+S_DASH = draw(lambda x, y: dash(2 * x - S, 2 * y, O, O) * 3)
+S_CROSS = draw(lambda x, y: cross(2 * x - S, 2 * y, O, U) * 3)
+
+
+def process(filename: str):
+    original_path = os.path.join(ORIGINALS_DIR, filename)
+    original = cv2.imread(original_path, cv2.IMREAD_UNCHANGED)
+    tx, ty = TARGET_SIZE
+
+    def write(suffix: str, fn: Callable[[], np.ndarray]) -> None:
+        img = fn()
+        img = resize(img, (tx, ty))
+        assert img.shape == (ty, tx, 4), img.shape
+        cv2.imwrite(f'{filename[:-4]}{suffix}.png', img)
+
+    write('Enabled', lambda: multiply(original, ENABLED))
+    write('Disabled', lambda: multiply(original, DISABLED))
+    write('Add', lambda: merge(multiply(original, ENABLED), outline(S_PLUS, V)))
+    write('Del', lambda: merge(multiply(original, ENABLED), outline(S_CROSS, V)))
+
+
+def main():
+    for fn in os.listdir(ORIGINALS_DIR):
+        if not fn.endswith('.png'):
+            continue
+        process(fn)
+
+
+if __name__ == '__main__':
+    main()

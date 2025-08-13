@@ -1,0 +1,94 @@
+extends Tree
+class_name TaskTree
+
+signal row_count_changed(row_count: int)
+signal task_activated(task: Task)
+
+var root_item: TreeItem
+var current_source: int = -1
+var tasks: Dictionary[String, Task] = {}
+
+const source_filenames: Array[String] = [
+	"kaggle_training.caped.json",
+	"kaggle_evaluation.caped.json",
+	"github_training.caped.json",
+	"github_evaluation.caped.json",
+]
+
+
+func _ready():
+	set_columns(7)
+	set_column_title(0, "")
+	set_column_title(1, "Task ID")
+	set_column_title(2, "#Train")
+	set_column_title(3, "#Test")
+	set_column_title(4, "Size")
+	set_column_title(5, "Colors")
+	set_column_title(6, "Program")
+	
+	for i in range(columns):
+		set_column_title_alignment(i, HORIZONTAL_ALIGNMENT_LEFT)
+		
+	set_column_custom_minimum_width(0, 0)
+	set_column_custom_minimum_width(1, 100)
+	set_column_custom_minimum_width(2, 40)
+	set_column_custom_minimum_width(3, 40)
+	set_column_custom_minimum_width(4, 60)
+	set_column_custom_minimum_width(5, 60)
+	set_column_custom_minimum_width(6, 60)
+	
+	
+func clear_tree():
+	clear()
+	root_item = create_item()
+	
+func add_task_to_tree(task: Task):
+	var row = create_item(root_item)
+	row.set_metadata(0, task.tid)
+	row.set_text(1, task.tid)
+	row.set_text(2, str(task.get_train_count()))
+	row.set_text(3, str(task.get_test_count()))
+	row.set_text(4, Task.SizeKind.keys()[task.size_kind-1])
+	row.set_text(5, Task.ColorKind.keys()[task.color_kind-1])
+	row.set_text(6, Task.ProgramKind.keys()[task.program_kind-1])
+
+func load_taskset(filename: String):
+	tasks.clear()
+	
+	var path = "res://Data/" + filename;
+	var file = FileAccess.open(path, FileAccess.READ)
+	var text = file.get_as_text()
+	var data: Dictionary = JSON.parse_string(text)
+	
+	for task_data in data["tasks"]:
+		var task = Task.from_json(task_data)
+		tasks[task.tid] = task
+
+func refresh_tree(filter: TaskListFilter):
+	if filter.source_index != current_source:
+		current_source = filter.source_index
+		load_taskset(source_filenames[current_source])
+	
+	clear_tree();
+	
+	var sorted_tasks = []
+	for task in tasks.values():
+		var sort_key = task.get_sort_tuple()[filter.sort_column - 1];
+		sorted_tasks.append([sort_key, task.tid, task])
+	sorted_tasks.sort()
+	if filter.sort_reverse:
+		sorted_tasks.reverse()
+	
+	var count = 0
+	for t in sorted_tasks:
+		var task = t[2]
+		if filter.is_task_visible(task):
+			add_task_to_tree(task)
+			count += 1
+		
+	row_count_changed.emit(count)
+
+func _on_item_activated() -> void:
+	var tree_item = get_selected()
+	var tid = tree_item.get_metadata(0)
+	task_activated.emit(tasks[tid])

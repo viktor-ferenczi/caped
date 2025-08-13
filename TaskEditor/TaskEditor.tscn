@@ -1,0 +1,101 @@
+[gd_scene load_steps=8 format=3 uid="uid://b6aoe8avmydjn"]
+
+[ext_resource type="Script" uid="uid://upuk6j65athd" path="res://TaskEditor/task_editor.gd" id="1_c0cjm"]
+[ext_resource type="Texture2D" uid="uid://cju7rq15cncaw" path="res://Textures/Icons/GroupAdd.png" id="2_fm5jl"]
+[ext_resource type="PackedScene" uid="uid://bccbc3x60w8vw" path="res://TaskEditor/ProgramTree.tscn" id="3_02icr"]
+[ext_resource type="Texture2D" uid="uid://berq6ii4w86sw" path="res://Textures/Icons/RuleAdd.png" id="3_u81lv"]
+[ext_resource type="PackedScene" uid="uid://cx0tfoyhcyl5c" path="res://GroupEditor/GroupEditor.tscn" id="4_1dtdn"]
+[ext_resource type="PackedScene" uid="uid://5yvulomo75pb" path="res://RuleEditor/RuleEditor.tscn" id="4_02icr"]
+[ext_resource type="PackedScene" uid="uid://d240oyp0ix4ub" path="res://SampleGrid/SampleGrid.tscn" id="5_02icr"]
+
+[node name="TaskEditor" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+script = ExtResource("1_c0cjm")
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="ProgramEditor" type="VBoxContainer" parent="HBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Buttons" type="HBoxContainer" parent="HBox/ProgramEditor"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="AddGroup" type="Button" parent="HBox/ProgramEditor/Buttons"]
+layout_mode = 2
+focus_mode = 0
+icon = ExtResource("2_fm5jl")
+
+[node name="AddRule" type="Button" parent="HBox/ProgramEditor/Buttons"]
+layout_mode = 2
+focus_mode = 0
+icon = ExtResource("3_u81lv")
+
+[node name="ProgramTree" parent="HBox/ProgramEditor" instance=ExtResource("3_02icr")]
+custom_minimum_size = Vector2(400, 160)
+layout_mode = 2
+
+[node name="GroupEditor" parent="HBox/ProgramEditor" instance=ExtResource("4_1dtdn")]
+layout_mode = 2
+size_flags_horizontal = 1
+
+[node name="RuleEditor" parent="HBox/ProgramEditor" instance=ExtResource("4_02icr")]
+layout_mode = 2
+size_flags_horizontal = 1
+
+[node name="Scroll" type="ScrollContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Preview" type="VBoxContainer" parent="HBox/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="TrainLabel" type="Label" parent="HBox/Scroll/Preview"]
+layout_mode = 2
+size_flags_vertical = 1
+text = "TRAINING"
+horizontal_alignment = 1
+
+[node name="TrainSamples" parent="HBox/Scroll/Preview" instance=ExtResource("5_02icr")]
+layout_mode = 2
+show_rule = true
+
+[node name="HSeparator" type="HSeparator" parent="HBox/Scroll/Preview"]
+layout_mode = 2
+
+[node name="TestLabel" type="Label" parent="HBox/Scroll/Preview"]
+layout_mode = 2
+text = "TEST"
+horizontal_alignment = 1
+
+[node name="TestSamples" parent="HBox/Scroll/Preview" instance=ExtResource("5_02icr")]
+layout_mode = 2
+show_rule = true
+
+[connection signal="pressed" from="HBox/ProgramEditor/Buttons/AddGroup" to="." method="_on_new_group_pressed"]
+[connection signal="pressed" from="HBox/ProgramEditor/Buttons/AddRule" to="." method="_on_new_rule_pressed"]
+[connection signal="delete_pressed" from="HBox/ProgramEditor/ProgramTree" to="." method="_on_program_tree_delete_pressed"]
+[connection signal="rule_selected" from="HBox/ProgramEditor/ProgramTree" to="." method="_on_program_tree_rule_selected"]
+[connection signal="changed" from="HBox/ProgramEditor/GroupEditor" to="." method="_on_group_editor_changed"]
+[connection signal="delete" from="HBox/ProgramEditor/GroupEditor" to="." method="_on_group_editor_delete"]
+[connection signal="changed" from="HBox/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_changed"]
+[connection signal="delete" from="HBox/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_delete"]
+[connection signal="item_rect_changed" from="HBox/Scroll" to="." method="_on_scroll_item_rect_changed"]

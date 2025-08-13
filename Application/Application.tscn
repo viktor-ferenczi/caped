@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://4wo8r5ytwhl8"]
+
+[ext_resource type="Script" uid="uid://ds1opi7qgjm2x" path="res://Application/application.gd" id="1_bpx1g"]
+[ext_resource type="PackedScene" uid="uid://cklbmjhmiih0c" path="res://TaskList/TaskList.tscn" id="2_q3nw3"]
+
+[node name="Application" type="TabContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+current_tab = 0
+script = ExtResource("1_bpx1g")
+
+[node name="TaskList" parent="." instance=ExtResource("2_q3nw3")]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[connection signal="tab_selected" from="." to="." method="_on_tab_selected"]
+[connection signal="task_activated" from="TaskList" to="." method="_on_task_list_task_activated"]

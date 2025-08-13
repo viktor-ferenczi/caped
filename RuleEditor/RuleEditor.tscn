@@ -1,0 +1,183 @@
+[gd_scene load_steps=9 format=3 uid="uid://5yvulomo75pb"]
+
+[ext_resource type="Script" uid="uid://kgbfx1hd8vrv" path="res://RuleEditor/rule_editor.gd" id="1_v1stt"]
+[ext_resource type="Texture2D" uid="uid://cmwxuqldjymfm" path="res://Textures/Icons/RuleDel.png" id="2_1wxdd"]
+[ext_resource type="PackedScene" uid="uid://bguocotq8s8je" path="res://GridControl/GridControl.tscn" id="2_a204j"]
+[ext_resource type="Shader" uid="uid://dsnfybbfh1vbe" path="res://GridControl/grid_control.gdshader" id="3_uwlyr"]
+[ext_resource type="PackedScene" uid="uid://bach1nqvaiixw" path="res://Picker/Picker.tscn" id="8_uwlyr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a204j"]
+resource_local_to_scene = true
+shader = ExtResource("3_uwlyr")
+shader_parameter/time = 0.0
+shader_parameter/size = Vector2i(0, 0)
+shader_parameter/showing_rule = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uwlyr"]
+resource_local_to_scene = true
+shader = ExtResource("3_uwlyr")
+shader_parameter/time = 0.0
+shader_parameter/size = Vector2i(0, 0)
+shader_parameter/showing_rule = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_di7oc"]
+resource_local_to_scene = true
+shader = ExtResource("3_uwlyr")
+shader_parameter/time = 0.0
+shader_parameter/size = Vector2i(0, 0)
+shader_parameter/showing_rule = false
+
+[node name="RuleEditor" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+tooltip_text = "Delete this rule"
+theme_override_constants/separation = 16
+script = ExtResource("1_v1stt")
+
+[node name="Options" type="GridContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/h_separation = 16
+columns = 4
+
+[node name="Enable" type="CheckButton" parent="Options"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+text = "Enable"
+
+[node name="Repeat" type="CheckButton" parent="Options"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+text = "Repeat"
+
+[node name="Single" type="CheckButton" parent="Options"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+text = "Single"
+
+[node name="Placeholder" type="Label" parent="Options"]
+layout_mode = 2
+
+[node name="Invert" type="CheckButton" parent="Options"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+text = "Invert"
+
+[node name="Pad" type="CheckButton" parent="Options"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+text = "Pad"
+
+[node name="LabelOutColor" type="Label" parent="Options"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Output color"
+
+[node name="OutColor" parent="Options" instance=ExtResource("2_a204j")]
+material = SubResource("ShaderMaterial_a204j")
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+zoom = 32
+showing_rule = true
+
+[node name="Wrap" type="CheckButton" parent="Options"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+text = "Wrap"
+
+[node name="Crop" type="CheckButton" parent="Options"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+text = "Crop"
+
+[node name="LabelOutMarker" type="Label" parent="Options"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Output marker"
+
+[node name="OutMarker" parent="Options" instance=ExtResource("2_a204j")]
+material = SubResource("ShaderMaterial_uwlyr")
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+zoom = 32
+showing_rule = true
+
+[node name="Nb" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Label" type="Label" parent="Nb"]
+layout_mode = 2
+text = "Neigborhood"
+
+[node name="Nb" parent="Nb" instance=ExtResource("2_a204j")]
+material = SubResource("ShaderMaterial_di7oc")
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+zoom = 24
+showing_rule = true
+
+[node name="HBox" type="HBoxContainer" parent="Nb"]
+layout_mode = 2
+
+[node name="Size" type="HSlider" parent="Nb/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 1.0
+max_value = 33.0
+step = 2.0
+value = 1.0
+rounded = true
+tick_count = 17
+ticks_on_borders = true
+
+[node name="HSeparator" type="Label" parent="Nb/HBox"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+
+[node name="Delete" type="Button" parent="Nb/HBox"]
+layout_mode = 2
+icon = ExtResource("2_1wxdd")
+
+[node name="Picker" parent="." instance=ExtResource("8_uwlyr")]
+visible = false
+
+[connection signal="toggled" from="Options/Enable" to="." method="_on_enable_toggled"]
+[connection signal="toggled" from="Options/Repeat" to="." method="_on_repeat_toggled"]
+[connection signal="toggled" from="Options/Single" to="." method="_on_single_toggled"]
+[connection signal="toggled" from="Options/Invert" to="." method="_on_invert_toggled"]
+[connection signal="toggled" from="Options/Pad" to="." method="_on_pad_toggled"]
+[connection signal="cell_left_clicked" from="Options/OutColor" to="." method="_on_out_color_cell_left_clicked"]
+[connection signal="cell_right_clicked" from="Options/OutColor" to="." method="_on_out_color_cell_right_clicked"]
+[connection signal="toggled" from="Options/Wrap" to="." method="_on_wrap_toggled"]
+[connection signal="toggled" from="Options/Crop" to="." method="_on_crop_toggled"]
+[connection signal="cell_left_clicked" from="Options/OutMarker" to="." method="_on_out_marker_cell_left_clicked"]
+[connection signal="cell_right_clicked" from="Options/OutMarker" to="." method="_on_out_marker_cell_right_clicked"]
+[connection signal="cell_left_clicked" from="Nb/Nb" to="." method="_on_nb_cell_left_clicked"]
+[connection signal="cell_right_clicked" from="Nb/Nb" to="." method="_on_nb_cell_right_clicked"]
+[connection signal="value_changed" from="Nb/HBox/Size" to="." method="_on_rule_size_value_changed"]
+[connection signal="pressed" from="Nb/HBox/Delete" to="." method="_on_delete_pressed"]
+[connection signal="canceled" from="Picker" to="." method="_on_picker_canceled"]
+[connection signal="completed" from="Picker" to="." method="_on_picker_completed"]
