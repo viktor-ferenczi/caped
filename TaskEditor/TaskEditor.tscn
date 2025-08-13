@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://b6aoe8avmydjn"]
+[gd_scene load_steps=11 format=3 uid="uid://b6aoe8avmydjn"]
 
 [ext_resource type="Script" uid="uid://upuk6j65athd" path="res://TaskEditor/task_editor.gd" id="1_c0cjm"]
 [ext_resource type="Texture2D" uid="uid://cju7rq15cncaw" path="res://Textures/Icons/GroupAdd.png" id="2_fm5jl"]
@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://5yvulomo75pb" path="res://RuleEditor/RuleEditor.tscn" id="4_02icr"]
 [ext_resource type="Texture2D" uid="uid://c4cu8436wp1y2" path="res://Textures/Icons/Duplicate.png" id="4_u81lv"]
 [ext_resource type="PackedScene" uid="uid://d240oyp0ix4ub" path="res://SampleGrid/SampleGrid.tscn" id="5_02icr"]
+[ext_resource type="Texture2D" uid="uid://bvd026017kwik" path="res://Textures/Icons/Undo.png" id="5_78sea"]
+[ext_resource type="Texture2D" uid="uid://b631o2lqc8c3w" path="res://Textures/Icons/Redo.png" id="6_d4c4c"]
 
 [node name="TaskEditor" type="MarginContainer"]
 anchors_preset = 15
@@ -55,9 +57,20 @@ tooltip_text = "Duplicate the selected group or rule"
 focus_mode = 0
 icon = ExtResource("4_u81lv")
 
+[node name="Undo" type="Button" parent="HBox/ProgramEditor/Buttons"]
+layout_mode = 2
+focus_mode = 0
+icon = ExtResource("5_78sea")
+
+[node name="Redo" type="Button" parent="HBox/ProgramEditor/Buttons"]
+layout_mode = 2
+focus_mode = 0
+icon = ExtResource("6_d4c4c")
+
 [node name="ProgramTree" parent="HBox/ProgramEditor" instance=ExtResource("3_02icr")]
 custom_minimum_size = Vector2(400, 160)
 layout_mode = 2
+drop_mode_flags = 0
 
 [node name="GroupEditor" parent="HBox/ProgramEditor" instance=ExtResource("4_1dtdn")]
 layout_mode = 2
@@ -99,9 +112,13 @@ horizontal_alignment = 1
 layout_mode = 2
 show_rule = true
 
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="pressed" from="HBox/ProgramEditor/Buttons/AddGroup" to="." method="_on_new_group_pressed"]
 [connection signal="pressed" from="HBox/ProgramEditor/Buttons/AddRule" to="." method="_on_new_rule_pressed"]
 [connection signal="pressed" from="HBox/ProgramEditor/Buttons/Duplicate" to="." method="_on_duplicate_pressed"]
+[connection signal="pressed" from="HBox/ProgramEditor/Buttons/Undo" to="." method="_on_undo_pressed"]
+[connection signal="pressed" from="HBox/ProgramEditor/Buttons/Redo" to="." method="_on_redo_pressed"]
+[connection signal="program_changed" from="HBox/ProgramEditor/ProgramTree" to="." method="_on_program_tree_program_changed"]
 [connection signal="rule_selected" from="HBox/ProgramEditor/ProgramTree" to="." method="_on_program_tree_rule_selected"]
 [connection signal="unhandled_key_input" from="HBox/ProgramEditor/ProgramTree" to="." method="_on_program_tree_unhandled_key_input"]
 [connection signal="changed" from="HBox/ProgramEditor/GroupEditor" to="." method="_on_group_editor_changed"]

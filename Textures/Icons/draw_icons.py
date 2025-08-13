@@ -135,6 +135,8 @@ def write(name: str, suffix: str, fn: Callable[[np.ndarray], np.ndarray]):
 
 def main():
     write('Duplicate', '', lambda original: multiply(original, ENABLED))
+    write('Undo', '', lambda original: multiply(original, ENABLED))
+    write('Redo', '', lambda original: multiply(original, ENABLED))
 
     for name in ('Rule', 'Group'):
         write(name, 'Enabled', lambda original: multiply(original, ENABLED))

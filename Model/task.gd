@@ -1,6 +1,9 @@
 extends Object
 class_name Task
 
+# FIXME: Make this configurable
+const MAX_VERSIONS = 100
+
 const FORMAT_VERSION = 1
 
 enum SizeKind {
@@ -34,6 +37,10 @@ var program: Program
 var size_kind: SizeKind = SizeKind.Any
 var color_kind: ColorKind = ColorKind.Any
 var program_kind: ProgramKind = ProgramKind.Any
+
+# Runtime only undo buffer
+var versions: Array[Program] = []
+var next_version: int = 0
 
 
 func get_train_count() -> int:
@@ -104,6 +111,32 @@ static func save_samples(samples: Array[Sample]) -> Variant:
 func run() -> void:
 	for sample in train_samples:
 		program.run(sample)
-		
 	for sample in test_samples:
 		program.run(sample)
+
+
+func save_version():
+	# Remove any redo versions
+	while len(versions) > next_version:
+		versions.pop_back()
+	
+	# Record the current version
+	versions.append(program.clone(true))
+	next_version += 1
+	
+	# Remove the oldest version if the buffer is full
+	while next_version > MAX_VERSIONS:
+		versions.pop_front()
+		next_version -= 1
+
+
+func undo():
+	if next_version > 1:
+		next_version -= 1
+		program = versions[next_version - 1]
+	
+
+func redo():
+	if next_version < len(versions):
+		next_version += 1
+		program = versions[next_version - 1]

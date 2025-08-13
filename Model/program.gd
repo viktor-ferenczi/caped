@@ -5,6 +5,13 @@ var root: Group = null
 var worked: bool = false
 
 
+func clone(keep_rt_id: bool = false):
+	var program = Program.new()
+	program.root = root.clone(keep_rt_id)
+	program.worked = worked
+	return program
+
+
 func to_json() -> Variant:
 	return {
 		"root": root.to_json(),

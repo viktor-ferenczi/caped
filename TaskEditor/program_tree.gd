@@ -1,6 +1,7 @@
 extends Tree
 class_name ProgramTree
 
+signal program_changed()
 signal rule_selected(node: ProgNode)
 signal unhandled_key_input(event: InputEvent)
 
@@ -21,12 +22,30 @@ func load_root_group(root_group: Group) -> void:
 	load_group(null, root)
 	
 	
+func load_after_undo_redo(root_group: Group):
+	self.root = root_group
+	reload()
+	
+	
 func reload() -> void:
-	var selected_node = get_selected_node()
+	var selected_node_rt_id = get_selected_node_rt_id()
 	clear()
 	load_group(null, root)
-	if selected_node != null:
-		select_node(selected_node)
+	select_node_by_rt_id(selected_node_rt_id)
+
+
+func get_selected_node_rt_id() -> int:
+	var node = get_selected_node()
+	if node == null:
+		return 0
+	return node.rt_id
+	
+	
+func select_node_by_rt_id(rt_id: int) -> void:
+	var node = root.find_node_by_rt_id(rt_id)
+	if node == null:
+		return
+	select_node(node)
 
 
 func load_group(parent: TreeItem, group: Group) -> void:
@@ -178,7 +197,7 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 	if over_node is Group:
 		from_parent.children.remove_at(from_index)
 		over_node.children.append(dragged_node)
-		reload()
+		program_changed.emit()
 		return
 		
 	var to_parent = root.find_parent(over_node)
@@ -188,7 +207,7 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 	var to_index = to_parent.find_child(over_node)
 	from_parent.children.remove_at(from_index)
 	to_parent.children.insert(to_index, dragged_node)
-	reload()
+	program_changed.emit()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

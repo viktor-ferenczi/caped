@@ -6,10 +6,12 @@ class_name Group
 var children: Array[ProgNode] = []
 
 
-func clone() -> Group:
+func clone(keep_rt_id: bool = false) -> Group:
 	var group = Group.new()
+	if keep_rt_id:
+		group.rt_id = rt_id
 	for child in children:
-		group.children.append(child.clone())
+		group.children.append(child.clone(keep_rt_id))
 	group.enable = enable
 	group.repeat = repeat
 	return group
@@ -90,6 +92,13 @@ func run_children(sample: Sample, current: Grid) -> Grid:
 	return current
 
 
+func find_child(node: ProgNode) -> int:
+	for i in range(len(children)):
+		if is_same(children[i], node):
+			return i
+	return -1
+
+
 func find_parent(node: ProgNode) -> Group:
 	if is_same(self, node):
 		return null
@@ -107,21 +116,23 @@ func find_parent(node: ProgNode) -> Group:
 	return null
 
 
-func find_child(node: ProgNode) -> int:
-	for i in range(len(children)):
-		if is_same(children[i], node):
-			return i
-	return -1
-
-
 func contains_node_at_any_depth(node: ProgNode) -> bool:
 	var stack: Array[ProgNode] = [self]
 	while not stack.is_empty():
 		var parent = stack.pop_back()
-		if parent is not Group:
-			continue
-		for child in parent.children:
-			if is_same(child, node):
-				return true
-		stack.append_array(parent.children)
+		if is_same(parent, node):
+			return true
+		if parent is Group:
+			stack.append_array(parent.children)
 	return false
+
+
+func find_node_by_rt_id(rt_id: int) -> ProgNode:
+	var stack: Array[ProgNode] = [self]
+	while not stack.is_empty():
+		var parent = stack.pop_back()
+		if parent.rt_id == rt_id:
+			return parent
+		if parent is Group:
+			stack.append_array(parent.children)
+	return null

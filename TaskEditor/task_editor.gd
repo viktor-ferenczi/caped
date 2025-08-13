@@ -7,6 +7,8 @@ class_name TaskEditor
 @onready var preview_scroll = $HBox/Scroll
 @onready var train_preview = $HBox/Scroll/Preview/TrainSamples
 @onready var test_preview = $HBox/Scroll/Preview/TestSamples
+@onready var undo_button = $HBox/ProgramEditor/Buttons/Undo
+@onready var redo_button = $HBox/ProgramEditor/Buttons/Redo
 
 var task: Task
 
@@ -18,9 +20,14 @@ func load_task(_task: Task) -> void:
 
 
 func run() -> void:
-	program_tree.reload()
 	task.run()
+	task.save_version()
+	program_tree.reload()
+	reload_preview()
+	update_button_availability()
 	
+	
+func reload_preview():	
 	var node = program_tree.get_selected_node()
 	if node == null:
 		train_preview.clear()
@@ -32,6 +39,10 @@ func run() -> void:
 	if not program_tree.has_selected_node():
 		program_tree.select_node(task.program.root.children[0])
 		
+
+func update_button_availability():
+	undo_button.disabled = task.next_version < 2
+	redo_button.disabled = task.next_version >= len(task.versions)
 
 
 func add_new_group(parent: Group) -> void:
@@ -186,6 +197,26 @@ func _on_rule_editor_delete(rule: Rule) -> void:
 	delete_prognode(rule)
 
 
+func _on_undo_pressed() -> void:
+	task.undo()
+	task.run()
+	program_tree.load_after_undo_redo(task.program.root)
+	reload_preview()
+	update_button_availability()
+
+
+func _on_redo_pressed() -> void:
+	task.redo()
+	task.run()
+	program_tree.load_after_undo_redo(task.program.root)
+	reload_preview()
+	update_button_availability()
+
+
+func _on_program_tree_program_changed() -> void:
+	run()
+
+
 func _on_program_tree_unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.is_pressed():
 		on_program_tree_keypress(event)
@@ -198,3 +229,9 @@ func on_program_tree_keypress(event: InputEventKey) -> void:
 		KEY_D:
 			if event.is_command_or_control_pressed():
 				duplicate_prognode(selected_node)
+		KEY_Z:
+			if event.is_command_or_control_pressed():
+				_on_undo_pressed()
+		KEY_Y:
+			if event.is_command_or_control_pressed():
+				_on_redo_pressed()

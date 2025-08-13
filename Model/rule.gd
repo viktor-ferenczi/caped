@@ -25,8 +25,10 @@ static func create(size: Vector2i) -> Rule:
 	return rule
 
 
-func clone() -> Rule:
+func clone(keep_rt_id: bool = false) -> Rule:
 	var rule = Rule.new()
+	if keep_rt_id:
+		rule.rt_id = rt_id
 	rule.nb = nb.clone()
 	rule.output_color = output_color
 	rule.output_marker = output_marker
@@ -115,9 +117,11 @@ func apply(input: Grid, markers: Grid) -> Grid:
 			if is_matching(input, tp) != invert:
 				matched = true
 				if output_color != 0xf:
-					modified = output.set_color(tp, output_color) or modified
+					if output.set_color(tp, output_color):
+						modified = true
 				if output_marker != 0xff:
-					modified = output.set_marker(tp, output_marker) or modified
+					if output.set_marker(tp, output_marker):
+						modified = true
 				markers.set_flag(tp, Grid.Flags.Match)
 				if single:
 					break

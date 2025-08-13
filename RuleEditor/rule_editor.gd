@@ -154,10 +154,15 @@ func _on_nb_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i)
 		copied_color = nb.get_color(cell_position)
 		copied_marker = nb.get_marker(cell_position)
 	elif Input.is_key_pressed(KEY_SHIFT):
+		var modified = false
 		if copied_color != 0xf:
-			nb.set_color(cell_position, copied_color)
+			if nb.set_color(cell_position, copied_color):
+				modified = true
 		if copied_marker != 0xff:
-			nb.set_marker(cell_position, copied_marker)
+			if nb.set_marker(cell_position, copied_marker):
+				modified = true
+		if modified:
+			refresh_notify()
 	else:
 		picked_cell_position = cell_position
 		picker_mode = PickerMode.NbCell
