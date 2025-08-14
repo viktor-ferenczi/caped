@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://b6aoe8avmydjn"]
+[gd_scene load_steps=13 format=3 uid="uid://b6aoe8avmydjn"]
 
 [ext_resource type="Script" uid="uid://upuk6j65athd" path="res://Scenes/TaskEditor/task_editor.gd" id="1_c0cjm"]
 [ext_resource type="Texture2D" uid="uid://cju7rq15cncaw" path="res://Resources/Icons/GroupAdd.png" id="2_fm5jl"]
@@ -10,6 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://d240oyp0ix4ub" path="res://Scenes/SampleGrid/SampleGrid.tscn" id="5_02icr"]
 [ext_resource type="Texture2D" uid="uid://bvd026017kwik" path="res://Resources/Icons/Undo.png" id="5_78sea"]
 [ext_resource type="Texture2D" uid="uid://b631o2lqc8c3w" path="res://Resources/Icons/Redo.png" id="6_d4c4c"]
+[ext_resource type="Texture2D" uid="uid://3fphfxfxdlq4" path="res://Resources/Icons/Collapse.png" id="7_j087a"]
+[ext_resource type="Texture2D" uid="uid://dtufsktgbukxa" path="res://Resources/Icons/Expand.png" id="8_txfjc"]
 
 [node name="TaskEditor" type="MarginContainer"]
 anchors_preset = 15
@@ -67,10 +69,21 @@ layout_mode = 2
 focus_mode = 0
 icon = ExtResource("6_d4c4c")
 
+[node name="Collapse" type="Button" parent="HBox/ProgramEditor/Buttons"]
+layout_mode = 2
+tooltip_text = "Collapse all groups"
+focus_mode = 0
+icon = ExtResource("7_j087a")
+
+[node name="Expand" type="Button" parent="HBox/ProgramEditor/Buttons"]
+layout_mode = 2
+tooltip_text = "Expand all groups"
+focus_mode = 0
+icon = ExtResource("8_txfjc")
+
 [node name="ProgramTree" parent="HBox/ProgramEditor" instance=ExtResource("3_02icr")]
 custom_minimum_size = Vector2(400, 160)
 layout_mode = 2
-drop_mode_flags = 0
 
 [node name="GroupEditor" parent="HBox/ProgramEditor" instance=ExtResource("4_1dtdn")]
 layout_mode = 2
@@ -118,6 +131,8 @@ show_rule = true
 [connection signal="pressed" from="HBox/ProgramEditor/Buttons/Duplicate" to="." method="_on_duplicate_pressed"]
 [connection signal="pressed" from="HBox/ProgramEditor/Buttons/Undo" to="." method="_on_undo_pressed"]
 [connection signal="pressed" from="HBox/ProgramEditor/Buttons/Redo" to="." method="_on_redo_pressed"]
+[connection signal="pressed" from="HBox/ProgramEditor/Buttons/Collapse" to="." method="_on_collapse_pressed"]
+[connection signal="pressed" from="HBox/ProgramEditor/Buttons/Expand" to="." method="_on_expand_pressed"]
 [connection signal="program_changed" from="HBox/ProgramEditor/ProgramTree" to="." method="_on_program_tree_program_changed"]
 [connection signal="rule_selected" from="HBox/ProgramEditor/ProgramTree" to="." method="_on_program_tree_rule_selected"]
 [connection signal="unhandled_key_input" from="HBox/ProgramEditor/ProgramTree" to="." method="_on_program_tree_unhandled_key_input"]

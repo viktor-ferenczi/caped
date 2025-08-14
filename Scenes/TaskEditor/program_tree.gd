@@ -11,46 +11,26 @@ signal unhandled_key_input(event: InputEvent)
 @onready var rule_disabled_icon := preload("res://Resources/Icons/RuleDisabled.png")
 
 
-var root: Group
+var root: Group = null
+var items: Dictionary[int, TreeItem] = {}
+
+
+### Initialization
 
 
 func load_root_group(root_group: Group) -> void:
 	clear()
+	items.clear()
+	
 	self.root = root_group
 	load_group(null, root)
-	
-	
-func load_after_undo_redo(root_group: Group):
-	self.root = root_group
-	reload()
-	
-	
-func reload() -> void:
-	var selected_node_pnid = get_selected_node_pnid()
-	clear()
-	load_group(null, root)
-	select_node_by_pnid(selected_node_pnid)
-
-
-func get_selected_node_pnid() -> int:
-	var node = get_selected_node()
-	if node == null:
-		return 0
-	return node.pnid
-	
-	
-func select_node_by_pnid(pnid: int) -> void:
-	var node = root.find_node_by_pnid(pnid)
-	if node == null:
-		return
-	select_node(node)
 
 
 func load_group(parent: TreeItem, group: Group) -> void:
 	var item = create_item(parent)
+	items[group.pnid] = item
 	item.set_metadata(0, group)
 	item.collapsed = group.ui_collapsed
-	
 	update_group(item, group)
 	
 	for child in group.children:
@@ -62,6 +42,7 @@ func load_group(parent: TreeItem, group: Group) -> void:
 
 func load_rule(parent: TreeItem, rule: Rule) -> void:
 	var item = create_item(parent)
+	items[rule.pnid] = item	
 	item.set_metadata(0, rule)	
 	update_rule(item, rule)
 
@@ -87,58 +68,52 @@ func update_rule(item: TreeItem, rule: Rule):
 
 
 func update_node(node: ProgNode) -> void:
-	var item = find_item_by_node(node)
-	if item == null:
-		return
-		
+	var item = items[node.pnid]
 	if node is Group:
 		update_group(item, node)
 	else:
 		update_rule(item, node)
 
 
+### Selection
+
+
 func get_selected_node() -> ProgNode:
 	var item = get_selected()
-	if item == null:
-		return null
 	return item.get_metadata(0) as ProgNode
 
 
-func has_selected_node() -> bool:
-	var item = get_selected()
-	if item == null:
-		return false
-	return item.get_metadata(0) is ProgNode
-
-
 func select_node(node: ProgNode) -> void:
-	var item = find_item_by_node(node)
-	if item != null:
-		set_selected(item, 0)
+	var item = items[node.pnid]
+	set_selected(item, 0)
+	
+	var parent = item.get_parent()
+	if parent != null and parent.collapsed:
+		parent.collapsed = false
 
 
-func find_item_by_node(node_to_find: ProgNode) -> TreeItem:
-	var stack: Array[TreeItem] = [get_root()]
-	while not stack.is_empty():
-		var parent = stack.pop_back()
-		for item in parent.get_children():
-			var child_node = item.get_metadata(0) as ProgNode
-			if is_same(child_node, node_to_find):
-				return item
-		stack.append_array(parent.get_children())
-	return null
-	
-	
 func notify_rule_selected():
 	var node = get_selected_node()
 	rule_selected.emit(node)
 
 
-func uncollapse(group: Group) -> void:
-	group.ui_collapsed = false
-	var item = find_item_by_node(group)
-	if item != null:
-		item.collapsed = false
+### Group collapse
+
+
+func collapse_all(collapse: bool):
+	for item in items.values():
+		var node = item.get_metadata(0) as ProgNode
+		if node is Group and not is_same(node, root):
+			node.ui_collapsed = collapse
+			item.collapsed = collapse
+
+
+func collapse(group: Group, collapsed: bool) -> void:
+	group.ui_collapsed = collapsed
+	items[group.pnid].collapsed = collapsed
+
+
+### Signal handlers
 
 
 func _on_item_collapsed(item: TreeItem) -> void:
@@ -150,15 +125,18 @@ func _get_drag_data(at_position: Vector2) -> Variant:
 	var item = get_item_at_position(at_position)
 	if item == null:
 		return null
+		
 	var preview = Button.new()
 	preview.icon = item.get_icon(0)
 	set_drag_preview(preview)
+	
 	return item
 
 
 func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
 	if data is not TreeItem:
 		return false
+		
 	var dragged_node = data.get_metadata(0) as ProgNode
 		
 	var over_item = get_item_at_position(at_position)
@@ -179,6 +157,7 @@ func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
 func _drop_data(at_position: Vector2, data: Variant) -> void:
 	if data is not TreeItem:
 		return
+		
 	var dragged_node = data.get_metadata(0) as ProgNode
 		
 	var over_item = get_item_at_position(at_position)
@@ -198,7 +177,7 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 	if over_node is Group:
 		from_parent.children.remove_at(from_index)
 		over_node.children.append(dragged_node)
-		uncollapse(over_node)
+		collapse(over_node, false)
 		program_changed.emit()
 		return
 		
@@ -209,7 +188,7 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 	var to_index = to_parent.find_child(over_node)
 	from_parent.children.remove_at(from_index)
 	to_parent.children.insert(to_index, dragged_node)
-	uncollapse(to_parent)
+	collapse(to_parent, false)
 	program_changed.emit()
 
 
@@ -223,5 +202,4 @@ func _on_item_selected() -> void:
 
 func _on_item_activated() -> void:
 	var item = get_selected()
-	if item != null:
-		item.collapsed = not item.collapsed
+	item.collapsed = not item.collapsed

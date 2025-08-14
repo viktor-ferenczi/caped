@@ -148,6 +148,8 @@ def main():
     write('Node', '', lambda original: multiply(original, NODE))
     write('Node', 'Collapsed', lambda original: rotate(multiply(original, NODE)))
     write('Node', 'CollapsedMirrored', lambda original: rotate(multiply(original, NODE))[:, ::-1])
+    write('Collapse', '', lambda original: multiply(original, ENABLED))
+    write('Expand', '', lambda original: multiply(original, ENABLED))
 
     for name in ('Rule', 'Group'):
         write(name, 'Enabled', lambda original: multiply(original, ENABLED))

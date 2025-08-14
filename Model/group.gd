@@ -17,6 +17,7 @@ static func create() -> Group:
 
 func clone() -> Group:
 	var group := Group.new()
+	group.pnid = pnid
 	group.clone_prog_node_fields_from(self)
 	group.children.append_array(children)
 	group.ui_collapsed = ui_collapsed
@@ -85,6 +86,29 @@ func find_child(node: ProgNode) -> int:
 	return children.find(node)
 
 
+func get_group(pnid: int) -> Group:
+	var node = get_node(pnid)
+	assert(node is Group)
+	return node as Group
+
+
+func get_rule(pnid: int) -> Rule:
+	var node = get_node(pnid)
+	assert(node is Rule)
+	return node as Rule
+
+
+func get_node(pnid: int) -> ProgNode:
+	var stack: Array[ProgNode] = [self]
+	while not stack.is_empty():
+		var parent = stack.pop_back()
+		if parent.pnid == pnid:
+			return parent
+		if parent is Group:
+			stack.append_array(parent.children)
+	return null
+
+
 func find_parent(node: ProgNode) -> Group:
 	if is_same(self, node):
 		return null
@@ -111,17 +135,6 @@ func contains_node_at_any_depth(node: ProgNode) -> bool:
 		if parent is Group:
 			stack.append_array(parent.children)
 	return false
-
-
-func find_node_by_pnid(pnid: int) -> ProgNode:
-	var stack: Array[ProgNode] = [self]
-	while not stack.is_empty():
-		var parent = stack.pop_back()
-		if parent.pnid == pnid:
-			return parent
-		if parent is Group:
-			stack.append_array(parent.children)
-	return null
 
 
 ### Evaluation

@@ -13,7 +13,7 @@ class_name SampleGrid
 @onready var label_output := $LabelExpected
 
 var samples: Array[Sample] = []
-var node_id: int = 0
+var pnid: int = 0
 var updating_sizes: bool = false
 var max_sample_width: int = 0
 
@@ -22,7 +22,7 @@ var max_sample_width: int = 0
 
 func clear():
 	samples.clear()
-	node_id = 0
+	pnid = 0
 	updating_sizes = false
 	max_sample_width = 0
 	remove_grid_controls()
@@ -35,14 +35,14 @@ func remove_grid_controls() -> void:
 		remove_child(child)
 
 
-func load_samples(_samples: Array[Sample], _node_id: int = 0) -> void:
+func load_samples(_samples: Array[Sample], _pnid: int = 0) -> void:
 	self.samples = _samples
-	self.node_id = _node_id
+	self.pnid = _pnid
 	
 	if show_rule:
-		assert(node_id != 0)
+		assert(pnid != 0)
 	else:
-		assert(node_id == 0)
+		assert(pnid == 0)
 
 	var cc = calculate_column_count()
 	if cc < 1:
@@ -79,7 +79,7 @@ func add_samples() -> void:
 		if show_input:
 			add_grid(sample.input)
 		if show_rule:
-			var state = sample.states[node_id]
+			var state = sample.states[pnid]
 			add_grid(state.input)
 			add_grid(state.output)
 		if show_output:
@@ -128,7 +128,7 @@ func reload_samples() -> void:
 			reload_grid(children[grid_index], sample.input)
 			grid_index += 1
 		if show_rule:
-			var state = sample.states[node_id]
+			var state = sample.states[pnid]
 			reload_grid(children[grid_index], state.input)
 			grid_index += 1
 			reload_grid(children[grid_index], state.output)

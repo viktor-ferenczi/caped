@@ -33,6 +33,7 @@ static func create(size: Vector2i) -> Rule:
 
 func clone() -> Rule:
 	var rule = Rule.new()
+	rule.pnid = pnid
 	rule.clone_prog_node_fields_from(self)
 	rule.pad = pad
 	rule.crop = crop

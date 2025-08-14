@@ -29,7 +29,6 @@ func init_pnid():
 
 
 func clone_prog_node_fields_from(node: ProgNode):
-	pnid = node.pnid  # Required for consistent UI behavior over undo/redo
 	title = node.title
 	enable = node.enable
 	repeat = node.repeat

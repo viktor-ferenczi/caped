@@ -13,17 +13,21 @@ class_name TaskEditor
 var task: Task
 
 
+### Initialization
+
+
 func load_task(_task: Task) -> void:
 	self.task = _task
 	if task.program == null:
 		task.program = Program.create()
-	program_tree.load_root_group(task.program.root)
-	run()
+	run_and_reload()
+	select_first_node()
 
 
 func run_and_reload() -> void:
 	task.run()
 	program_tree.load_root_group(task.program.root)
+	restore_node_selection()
 	reload_preview()
 	update_button_availability()
 
@@ -35,52 +39,63 @@ func run() -> void:
 	
 func reload_preview():	
 	var node = program_tree.get_selected_node()
-	if node == null:
-		train_preview.clear()
-		test_preview.clear()
-	else:
-		train_preview.load_samples(task.train_samples, node.pnid)
-		test_preview.load_samples(task.test_samples, node.pnid)
-		
-	if not program_tree.has_selected_node():
-		program_tree.select_node(task.program.root.children[0])
-		
+	train_preview.load_samples(task.train_samples, node.pnid)
+	test_preview.load_samples(task.test_samples, node.pnid)
+	update_sizes()
+
+
+func update_sizes() -> void:
+	var width = preview_scroll.get_rect().size.x
+	train_preview.update_sizes(width)
+	test_preview.update_sizes(width)
+
 
 func update_button_availability():
 	undo_button.disabled = task.next_version < 2
 	redo_button.disabled = task.next_version >= len(task.versions)
 
 
+func select_first_node():
+	var node = program_tree.get_selected_node()
+	var root = task.program.root
+	if is_same(node, root) and root.has_children():
+		program_tree.select_node(root.children[0])
+
+
+func restore_node_selection():
+	var node = task.program.root.get_node(task.program.ui_selection)
+	program_tree.select_node(node)
+
+
+### Node operations
+
+
 func add_new_group(parent: Group) -> void:
 	var group = Group.create()
 	parent.children.append(group)
+	task.program.ui_selection = group.pnid
 	run()
-	program_tree.uncollapse(parent)
-	program_tree.select_node(group)
 
 
 func add_new_group_at(parent: Group, index: int) -> void:
 	var group = Group.create()
 	parent.children.insert(index, group)
+	task.program.ui_selection = group.pnid
 	run()
-	program_tree.uncollapse(parent)
-	program_tree.select_node(group)
 
 
 func add_new_rule(parent: Group) -> void:
 	var rule = Rule.create_default()
 	parent.children.append(rule)
+	task.program.ui_selection = rule.pnid
 	run()
-	program_tree.uncollapse(parent)
-	program_tree.select_node(rule)
 
 
 func add_new_rule_at(parent: Group, index: int) -> void:
 	var rule = Rule.create_default()
 	parent.children.insert(index, rule)
+	task.program.ui_selection = rule.pnid
 	run()
-	program_tree.uncollapse(parent)
-	program_tree.select_node(rule)
 
 
 func delete_prognode(node: ProgNode) -> void:
@@ -102,11 +117,11 @@ func delete_prognode(node: ProgNode) -> void:
 		root.children.append(Rule.create_default())
 		
 	if parent.children.is_empty():
-		program_tree.select_node(parent)
+		task.program.ui_selection = parent.pnid
 	elif child_index < len(parent.children):
-		program_tree.select_node(parent.children[child_index])
+		task.program.ui_selection = parent.children[child_index].pnid
 	else:
-		program_tree.select_node(parent.children[child_index - 1])
+		task.program.ui_selection = parent.children[child_index - 1].pnid
 		
 	run()
 
@@ -128,18 +143,22 @@ func duplicate_prognode(node: ProgNode) -> void:
 	run()
 
 
+### Signal handlers
+
+
 func _on_program_tree_rule_selected(node: ProgNode) -> void:
+	task.program.ui_selection = node.pnid
+	
+	group_editor.unload()
+	rule_editor.unload()
+	
 	if node is Group:
-		rule_editor.unload()
-		group_editor.load_group(node)
+		if not is_same(node, task.program.root):
+			group_editor.load_group(node)
 	else:
-		group_editor.unload()
 		rule_editor.load_rule(node)
-	
-	train_preview.load_samples(task.train_samples, node.pnid)
-	test_preview.load_samples(task.test_samples, node.pnid)
-	
-	_on_scroll_item_rect_changed()
+		
+	reload_preview()
 
 
 @warning_ignore("unused_parameter")
@@ -153,9 +172,7 @@ func _on_rule_editor_changed(rule: Rule) -> void:
 
 
 func _on_scroll_item_rect_changed() -> void:
-	var width = preview_scroll.get_rect().size.x
-	train_preview.update_sizes(width)
-	test_preview.update_sizes(width)
+	update_sizes()
 
 
 func _on_new_group_pressed() -> void:
@@ -213,6 +230,14 @@ func _on_redo_pressed() -> void:
 	run_and_reload()
 
 
+func _on_collapse_pressed() -> void:
+	program_tree.collapse_all(true)
+
+
+func _on_expand_pressed() -> void:
+	program_tree.collapse_all(false)
+
+
 func _on_program_tree_program_changed() -> void:
 	run()
 
@@ -220,7 +245,8 @@ func _on_program_tree_program_changed() -> void:
 func _on_program_tree_unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.is_pressed():
 		on_program_tree_keypress(event)
-		
+
+
 func on_program_tree_keypress(event: InputEventKey) -> void:
 	var selected_node = program_tree.get_selected_node()
 	match event.keycode:
