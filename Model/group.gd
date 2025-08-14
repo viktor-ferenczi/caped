@@ -146,36 +146,39 @@ func run(sample: Sample, state: State):
 		state.output = state.input
 		return
 
-	var current = state.input
+	var grid = state.input
 	for i in range(1024):
-		var previous = current
+		var previous = grid
 
-		current = run_children(sample, current)
-		if current == null:
+		grid = run_children(sample, grid)
+		if grid == null:
 			break
 
 		if not repeat:
-			state.output = current
+			state.output = grid
 			return
 
-		if current.has_same_content(previous):
+		if grid.has_same_content(previous):
 			state.output = previous
 			return
 
 
-func run_children(sample: Sample, current: Grid) -> Grid:
+func run_children(sample: Sample, grid: Grid) -> Grid:
 	for child in children:
+		if not child.enable:
+			return grid
+		
 		var child_state = State.new()
 		sample.states[child.pnid] = child_state
 
-		child_state.input = current
+		child_state.input = grid
 		if child is Group:
 			child.run(sample, child_state)
 		else:
 			child.run(child_state)
 
-		current = child_state.output
-		if current == null:
+		grid = child_state.output
+		if grid == null:
 			break
 
-	return current
+	return grid

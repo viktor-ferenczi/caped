@@ -228,7 +228,7 @@ func _on_crop_toggled(toggled_on: bool) -> void:
 
 
 func _on_wrap_toggled(toggled_on: bool) -> void:
-	rule.wrap = toggled_on
+	rule.wrap_ = toggled_on
 	refresh_notify()
 
 

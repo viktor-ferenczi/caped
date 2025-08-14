@@ -90,19 +90,19 @@ func run(state: State):
 	# therefore it needs to be clone to prevent showing
 	# the match highlighting on the previous output
 	var markers = state.input.clone()
-	var current = state.input
+	var grid = state.input
 
 	for i in range(1024):
-		var previous = current
+		var previous = grid
 		
-		current = apply(current, markers)
+		grid = apply(grid, markers)
 		
 		if not repeat:
 			state.input = markers
-			state.output = current
+			state.output = grid
 			return
 		
-		if current.has_same_content(previous):
+		if grid.has_same_content(previous):
 			state.input = markers
 			state.output = previous
 			return

@@ -50,9 +50,27 @@ func load_samples(_samples: Array[Sample], _pnid: int = 0) -> void:
 
 	remove_grid_controls()
 	columns = cc
+	
+	if show_rule and not has_states():
+		hide_labels()
+		return
 
 	update_labels()
 	add_samples()
+
+
+func has_states() -> bool:
+	for sample in samples:
+		if pnid not in sample.states:
+			return false
+	return true
+
+
+func hide_labels() -> void:
+	label_input.visible = false
+	label_before.visible = false
+	label_after.visible = false
+	label_output.visible = false
 
 
 func update_labels() -> void:
