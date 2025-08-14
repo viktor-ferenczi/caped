@@ -12,12 +12,10 @@ signal unhandled_key_input(event: InputEvent)
 
 
 var root: Group
-var collapsed: Dictionary[int, bool]
 
 
 func load_root_group(root_group: Group) -> void:
 	clear()
-	collapsed.clear()
 	self.root = root_group
 	load_group(null, root)
 	
@@ -51,9 +49,7 @@ func select_node_by_pnid(pnid: int) -> void:
 func load_group(parent: TreeItem, group: Group) -> void:
 	var item = create_item(parent)
 	item.set_metadata(0, group)
-	
-	item.collapsed = collapsed.get_or_add(group.pnid, false)
-	# FIXME: Items are never removed from the collapsed dictionary
+	item.collapsed = group.ui_collapsed
 	
 	update_group(item, group)
 	
@@ -138,11 +134,16 @@ func notify_rule_selected():
 	rule_selected.emit(node)
 
 
-func open_node(node: ProgNode) -> void:
-	var item = find_item_by_node(node)
+func uncollapse(group: Group) -> void:
+	group.ui_collapsed = false
+	var item = find_item_by_node(group)
 	if item != null:
-		collapsed[node.pnid] = false
 		item.collapsed = false
+
+
+func _on_item_collapsed(item: TreeItem) -> void:
+	var group = item.get_metadata(0) as Group
+	group.ui_collapsed = item.collapsed
 
 
 func _get_drag_data(at_position: Vector2) -> Variant:
@@ -197,6 +198,7 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 	if over_node is Group:
 		from_parent.children.remove_at(from_index)
 		over_node.children.append(dragged_node)
+		uncollapse(over_node)
 		program_changed.emit()
 		return
 		
@@ -207,6 +209,7 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 	var to_index = to_parent.find_child(over_node)
 	from_parent.children.remove_at(from_index)
 	to_parent.children.insert(to_index, dragged_node)
+	uncollapse(to_parent)
 	program_changed.emit()
 
 
@@ -222,9 +225,3 @@ func _on_item_activated() -> void:
 	var item = get_selected()
 	if item != null:
 		item.collapsed = not item.collapsed
-
-
-func _on_item_collapsed(item: TreeItem) -> void:
-	var node = item.get_metadata(0)
-	if node is Group:
-		collapsed[node.pnid] = item.collapsed

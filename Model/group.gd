@@ -24,9 +24,12 @@ func clone() -> Group:
 
 
 func duplicate() -> Group:
-	var group := clone()
+	var group := Group.new()
 	group.init_pnid()
-	group.children.clear()
+	group.clone_prog_node_fields_from(self)
+	for child in children:
+		group.children.append(child.duplicate())
+	group.ui_collapsed = ui_collapsed
 	return group
 
 

@@ -21,12 +21,16 @@ func load_task(_task: Task) -> void:
 	run()
 
 
-func run() -> void:
+func run_and_reload() -> void:
 	task.run()
-	task.save_version()
-	program_tree.reload()
+	program_tree.load_root_group(task.program.root)
 	reload_preview()
 	update_button_availability()
+
+
+func run() -> void:
+	task.save_version()
+	run_and_reload()
 	
 	
 func reload_preview():	
@@ -51,7 +55,7 @@ func add_new_group(parent: Group) -> void:
 	var group = Group.create()
 	parent.children.append(group)
 	run()
-	program_tree.open_node(parent)
+	program_tree.uncollapse(parent)
 	program_tree.select_node(group)
 
 
@@ -59,7 +63,7 @@ func add_new_group_at(parent: Group, index: int) -> void:
 	var group = Group.create()
 	parent.children.insert(index, group)
 	run()
-	program_tree.open_node(parent)
+	program_tree.uncollapse(parent)
 	program_tree.select_node(group)
 
 
@@ -67,7 +71,7 @@ func add_new_rule(parent: Group) -> void:
 	var rule = Rule.create_default()
 	parent.children.append(rule)
 	run()
-	program_tree.open_node(parent)
+	program_tree.uncollapse(parent)
 	program_tree.select_node(rule)
 
 
@@ -75,7 +79,7 @@ func add_new_rule_at(parent: Group, index: int) -> void:
 	var rule = Rule.create_default()
 	parent.children.insert(index, rule)
 	run()
-	program_tree.open_node(parent)
+	program_tree.uncollapse(parent)
 	program_tree.select_node(rule)
 
 
@@ -120,7 +124,7 @@ func duplicate_prognode(node: ProgNode) -> void:
 		return
 		
 	var index = parent.find_child(node)
-	parent.children.insert(index + 1, node.clone())
+	parent.children.insert(index + 1, node.duplicate())
 	run()
 
 
@@ -201,18 +205,12 @@ func _on_rule_editor_delete(rule: Rule) -> void:
 
 func _on_undo_pressed() -> void:
 	task.undo()
-	task.run()
-	program_tree.load_after_undo_redo(task.program.root)
-	reload_preview()
-	update_button_availability()
+	run_and_reload()
 
 
 func _on_redo_pressed() -> void:
 	task.redo()
-	task.run()
-	program_tree.load_after_undo_redo(task.program.root)
-	reload_preview()
-	update_button_availability()
+	run_and_reload()
 
 
 func _on_program_tree_program_changed() -> void:
