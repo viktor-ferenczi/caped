@@ -219,12 +219,9 @@ func _on_item_selected() -> void:
 
 
 func _on_item_activated() -> void:
-	var node = get_selected_node()
-	if node == null:
-		return
-	node.enable = not node.enable
-	update_node(node)
-	notify_rule_selected()
+	var item = get_selected()
+	if item != null:
+		item.collapsed = not item.collapsed
 
 
 func _on_item_collapsed(item: TreeItem) -> void:
