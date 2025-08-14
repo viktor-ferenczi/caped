@@ -11,6 +11,7 @@ TARGET_SIZE = (32, 32)
 
 ENABLED = np.array([124, 210, 132, 255], np.uint8).reshape((1, 1, 4))
 DISABLED = np.array([153, 153, 153, 255], np.uint8).reshape((1, 1, 4))
+NODE = np.array([192, 192, 192, 255], np.uint8).reshape((1, 1, 4))
 
 M = 255
 PALETTE_BGRA = np.array([
@@ -49,6 +50,13 @@ def multiply(a: np.ndarray, b: np.ndarray) -> np.ndarray:
 def merge(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     m = b[:, :, 3].reshape(S, S, 1)
     return multiply(a, 255 - m) + multiply(b, m)
+
+
+def rotate(img: np.ndarray, count: int = 1) -> np.ndarray:
+    img = np.swapaxes(img, 0, 1)[::-1]
+    if count > 1:
+        return rotate(img, count - 1)
+    return img
 
 
 def outline(img: np.ndarray, width: int) -> np.ndarray:
@@ -137,6 +145,9 @@ def main():
     write('Duplicate', '', lambda original: multiply(original, ENABLED))
     write('Undo', '', lambda original: multiply(original, ENABLED))
     write('Redo', '', lambda original: multiply(original, ENABLED))
+    write('Node', '', lambda original: multiply(original, NODE))
+    write('Node', 'Collapsed', lambda original: rotate(multiply(original, NODE)))
+    write('Node', 'CollapsedMirrored', lambda original: rotate(multiply(original, NODE))[:, ::-1])
 
     for name in ('Rule', 'Group'):
         write(name, 'Enabled', lambda original: multiply(original, ENABLED))
