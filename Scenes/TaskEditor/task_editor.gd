@@ -15,6 +15,8 @@ var task: Task
 
 func load_task(_task: Task) -> void:
 	self.task = _task
+	if task.program == null:
+		task.program = Program.create()
 	program_tree.load_root_group(task.program.root)
 	run()
 
@@ -33,8 +35,8 @@ func reload_preview():
 		train_preview.clear()
 		test_preview.clear()
 	else:
-		train_preview.load_samples(task.train_samples, node.rt_id)
-		test_preview.load_samples(task.test_samples, node.rt_id)
+		train_preview.load_samples(task.train_samples, node.pnid)
+		test_preview.load_samples(task.test_samples, node.pnid)
 		
 	if not program_tree.has_selected_node():
 		program_tree.select_node(task.program.root.children[0])
@@ -46,7 +48,7 @@ func update_button_availability():
 
 
 func add_new_group(parent: Group) -> void:
-	var group = Group.new()
+	var group = Group.create()
 	parent.children.append(group)
 	run()
 	program_tree.open_node(parent)
@@ -54,7 +56,7 @@ func add_new_group(parent: Group) -> void:
 
 
 func add_new_group_at(parent: Group, index: int) -> void:
-	var group = Group.new()
+	var group = Group.create()
 	parent.children.insert(index, group)
 	run()
 	program_tree.open_node(parent)
@@ -62,7 +64,7 @@ func add_new_group_at(parent: Group, index: int) -> void:
 
 
 func add_new_rule(parent: Group) -> void:
-	var rule = Rule.create(Vector2i(3, 3))
+	var rule = Rule.create_default()
 	parent.children.append(rule)
 	run()
 	program_tree.open_node(parent)
@@ -70,7 +72,7 @@ func add_new_rule(parent: Group) -> void:
 
 
 func add_new_rule_at(parent: Group, index: int) -> void:
-	var rule = Rule.create(Vector2i(3, 3))
+	var rule = Rule.create_default()
 	parent.children.insert(index, rule)
 	run()
 	program_tree.open_node(parent)
@@ -93,7 +95,7 @@ func delete_prognode(node: ProgNode) -> void:
 	parent.children.remove_at(child_index)
 	
 	if root.children.is_empty():
-		root.children.append(Rule.create(Vector2i(3, 3)))
+		root.children.append(Rule.create_default())
 		
 	if parent.children.is_empty():
 		program_tree.select_node(parent)
@@ -130,8 +132,8 @@ func _on_program_tree_rule_selected(node: ProgNode) -> void:
 		group_editor.unload()
 		rule_editor.load_rule(node)
 	
-	train_preview.load_samples(task.train_samples, node.rt_id)
-	test_preview.load_samples(task.test_samples, node.rt_id)
+	train_preview.load_samples(task.train_samples, node.pnid)
+	test_preview.load_samples(task.test_samples, node.pnid)
 	
 	_on_scroll_item_rect_changed()
 

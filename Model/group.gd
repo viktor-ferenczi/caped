@@ -5,104 +5,87 @@ class_name Group
 # Child groups or rules
 var children: Array[ProgNode] = []
 
+# Collapsed UI tree node state is persisted for undo/redo and intuitive behavior
+var ui_collapsed: bool = false
 
-func clone(keep_rt_id: bool = false) -> Group:
+
+static func create() -> Group:
 	var group = Group.new()
-	if keep_rt_id:
-		group.rt_id = rt_id
-	for child in children:
-		group.children.append(child.clone(keep_rt_id))
-	group.enable = enable
-	group.repeat = repeat
+	group.init_pnid()
 	return group
-	
+
+
+func clone() -> Group:
+	var group := Group.new()
+	group.clone_prog_node_fields_from(self)
+	group.children.append_array(children)
+	group.ui_collapsed = ui_collapsed
+	return group
+
+
+func duplicate() -> Group:
+	var group := clone()
+	group.init_pnid()
+	group.children.clear()
+	return group
+
 
 func to_json() -> Variant:
-	var children_data: Array[Variant] = []
-	for child in children:
-		children_data.append(child.to_json())
-		
-	return {
-		"kind": "group",
-		"title": title,
-		"children": children_data,
-		"enable": enable,
-		"repeat": repeat,
-	}
+	var data = dump_json()
+	data["type"] = "group"
+	data["children"] = children_to_json()
+	data["ui_collapsed"] = ui_collapsed
+	return data
 
 
 static func from_json(data: Variant) -> Group:
-	assert(data["kind"] == "group", data["kind"])
-	
+	assert(data["type"] == "group", data["type"])
 	var group = Group.new()
-	group.title = data["title"]
-	
+	group.init_pnid()
+	group.load_json(data)
+	group.read_children_from_json(data["children"])
+	group.ui_collapsed = data["ui_collapsed"]
+	return group
+
+
+func children_to_json() -> Variant:
+	var data: Array[Variant] = []
+	for child in children:
+		data.append(child.to_json())
+	return data
+
+
+func read_children_from_json(data: Variant):
 	for child_data in data["children"]:
 		var kind = child_data["kind"]
 		match kind:
 			"group":
-				group.children.append(Group.from_json(child_data))
+				children.append(Group.from_json(child_data))
 			"rule":
-				group.children.append(Rule.from_json(child_data))
+				children.append(Rule.from_json(child_data))
 			_:
 				print('WARNING: Fixing invalid kind of group child: %s' % kind)
-		
-	return group
 
 
-func run(sample: Sample, state: State):
-	if not enable:
-		state.output = state.input
-		return
-	
-	state.output = null
-	
-	var current = state.input
-	for i in range(1024):
-		var previous = current
-		
-		current = run_children(sample, current)
-		if current == null:
-			break
-			
-		if not repeat:
-			state.output = current
-			return
-			
-		if current.has_same_content(previous):
-			state.output = previous
-			return
+### Accessors
 
 
-func run_children(sample: Sample, current: Grid) -> Grid:
-	for child in children:
-		var child_state = State.new()
-		sample.states[child.rt_id] = child_state
-		
-		child_state.input = current
-		if child is Group:
-			child.run(sample, child_state)
-		else:
-			child.run(child_state)
-		
-		current = child_state.output
-		if current == null:
-			break
-			
-	return current
+func child_count() -> int:
+	return len(children)
+
+
+func has_children() -> bool:
+	return not children.is_empty()
 
 
 func find_child(node: ProgNode) -> int:
-	for i in range(len(children)):
-		if is_same(children[i], node):
-			return i
-	return -1
+	return children.find(node)
 
 
 func find_parent(node: ProgNode) -> Group:
 	if is_same(self, node):
 		return null
-		
+
 	var stack: Array[ProgNode] = [self]
 	while not stack.is_empty():
 		var parent = stack.pop_back()
@@ -127,12 +110,55 @@ func contains_node_at_any_depth(node: ProgNode) -> bool:
 	return false
 
 
-func find_node_by_rt_id(rt_id: int) -> ProgNode:
+func find_node_by_pnid(pnid: int) -> ProgNode:
 	var stack: Array[ProgNode] = [self]
 	while not stack.is_empty():
 		var parent = stack.pop_back()
-		if parent.rt_id == rt_id:
+		if parent.pnid == pnid:
 			return parent
 		if parent is Group:
 			stack.append_array(parent.children)
 	return null
+
+
+### Evaluation
+
+
+func run(sample: Sample, state: State):
+	if not enable:
+		state.output = state.input
+		return
+
+	var current = state.input
+	for i in range(1024):
+		var previous = current
+
+		current = run_children(sample, current)
+		if current == null:
+			break
+
+		if not repeat:
+			state.output = current
+			return
+
+		if current.has_same_content(previous):
+			state.output = previous
+			return
+
+
+func run_children(sample: Sample, current: Grid) -> Grid:
+	for child in children:
+		var child_state = State.new()
+		sample.states[child.pnid] = child_state
+
+		child_state.input = current
+		if child is Group:
+			child.run(sample, child_state)
+		else:
+			child.run(child_state)
+
+		current = child_state.output
+		if current == null:
+			break
+
+	return current

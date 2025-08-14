@@ -4,8 +4,6 @@ class_name Task
 # FIXME: Make this configurable
 const MAX_VERSIONS = 100
 
-const FORMAT_VERSION = 1
-
 enum SizeKind {
 	Any=0,
 	Same,
@@ -65,7 +63,8 @@ func get_sort_tuple() -> Array:
 func to_json() -> Variant:
 	return {
 		"application": "CAPED",
-		"format_version": FORMAT_VERSION,
+		"format_version": Application.FORMAT_VERSION,
+		"type": "Task",
 		"tid": tid,
 		"size_kind": size_kind,
 		"color_kind": color_kind,
@@ -77,11 +76,9 @@ func to_json() -> Variant:
 
 
 static func from_json(data: Variant) -> Task:
-	# TODO: User visible error once file loading is implemented
 	assert(data["application"] == "CAPED", "Not CAPED JSON data")
-	
-	# TODO: Upgrade from old file version once FORMAT_VERSION is increased
-	assert(data[	"format_version"] == FORMAT_VERSION, "Unsupported format version %s, current format version is %d" % [data[	"format_version"], FORMAT_VERSION])
+	assert(data[	"format_version"] == Application.FORMAT_VERSION, "Unsupported format version %s, current format version is %d" % [data[	"format_version"], Application.FORMAT_VERSION])
+	assert(data["type"] == "Task", "Not a task")
 	
 	var task = Task.new()
 	task.tid = data["tid"]
@@ -90,7 +87,7 @@ static func from_json(data: Variant) -> Task:
 	task.program_kind = data["program_kind"]
 	task.train_samples = samples_from_json(data["train_samples"])
 	task.test_samples = samples_from_json(data["test_samples"])
-	task.program = Program.from_json(data["program"])
+	task.program = Program.from_json(data["program"]) if data["program"] != null else null
 	return task
 
 
@@ -108,11 +105,7 @@ static func save_samples(samples: Array[Sample]) -> Variant:
 	return data
 
 
-func run() -> void:
-	for sample in train_samples:
-		program.run(sample)
-	for sample in test_samples:
-		program.run(sample)
+### Undo/redo
 
 
 func save_version():
@@ -121,7 +114,7 @@ func save_version():
 		versions.pop_back()
 	
 	# Record the current version
-	versions.append(program.clone(true))
+	versions.append(program.clone())
 	next_version += 1
 	
 	# Remove the oldest version if the buffer is full
@@ -140,3 +133,23 @@ func redo():
 	if next_version < len(versions):
 		next_version += 1
 		program = versions[next_version - 1]
+
+
+### Evaluation
+
+
+func run() -> void:
+	for sample in train_samples:
+		program.run(sample)
+	for sample in test_samples:
+		program.run(sample)
+
+
+func is_solved() -> bool:
+	for sample in train_samples:
+		if not sample.is_solved():
+			return false
+	for sample in test_samples:
+		if not sample.is_solved():
+			return false
+	return true

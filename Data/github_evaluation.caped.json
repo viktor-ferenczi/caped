@@ -4,6 +4,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "0934a4d8",
       "size_kind": 3,
       "color_kind": 3,
@@ -37,6 +38,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "135a2760",
       "size_kind": 1,
       "color_kind": 1,
@@ -62,6 +64,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "136b0064",
       "size_kind": 3,
       "color_kind": 3,
@@ -91,6 +94,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "13e47133",
       "size_kind": 1,
       "color_kind": 3,
@@ -124,6 +128,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "142ca369",
       "size_kind": 1,
       "color_kind": 1,
@@ -157,6 +162,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "16b78196",
       "size_kind": 1,
       "color_kind": 1,
@@ -182,6 +188,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "16de56c4",
       "size_kind": 1,
       "color_kind": 3,
@@ -215,6 +222,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "1818057f",
       "size_kind": 1,
       "color_kind": 2,
@@ -244,6 +252,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "195c6913",
       "size_kind": 1,
       "color_kind": 1,
@@ -277,6 +286,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "1ae2feb7",
       "size_kind": 1,
       "color_kind": 1,
@@ -314,6 +324,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "20270e3b",
       "size_kind": 3,
       "color_kind": 3,
@@ -351,6 +362,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "20a9e565",
       "size_kind": 3,
       "color_kind": 3,
@@ -384,6 +396,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "21897d95",
       "size_kind": 3,
       "color_kind": 3,
@@ -421,6 +434,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "221dfab4",
       "size_kind": 1,
       "color_kind": 4,
@@ -450,6 +464,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "247ef758",
       "size_kind": 1,
       "color_kind": 1,
@@ -483,6 +498,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "269e22fb",
       "size_kind": 3,
       "color_kind": 1,
@@ -524,6 +540,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "271d71e2",
       "size_kind": 1,
       "color_kind": 1,
@@ -553,6 +570,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "28a6681f",
       "size_kind": 1,
       "color_kind": 1,
@@ -582,6 +600,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "291dc1e1",
       "size_kind": 3,
       "color_kind": 3,
@@ -615,6 +634,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "2b83f449",
       "size_kind": 1,
       "color_kind": 2,
@@ -640,6 +660,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "2ba387bc",
       "size_kind": 3,
       "color_kind": 1,
@@ -673,6 +694,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "2c181942",
       "size_kind": 1,
       "color_kind": 3,
@@ -702,6 +724,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "2d0172a1",
       "size_kind": 3,
       "color_kind": 1,
@@ -739,6 +762,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "31f7f899",
       "size_kind": 1,
       "color_kind": 1,
@@ -768,6 +792,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "332f06d7",
       "size_kind": 1,
       "color_kind": 3,
@@ -801,6 +826,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "35ab12c3",
       "size_kind": 1,
       "color_kind": 1,
@@ -830,6 +856,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "36a08778",
       "size_kind": 1,
       "color_kind": 1,
@@ -875,6 +902,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "38007db0",
       "size_kind": 3,
       "color_kind": 1,
@@ -904,6 +932,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "3a25b0d8",
       "size_kind": 3,
       "color_kind": 1,
@@ -933,6 +962,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "3dc255db",
       "size_kind": 1,
       "color_kind": 1,
@@ -962,6 +992,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "3e6067c3",
       "size_kind": 1,
       "color_kind": 1,
@@ -995,6 +1026,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "409aa875",
       "size_kind": 1,
       "color_kind": 4,
@@ -1024,6 +1056,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "446ef5d2",
       "size_kind": 1,
       "color_kind": 3,
@@ -1053,6 +1086,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "45a5af55",
       "size_kind": 3,
       "color_kind": 1,
@@ -1078,6 +1112,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "4a21e3da",
       "size_kind": 1,
       "color_kind": 1,
@@ -1107,6 +1142,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "4c3d4a41",
       "size_kind": 1,
       "color_kind": 1,
@@ -1136,6 +1172,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "4c416de3",
       "size_kind": 1,
       "color_kind": 1,
@@ -1165,6 +1202,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "4c7dc4dd",
       "size_kind": 3,
       "color_kind": 3,
@@ -1194,6 +1232,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "4e34c42c",
       "size_kind": 3,
       "color_kind": 1,
@@ -1223,6 +1262,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "53fb4810",
       "size_kind": 1,
       "color_kind": 1,
@@ -1248,6 +1288,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "5545f144",
       "size_kind": 3,
       "color_kind": 3,
@@ -1277,6 +1318,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "581f7754",
       "size_kind": 1,
       "color_kind": 1,
@@ -1310,6 +1352,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "58490d8a",
       "size_kind": 3,
       "color_kind": 3,
@@ -1339,6 +1382,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "58f5dbd5",
       "size_kind": 3,
       "color_kind": 3,
@@ -1368,6 +1412,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "5961cc34",
       "size_kind": 1,
       "color_kind": 3,
@@ -1401,6 +1446,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "5dbc8537",
       "size_kind": 3,
       "color_kind": 3,
@@ -1430,6 +1476,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "62593bfd",
       "size_kind": 1,
       "color_kind": 1,
@@ -1459,6 +1506,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "64efde09",
       "size_kind": 1,
       "color_kind": 1,
@@ -1484,6 +1532,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "65b59efc",
       "size_kind": 3,
       "color_kind": 3,
@@ -1517,6 +1566,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "67e490f4",
       "size_kind": 3,
       "color_kind": 3,
@@ -1542,6 +1592,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "6e453dd6",
       "size_kind": 1,
       "color_kind": 2,
@@ -1571,6 +1622,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "6e4f6532",
       "size_kind": 1,
       "color_kind": 1,
@@ -1600,6 +1652,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "6ffbe589",
       "size_kind": 3,
       "color_kind": 1,
@@ -1629,6 +1682,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "71e489b6",
       "size_kind": 1,
       "color_kind": 2,
@@ -1662,6 +1716,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "7491f3cf",
       "size_kind": 1,
       "color_kind": 1,
@@ -1695,6 +1750,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "7666fa5d",
       "size_kind": 1,
       "color_kind": 4,
@@ -1720,6 +1776,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "78332cb0",
       "size_kind": 3,
       "color_kind": 1,
@@ -1753,6 +1810,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "7b0280bc",
       "size_kind": 1,
       "color_kind": 4,
@@ -1782,6 +1840,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "7b3084d4",
       "size_kind": 3,
       "color_kind": 3,
@@ -1811,6 +1870,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "7b5033c1",
       "size_kind": 3,
       "color_kind": 3,
@@ -1836,6 +1896,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "7b80bb43",
       "size_kind": 1,
       "color_kind": 1,
@@ -1861,6 +1922,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "7c66cb00",
       "size_kind": 1,
       "color_kind": 1,
@@ -1890,6 +1952,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "7ed72f31",
       "size_kind": 1,
       "color_kind": 1,
@@ -1919,6 +1982,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "800d221b",
       "size_kind": 1,
       "color_kind": 1,
@@ -1948,6 +2012,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "80a900e0",
       "size_kind": 1,
       "color_kind": 1,
@@ -1973,6 +2038,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "8698868d",
       "size_kind": 3,
       "color_kind": 3,
@@ -1998,6 +2064,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "88bcf3b4",
       "size_kind": 1,
       "color_kind": 1,
@@ -2039,6 +2106,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "88e364bc",
       "size_kind": 1,
       "color_kind": 1,
@@ -2072,6 +2140,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "89565ca0",
       "size_kind": 3,
       "color_kind": 3,
@@ -2101,6 +2170,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "898e7135",
       "size_kind": 3,
       "color_kind": 3,
@@ -2126,6 +2196,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "8b7bacbf",
       "size_kind": 1,
       "color_kind": 1,
@@ -2163,6 +2234,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "8b9c3697",
       "size_kind": 1,
       "color_kind": 4,
@@ -2192,6 +2264,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "8e5c0c38",
       "size_kind": 1,
       "color_kind": 1,
@@ -2221,6 +2294,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "8f215267",
       "size_kind": 1,
       "color_kind": 3,
@@ -2250,6 +2324,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "8f3a5a89",
       "size_kind": 1,
       "color_kind": 2,
@@ -2279,6 +2354,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "9385bd28",
       "size_kind": 1,
       "color_kind": 1,
@@ -2316,6 +2392,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "97d7923e",
       "size_kind": 1,
       "color_kind": 1,
@@ -2345,6 +2422,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "981571dc",
       "size_kind": 1,
       "color_kind": 3,
@@ -2378,6 +2456,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "9aaea919",
       "size_kind": 1,
       "color_kind": 4,
@@ -2407,6 +2486,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "9bbf930d",
       "size_kind": 1,
       "color_kind": 1,
@@ -2436,6 +2516,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "a251c730",
       "size_kind": 3,
       "color_kind": 3,
@@ -2461,6 +2542,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "a25697e4",
       "size_kind": 1,
       "color_kind": 1,
@@ -2494,6 +2576,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "a32d8b75",
       "size_kind": 3,
       "color_kind": 3,
@@ -2527,6 +2610,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "a395ee82",
       "size_kind": 1,
       "color_kind": 1,
@@ -2556,6 +2640,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "a47bf94d",
       "size_kind": 1,
       "color_kind": 1,
@@ -2585,6 +2670,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "a6f40cea",
       "size_kind": 3,
       "color_kind": 3,
@@ -2614,6 +2700,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "aa4ec2a5",
       "size_kind": 1,
       "color_kind": 2,
@@ -2643,6 +2730,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "abc82100",
       "size_kind": 1,
       "color_kind": 3,
@@ -2676,6 +2764,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "b0039139",
       "size_kind": 3,
       "color_kind": 3,
@@ -2713,6 +2802,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "b10624e5",
       "size_kind": 1,
       "color_kind": 1,
@@ -2738,6 +2828,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "b5ca7ac4",
       "size_kind": 1,
       "color_kind": 1,
@@ -2767,6 +2858,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "b6f77b65",
       "size_kind": 1,
       "color_kind": 1,
@@ -2808,6 +2900,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "b99e7126",
       "size_kind": 1,
       "color_kind": 1,
@@ -2837,6 +2930,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "b9e38dc0",
       "size_kind": 1,
       "color_kind": 1,
@@ -2866,6 +2960,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "bf45cf4b",
       "size_kind": 3,
       "color_kind": 3,
@@ -2895,6 +2990,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "c4d067a0",
       "size_kind": 1,
       "color_kind": 1,
@@ -2924,6 +3020,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "c7f57c3e",
       "size_kind": 1,
       "color_kind": 1,
@@ -2949,6 +3046,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "cb2d8a2c",
       "size_kind": 1,
       "color_kind": 3,
@@ -2986,6 +3084,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "cbebaa4b",
       "size_kind": 1,
       "color_kind": 1,
@@ -3015,6 +3114,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "d35bdbdc",
       "size_kind": 1,
       "color_kind": 3,
@@ -3052,6 +3152,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "d59b0160",
       "size_kind": 1,
       "color_kind": 3,
@@ -3081,6 +3182,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "d8e07eb2",
       "size_kind": 1,
       "color_kind": 2,
@@ -3122,6 +3224,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "da515329",
       "size_kind": 1,
       "color_kind": 1,
@@ -3151,6 +3254,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "db0c5428",
       "size_kind": 1,
       "color_kind": 1,
@@ -3180,6 +3284,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "db695cfb",
       "size_kind": 1,
       "color_kind": 1,
@@ -3217,6 +3322,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "dbff022c",
       "size_kind": 1,
       "color_kind": 1,
@@ -3246,6 +3352,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "dd6b8c4b",
       "size_kind": 1,
       "color_kind": 3,
@@ -3279,6 +3386,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "de809cff",
       "size_kind": 1,
       "color_kind": 4,
@@ -3304,6 +3412,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "dfadab01",
       "size_kind": 1,
       "color_kind": 4,
@@ -3337,6 +3446,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "e12f9a14",
       "size_kind": 1,
       "color_kind": 1,
@@ -3374,6 +3484,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "e3721c99",
       "size_kind": 1,
       "color_kind": 3,
@@ -3403,6 +3514,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "e376de54",
       "size_kind": 1,
       "color_kind": 1,
@@ -3432,6 +3544,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "e8686506",
       "size_kind": 3,
       "color_kind": 3,
@@ -3457,6 +3570,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "e87109e9",
       "size_kind": 3,
       "color_kind": 3,
@@ -3486,6 +3600,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "edb79dae",
       "size_kind": 3,
       "color_kind": 3,
@@ -3511,6 +3626,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "eee78d87",
       "size_kind": 2,
       "color_kind": 4,
@@ -3540,6 +3656,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "f560132c",
       "size_kind": 3,
       "color_kind": 3,
@@ -3565,6 +3682,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "f931b4a8",
       "size_kind": 3,
       "color_kind": 3,
@@ -3606,6 +3724,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "faa9f03d",
       "size_kind": 1,
       "color_kind": 3,
@@ -3639,6 +3758,7 @@
     {
       "application": "CAPED",
       "format_version": 1,
+      "type": "Task",
       "tid": "fc7cae8d",
       "size_kind": 3,
       "color_kind": 3,

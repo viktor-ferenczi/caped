@@ -61,7 +61,7 @@ func reload_flags():
 	flag_repeat.set_pressed_no_signal(rule.repeat)
 	flag_pad.set_pressed_no_signal(rule.pad)
 	flag_crop.set_pressed_no_signal(rule.crop)
-	flag_wrap.set_pressed_no_signal(rule.wrap)
+	flag_wrap.set_pressed_no_signal(rule.wrap_)
 	flag_single.set_pressed_no_signal(rule.single)
 	flag_invert.set_pressed_no_signal(rule.invert)
 	
@@ -79,12 +79,12 @@ func reload_out_marker():
 	
 
 func reload_nb():
-	var s = rule.nb.size.x
+	var s = rule.neighborhood.size.x
 	rule_size.value = s
 	rule_nb_label.text = "Neighborhood of %dx%d" % [s, s]
 	@warning_ignore("integer_division")
 	rule_nb.zoom = min(32, 384 / s)
-	rule_nb.load_grid(rule.nb)
+	rule_nb.load_grid(rule.neighborhood)
 
 
 func cancel_picking():
@@ -107,10 +107,10 @@ func _ready():
 func _on_rule_size_value_changed(value: float) -> void:
 	var s = int(value)
 	var sz = Vector2i(s, s)
-	if rule != null and rule.nb.size == sz:
+	if rule != null and rule.neighborhood.size == sz:
 		return
 		
-	rule.nb.resize(sz)
+	rule.neighborhood.resize(sz)
 	load_rule(rule)
 	changed.emit(rule)
 
@@ -124,7 +124,7 @@ func _on_out_color_cell_left_clicked(cell_position: Vector2i, mouse_position: Ve
 
 @warning_ignore("unused_parameter")
 func _on_out_color_cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
-	copied_color = rule.nb.get_color(cell_position)
+	copied_color = rule.neighborhood.get_color(cell_position)
 	copied_marker = 0xff
 	rule.output_color = 0xf
 	reload_out_color()
@@ -141,7 +141,7 @@ func _on_out_marker_cell_left_clicked(cell_position: Vector2i, mouse_position: V
 @warning_ignore("unused_parameter")
 func _on_out_marker_cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
 	copied_color = 0xf
-	copied_marker = rule.nb.get_marker(cell_position)
+	copied_marker = rule.neighborhood.get_marker(cell_position)
 	rule.output_marker = 0xff
 	reload_out_marker()
 	refresh_notify()
@@ -195,10 +195,10 @@ func _on_picker_completed(selected_color: int, selected_marker: int) -> void:
 			copied_color = 0xf
 			copied_marker = 0xff
 			if selected_color != 0xb:
-				rule.nb.set_color(picked_cell_position, selected_color)
+				rule.neighborhood.set_color(picked_cell_position, selected_color)
 				copied_color = selected_color
 			else:
-				rule.nb.set_marker(picked_cell_position, selected_marker)
+				rule.neighborhood.set_marker(picked_cell_position, selected_marker)
 				copied_marker = selected_marker
 			
 	cancel_picking()

@@ -2,51 +2,60 @@ extends Object
 class_name Program
 
 var root: Group = null
-var worked: bool = false
+
+# Tree node selection state persisted only in-memory for 
+# intuitive UI behavior on undo/redo
+var ui_selection: int = -1
 
 
-func clone(keep_rt_id: bool = false):
+static func create() -> Program:
 	var program = Program.new()
-	program.root = root.clone(keep_rt_id)
-	program.worked = worked
+	program.root = Group.create()
+	program.root.title = "Program"
+	program.root.children.append(Rule.create_default())
+	program.ui_selection = program.root.pnid
+	return program
+
+
+func clone():
+	var program = Program.new()
+	program.root = root.clone()
+	program.ui_selection = ui_selection
+	return program
+
+
+func duplicate():
+	var program = Program.new()
+	program.root = root.duplicate()
+	program.ui_selection = program.root.pnid
 	return program
 
 
 func to_json() -> Variant:
 	return {
+		"application": "CAPED",
+		"format_version": Application.FORMAT_VERSION,
+		"type": "Program",
 		"root": root.to_json(),
-		"worked": worked,
 	}
 
 
 static func from_json(data: Variant) -> Program:
-	var program = Program.new()
+	assert(data["application"] == "CAPED", "Not CAPED JSON data")
+	assert(data[	"format_version"] == Application.FORMAT_VERSION, "Unsupported format version %s, current format version is %d" % [data[	"format_version"], Application.FORMAT_VERSION])
+	assert(data["type"] == "Program", "Not a program")
 	
-	if data != null:
-		program.rules.clear()
-		program.root = Group.from_json(data["root"])
-		program.worked = data["worked"]
-	else:
-		program.root = Group.new()
-		program.root.title = "Root"
-		
-	program.ensure_initial_rule()
+	var program = Program.new()
+	program.root = Group.from_json(data["root"])
+	program.ui_selection = program.root.pnid
 	return program
 
 
-func ensure_initial_rule():
-	if root.children.is_empty():
-		root.children.append(Rule.create(Vector2i(3, 3)))
-
-
 func run(sample: Sample) -> void:
-	worked = false
 	sample.states.clear()
 	
 	var state = State.new()
-	sample.states[root.rt_id] = state
+	sample.states[root.pnid] = state
 	
 	state.input = sample.input
 	root.run(sample, state)
-	
-	worked = state.output.has_same_colors(sample.output)

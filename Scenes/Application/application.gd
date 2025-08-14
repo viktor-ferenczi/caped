@@ -1,6 +1,8 @@
 extends TabContainer
 class_name Application
 
+const FORMAT_VERSION = 1
+
 @onready var task_list := $TaskList
 @onready var task_editor_scene = preload("res://Scenes/TaskEditor/TaskEditor.tscn")
 

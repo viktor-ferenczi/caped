@@ -28,21 +28,21 @@ func load_after_undo_redo(root_group: Group):
 	
 	
 func reload() -> void:
-	var selected_node_rt_id = get_selected_node_rt_id()
+	var selected_node_pnid = get_selected_node_pnid()
 	clear()
 	load_group(null, root)
-	select_node_by_rt_id(selected_node_rt_id)
+	select_node_by_pnid(selected_node_pnid)
 
 
-func get_selected_node_rt_id() -> int:
+func get_selected_node_pnid() -> int:
 	var node = get_selected_node()
 	if node == null:
 		return 0
-	return node.rt_id
+	return node.pnid
 	
 	
-func select_node_by_rt_id(rt_id: int) -> void:
-	var node = root.find_node_by_rt_id(rt_id)
+func select_node_by_pnid(pnid: int) -> void:
+	var node = root.find_node_by_pnid(pnid)
 	if node == null:
 		return
 	select_node(node)
@@ -52,7 +52,7 @@ func load_group(parent: TreeItem, group: Group) -> void:
 	var item = create_item(parent)
 	item.set_metadata(0, group)
 	
-	item.collapsed = collapsed.get_or_add(group.rt_id, false)
+	item.collapsed = collapsed.get_or_add(group.pnid, false)
 	# FIXME: Items are never removed from the collapsed dictionary
 	
 	update_group(item, group)
@@ -72,7 +72,7 @@ func load_rule(parent: TreeItem, rule: Rule) -> void:
 
 func update_group(item: TreeItem, group: Group) -> void:
 	item.set_text(0, group.title)
-	item.set_text(0, str(group.rt_id)) # !!!
+	item.set_text(0, str(group.pnid)) # !!!
 	if group.enable:
 		item.set_icon(0, group_enabled_icon)
 	else:
@@ -83,7 +83,7 @@ func update_group(item: TreeItem, group: Group) -> void:
 
 func update_rule(item: TreeItem, rule: Rule):
 	item.set_text(0, rule.title)
-	item.set_text(0, str(rule.rt_id)) # !!!
+	item.set_text(0, str(rule.pnid)) # !!!
 	if rule.enable:
 		item.set_icon(0, rule_enabled_icon)
 	else:
@@ -141,7 +141,7 @@ func notify_rule_selected():
 func open_node(node: ProgNode) -> void:
 	var item = find_item_by_node(node)
 	if item != null:
-		collapsed[node.rt_id] = false
+		collapsed[node.pnid] = false
 		item.collapsed = false
 
 
@@ -230,4 +230,4 @@ func _on_item_activated() -> void:
 func _on_item_collapsed(item: TreeItem) -> void:
 	var node = item.get_metadata(0)
 	if node is Group:
-		collapsed[node.rt_id] = item.collapsed
+		collapsed[node.pnid] = item.collapsed
