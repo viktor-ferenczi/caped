@@ -22,20 +22,36 @@ func load_task(_task: Task) -> void:
 		task.program = Program.create()
 	run_and_reload()
 	select_first_node()
-
-
-func run_and_reload() -> void:
-	task.run()
-	program_tree.load_root_group(task.program.root)
-	restore_node_selection()
-	reload_preview()
-	update_button_availability()
+	task.save_version()
 
 
 func run() -> void:
 	task.save_version()
 	run_and_reload()
 	
+
+func run_and_reload() -> void:
+	task.run()
+	program_tree.load_root_group(task.program.root)
+	restore_node_selection()
+	reload_group_or_rule()
+	reload_preview()
+	update_button_availability()
+
+
+func reload_group_or_rule():
+	var node = program_tree.get_selected_node()
+	if node is Group:
+		rule_editor.unload()		
+		if not is_same(node, task.program.root):
+			group_editor.load_group(node)
+		else:
+			group_editor.unload()
+	else:
+		group_editor.unload()
+		rule_editor.load_rule(node)
+	reload_preview()
+
 	
 func reload_preview():	
 	var node = program_tree.get_selected_node()
@@ -148,17 +164,7 @@ func duplicate_prognode(node: ProgNode) -> void:
 
 func _on_program_tree_rule_selected(node: ProgNode) -> void:
 	task.program.ui_selection = node.pnid
-	
-	group_editor.unload()
-	rule_editor.unload()
-	
-	if node is Group:
-		if not is_same(node, task.program.root):
-			group_editor.load_group(node)
-	else:
-		rule_editor.load_rule(node)
-		
-	reload_preview()
+	reload_group_or_rule()
 
 
 @warning_ignore("unused_parameter")

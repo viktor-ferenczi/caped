@@ -19,7 +19,8 @@ func clone() -> Group:
 	var group := Group.new()
 	group.pnid = pnid
 	group.clone_prog_node_fields_from(self)
-	group.children.append_array(children)
+	for child in children:
+		group.children.append(child.clone())
 	group.ui_collapsed = ui_collapsed
 	return group
 

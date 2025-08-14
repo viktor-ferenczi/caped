@@ -42,8 +42,6 @@ var copied_marker: int = 0xff
 func load_rule(_rule: Rule):	
 	self.rule = _rule
 	cancel_picking()
-	copied_color = 0xf
-	copied_marker = 0xff
 	visible = true
 	reload_flags()
 	reload_out_color()
