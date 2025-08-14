@@ -72,7 +72,7 @@ func read_children_from_json(data: Variant):
 				print('WARNING: Fixing invalid kind of group child: %s' % kind)
 
 
-### Accessors
+### Informational
 
 
 func child_count() -> int:
@@ -87,23 +87,23 @@ func find_child(node: ProgNode) -> int:
 	return children.find(node)
 
 
-func get_group(pnid: int) -> Group:
-	var node = get_node(pnid)
+func get_group(pnid_: int) -> Group:
+	var node = get_node(pnid_)
 	assert(node is Group)
 	return node as Group
 
 
-func get_rule(pnid: int) -> Rule:
-	var node = get_node(pnid)
+func get_rule(pnid_: int) -> Rule:
+	var node = get_node(pnid_)
 	assert(node is Rule)
 	return node as Rule
 
 
-func get_node(pnid: int) -> ProgNode:
+func get_node(pnid_: int) -> ProgNode:
 	var stack: Array[ProgNode] = [self]
 	while not stack.is_empty():
 		var parent = stack.pop_back()
-		if parent.pnid == pnid:
+		if parent.pnid == pnid_:
 			return parent
 		if parent is Group:
 			stack.append_array(parent.children)
@@ -136,6 +136,24 @@ func contains_node_at_any_depth(node: ProgNode) -> bool:
 		if parent is Group:
 			stack.append_array(parent.children)
 	return false
+
+
+func has_all_group_in_collapsed_state(collapsed: bool, ignore_this_group: bool = true) -> bool:
+	var stack: Array[ProgNode] = []
+	
+	if ignore_this_group:
+		stack.append_array(children)
+	else:
+		stack.append(self)
+		
+	while not stack.is_empty():
+		var group = stack.pop_back()
+		if group is Group:
+			if group.ui_collapsed != collapsed:
+				return false
+			stack.append_array(group.children)
+			
+	return true
 
 
 ### Evaluation

@@ -93,39 +93,53 @@ size_flags_horizontal = 1
 layout_mode = 2
 size_flags_horizontal = 1
 
-[node name="Scroll" type="ScrollContainer" parent="HBox"]
+[node name="Generation" type="ScrollContainer" parent="HBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Preview" type="VBoxContainer" parent="HBox/Scroll"]
+[node name="VBox" type="VBoxContainer" parent="HBox/Generation"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 16
 
-[node name="TrainLabel" type="Label" parent="HBox/Scroll/Preview"]
+[node name="TrainLabel" type="Label" parent="HBox/Generation/VBox"]
 layout_mode = 2
 size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
 text = "TRAINING"
 horizontal_alignment = 1
 
-[node name="TrainSamples" parent="HBox/Scroll/Preview" instance=ExtResource("5_02icr")]
+[node name="TrainSamples" parent="HBox/Generation/VBox" instance=ExtResource("5_02icr")]
 layout_mode = 2
 size_flags_vertical = 0
 show_rule = true
 
-[node name="HSeparator" type="HSeparator" parent="HBox/Scroll/Preview"]
+[node name="HSeparator" type="HSeparator" parent="HBox/Generation/VBox"]
 layout_mode = 2
 
-[node name="TestLabel" type="Label" parent="HBox/Scroll/Preview"]
+[node name="TestLabel" type="Label" parent="HBox/Generation/VBox"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "TEST"
 horizontal_alignment = 1
 
-[node name="TestSamples" parent="HBox/Scroll/Preview" instance=ExtResource("5_02icr")]
+[node name="TestSamples" parent="HBox/Generation/VBox" instance=ExtResource("5_02icr")]
 layout_mode = 2
 size_flags_vertical = 0
 show_rule = true
+
+[node name="Disabled" type="Label" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "NO GRIDS
+
+The selected rule or group is disabled.
+It can happen if the node itself is not
+enabled or any of its parent groups are
+disabled."
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="pressed" from="HBox/ProgramEditor/Buttons/AddGroup" to="." method="_on_new_group_pressed"]
@@ -135,6 +149,7 @@ show_rule = true
 [connection signal="pressed" from="HBox/ProgramEditor/Buttons/Redo" to="." method="_on_redo_pressed"]
 [connection signal="pressed" from="HBox/ProgramEditor/Buttons/Collapse" to="." method="_on_collapse_pressed"]
 [connection signal="pressed" from="HBox/ProgramEditor/Buttons/Expand" to="." method="_on_expand_pressed"]
+[connection signal="node_visibility_changed" from="HBox/ProgramEditor/ProgramTree" to="." method="_on_program_tree_node_visibility_changed"]
 [connection signal="program_changed" from="HBox/ProgramEditor/ProgramTree" to="." method="_on_program_tree_program_changed"]
 [connection signal="rule_selected" from="HBox/ProgramEditor/ProgramTree" to="." method="_on_program_tree_rule_selected"]
 [connection signal="unhandled_key_input" from="HBox/ProgramEditor/ProgramTree" to="." method="_on_program_tree_unhandled_key_input"]
@@ -142,4 +157,4 @@ show_rule = true
 [connection signal="delete" from="HBox/ProgramEditor/GroupEditor" to="." method="_on_group_editor_delete"]
 [connection signal="changed" from="HBox/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_changed"]
 [connection signal="delete" from="HBox/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_delete"]
-[connection signal="item_rect_changed" from="HBox/Scroll" to="." method="_on_scroll_item_rect_changed"]
+[connection signal="item_rect_changed" from="HBox/Generation" to="." method="_on_generation_item_rect_changed"]

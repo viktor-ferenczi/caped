@@ -4,11 +4,14 @@ class_name TaskEditor
 @onready var program_tree := $HBox/ProgramEditor/ProgramTree
 @onready var group_editor := $HBox/ProgramEditor/GroupEditor
 @onready var rule_editor := $HBox/ProgramEditor/RuleEditor
-@onready var preview_scroll := $HBox/Scroll
-@onready var train_preview := $HBox/Scroll/Preview/TrainSamples
-@onready var test_preview := $HBox/Scroll/Preview/TestSamples
+@onready var generation := $HBox/Generation
+@onready var generation_disabled := $HBox/Disabled
+@onready var generation_train := $HBox/Generation/VBox/TrainSamples
+@onready var generation_test := $HBox/Generation/VBox/TestSamples
 @onready var undo_button := $HBox/ProgramEditor/Buttons/Undo
 @onready var redo_button := $HBox/ProgramEditor/Buttons/Redo
+@onready var collapse_button := $HBox/ProgramEditor/Buttons/Collapse
+@onready var expand_button := $HBox/ProgramEditor/Buttons/Expand
 
 var task: Task
 
@@ -35,7 +38,7 @@ func run_and_reload() -> void:
 	program_tree.load_root_group(task.program.root)
 	restore_node_selection()
 	reload_group_or_rule()
-	reload_preview()
+	reload_generation()
 	update_button_availability()
 
 
@@ -50,25 +53,34 @@ func reload_group_or_rule():
 	else:
 		group_editor.unload()
 		rule_editor.load_rule(node)
-	reload_preview()
+	reload_generation()
 
 	
-func reload_preview():	
+func reload_generation():	
 	var node = program_tree.get_selected_node()
-	train_preview.load_samples(task.train_samples, node.pnid)
-	test_preview.load_samples(task.test_samples, node.pnid)
+	var evaluated = task.has_evaluated(node)
+	generation.visible = evaluated
+	generation_disabled.visible = not evaluated
+	if evaluated:
+		generation_train.load_samples(task.train_samples, node.pnid)
+		generation_test.load_samples(task.test_samples, node.pnid)
+	else:
+		generation_train.clear()
+		generation_test.clear()
 	update_sizes()
 
 
 func update_sizes() -> void:
-	var width = preview_scroll.get_rect().size.x
-	train_preview.update_sizes(width)
-	test_preview.update_sizes(width)
+	var width = generation.get_rect().size.x
+	generation_train.update_sizes(width)
+	generation_test.update_sizes(width)
 
 
 func update_button_availability():
 	undo_button.disabled = task.next_version < 2
 	redo_button.disabled = task.next_version >= len(task.versions)
+	collapse_button.disabled = task.program.root.has_all_group_in_collapsed_state(true)
+	expand_button.disabled = task.program.root.has_all_group_in_collapsed_state(false)
 
 
 func select_first_node():
@@ -177,7 +189,7 @@ func _on_rule_editor_changed(rule: Rule) -> void:
 	run()
 
 
-func _on_scroll_item_rect_changed() -> void:
+func _on_generation_item_rect_changed() -> void:
 	update_sizes()
 
 
@@ -246,6 +258,10 @@ func _on_expand_pressed() -> void:
 
 func _on_program_tree_program_changed() -> void:
 	run()
+
+
+func _on_program_tree_node_visibility_changed() -> void:
+	update_button_availability()
 
 
 func _on_program_tree_unhandled_key_input(event: InputEvent) -> void:

@@ -153,3 +153,11 @@ func is_solved() -> bool:
 		if not sample.is_solved():
 			return false
 	return true
+
+
+func has_evaluated(node: ProgNode) -> bool:
+	for sample in train_samples:
+		if sample.states.has(node.pnid):
+			return true
+		break
+	return false

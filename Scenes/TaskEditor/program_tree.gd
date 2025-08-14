@@ -2,6 +2,7 @@ extends Tree
 class_name ProgramTree
 
 signal program_changed()
+signal node_visibility_changed()
 signal rule_selected(node: ProgNode)
 signal unhandled_key_input(event: InputEvent)
 
@@ -13,6 +14,8 @@ signal unhandled_key_input(event: InputEvent)
 
 var root: Group = null
 var items: Dictionary[int, TreeItem] = {}
+var can_collapse_group: bool = false
+var can_expand_group: bool = false
 
 
 ### Initialization
@@ -21,7 +24,6 @@ var items: Dictionary[int, TreeItem] = {}
 func load_root_group(root_group: Group) -> void:
 	clear()
 	items.clear()
-	
 	self.root = root_group
 	load_group(null, root)
 
@@ -42,7 +44,7 @@ func load_group(parent: TreeItem, group: Group) -> void:
 
 func load_rule(parent: TreeItem, rule: Rule) -> void:
 	var item = create_item(parent)
-	items[rule.pnid] = item	
+	items[rule.pnid] = item
 	item.set_metadata(0, rule)	
 	update_rule(item, rule)
 
@@ -100,12 +102,12 @@ func notify_rule_selected():
 ### Group collapse
 
 
-func collapse_all(collapse: bool):
+func collapse_all(collapsed: bool):
 	for item in items.values():
 		var node = item.get_metadata(0) as ProgNode
 		if node is Group and not is_same(node, root):
-			node.ui_collapsed = collapse
-			item.collapsed = collapse
+			node.ui_collapsed = collapsed
+			item.collapsed = collapsed
 
 
 func collapse(group: Group, collapsed: bool) -> void:
@@ -119,6 +121,7 @@ func collapse(group: Group, collapsed: bool) -> void:
 func _on_item_collapsed(item: TreeItem) -> void:
 	var group = item.get_metadata(0) as Group
 	group.ui_collapsed = item.collapsed
+	node_visibility_changed.emit()
 
 
 func _get_drag_data(at_position: Vector2) -> Variant:
