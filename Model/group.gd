@@ -128,7 +128,7 @@ func find_parent(node: ProgNode) -> Group:
 func contains_node_at_any_depth(node: ProgNode) -> bool:
 	var stack: Array[ProgNode] = [self]
 	while not stack.is_empty():
-		var n: Group = stack.pop_back() as ProgNode
+		var n: ProgNode = stack.pop_back() as ProgNode
 		if is_same(n, node):
 			return true
 		if n is Group:

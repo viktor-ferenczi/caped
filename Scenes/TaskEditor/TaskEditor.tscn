@@ -94,7 +94,7 @@ size_flags_horizontal = 1
 layout_mode = 2
 size_flags_horizontal = 1
 
-[node name="GenerationDisabled" type="Label" parent="HSplit"]
+[node name="EvaluationDisabled" type="Label" parent="HSplit"]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
@@ -107,12 +107,12 @@ It can happen if the node itself is not
 enabled or any of its parent groups are
 disabled."
 
-[node name="Generation" type="VBoxContainer" parent="HSplit"]
+[node name="Evaluation" type="VBoxContainer" parent="HSplit"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 16
 
-[node name="IterationSlider" type="HSlider" parent="HSplit/Generation"]
+[node name="IterationSlider" type="HSlider" parent="HSplit/Evaluation"]
 custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -121,37 +121,37 @@ page = 1.0
 rounded = true
 script = ExtResource("12_txfjc")
 
-[node name="Scroll" type="ScrollContainer" parent="HSplit/Generation"]
+[node name="Scroll" type="ScrollContainer" parent="HSplit/Evaluation"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBox" type="VBoxContainer" parent="HSplit/Generation/Scroll"]
+[node name="VBox" type="VBoxContainer" parent="HSplit/Evaluation/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 16
 
-[node name="TrainLabel" type="Label" parent="HSplit/Generation/Scroll/VBox"]
+[node name="TrainLabel" type="Label" parent="HSplit/Evaluation/Scroll/VBox"]
 layout_mode = 2
 size_flags_vertical = 1
 theme_override_font_sizes/font_size = 24
 text = "TRAINING"
 horizontal_alignment = 1
 
-[node name="TrainSamples" parent="HSplit/Generation/Scroll/VBox" instance=ExtResource("5_02icr")]
+[node name="TrainSamples" parent="HSplit/Evaluation/Scroll/VBox" instance=ExtResource("5_02icr")]
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="HSeparator" type="HSeparator" parent="HSplit/Generation/Scroll/VBox"]
+[node name="HSeparator" type="HSeparator" parent="HSplit/Evaluation/Scroll/VBox"]
 layout_mode = 2
 
-[node name="TestLabel" type="Label" parent="HSplit/Generation/Scroll/VBox"]
+[node name="TestLabel" type="Label" parent="HSplit/Evaluation/Scroll/VBox"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "TEST"
 horizontal_alignment = 1
 
-[node name="TestSamples" parent="HSplit/Generation/Scroll/VBox" instance=ExtResource("5_02icr")]
+[node name="TestSamples" parent="HSplit/Evaluation/Scroll/VBox" instance=ExtResource("5_02icr")]
 layout_mode = 2
 size_flags_vertical = 0
 
@@ -172,5 +172,5 @@ size_flags_vertical = 0
 [connection signal="delete" from="HSplit/ProgramEditor/GroupEditor" to="." method="_on_group_editor_delete"]
 [connection signal="changed" from="HSplit/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_changed"]
 [connection signal="delete" from="HSplit/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_delete"]
-[connection signal="resized" from="HSplit/Generation" to="." method="_on_generation_resized"]
-[connection signal="value_changed" from="HSplit/Generation/IterationSlider" to="." method="_on_iteration_slider_value_changed"]
+[connection signal="resized" from="HSplit/Evaluation" to="." method="_on_generation_resized"]
+[connection signal="value_changed" from="HSplit/Evaluation/IterationSlider" to="." method="_on_iteration_slider_value_changed"]

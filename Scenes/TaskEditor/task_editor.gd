@@ -9,11 +9,11 @@ class_name TaskEditor
 @onready var redo_button := $HSplit/ProgramEditor/Buttons/Redo
 @onready var collapse_button := $HSplit/ProgramEditor/Buttons/Collapse
 @onready var expand_button := $HSplit/ProgramEditor/Buttons/Expand
-@onready var generation_disabled := $HSplit/GenerationDisabled
-@onready var generation_box := $HSplit/Generation as Control
-@onready var generation_iteration := $HSplit/Generation/IterationSlider as HSlider
-@onready var generation_train := $HSplit/Generation/Scroll/VBox/TrainSamples as SampleGrid
-@onready var generation_test := $HSplit/Generation/Scroll/VBox/TestSamples as SampleGrid
+@onready var evaluation_disabled := $HSplit/EvaluationDisabled
+@onready var evaluation_box := $HSplit/Evaluation as Control
+@onready var evaluation_iteration := $HSplit/Evaluation/IterationSlider as HSlider
+@onready var evaluation_train := $HSplit/Evaluation/Scroll/VBox/TrainSamples as SampleGrid
+@onready var evaluation_test := $HSplit/Evaluation/Scroll/VBox/TestSamples as SampleGrid
 
 var task: Task
 var task_evaluator: TaskEvaluator
@@ -72,9 +72,9 @@ func reload_group_or_rule():
 
 func update_iteration_slider() -> int:
 	var max_count := task_evaluator.get_max_evaluation_count(task.program.selected_pnid)
-	generation_iteration.max_value = max(0, max_count - 1)
-	generation_iteration.set_value_no_signal(0)
-	generation_iteration.modulate = Color.WHITE if max_count > 1 else Color.TRANSPARENT
+	evaluation_iteration.max_value = max(0, max_count - 1)
+	evaluation_iteration.set_value_no_signal(0)
+	evaluation_iteration.modulate = Color.WHITE if max_count > 1 else Color.TRANSPARENT
 	return max_count
 
 
@@ -82,21 +82,21 @@ func reload_generation(iteration: int):
 	var selected_pnid := task.program.selected_pnid
 	var evaluated = iteration >= 0
 	
-	generation_box.visible = evaluated
-	generation_disabled.visible = not evaluated
+	evaluation_box.visible = evaluated
+	evaluation_disabled.visible = not evaluated
 	
 	if evaluated:
-		generation_train.load_evaluations(task_evaluator.train_evaluators, selected_pnid, iteration)
-		generation_test.load_evaluations(task_evaluator.test_evaluators, selected_pnid, iteration)
+		evaluation_train.load_evaluations(task_evaluator.train_evaluators, selected_pnid, iteration)
+		evaluation_test.load_evaluations(task_evaluator.test_evaluators, selected_pnid, iteration)
 	else:
-		generation_train.clear()
-		generation_test.clear()
+		evaluation_train.clear()
+		evaluation_test.clear()
 
 
 func update_sizes() -> void:
-	var width := int(generation_box.size.x)
-	generation_train.update_sizes(width)
-	generation_test.update_sizes(width)
+	var width := int(evaluation_box.size.x)
+	evaluation_train.update_sizes(width)
+	evaluation_test.update_sizes(width)
 
 
 func update_button_availability():
