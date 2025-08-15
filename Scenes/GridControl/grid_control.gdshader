@@ -6,6 +6,11 @@ const int flag_highlight = 2;
 const int flag_target = 4;
 const int flag_match = 8;
 
+// Keep in sync draw_grid_cells.py: COLUMNS and the marker count it prints
+const int atlas_column_count = 25;
+const int first_marker_index = atlas_column_count * 2;
+const int marker_count = 250;
+
 uniform float time; // Time in seconds, wraps around every hour
 uniform ivec2 size; // Grid size
 uniform sampler2D grid; // RGB8 texture with grid cell values: R=color, G=marker, B=flags (1=pushed, 2=highlight)
@@ -37,7 +42,7 @@ void fragment() {
 	bool inset = (cmf.z & flag_pressed) != 0;
 
 	// Texture
-	vec4 color = texture(atlas, vec3(uv, float((cmf.x & 15) + (inset ? 16 : 0))));
+	vec4 color = texture(atlas, vec3(uv, float((cmf.x & 15) + (inset ? atlas_column_count : 0))));
 
 	// Highlighting
 	if (color.a != 0.) {
@@ -50,8 +55,8 @@ void fragment() {
 	}
 
 	// Marker
-	int layer = cmf.y == 0 ? (showing_rule ? 0xfd : -1) : 31 + cmf.y;
-	if (layer >= 0) {
+	int layer = cmf.y == 0 ? (showing_rule ? 0x11 : -1) : first_marker_index + cmf.y - 1;
+	if (layer >= 0 && layer < first_marker_index + marker_count) {
 		vec4 marker = texture(atlas, vec3(uv - vec2(inset ? 1./32. : 0.), float(layer)));
 		color = mix(color, marker, marker.a);
 	}

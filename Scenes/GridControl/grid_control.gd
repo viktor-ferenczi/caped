@@ -4,6 +4,9 @@ class_name GridControl
 
 const INVALID_POSITION = Vector2i(-1, -1)
 
+# Keep in sync with what draw_grid_cells.py prints out
+const MARKER_COUNT = 250
+
 
 signal cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i)
 signal cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i)

@@ -1,9 +1,21 @@
 extends Window
 class_name Picker
 
-
 signal completed(selected_color: int, selected_marker: int)
 signal canceled()
+
+# Keep in sync with COLUMNS in draw_grid_cells.py
+const COLUMNS: int = 25
+
+const MARKER_COLUMN_SPACING: Array[int] = [
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
+	1, 1, 1, 1,
+	2, 2, 2, 2,
+	3, 3, 3, 3, 3, 3, 3
+]
+const MAX_COLUMN_SPACING = 3
+
+const PICKER_GRID_COLUMNS = COLUMNS + MAX_COLUMN_SPACING
 
 
 @onready var grid_control := $MarginContainer/GridControl
@@ -52,25 +64,26 @@ func prepare_colors(limit_to_grid: Grid = null) -> void:
 
 
 func prepare_markers() -> void:
-	grid_control.grid = Grid.create(Vector2i(16, 16))
+	grid_control.grid = Grid.create(Vector2i(PICKER_GRID_COLUMNS, 12))
 	grid_control.grid.fill(0xc, 0xff, 0)
 	
-	for i in range(216):
+	for i in range(GridControl.MARKER_COUNT):
 		@warning_ignore("integer_division")
-		var p = Vector2i(i % 16, i / 16)
+		var x = i % COLUMNS
+		var p = Vector2i(x + MARKER_COLUMN_SPACING[x], i / COLUMNS)
 		grid_control.grid.set_color(p, 0xb)
 		grid_control.grid.set_marker(p, 1 + i)
 	
-	grid_control.grid.set_color(Vector2i(13, 15), 0xb)
-	grid_control.grid.set_marker(Vector2i(13, 15), 0)
-	grid_control.grid.set_color(Vector2i(15, 15), 0xb)
-	grid_control.grid.set_marker(Vector2i(15, 15), 0xff)
+	grid_control.grid.set_color(Vector2i(PICKER_GRID_COLUMNS - 3, 11), 0xb)
+	grid_control.grid.set_marker(Vector2i(PICKER_GRID_COLUMNS - 3, 11), 0)
+	grid_control.grid.set_color(Vector2i(PICKER_GRID_COLUMNS - 1, 11), 0xb)
+	grid_control.grid.set_marker(Vector2i(PICKER_GRID_COLUMNS - 1, 11), 0xff)
 	
 	grid_control.refresh()
 
 
 func prepare_nb_cell(limit_to_grid: Grid = null) -> void:
-	grid_control.grid = Grid.create(Vector2i(16, 18))
+	grid_control.grid = Grid.create(Vector2i(PICKER_GRID_COLUMNS, 14))
 	grid_control.grid.fill(0xc, 0xff, 0)
 	
 	for i in range(10):
@@ -81,15 +94,16 @@ func prepare_nb_cell(limit_to_grid: Grid = null) -> void:
 	grid_control.grid.set_color(Vector2i(11, 0), 0xe)
 	grid_control.grid.set_color(Vector2i(13, 0), 0xf)
 
-	for i in range(216):
+	for i in range(GridControl.MARKER_COUNT):
 		@warning_ignore("integer_division")
-		var p = Vector2i(i % 16, 2 + i / 16)
+		var x = i % COLUMNS
+		var p = Vector2i(x + MARKER_COLUMN_SPACING[x], 2 + i / COLUMNS)
 		grid_control.grid.set_color(p, 0xb)
 		grid_control.grid.set_marker(p, 1 + i)
 		
-	grid_control.grid.set_color(Vector2i(13, 17), 0xb)
-	grid_control.grid.set_marker(Vector2i(13, 17), 0)
-	grid_control.grid.set_color(Vector2i(15, 17), 0xb)
-	grid_control.grid.set_marker(Vector2i(15, 17), 0xff)
+	grid_control.grid.set_color(Vector2i(PICKER_GRID_COLUMNS - 3, 13), 0xb)
+	grid_control.grid.set_marker(Vector2i(PICKER_GRID_COLUMNS - 3, 13), 0)
+	grid_control.grid.set_color(Vector2i(PICKER_GRID_COLUMNS - 1, 13), 0xb)
+	grid_control.grid.set_marker(Vector2i(PICKER_GRID_COLUMNS - 1, 13), 0xff)
 	
 	grid_control.refresh()

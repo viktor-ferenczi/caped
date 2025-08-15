@@ -3,12 +3,17 @@ from typing import Callable, Union, Iterable, List
 
 import numpy as np
 import cv2
+from scipy.signal import convolve2d
 
 DRAW_GRID = False
-
+ADD_DIGITS = True
+ADD_DOMINOS = False
+ADD_FLAGS = False
+COLUMNS = 25
+S = 64
+OUTLINE_WIDTH = 2.5
 BUTTON_AZIMUTH = 0.25
 
-S = 64
 C = (S - 1) / 2
 H = S // 2
 Q = H // 2
@@ -16,12 +21,13 @@ O = Q // 2
 U = O // 2
 V = U // 2
 
-OUTLINE_WIDTH = U
-
 ARC_COLORS_BGR = cv2.imread('ArcColors.png').reshape(10, 3)
+DIGITS = np.swapaxes(cv2.imread('Digits.png', cv2.IMREAD_UNCHANGED).reshape((64, 10, 64, 4)), 0, 1)
 
 TRANSPARENT_BGRA = np.zeros(4, np.uint8)
 BLACK_BGRA = np.array([0, 0, 0, 255], np.uint8)
+GRAY_BGRA = np.array([192, 192, 192, 255], np.uint8)
+WHITE_BGRA = np.array([255, 255, 255, 255], np.uint8)
 WINDOW_BACKGROUND_BGRA = np.array([46, 46, 46, 255], np.uint8)
 
 # Indexed by draw(), do not remove the transparent item
@@ -114,6 +120,10 @@ def remove_output(x, y, a: int) -> int:
     return a if (near_diagonal(x, y, U) or near_antidiagonal(x, y, U)) and not near_edge(x, y, U) else 0
 
 
+def target(x, y, a: int) -> int:
+    return a if near_edge(x, y, U) else 0
+
+
 def dash_arrow(x, y, a: int) -> int:
     return a if in_hhead(x, y) or (dash(x, y, 1) and x < H + O) else 0
 
@@ -122,11 +132,36 @@ def diagonal_arrow(x, y, a: int) -> int:
     return a if in_vhead(x, y) or diagonal(x, y, 1) and x + y < S + H else 0
 
 
+DOMINO_CELL_SIZE = S // 7
+
+DOMINOS = (
+    '... ... ...',
+    '... .x. ...',
+    'x.. ... ..x',
+    'x.. .x. ..x',
+    'x.x ... x.x',
+    'x.x .x. x.x',
+    'x.x x.x x.x',
+    'x.x xxx x.x',
+    'xxx x.x xxx',
+    'xxx xxx xxx',
+)
+
+
+def domino(x, y, n: int, a: int) -> int:
+    assert 1 <= n <= 9
+    x //= DOMINO_CELL_SIZE
+    y //= DOMINO_CELL_SIZE
+    if x > 6 or y > 6:
+        return 0
+    return a if x % 2 and y % 2 and DOMINOS[n][y // 2 * 4 + x // 2] != '.' else 0
+
+
 def flag(x, y, a: int, b: int) -> int:
     if near_edge(x, y, O):
         return 0
     m = int(round(math.sin(x / S * 2 * math.pi) * O)) - Q
-    w = from_diag(Q) + 1
+    w = from_diag(Q) - 2
     if near_antidiagonal(x, 2 * y + m, w):
         return a
     if near_antidiagonal(x, 2 * y + m - H + 1, w):
@@ -134,19 +169,22 @@ def flag(x, y, a: int, b: int) -> int:
     return 0
 
 
-def add_outline(img: np.ndarray, width: int):
-    f = width
-    r = S - f
-    mask = img[f:r, f:r, 3] != 0
-    for y in range(-width, width + 1):
-        for x in range(-width, width + 1):
-            img[f+y:r+y, f+x:r+x, 3][mask] = 255
+def add_outline(img: np.ndarray, width: float, color: np.ndarray):
+    r = int(width) + 1
+    ks = 2 * r + 1
+    xi, yi = np.meshgrid(np.arange(ks), np.arange(ks))
+    xi -= r
+    yi -= r
+    kernel = np.sqrt((xi * xi + yi * yi).astype(np.float32)) <= width
+    img_mask = img[:, :, 3] != 0
+    outline_mask = np.logical_xor(img_mask, convolve2d(img_mask.astype(np.uint8), kernel.astype(np.uint8), mode='same') != 0)
+    img[outline_mask, :] = color
 
 
-def draw_with_outline(fn: TRenderFunction, *va: int) -> np.ndarray:
+def draw_with_outline(color: np.ndarray, fn: TRenderFunction, *va: int) -> np.ndarray:
     indexed = np.array([[fn(x, y, *va) for x in range(S)] for y in range(S)], np.uint8)
     img = PALETTE_BGRA[indexed]
-    add_outline(img, max(1, OUTLINE_WIDTH))
+    add_outline(img, OUTLINE_WIDTH, color)
     return img
 
 
@@ -188,6 +226,10 @@ def draw_delete_marker():
     return draw_without_outline(remove_output, 3)
 
 
+def draw_target_marker():
+    return draw_without_outline(target, 5)
+
+
 def draw_empty_cell(inset: bool):
     return draw_grayscale_button(WINDOW_BACKGROUND_BGRA, not inset)
 
@@ -200,12 +242,16 @@ def tr(img: np.ndarray) -> np.ndarray:
     return np.swapaxes(img, 0, 1)
 
 
+def multiply(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    return ((a.astype(np.uint16) * b.astype(np.uint16)) // 255).astype(np.uint8)
+
+
 def iter_textures(textures: List[np.ndarray]) -> Iterable[np.ndarray]:
-    padding = draw_with_outline(empty)
+    padding = draw_without_outline(empty)
 
     for inset in (False, True):
-        for color in ARC_COLORS_BGRA:
-            yield draw_grayscale_button(color, inset)
+        for outline_color in ARC_COLORS_BGRA:
+            yield draw_grayscale_button(outline_color, inset)
 
         yield padding
         yield draw_free_rule(inset)
@@ -214,40 +260,60 @@ def iter_textures(textures: List[np.ndarray]) -> Iterable[np.ndarray]:
         yield draw_empty_cell(inset)
         yield draw_free_rule(inset)
 
-    markers_start = len(textures)
-    marker_color_indices = range(2, 11)
-    for a in marker_color_indices:
-        yield draw_with_outline(cross, a)
-        yield draw_with_outline(circle, a)
-        yield draw_with_outline(plus, a)
-        yield draw_with_outline(dash, a)
-        yield draw_with_outline(diagonal, a)[::-1]
-        yield tr(draw_with_outline(dash, a))
-        yield draw_with_outline(diagonal, a)
-        yield draw_with_outline(dash_arrow, a)
-        yield tr(draw_with_outline(dash_arrow, a))[::-1]
-        yield draw_with_outline(dash_arrow, a)[:, ::-1]
-        yield tr(draw_with_outline(dash_arrow, a))
-        yield draw_with_outline(diagonal_arrow, a)
-        yield draw_with_outline(diagonal_arrow, a)[::-1]
-        yield draw_with_outline(diagonal_arrow, a)[::-1, ::-1]
-        yield draw_with_outline(diagonal_arrow, a)[:, ::-1]
-        yield draw_with_outline(flag, a, a)
+        if not inset:
+            yield draw_target_marker()
+            yield draw_delete_marker()
 
+        while len(textures) % COLUMNS:
+            yield padding
+
+    markers_start = len(textures)
+    marker_color_indices = range(1, 11)
     for a in marker_color_indices:
-        for b in marker_color_indices:
-            if a == b:
-                continue
-            yield draw_with_outline(flag, a, b)
+        outline_color = GRAY_BGRA if a == 1 else BLACK_BGRA
+
+        if ADD_DIGITS:
+            for n in range(10):
+                digit = DIGITS[n]
+                colored_digit = multiply(digit, PALETTE_BGRA[a])
+                add_outline(colored_digit, OUTLINE_WIDTH, outline_color)
+                yield colored_digit
+
+        yield draw_with_outline(outline_color, dash_arrow, a)[:, ::-1]
+        yield draw_with_outline(outline_color, dash_arrow, a)
+        yield tr(draw_with_outline(outline_color, dash_arrow, a))[::-1]
+        yield tr(draw_with_outline(outline_color, dash_arrow, a))
+
+        yield draw_with_outline(outline_color, diagonal_arrow, a)[::-1, ::-1]
+        yield draw_with_outline(outline_color, diagonal_arrow, a)
+        yield draw_with_outline(outline_color, diagonal_arrow, a)[:, ::-1]
+        yield draw_with_outline(outline_color, diagonal_arrow, a)[::-1]
+
+        yield draw_with_outline(outline_color, dash, a)
+        yield tr(draw_with_outline(outline_color, dash, a))
+        yield draw_with_outline(outline_color, plus, a)
+        yield draw_with_outline(outline_color, diagonal, a)[::-1]
+        yield draw_with_outline(outline_color, diagonal, a)
+        yield draw_with_outline(outline_color, cross, a)
+        yield draw_with_outline(outline_color, circle, a)
+
+        if ADD_DOMINOS:
+            for n in range(1, 10):
+                yield draw_with_outline(outline_color, domino, n, a)
+
+    if ADD_FLAGS:
+        yield draw_with_outline(outline_color, flag, a, a)
+        for a in marker_color_indices:
+            for b in marker_color_indices:
+                if a == b:
+                    continue
+                yield draw_with_outline(BLACK_BGRA, flag, a, b)
 
     marker_count = len(textures) - markers_start
     print(f'There are {marker_count} markers')
 
-    while len(textures) < 256:
-        if len(textures) == 0xfd:
-            yield draw_delete_marker()
-        else:
-            yield padding
+    while len(textures) % COLUMNS:
+        yield padding
 
 
 def main():
@@ -263,10 +329,10 @@ def main():
     textures = np.swapaxes(textures, 0, 1)
     print(textures.shape)
 
-    textures = np.swapaxes(textures.reshape((S, 16, 16, S, 4)), 0, 1)
+    textures = np.swapaxes(textures.reshape((S, -1, COLUMNS, S, 4)), 0, 1)
     print(textures.shape)
 
-    img = textures.reshape(16 * S, 16 * S, 4)
+    img = textures.reshape((-1, COLUMNS * S, 4))
     print(img.shape)
 
     if DRAW_GRID:
