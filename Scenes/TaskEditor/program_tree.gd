@@ -25,21 +25,32 @@ func load_root_group(root_group: Group) -> void:
 	clear()
 	items.clear()
 	self.root = root_group
-	load_group(null, root)
+	load_group(null, root, true)
 
 
-func load_group(parent: TreeItem, group: Group) -> void:
+func load_group(parent: TreeItem, group: Group, enabled: bool) -> int:
 	var item = create_item(parent)
 	items[group.pnid] = item
 	item.set_metadata(0, group)
 	item.collapsed = group.ui_collapsed
 	update_group(item, group)
 	
+	var rule_count = 0
 	for child in group.children:
 		if child is Group:
-			load_group(item, child)
+			rule_count += load_group(item, child, enabled and group.enable)
 		else:
 			load_rule(item, child)
+			if child.enable:
+				rule_count += 1
+	
+	if not enabled or not group.enable:
+		return 0
+	
+	if rule_count != 0:
+		item.set_text(1, "%d" % rule_count)
+		
+	return rule_count
 
 
 func load_rule(parent: TreeItem, rule: Rule) -> void:
