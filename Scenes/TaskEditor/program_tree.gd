@@ -120,6 +120,9 @@ func collapse(group: Group, collapsed: bool) -> void:
 
 func _on_item_collapsed(item: TreeItem) -> void:
 	var group = item.get_metadata(0) as Group
+	if group == null:
+		# It caused a crash while randomly clicking on the tree
+		return
 	group.ui_collapsed = item.collapsed
 	node_visibility_changed.emit()
 
