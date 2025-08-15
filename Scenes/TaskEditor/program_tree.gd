@@ -33,7 +33,14 @@ func load_group(parent: TreeItem, group: Group, enabled: bool) -> int:
 	items[group.pnid] = item
 	item.set_metadata(0, group)
 	item.collapsed = group.ui_collapsed
-	update_group(item, group)
+	item.set_text(0, group.title)
+	item.set_text(0, str(group.pnid)) # !!!
+	if group.enable:
+		item.set_icon(0, group_enabled_icon)
+	else:
+		item.set_icon(0, group_disabled_icon)
+	#item.add_button(1, toggle_enable_icon)
+	#item.add_button(1, toggle_repeat_icon)
 	
 	var rule_count = 0
 	for child in group.children:
@@ -57,35 +64,12 @@ func load_rule(parent: TreeItem, rule: Rule) -> void:
 	var item = create_item(parent)
 	items[rule.pnid] = item
 	item.set_metadata(0, rule)	
-	update_rule(item, rule)
-
-
-func update_group(item: TreeItem, group: Group) -> void:
-	item.set_text(0, group.title)
-	item.set_text(0, str(group.pnid)) # !!!
-	if group.enable:
-		item.set_icon(0, group_enabled_icon)
-	else:
-		item.set_icon(0, group_disabled_icon)
-	#item.add_button(1, toggle_enable_icon)
-	#item.add_button(1, toggle_repeat_icon)
-
-
-func update_rule(item: TreeItem, rule: Rule):
 	item.set_text(0, rule.title)
 	item.set_text(0, str(rule.pnid)) # !!!
 	if rule.enable:
 		item.set_icon(0, rule_enabled_icon)
 	else:
 		item.set_icon(0, rule_disabled_icon)
-
-
-func update_node(node: ProgNode) -> void:
-	var item = items[node.pnid]
-	if node is Group:
-		update_group(item, node)
-	else:
-		update_rule(item, node)
 
 
 ### Selection
