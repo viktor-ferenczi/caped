@@ -37,19 +37,17 @@ func duplicate() -> Group:
 
 func to_json() -> Variant:
 	var data = dump_json()
-	data["type"] = "group"
+	data["type"] = "Group"
 	data["children"] = children_to_json()
-	data["ui_collapsed"] = ui_collapsed
 	return data
 
 
 static func from_json(data: Variant) -> Group:
-	assert(data["type"] == "group", data["type"])
+	assert(data["type"] == "Group", data["type"])
 	var group = Group.new()
 	group.init_pnid()
 	group.load_json(data)
-	group.read_children_from_json(data["children"])
-	group.ui_collapsed = data["ui_collapsed"]
+	group.children_from_json(data["children"])
 	return group
 
 
@@ -60,16 +58,16 @@ func children_to_json() -> Variant:
 	return data
 
 
-func read_children_from_json(data: Variant):
-	for child_data in data["children"]:
-		var kind = child_data["kind"]
-		match kind:
-			"group":
+func children_from_json(children_data: Variant):
+	for child_data in children_data:
+		var type = child_data["type"]
+		match type:
+			"Group":
 				children.append(Group.from_json(child_data))
-			"rule":
+			"Rule":
 				children.append(Rule.from_json(child_data))
 			_:
-				print('WARNING: Fixing invalid kind of group child: %s' % kind)
+				assert(false, 'Unknown node type: %s' % type)
 
 
 ### Informational

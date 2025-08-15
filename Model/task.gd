@@ -161,3 +161,48 @@ func has_evaluated(node: ProgNode) -> bool:
 			return true
 		break
 	return false
+
+
+### Storage
+
+
+func try_load_program() -> bool:
+	var filename := "%s.program.caped.json" % tid
+	var path := "%s/%s" % [Application.program_dir, filename]
+	if not FileAccess.file_exists(path):
+		return false
+		
+	var program_json := FileAccess.get_file_as_string(path)
+	var program_data = JSON.parse_string(program_json)
+	program = Program.from_json(program_data)
+	
+	return true
+
+
+func save_program() -> bool:
+	if program == null:
+		return false
+	
+	var filename := "%s.program.caped.json" % tid
+	var path := "%s/%s" % [Application.program_dir, filename]
+	var path_bak := "%s.bak" % path
+
+	var program_data = program.to_json()
+	var program_json := JSON.stringify(program_data, "  ", false)
+	
+	if not DirAccess.dir_exists_absolute(Application.program_dir):
+		DirAccess.make_dir_recursive_absolute(Application.program_dir)
+	
+	if FileAccess.file_exists(path):
+		var existing_json := FileAccess.get_file_as_string(path)
+		if existing_json == program_json:
+			return false
+		var file_bak := FileAccess.open(path_bak, FileAccess.WRITE)
+		file_bak.store_string(existing_json)
+		file_bak.close()
+
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	file.store_string(program_json)
+	file.close()
+	
+	return true

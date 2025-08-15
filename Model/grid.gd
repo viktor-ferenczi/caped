@@ -64,8 +64,9 @@ static func from_json(data: Variant) -> Grid:
 		return Grid.from_grid_text(data)
 	
 	var grid = Grid.new()
-	grid.size = Utils.v2i_from_json(data)
-	grid.cells.hex_decode(data["cells"])
+	grid.size = Utils.v2i_from_json(data["size"])
+	grid.cells = data["cells"].hex_decode()
+	assert(grid.cells.size() == grid.size.x * grid.size.y * 3, "Invalid grid data (wrong size)")
 	return grid
 
 

@@ -7,6 +7,8 @@ const FORMAT_VERSION = 1
 @onready var task_editor_scene = preload("res://Scenes/TaskEditor/TaskEditor.tscn")
 
 static var ui_scale: float = 1.0
+static var program_dir: String = "user://Programs"
+static var autosave_period: int = 10
 
 
 func _ready():

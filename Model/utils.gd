@@ -6,8 +6,8 @@ static func v2i_to_json(v: Vector2i) -> Variant:
 	return {x=v.x, y=v.y}
 	
 
-static func v2i_from_json(d :Variant) -> Vector2i:
-	return Vector2i(d["x"], d["y"])
+static func v2i_from_json(data :Variant) -> Vector2i:
+	return Vector2i(data["x"], data["y"])
 
 
 static func texture_array_from_atlas(atlas: Texture2D, tile_size: Vector2i) -> Texture2DArray:

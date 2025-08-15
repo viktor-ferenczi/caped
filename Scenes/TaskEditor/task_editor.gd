@@ -14,6 +14,8 @@ class_name TaskEditor
 @onready var expand_button := $HBox/ProgramEditor/Buttons/Expand
 
 var task: Task
+var last_autosave: int = 0
+var last_saved_program: Program = null
 
 
 ### Initialization
@@ -21,6 +23,9 @@ var task: Task
 
 func load_task(_task: Task) -> void:
 	self.task = _task
+	if task.try_load_program():
+		print('Program loaded')
+		last_saved_program = task.program
 	if task.program == null:
 		task.program = Program.create()
 	run_and_reload()
@@ -171,6 +176,33 @@ func duplicate_prognode(node: ProgNode) -> void:
 	run()
 
 
+### Storage
+
+
+func autosave_program():
+	if task.program == null:
+		return
+		
+	if is_same(task.program, last_autosave):
+		return
+		
+	var time = Time.get_ticks_msec() / 1000
+	if time - last_autosave < Application.autosave_period:
+		return
+	
+	if task.save_program():
+		print('Saved program')
+		last_autosave = time
+		last_saved_program = task.program
+
+
+### Overrides
+
+
+func _process(delta: float) -> void:
+	autosave_program()
+	
+	
 ### Signal handlers
 
 
@@ -283,3 +315,7 @@ func on_program_tree_keypress(event: InputEventKey) -> void:
 		KEY_Y:
 			if event.is_command_or_control_pressed():
 				_on_redo_pressed()
+
+
+func _on_tree_exiting() -> void:
+	task.save_program()

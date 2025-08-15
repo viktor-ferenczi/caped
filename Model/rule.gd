@@ -54,6 +54,7 @@ func duplicate() -> Rule:
 
 func to_json() -> Variant:
 	var data = dump_json()
+	data["type"] = "Rule"
 	data["pad"] = pad
 	data["crop"] = crop
 	data["wrap"] = wrap_
@@ -66,7 +67,7 @@ func to_json() -> Variant:
 
 
 static func from_json(data: Variant) -> Rule:
-	assert(data["type"] == "rule", data["type"])
+	assert(data["type"] == "Rule", data["type"])
 	var rule = Rule.new()
 	rule.init_pnid()
 	rule.load_json(data)
