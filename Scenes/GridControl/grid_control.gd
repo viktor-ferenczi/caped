@@ -4,8 +4,11 @@ class_name GridControl
 
 const INVALID_POSITION = Vector2i(-1, -1)
 
-# Keep in sync with what draw_grid_cells.py prints out
+# Keep these in sync with what draw_grid_cells.py prints out
 const MARKER_COUNT = 250
+const ATLAS_COLUMNS = 25
+const FIRST_MARKER_INDEX = ATLAS_COLUMNS * 2
+const ATLAS_CELL_RECT = Rect2i(0, 0, 64, 64)
 
 
 signal cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i)
@@ -30,6 +33,9 @@ var pressed_position = INVALID_POSITION
 
 
 static var atlas_texture_array: Texture2DArray = null
+static var cell_image_cache: Dictionary[int, Image] = {}
+static var cell_image_cache_len: int = 0
+const cell_image_cache_max_len: int = 0x4000000  # 64MB
 
 
 static func ensure_texture_atlas():
@@ -38,6 +44,46 @@ static func ensure_texture_atlas():
 		
 	var atlas := preload("res://Resources/Grid/Atlas.png")
 	GridControl.atlas_texture_array = Utils.texture_array_from_atlas(atlas, Vector2i(64, 64))
+
+
+static func get_cell_image(size: int, color: int, marker: int, for_rule: bool) -> Image:
+	var cache_key := color + 0x100 * marker + 0x10000 * size
+	var cached_image = cell_image_cache.get(cache_key)
+	if cached_image != null:
+		return cached_image
+	
+	ensure_texture_atlas()
+	var image := GridControl.render_cell_image(size, color, marker, for_rule)
+
+	var size_estimate := 256 + size * size * 4
+	cell_image_cache_len += size_estimate
+	if cell_image_cache_len > cell_image_cache_max_len:
+		cell_image_cache.clear()
+		cell_image_cache_len = size_estimate
+	
+	cell_image_cache[cache_key] = image
+	return image
+
+
+static func render_cell_image(size: int, color: int, marker: int, for_rule: bool) -> Image:
+	var button_image = atlas_texture_array.get_layer_data(color)
+	button_image.resize(size, size, Image.INTERPOLATE_LANCZOS)
+	
+	if marker < 0 or marker >= MARKER_COUNT:
+		return button_image
+		
+	var index = FIRST_MARKER_INDEX + marker - 1
+	if marker == 0:
+		if for_rule:
+			index = 17
+		else:
+			return button_image
+	
+	var marker_image = atlas_texture_array.get_layer_data(index)
+	marker_image.resize(size, size, Image.INTERPOLATE_LANCZOS)
+	
+	button_image.blend_rect(marker_image, ATLAS_CELL_RECT, Vector2i(0, 0))
+	return button_image
 
 
 func refresh():

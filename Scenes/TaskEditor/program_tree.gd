@@ -10,6 +10,10 @@ signal unhandled_key_input(event: InputEvent)
 @onready var group_disabled_icon := preload("res://Resources/Icons/GroupDisabled.png")
 @onready var rule_enabled_icon := preload("res://Resources/Icons/RuleEnabled.png")
 @onready var rule_disabled_icon := preload("res://Resources/Icons/RuleDisabled.png")
+@onready var rule_repeat_icon := preload("res://Resources/Icons/Repeat.png")
+@onready var rule_single_icon := preload("res://Resources/Icons/Single.png")
+@onready var rule_pad_icon := preload("res://Resources/Icons/Pad.png")
+@onready var rule_crop_icon := preload("res://Resources/Icons/Crop.png")
 
 
 var root: Group = null
@@ -21,6 +25,11 @@ var can_expand_group: bool = false
 ### Initialization
 
 
+func _ready() -> void:
+	for i in range(columns):
+		set_column_expand(i, i == 0)
+
+
 func load_root_group(root_group: Group) -> void:
 	clear()
 	items.clear()
@@ -29,20 +38,22 @@ func load_root_group(root_group: Group) -> void:
 
 
 func load_group(parent: TreeItem, group: Group, enabled: bool) -> int:
-	var item = create_item(parent)
+	var item := create_item(parent)
 	items[group.pnid] = item
-	item.set_metadata(0, group)
+	
 	item.collapsed = group.ui_collapsed
+	item.set_metadata(0, group)
 	item.set_text(0, group.title)
-	item.set_text(0, str(group.pnid)) # !!!
+	
 	if group.enable:
 		item.set_icon(0, group_enabled_icon)
 	else:
 		item.set_icon(0, group_disabled_icon)
-	#item.add_button(1, toggle_enable_icon)
-	#item.add_button(1, toggle_repeat_icon)
-	
-	var rule_count = 0
+
+	if group.repeat:
+		item.set_icon(4, rule_repeat_icon)
+
+	var rule_count := 0
 	for child in group.children:
 		if child is Group:
 			rule_count += load_group(item, child, enabled and group.enable)
@@ -55,22 +66,39 @@ func load_group(parent: TreeItem, group: Group, enabled: bool) -> int:
 		return 0
 	
 	if rule_count != 0:
-		item.set_text(1, "%d" % rule_count)
+		item.set_text(0, "%s (%d)" % [group.title, rule_count])
 		
 	return rule_count
 
 
 func load_rule(parent: TreeItem, rule: Rule) -> void:
-	var item = create_item(parent)
+	var item := create_item(parent)
 	items[rule.pnid] = item
+	
 	item.set_metadata(0, rule)	
 	item.set_text(0, rule.title)
-	item.set_text(0, str(rule.pnid)) # !!!
+	
 	if rule.enable:
 		item.set_icon(0, rule_enabled_icon)
 	else:
 		item.set_icon(0, rule_disabled_icon)
 
+	if rule.crop:
+		item.set_icon(1, rule_crop_icon)
+	
+	if rule.pad:
+		item.set_icon(2, rule_pad_icon)
+	
+	if rule.single:
+		item.set_icon(3, rule_single_icon)
+		
+	if rule.repeat:
+		item.set_icon(4, rule_repeat_icon)
+
+	var image = GridControl.get_cell_image(24, rule.output_color, rule.output_marker, true)
+	var texture := ImageTexture.create_from_image(image)
+	item.set_icon(5, texture)
+	
 
 ### Selection
 

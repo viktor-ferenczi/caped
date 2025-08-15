@@ -170,7 +170,8 @@ func _on_nb_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i)
 
 @warning_ignore("unused_parameter")
 func _on_nb_cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
-	if Input.is_key_pressed(KEY_CTRL):
+	var has_no_color = rule_nb.grid.get_color(cell_position) == 0xf
+	if has_no_color or Input.is_key_pressed(KEY_CTRL):
 		rule_nb.grid.set_marker(cell_position, 0xff)
 	else:
 		rule_nb.grid.set_color(cell_position, 0xf)
