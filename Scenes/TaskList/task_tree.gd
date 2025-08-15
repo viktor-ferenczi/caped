@@ -43,7 +43,7 @@ func clear_tree():
 	root_item = create_item()
 	
 func add_task_to_tree(task: Task):
-	var row = create_item(root_item)
+	var row := create_item(root_item)
 	row.set_metadata(0, task.tid)
 	row.set_text(1, task.tid)
 	row.set_text(2, str(task.get_train_count()))
@@ -55,13 +55,13 @@ func add_task_to_tree(task: Task):
 func load_taskset(filename: String):
 	tasks.clear()
 	
-	var path = "res://Data/" + filename;
-	var file = FileAccess.open(path, FileAccess.READ)
-	var text = file.get_as_text()
+	var path := "res://Data/" + filename
+	var file := FileAccess.open(path, FileAccess.READ)
+	var text := file.get_as_text()
 	var data: Dictionary = JSON.parse_string(text)
 	
 	for task_data in data["tasks"]:
-		var task = Task.from_json(task_data)
+		var task := Task.from_json(task_data)
 		tasks[task.tid] = task
 
 func refresh_tree(filter: TaskFilter):
@@ -69,19 +69,19 @@ func refresh_tree(filter: TaskFilter):
 		current_source = filter.source_index
 		load_taskset(source_filenames[current_source])
 	
-	clear_tree();
+	clear_tree()
 	
-	var sorted_tasks = []
+	var sorted_tasks: Array[Variant] = []
 	for task in tasks.values():
-		var sort_key = task.get_sort_tuple()[filter.sort_column - 1];
+		var sort_key: Variant = task.get_sort_tuple()[filter.sort_column - 1]
 		sorted_tasks.append([sort_key, task.tid, task])
 	sorted_tasks.sort()
 	if filter.sort_reverse:
 		sorted_tasks.reverse()
 	
-	var count = 0
+	var count := 0
 	for t in sorted_tasks:
-		var task = t[2]
+		var task: Task = t[2]
 		if filter.is_task_visible(task):
 			add_task_to_tree(task)
 			count += 1
@@ -89,6 +89,6 @@ func refresh_tree(filter: TaskFilter):
 	row_count_changed.emit(count)
 
 func _on_item_activated() -> void:
-	var tree_item = get_selected()
-	var tid = tree_item.get_metadata(0)
+	var tree_item := get_selected()
+	var tid := tree_item.get_metadata(0) as String
 	task_activated.emit(tasks[tid])

@@ -4,16 +4,23 @@ class_name TaskList
 signal task_activated(task: Task)
 
 @onready var filter := $VBox/TaskFilter
-@onready var task_tree := $VBox/TreeAndPreview/TaskTree
-@onready var preview_scroll := $VBox/TreeAndPreview/Scroll
-@onready var train_preview := $VBox/TreeAndPreview/Scroll/Preview/Train/Samples
-@onready var test_preview := $VBox/TreeAndPreview/Scroll/Preview/Test/Samples
+@onready var task_tree := $VBox/HBox/TaskTree
+@onready var preview_scroll := $VBox/HBox/Scroll
+@onready var train_preview := $VBox/HBox/Scroll/Preview/Train/Samples
+@onready var test_preview := $VBox/HBox/Scroll/Preview/Test/Samples
 
 
 func load_task(task: Task) -> void:
+	preview_scroll.visible = true
 	train_preview.load_samples(task.train_samples)
 	test_preview.load_samples(task.test_samples)
-	_on_scroll_item_rect_changed()
+	update_preview_sizes()
+
+
+func update_preview_sizes() -> void:
+	var width: int = int(preview_scroll.size.x / 2) - 16
+	train_preview.update_sizes(width)
+	test_preview.update_sizes(width)
 
 
 func refresh_tree():
@@ -21,6 +28,7 @@ func refresh_tree():
 
 
 func _ready():
+	preview_scroll.visible = false
 	refresh_tree()
 
 
@@ -42,15 +50,11 @@ func _on_task_tree_task_activated(task: Task) -> void:
 
 
 func _on_task_tree_item_selected() -> void:
-	var item = task_tree.get_selected()
-	var tid = item.get_metadata(0)
-	var task = task_tree.tasks[tid]
+	var item: TreeItem = task_tree.get_selected()
+	var tid := item.get_metadata(0) as String
+	var task: Task = task_tree.tasks[tid]
 	load_task(task)
 
 
-func _on_scroll_item_rect_changed() -> void:
-	if not is_node_ready():
-		return
-	var width = preview_scroll.get_rect().size.x / 2 - 16
-	train_preview.update_sizes(width)
-	test_preview.update_sizes(width)
+func _on_scroll_resized() -> void:
+	update_preview_sizes()

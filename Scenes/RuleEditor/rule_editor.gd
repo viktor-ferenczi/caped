@@ -9,7 +9,7 @@ signal changed(rule: Rule)
 signal delete(rule: Rule)
 
 
-@onready var rule_nb := $Nb/Nb
+@onready var rule_nb := $Nb/Nb as GridControl
 @onready var rule_size := $Nb/HBox/Size
 @onready var rule_nb_label := $Nb/Label
 @onready var flag_enable := $Options/Enable
@@ -19,8 +19,8 @@ signal delete(rule: Rule)
 @onready var flag_wrap := $Options/Wrap
 @onready var flag_single := $Options/Single
 @onready var flag_invert := $Options/Invert
-@onready var out_color := $Options/OutColor
-@onready var out_marker := $Options/OutMarker
+@onready var out_color := $Options/OutColor as GridControl
+@onready var out_marker := $Options/OutMarker as GridControl
 @onready var picker := $Picker
 
 var rule: Rule
@@ -65,19 +65,19 @@ func reload_flags():
 	
 
 func reload_out_color():	
-	var out_color_grid = Grid.create(Vector2i(1, 1))
+	var out_color_grid := Grid.create(Vector2i(1, 1))
 	out_color_grid.fill(rule.output_color, 0xff, 0)
 	out_color.load_grid(out_color_grid)
 
 
 func reload_out_marker():
-	var out_marker_grid = Grid.create(Vector2i(1, 1))
+	var out_marker_grid := Grid.create(Vector2i(1, 1))
 	out_marker_grid.fill(0xb, rule.output_marker, 0)
 	out_marker.load_grid(out_marker_grid)
 	
 
 func reload_nb():
-	var s = rule.neighborhood.size.x
+	var s := rule.neighborhood.size.x
 	rule_size.value = s
 	rule_nb_label.text = "Neighborhood of %dx%d" % [s, s]
 	@warning_ignore("integer_division")
@@ -103,8 +103,8 @@ func _ready():
 
 
 func _on_rule_size_value_changed(value: float) -> void:
-	var s = int(value)
-	var sz = Vector2i(s, s)
+	var s := int(value)
+	var sz := Vector2i(s, s)
 	if rule != null and rule.neighborhood.size == sz:
 		return
 		
@@ -147,12 +147,12 @@ func _on_out_marker_cell_right_clicked(cell_position: Vector2i, mouse_position: 
 
 @warning_ignore("unused_parameter")
 func _on_nb_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
-	var nb = rule_nb.grid
+	var nb := rule_nb.grid
 	if Input.is_key_pressed(KEY_CTRL):
 		copied_color = nb.get_color(cell_position)
 		copied_marker = nb.get_marker(cell_position)
 	elif Input.is_key_pressed(KEY_SHIFT):
-		var modified = false
+		var modified := false
 		if copied_color != 0xf:
 			if nb.set_color(cell_position, copied_color):
 				modified = true
@@ -170,7 +170,7 @@ func _on_nb_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i)
 
 @warning_ignore("unused_parameter")
 func _on_nb_cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
-	var has_no_color = rule_nb.grid.get_color(cell_position) == 0xf
+	var has_no_color := rule_nb.grid.get_color(cell_position) == 0xf
 	if has_no_color or Input.is_key_pressed(KEY_CTRL):
 		rule_nb.grid.set_marker(cell_position, 0xff)
 	else:

@@ -4,7 +4,7 @@ class_name Application
 const FORMAT_VERSION = 1
 
 @onready var task_list := $TaskList
-@onready var task_editor_scene = preload("res://Scenes/TaskEditor/TaskEditor.tscn")
+@onready var task_editor_scene := preload("res://Scenes/TaskEditor/TaskEditor.tscn")
 
 static var ui_scale: float = 1.0
 static var program_dir: String = "user://Programs"
@@ -12,11 +12,11 @@ static var autosave_period: int = 10
 
 
 func _ready():
-	#var screen = DisplayServer.window_get_current_screen()
-	#var screen_size = DisplayServer.screen_get_size(screen)
+	#var screen := DisplayServer.window_get_current_screen()
+	#var screen_size := DisplayServer.screen_get_size(screen)
 	#ui_scale = round(screen_size.x / 1920.0 * 8.0) / 8.0  # FIXME: Make it configurable
 	print("UI scale: %.3f" % ui_scale)
-	var root = get_tree().root
+	var root := get_tree().root
 	root.content_scale_factor = ui_scale
 
 
@@ -26,9 +26,9 @@ func _on_tab_selected(tab: int) -> void:
 
 
 func _on_task_list_task_activated(task: Task) -> void:
-	var tab_count = get_tab_count()
+	var tab_count := get_tab_count()
 	for tab_index in range(tab_count):
-		var tid = get_tab_metadata(tab_index)
+		var tid: Variant = get_tab_metadata(tab_index)
 		if tid == task.tid:
 			current_tab = tab_index
 			return

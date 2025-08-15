@@ -39,8 +39,8 @@ func cancel():
 func _on_grid_control_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
 	var grid: Grid = grid_control.grid
 	
-	var selected_color = grid.get_color(cell_position)
-	var selected_marker = grid.get_marker(cell_position)
+	var selected_color := grid.get_color(cell_position)
+	var selected_marker := grid.get_marker(cell_position)
 	if selected_color == 0xc:
 		return
 	
@@ -54,7 +54,7 @@ func prepare_colors(limit_to_grid: Grid = null) -> void:
 	
 	for i in range(10):
 		if limit_to_grid == null or limit_to_grid.contains_color(i):
-			var p = Vector2i(i, 0)
+			var p := Vector2i(i, 0)
 			grid_control.grid.set_color(p, i)
 		
 	grid_control.grid.set_color(Vector2i(11, 0), 0xe)
@@ -69,8 +69,9 @@ func prepare_markers() -> void:
 	
 	for i in range(GridControl.MARKER_COUNT):
 		@warning_ignore("integer_division")
-		var x = i % COLUMNS
-		var p = Vector2i(x + MARKER_COLUMN_SPACING[x], i / COLUMNS)
+		var x := i % COLUMNS
+		@warning_ignore("integer_division")
+		var p := Vector2i(x + MARKER_COLUMN_SPACING[x], i / COLUMNS)
 		grid_control.grid.set_color(p, 0xb)
 		grid_control.grid.set_marker(p, 1 + i)
 	
@@ -88,7 +89,7 @@ func prepare_nb_cell(limit_to_grid: Grid = null) -> void:
 	
 	for i in range(10):
 		if limit_to_grid == null or limit_to_grid.contains_color(i):
-			var p = Vector2i(i, 0)
+			var p := Vector2i(i, 0)
 			grid_control.grid.set_color(p, i)
 		
 	grid_control.grid.set_color(Vector2i(11, 0), 0xe)
@@ -96,8 +97,9 @@ func prepare_nb_cell(limit_to_grid: Grid = null) -> void:
 
 	for i in range(GridControl.MARKER_COUNT):
 		@warning_ignore("integer_division")
-		var x = i % COLUMNS
-		var p = Vector2i(x + MARKER_COLUMN_SPACING[x], 2 + i / COLUMNS)
+		var x := i % COLUMNS
+		@warning_ignore("integer_division")
+		var p := Vector2i(x + MARKER_COLUMN_SPACING[x], 2 + i / COLUMNS)
 		grid_control.grid.set_color(p, 0xb)
 		grid_control.grid.set_marker(p, 1 + i)
 		

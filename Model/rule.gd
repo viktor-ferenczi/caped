@@ -4,11 +4,11 @@ class_name Rule
 # Immutable
 
 # Flags
-var pad: bool = false
-var crop: bool = false
-var wrap_: bool = false
-var single: bool = false
-var invert: bool = false
+var pad: bool
+var crop: bool
+var wrap_: bool
+var single: bool
+var invert: bool
 
 # Output
 var output_color: int = 0xf
@@ -23,7 +23,7 @@ static func create_default() -> Rule:
 
 
 static func create(size: Vector2i) -> Rule:
-	var rule = Rule.new()
+	var rule := Rule.new()
 	rule.init_pnid()
 	rule.neighborhood = Grid.create(size)
 	rule.neighborhood.fill(0xf, 0xff, 0)
@@ -32,7 +32,7 @@ static func create(size: Vector2i) -> Rule:
 
 
 func clone() -> Rule:
-	var rule = Rule.new()
+	var rule := Rule.new()
 	rule.pnid = pnid
 	rule.clone_prog_node_fields_from(self)
 	rule.pad = pad
@@ -53,7 +53,7 @@ func duplicate() -> Rule:
 
 
 func to_json() -> Variant:
-	var data = dump_json()
+	var data: Variant = dump_json()
 	data["type"] = "Rule"
 	data["pad"] = pad
 	data["crop"] = crop
@@ -68,7 +68,7 @@ func to_json() -> Variant:
 
 static func from_json(data: Variant) -> Rule:
 	assert(data["type"] == "Rule", data["type"])
-	var rule = Rule.new()
+	var rule := Rule.new()
 	rule.init_pnid()
 	rule.load_json(data)
 	rule.pad = data["pad"]
@@ -82,43 +82,39 @@ static func from_json(data: Variant) -> Rule:
 	return rule
 
 
-func run(state: State):
-	if not enable or can_have_no_effect():
-		state.output = state.input
-		return
-
-	# Match markers will be written into the input grid,
-	# therefore it needs to be clone to prevent showing
-	# the match highlighting on the previous output
-	var markers = state.input.clone()
-	var grid = state.input
-
-	for i in range(1024):
-		var previous = grid
+func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:
+	if not enable:
+		return grid
 		
-		grid = apply(grid, markers)
+	for iteration in range(1024):
+		var previous := grid
 		
-		if not repeat:
-			state.input = markers
-			state.output = grid
-			return
+		# Having to clone due to the Match flags
+		var eval := evaluator.new_evaluation(pnid, grid)
+
+		var match_flags := grid.clone()
+		grid = apply(grid, match_flags)
 		
 		if grid.has_same_content(previous):
-			state.input = markers
-			state.output = previous
-			return
+			grid = previous
+
+		eval.output = grid
+		if not repeat or is_same(grid, previous):
+			break
+
+	return grid
 
 
-func apply(input: Grid, markers: Grid) -> Grid:
+func apply(input: Grid, match_flags: Grid) -> Grid:
 	var output = input.clone()
 	
-	var modified = false
-	var matched = false
+	var matched := false
+	var modified := false
 	for ty in range(input.size.y):
 		if single and matched:
 			break
 		for tx in range(input.size.x):
-			var tp = Vector2i(tx, ty)
+			var tp := Vector2i(tx, ty)
 			if is_matching(input, tp) != invert:
 				matched = true
 				if output_color != 0xf:
@@ -127,7 +123,7 @@ func apply(input: Grid, markers: Grid) -> Grid:
 				if output_marker != 0xff:
 					if output.set_marker(tp, output_marker):
 						modified = true
-				markers.set_flag(tp, Grid.Flags.Match)
+				match_flags.set_flag(tp, Grid.Flags.Match)
 				if single:
 					break
 	
@@ -138,18 +134,18 @@ func apply(input: Grid, markers: Grid) -> Grid:
 
 
 func is_matching(grid: Grid, tp: Vector2i) -> bool:
-	var h = neighborhood.size / 2
+	var h := neighborhood.size / 2
 	var gc: int
 	var gm: int
 	for ny in range(neighborhood.size.y):
 		for nx in range(neighborhood.size.x):
-			var np = Vector2i(nx, ny)
-			var nc = neighborhood.get_color(np)
-			var nm = neighborhood.get_marker(np)
+			var np := Vector2i(nx, ny)
+			var nc := neighborhood.get_color(np)
+			var nm := neighborhood.get_marker(np)
 			if nc == 0xf and nm == 0xf:
 				continue
 				
-			var gp = tp + np - h;
+			var gp := tp + np - h
 			if wrap_:
 				gp = grid.wrap_position(gp)
 			
@@ -181,11 +177,3 @@ func has_same_content(other: Rule) -> bool:
 		wrap_ == other.wrap_ and 
 		single == other.singe and 
 		invert == other.invert)
-		
-		
-func can_have_no_effect() -> bool:
-	return (
-		neighborhood.is_filled_with(0xf, 0xff, 0, 0xff) and 
-		output_color == 0xf and 
-		output_marker == 0xff and
-		not pad and not crop)

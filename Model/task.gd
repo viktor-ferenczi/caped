@@ -30,15 +30,16 @@ var tid: String
 
 var train_samples: Array[Sample]
 var test_samples: Array[Sample]
+
 var program: Program
 
 var size_kind: SizeKind = SizeKind.Any
 var color_kind: ColorKind = ColorKind.Any
 var program_kind: ProgramKind = ProgramKind.Any
 
-# Runtime only undo buffer
+# Undo buffer
 var versions: Array[Program] = []
-var next_version: int = 0
+var next_version: int
 
 
 func get_train_count() -> int:
@@ -56,7 +57,7 @@ func get_color_kind_name() -> String:
 func get_program_kind_name() -> String:
 	return ProgramKind.keys()[self.program_kind-1]
 
-func get_sort_tuple() -> Array:
+func get_sort_tuple() -> Array[Variant]:
 	return [tid, len(train_samples), len(test_samples), size_kind, color_kind, program_kind]
 
 
@@ -80,7 +81,7 @@ static func from_json(data: Variant) -> Task:
 	assert(data[	"format_version"] == Application.FORMAT_VERSION, "Unsupported format version %s, current format version is %d" % [data[	"format_version"], Application.FORMAT_VERSION])
 	assert(data["type"] == "Task", "Not a task")
 	
-	var task = Task.new()
+	var task := Task.new()
 	task.tid = data["tid"]
 	task.size_kind = data["size_kind"]
 	task.color_kind = data["color_kind"]
@@ -94,12 +95,13 @@ static func from_json(data: Variant) -> Task:
 static func samples_from_json(data: Array) -> Array[Sample]:
 	var samples: Array[Sample] = []
 	for sample_data in data:
-		samples.append(Sample.from_json(sample_data))
+		var sample: Sample = Sample.from_json(sample_data)
+		samples.append(sample)
 	return samples
 
 
 static func save_samples(samples: Array[Sample]) -> Variant:
-	var data = []
+	var data: Array[Variant] = []
 	for sample in samples:
 		data.append(sample.to_json())
 	return data
@@ -133,34 +135,6 @@ func redo():
 	if next_version < len(versions):
 		next_version += 1
 		program = versions[next_version - 1]
-
-
-### Evaluation
-
-
-func run() -> void:
-	for sample in train_samples:
-		program.run(sample)
-	for sample in test_samples:
-		program.run(sample)
-
-
-func is_solved() -> bool:
-	for sample in train_samples:
-		if not sample.is_solved():
-			return false
-	for sample in test_samples:
-		if not sample.is_solved():
-			return false
-	return true
-
-
-func has_evaluated(node: ProgNode) -> bool:
-	for sample in train_samples:
-		if sample.states.has(node.pnid):
-			return true
-		break
-	return false
 
 
 ### Storage

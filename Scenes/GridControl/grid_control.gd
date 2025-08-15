@@ -24,7 +24,7 @@ signal cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i)
 		zoom = value
 		update_size()
 		
-@export var showing_rule: bool = false
+@export var showing_rule: bool
 
 var grid: Grid
 
@@ -32,10 +32,10 @@ var highlight_position = INVALID_POSITION
 var pressed_position = INVALID_POSITION
 
 
-static var atlas_texture_array: Texture2DArray = null
+static var atlas_texture_array: Texture2DArray
 static var cell_image_cache: Dictionary[int, Image] = {}
-static var cell_image_cache_len: int = 0
-const cell_image_cache_max_len: int = 0x4000000  # 64MB
+static var cell_image_cache_len: int
+const cell_image_cache_max_len: int = 0x1000000  # 16MB
 
 
 static func ensure_texture_atlas():
@@ -46,16 +46,16 @@ static func ensure_texture_atlas():
 	GridControl.atlas_texture_array = Utils.texture_array_from_atlas(atlas, Vector2i(64, 64))
 
 
-static func get_cell_image(size: int, color: int, marker: int, for_rule: bool) -> Image:
-	var cache_key := color + 0x100 * marker + 0x10000 * size
-	var cached_image = cell_image_cache.get(cache_key)
+static func get_cell_image(size_: int, color_: int, marker: int, for_rule: bool) -> Image:
+	var cache_key := color_ + 0x100 * marker + 0x10000 * size_
+	var cached_image := cell_image_cache.get(cache_key) as Image
 	if cached_image != null:
 		return cached_image
 	
 	ensure_texture_atlas()
-	var image := GridControl.render_cell_image(size, color, marker, for_rule)
+	var image := GridControl.render_cell_image(size_, color_, marker, for_rule)
 
-	var size_estimate := 256 + size * size * 4
+	var size_estimate := 256 + size_ * size_ * 4
 	cell_image_cache_len += size_estimate
 	if cell_image_cache_len > cell_image_cache_max_len:
 		cell_image_cache.clear()
@@ -65,22 +65,22 @@ static func get_cell_image(size: int, color: int, marker: int, for_rule: bool) -
 	return image
 
 
-static func render_cell_image(size: int, color: int, marker: int, for_rule: bool) -> Image:
-	var button_image = atlas_texture_array.get_layer_data(color)
-	button_image.resize(size, size, Image.INTERPOLATE_LANCZOS)
+static func render_cell_image(size_: int, color_: int, marker: int, for_rule: bool) -> Image:
+	var button_image := atlas_texture_array.get_layer_data(color_)
+	button_image.resize(size_, size_, Image.INTERPOLATE_LANCZOS)
 	
 	if marker < 0 or marker >= MARKER_COUNT:
 		return button_image
 		
-	var index = FIRST_MARKER_INDEX + marker - 1
+	var index := FIRST_MARKER_INDEX + marker - 1
 	if marker == 0:
 		if for_rule:
 			index = 17
 		else:
 			return button_image
 	
-	var marker_image = atlas_texture_array.get_layer_data(index)
-	marker_image.resize(size, size, Image.INTERPOLATE_LANCZOS)
+	var marker_image := atlas_texture_array.get_layer_data(index)
+	marker_image.resize(size_, size_, Image.INTERPOLATE_LANCZOS)
 	
 	button_image.blend_rect(marker_image, ATLAS_CELL_RECT, Vector2i(0, 0))
 	return button_image
@@ -103,11 +103,11 @@ func load_grid(_grid: Grid):
 	
 
 func load_textures():
-	var sz = grid.size
+	var sz := grid.size
 	assert(grid.cells.size() == sz.x * sz.y * 3)
 	
-	var grid_img = Image.create_from_data(sz.x, sz.y, false, Image.FORMAT_RGB8, grid.cells)
-	var grid_tex = ImageTexture.create_from_image(grid_img)
+	var grid_img := Image.create_from_data(sz.x, sz.y, false, Image.FORMAT_RGB8, grid.cells)
+	var grid_tex := ImageTexture.create_from_image(grid_img)
 	
 	material.set_shader_parameter("size", sz)
 	material.set_shader_parameter("grid", grid_tex)
@@ -143,7 +143,7 @@ func _on_gui_input(event: InputEvent) -> void:
 
 
 func on_mouse_move(mouse_position: Vector2i) -> void:
-	var p = mouse_position / zoom
+	var p := mouse_position / zoom
 	if not grid.is_valid_position(p):
 		return
 		
@@ -165,7 +165,7 @@ func on_mouse_move(mouse_position: Vector2i) -> void:
 	
 @warning_ignore("unused_parameter")
 func on_mouse_button_pressed(mouse_position: Vector2i, button_index: int) -> void:
-	var p = mouse_position / zoom
+	var p := mouse_position / zoom
 	if not grid.is_valid_position(p):
 		return
 	if p == pressed_position:

@@ -1,33 +1,32 @@
 extends Object
 class_name Program
 
-var root: Group = null
+var root: Group
 
-# Tree node selection state persisted only in-memory for 
-# intuitive UI behavior on undo/redo
-var ui_selection: int = -1
+# Node selected in the program tree (not presisted)
+var selected_pnid: int = -1
 
 
 static func create() -> Program:
-	var program = Program.new()
+	var program := Program.new()
 	program.root = Group.create()
 	program.root.title = "Program"
 	program.root.children.append(Rule.create_default())
-	program.ui_selection = program.root.pnid
+	program.selected_pnid = program.root.pnid
 	return program
 
 
 func clone():
-	var program = Program.new()
+	var program := Program.new()
 	program.root = root.clone()
-	program.ui_selection = ui_selection
+	program.selected_pnid = selected_pnid
 	return program
 
 
 func duplicate():
-	var program = Program.new()
+	var program := Program.new()
 	program.root = root.duplicate()
-	program.ui_selection = program.root.pnid
+	program.selected_pnid = program.root.pnid
 	return program
 
 
@@ -45,17 +44,14 @@ static func from_json(data: Variant) -> Program:
 	assert(data[	"format_version"] == Application.FORMAT_VERSION, "Unsupported format version %s, current format version is %d" % [data[	"format_version"], Application.FORMAT_VERSION])
 	assert(data["type"] == "Program", "Not a program")
 	
-	var program = Program.new()
+	var program := Program.new()
 	program.root = Group.from_json(data["root"])
-	program.ui_selection = program.root.pnid
+	program.selected_pnid = program.root.pnid
 	return program
 
 
-func run(sample: Sample) -> void:
-	sample.states.clear()
-	
-	var state = State.new()
-	sample.states[root.pnid] = state
-	
-	state.input = sample.input
-	root.run(sample, state)
+### Informational
+
+
+func get_selected_node() -> ProgNode:
+	return root.get_node(selected_pnid)

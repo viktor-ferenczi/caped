@@ -23,28 +23,28 @@ var cells: PackedByteArray = PackedByteArray()
 
 
 static func create(nb_size: Vector2i) -> Grid:
-	var grid = Grid.new()
+	var grid := Grid.new()
 	grid.size = nb_size
 	grid.cells.resize(nb_size.x * nb_size.y * 3)
 	return grid
 
 
 func clone() -> Grid:
-	var grid = Grid.new()
+	var grid := Grid.new()
 	grid.size = size
 	grid.cells = cells.duplicate()
 	return grid
 
 
 func resize(new_size: Vector2i):
-	var ot = size / 2
-	var nt = new_size / 2
-	var ng = Grid.create(new_size)
+	var ot := size / 2
+	var nt := new_size / 2
+	var ng := Grid.create(new_size)
 	ng.fill(0xf, 0xff, 0)
 	for oy in range(size.y):
 		for ox in range(size.x):
-			var op = Vector2i(ox, oy)
-			var np = op - ot + nt
+			var op := Vector2i(ox, oy)
+			var np := op - ot + nt
 			if ng.is_valid_position(np):
 				ng.set_color(np, get_color(op))
 				ng.set_marker(np, get_marker(op))
@@ -63,7 +63,7 @@ static func from_json(data: Variant) -> Grid:
 	if data is String:
 		return Grid.from_grid_text(data)
 	
-	var grid = Grid.new()
+	var grid := Grid.new()
 	grid.size = Utils.v2i_from_json(data["size"])
 	grid.cells = data["cells"].hex_decode()
 	assert(grid.cells.size() == grid.size.x * grid.size.y * 3, "Invalid grid data (wrong size)")
@@ -71,12 +71,12 @@ static func from_json(data: Variant) -> Grid:
 
 
 static func from_grid_text(text: String) -> Grid:
-	var rows = text.split('\n')
-	var gh = len(rows)
-	var gw = len(rows[0])
-	var grid = Grid.create(Vector2i(gw, gh))
-	var cs = grid.cells
-	var i = 0
+	var rows := text.split('\n')
+	var gh := len(rows)
+	var gw := len(rows[0])
+	var grid := Grid.create(Vector2i(gw, gh))
+	var cs := grid.cells
+	var i := 0
 	for row in rows:
 		for c in row:
 			if c >= '0' and c <= '9':
@@ -98,7 +98,7 @@ func set_color(p: Vector2i, c: int) -> bool:
 	if not is_valid_position(p):
 		return false
 	
-	var i = ((p.y * size.x) + p.x) * 3
+	var i := ((p.y * size.x) + p.x) * 3
 	if cells[i] == c:
 		return false
 	
@@ -117,7 +117,7 @@ func set_marker(p: Vector2i, m: int) -> bool:
 	if not is_valid_position(p):
 		return false
 		
-	var i = ((p.y * size.x) + p.x) * 3 + 1
+	var i := ((p.y * size.x) + p.x) * 3 + 1
 	if cells[i] == m:
 		return false
 	
@@ -150,7 +150,7 @@ func clear_flag(p: Vector2i, f: int):
 	
 
 func clear_flag_everywhere(f: int):
-	var c = ~f;
+	var c := ~f
 	for i in range(2, cells.size(), 3):
 		cells[i] &= c
 
@@ -178,7 +178,7 @@ func contains_marker(m: int) -> bool:
 
 
 func get_highest_marker() -> int:
-	var m = 0
+	var m := 0
 	for i in range(1, cells.size(), 3):
 		m = max(m, cells[i])
 	return m

@@ -3,9 +3,8 @@ class_name ProgNode
 
 # Immutable
 
-# Program node ID, indexes the nodes and states,
-# unique only inside the application, used to connect to UI elements,
-# must be kept the same along the program version history in the undo buffer
+# Node ID, unique only during the runtime of the application (not persisted)
+# It is cloned to preserve consistency in the undo buffer.
 var pnid: int = -1
 
 # For human identification
@@ -13,19 +12,15 @@ var title: String
 
 # Flags
 var enable: bool = true
-var repeat: bool = false
+var repeat: bool
 
-# Enables sequential pnid numbering for easier debugging
-const SEQUENTIAL_PNID: bool = true
-static var next_pnid: int = 1000
+# Numbering, unique only during the runtime of the application (not persisted)
+static var next_pnid: int = 1
 
 
 func init_pnid():
-	if SEQUENTIAL_PNID:
-		pnid = next_pnid
-		next_pnid += 1
-	else:
-		pnid = get_instance_id()
+	pnid = next_pnid
+	next_pnid += 1
 
 
 func clone_prog_node_fields_from(node: ProgNode):
@@ -42,7 +37,7 @@ func dump_json() -> Variant:
 	}
 
 
-func load_json(data: Variant):
+func load_json(data: Variant) -> void:
 	title = data["title"]
 	enable = data["enable"]
 	repeat = data["repeat"]

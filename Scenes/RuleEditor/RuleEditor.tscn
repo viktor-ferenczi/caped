@@ -88,6 +88,7 @@ text = "Pad"
 layout_mode = 2
 size_flags_horizontal = 0
 tooltip_text = "If specified, then on match set the color of the target cell or make the cell empty"
+mouse_filter = 0
 text = "Output color"
 
 [node name="OutColor" parent="Options" instance=ExtResource("2_a204j")]
@@ -117,6 +118,7 @@ text = "Crop"
 layout_mode = 2
 size_flags_horizontal = 0
 tooltip_text = "If specified, then on match set the marker of the target cell or clear the marker"
+mouse_filter = 0
 text = "Output marker"
 
 [node name="OutMarker" parent="Options" instance=ExtResource("2_a204j")]
@@ -138,6 +140,7 @@ theme_override_constants/separation = 16
 [node name="Label" type="Label" parent="Nb"]
 layout_mode = 2
 tooltip_text = "Neighborhood of the target cell to verify to find matches (the center one is the target cell, which has an outline)"
+mouse_filter = 0
 text = "Neigborhood"
 
 [node name="Nb" parent="Nb" instance=ExtResource("2_a204j")]

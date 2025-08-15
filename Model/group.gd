@@ -5,12 +5,12 @@ class_name Group
 # Child groups or rules
 var children: Array[ProgNode] = []
 
-# Collapsed UI tree node state is persisted for undo/redo and intuitive behavior
-var ui_collapsed: bool = false
+# Whether this node should be shown collapsed (not presisted)
+var collapsed: bool
 
 
 static func create() -> Group:
-	var group = Group.new()
+	var group := Group.new()
 	group.init_pnid()
 	return group
 
@@ -21,7 +21,7 @@ func clone() -> Group:
 	group.clone_prog_node_fields_from(self)
 	for child in children:
 		group.children.append(child.clone())
-	group.ui_collapsed = ui_collapsed
+	group.collapsed = collapsed
 	return group
 
 
@@ -31,12 +31,12 @@ func duplicate() -> Group:
 	group.clone_prog_node_fields_from(self)
 	for child in children:
 		group.children.append(child.duplicate())
-	group.ui_collapsed = ui_collapsed
+	group.collapsed = collapsed
 	return group
 
 
 func to_json() -> Variant:
-	var data = dump_json()
+	var data: Variant = dump_json()
 	data["type"] = "Group"
 	data["children"] = children_to_json()
 	return data
@@ -44,7 +44,7 @@ func to_json() -> Variant:
 
 static func from_json(data: Variant) -> Group:
 	assert(data["type"] == "Group", data["type"])
-	var group = Group.new()
+	var group := Group.new()
 	group.init_pnid()
 	group.load_json(data)
 	group.children_from_json(data["children"])
@@ -60,7 +60,7 @@ func children_to_json() -> Variant:
 
 func children_from_json(children_data: Variant):
 	for child_data in children_data:
-		var type = child_data["type"]
+		var type: String = child_data["type"]
 		match type:
 			"Group":
 				children.append(Group.from_json(child_data))
@@ -86,13 +86,13 @@ func find_child(node: ProgNode) -> int:
 
 
 func get_group(pnid_: int) -> Group:
-	var node = get_node(pnid_)
+	var node := get_node(pnid_)
 	assert(node is Group)
 	return node as Group
 
 
 func get_rule(pnid_: int) -> Rule:
-	var node = get_node(pnid_)
+	var node := get_node(pnid_)
 	assert(node is Rule)
 	return node as Rule
 
@@ -100,11 +100,11 @@ func get_rule(pnid_: int) -> Rule:
 func get_node(pnid_: int) -> ProgNode:
 	var stack: Array[ProgNode] = [self]
 	while not stack.is_empty():
-		var parent = stack.pop_back()
-		if parent.pnid == pnid_:
-			return parent
-		if parent is Group:
-			stack.append_array(parent.children)
+		var node: ProgNode = stack.pop_back() as ProgNode
+		if node.pnid == pnid_:
+			return node
+		if node is Group:
+			stack.append_array(node.children)
 	return null
 
 
@@ -114,7 +114,7 @@ func find_parent(node: ProgNode) -> Group:
 
 	var stack: Array[ProgNode] = [self]
 	while not stack.is_empty():
-		var parent = stack.pop_back()
+		var parent: Group = stack.pop_back() as Group
 		if parent is not Group:
 			continue
 		for child in parent.children:
@@ -128,15 +128,15 @@ func find_parent(node: ProgNode) -> Group:
 func contains_node_at_any_depth(node: ProgNode) -> bool:
 	var stack: Array[ProgNode] = [self]
 	while not stack.is_empty():
-		var parent = stack.pop_back()
-		if is_same(parent, node):
+		var n: Group = stack.pop_back() as ProgNode
+		if is_same(n, node):
 			return true
-		if parent is Group:
-			stack.append_array(parent.children)
+		if n is Group:
+			stack.append_array(n.children)
 	return false
 
 
-func has_all_group_in_collapsed_state(collapsed: bool, ignore_this_group: bool = true) -> bool:
+func has_all_group_in_collapsed_state(collapsed_: bool, ignore_this_group: bool = true) -> bool:
 	var stack: Array[ProgNode] = []
 	
 	if ignore_this_group:
@@ -145,9 +145,9 @@ func has_all_group_in_collapsed_state(collapsed: bool, ignore_this_group: bool =
 		stack.append(self)
 		
 	while not stack.is_empty():
-		var group = stack.pop_back()
+		var group: ProgNode = stack.pop_back() as ProgNode
 		if group is Group:
-			if group.ui_collapsed != collapsed:
+			if group.collapsed != collapsed_:
 				return false
 			stack.append_array(group.children)
 			
@@ -157,44 +157,23 @@ func has_all_group_in_collapsed_state(collapsed: bool, ignore_this_group: bool =
 ### Evaluation
 
 
-func run(sample: Sample, state: State):
+func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	if not enable:
-		state.output = state.input
-		return
+		return grid
 
-	var grid = state.input
-	for i in range(1024):
-		var previous = grid
-
-		grid = run_children(sample, grid)
-		if grid == null:
-			break
-
-		if not repeat:
-			state.output = grid
-			return
-
-		if grid.has_same_content(previous):
-			state.output = previous
-			return
-
-
-func run_children(sample: Sample, grid: Grid) -> Grid:
-	for child in children:
-		if not child.enable:
-			return grid
+	for iteration in range(1024):
+		var previous := grid
 		
-		var child_state = State.new()
-		sample.states[child.pnid] = child_state
+		var eval := evaluator.new_evaluation(pnid, grid)
+	
+		for child in children:
+			grid = child.evaluate(evaluator, grid)
+			
+		if grid.has_same_content(previous):
+			grid = previous
 
-		child_state.input = grid
-		if child is Group:
-			child.run(sample, child_state)
-		else:
-			child.run(child_state)
-
-		grid = child_state.output
-		if grid == null:
+		eval.output = grid
+		if not repeat or is_same(grid, previous):
 			break
 
 	return grid
