@@ -25,9 +25,11 @@ func new_evaluation(pnid: int, input: Grid) -> Evaluation:
 	return eval
 
 
+func get_evaluation_count(pnid: int) -> int:
+	if pnid not in node_evals:
+		return 0
+	return len(node_evals[pnid])
+
+
 func get_evaluation(pnid: int, iteration: int) -> Evaluation:
 	return node_evals[pnid][iteration]
-
-
-func get_evaluation_count(pnid: int) -> int:
-	return len(node_evals[pnid])

@@ -11,7 +11,7 @@ class_name TaskEditor
 @onready var expand_button := $HSplit/ProgramEditor/Buttons/Expand
 @onready var evaluation_disabled := $HSplit/EvaluationDisabled
 @onready var evaluation_box := $HSplit/Evaluation as Control
-@onready var evaluation_iteration := $HSplit/Evaluation/IterationSlider as HSlider
+@onready var evaluation_iteration_slider := $HSplit/Evaluation/Iteration/Slider as HSlider
 @onready var evaluation_train := $HSplit/Evaluation/Scroll/VBox/TrainSamples as SampleGrid
 @onready var evaluation_test := $HSplit/Evaluation/Scroll/VBox/TestSamples as SampleGrid
 
@@ -64,23 +64,28 @@ func reload_group_or_rule():
 		group_editor.unload()
 		rule_editor.load_rule(node)
 	
-	var max_count = update_iteration_slider()
-	reload_generation(-1 if max_count == 0 else 0)
-	update_button_availability()
+	update_iteration_slider()
+
+
+func update_iteration_slider():
+	var selected_node = task.program.get_selected_node()
+	var evaluation_count := task_evaluator.get_max_evaluation_count(selected_node.pnid)
+	var iteration = max(0, evaluation_count - 1) if selected_node.repeat else 0
+	evaluation_box.set_iteration(evaluation_count, iteration)
+	show_iteration()
+	
+
+func show_iteration():
+	reload_generation()
 	update_sizes()
+	update_button_availability()
 
 
-func update_iteration_slider() -> int:
-	var max_count := task_evaluator.get_max_evaluation_count(task.program.selected_pnid)
-	evaluation_iteration.max_value = max(0, max_count - 1)
-	evaluation_iteration.set_value_no_signal(0)
-	evaluation_iteration.modulate = Color.WHITE if max_count > 1 else Color.TRANSPARENT
-	return max_count
-
-
-func reload_generation(iteration: int):
+func reload_generation():
 	var selected_pnid := task.program.selected_pnid
-	var evaluated = iteration >= 0
+	var iteration = int(evaluation_iteration_slider.value)
+	var evaluation_count = task_evaluator.get_max_evaluation_count(selected_pnid)
+	var evaluated = evaluation_count > 0
 	
 	evaluation_box.visible = evaluated
 	evaluation_disabled.visible = not evaluated
@@ -333,8 +338,7 @@ func on_program_tree_keypress(event: InputEventKey) -> void:
 
 
 func _on_iteration_slider_value_changed(value: float) -> void:
-	reload_generation(int(value))
-	update_sizes()
+	show_iteration()
 
 
 func _on_tree_exiting() -> void:
