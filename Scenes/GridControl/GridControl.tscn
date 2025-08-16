@@ -7,8 +7,6 @@
 material = ExtResource("1_4ymuy")
 custom_minimum_size = Vector2(240, 240)
 script = ExtResource("2_gt780")
-zoom = null
-showing_rule = null
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

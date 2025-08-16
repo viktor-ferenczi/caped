@@ -1,6 +1,8 @@
 extends ProgNode
 class_name Rule
 
+const MARKER_COUNT = 10 * GridGraphicsProvider.ATLAS_MARKER_COUNT
+
 # Immutable
 
 # Flags
@@ -26,7 +28,6 @@ static func create(size: Vector2i) -> Rule:
 	var rule := Rule.new()
 	rule.init_pnid()
 	rule.neighborhood = Grid.create(size)
-	rule.neighborhood.fill(0xf, 0xff, 0)
 	rule.neighborhood.set_flag(size / 2, Grid.Flags.Target)
 	return rule
 
@@ -90,10 +91,11 @@ func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 		var previous := grid
 		
 		# Having to clone due to the Match flags
-		var eval := evaluator.new_evaluation(pnid, grid)
+		# FIXME: The second argument is the match_flags, it may need
+		#        to be handled more optimally than cloning all the time
+		var eval := evaluator.new_evaluation(pnid, grid.clone())
 
-		var match_flags := grid.clone()
-		grid = apply(grid, match_flags)
+		grid = apply(grid, eval.input)
 		
 		if grid.has_same_content(previous):
 			grid = previous
@@ -117,13 +119,19 @@ func apply(input: Grid, match_flags: Grid) -> Grid:
 			var tp := Vector2i(tx, ty)
 			if is_matching(input, tp) != invert:
 				matched = true
+				match_flags.set_flag(tp, Grid.Flags.Match)
+				
 				if output_color != 0xf:
 					if output.set_color(tp, output_color):
 						modified = true
-				if output_marker != 0xff:
+				
+				if output_marker == 0xfd:
+					if output.set_marker(tp, 0xff):
+						modified = true
+				elif output_marker != 0xff:
 					if output.set_marker(tp, output_marker):
 						modified = true
-				match_flags.set_flag(tp, Grid.Flags.Match)
+						
 				if single:
 					break
 	
@@ -142,7 +150,7 @@ func is_matching(grid: Grid, tp: Vector2i) -> bool:
 			var np := Vector2i(nx, ny)
 			var nc := neighborhood.get_color(np)
 			var nm := neighborhood.get_marker(np)
-			if nc == 0xf and nm == 0xf:
+			if nc == 0xf and nm == 0xff:
 				continue
 				
 			var gp := tp + np - h
@@ -154,11 +162,14 @@ func is_matching(grid: Grid, tp: Vector2i) -> bool:
 				gm = grid.get_marker(gp)
 			else:
 				gc = 0xe
-				gm = 0
+				gm = 0xff
 				
-			if nc != 0xf and nc != gc:
+			if nc < 10 and gc != nc:
 				return false
-			if nm != 0xff and nm != gm:
+				
+			if nm == 0xfe and gm != 0xff:
+				return false
+			elif nm <= MARKER_COUNT and gm != nm:
 				return false
 				
 	return true

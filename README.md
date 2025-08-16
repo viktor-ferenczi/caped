@@ -78,7 +78,7 @@ Square of cell rules of an odd number:
 - 1x1
 - 3x3
 - ...
-- 33x33
+- 31x31
 
 #### Cell rule
 

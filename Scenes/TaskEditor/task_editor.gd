@@ -4,10 +4,10 @@ class_name TaskEditor
 @onready var program_tree := $HSplit/ProgramEditor/ProgramTree
 @onready var group_editor := $HSplit/ProgramEditor/GroupEditor
 @onready var rule_editor := $HSplit/ProgramEditor/RuleEditor
-@onready var copy_button := $HSplit/ProgramEditor/Buttons/Duplicate
+@onready var duplicate_button := $HSplit/ProgramEditor/Buttons/Duplicate
+@onready var copy_button := $HSplit/ProgramEditor/Buttons/Copy
 @onready var cut_button := $HSplit/ProgramEditor/Buttons/Cut
 @onready var paste_button := $HSplit/ProgramEditor/Buttons/Paste
-@onready var duplicate_button := $HSplit/ProgramEditor/Buttons/Duplicate
 @onready var undo_button := $HSplit/ProgramEditor/Buttons/Undo
 @onready var redo_button := $HSplit/ProgramEditor/Buttons/Redo
 @onready var collapse_button := $HSplit/ProgramEditor/Buttons/Collapse
@@ -69,6 +69,7 @@ func reload_group_or_rule():
 		rule_editor.load_rule(node)
 	
 	update_iteration_slider()
+	update_button_availability()
 
 
 func update_iteration_slider():
@@ -112,9 +113,10 @@ func update_button_availability():
 	var root := task.program.root
 	var is_root_selected := task.program.selected_pnid == root.pnid
 	
+	duplicate_button.disabled = is_root_selected
 	copy_button.disabled = is_root_selected
 	cut_button.disabled = is_root_selected
-	duplicate_button.disabled = is_root_selected
+	# NOTE: The paste button is disabled by periodic monitoring of the clipboard
 	
 	undo_button.disabled = task.next_version < 2
 	redo_button.disabled = task.next_version >= len(task.versions)

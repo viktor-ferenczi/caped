@@ -26,6 +26,7 @@ static func create(nb_size: Vector2i) -> Grid:
 	var grid := Grid.new()
 	grid.size = nb_size
 	grid.cells.resize(nb_size.x * nb_size.y * 3)
+	grid.fill(0xf, 0xff, 0)
 	return grid
 
 
@@ -40,7 +41,6 @@ func resize(new_size: Vector2i):
 	var ot := size / 2
 	var nt := new_size / 2
 	var ng := Grid.create(new_size)
-	ng.fill(0xf, 0xff, 0)
 	for oy in range(size.y):
 		for ox in range(size.x):
 			var op := Vector2i(ox, oy)
@@ -113,7 +113,7 @@ func get_marker(p: Vector2i) -> int:
 
 
 func set_marker(p: Vector2i, m: int) -> bool:
-	assert(m >= 0 and m <= GridGraphicsProvider.MARKER_COUNT or m == 0xff, "Invalid marker: %d" % m)
+	assert(m >= 0 and m <= 0xff, "Invalid marker: %d" % m)
 	if not is_valid_position(p):
 		return false
 		
@@ -185,8 +185,8 @@ func get_highest_marker() -> int:
 
 
 func fill(c: int, m: int, f: int) -> void:
-	assert(c >=0 and c <= 0xf and c != 0xa and c != 0xd, "Invalid color: %d" % c)
-	assert(m >= 0 and m <= GridGraphicsProvider.MARKER_COUNT or m == 0xff, "Invalid marker: %d" % m)
+	assert(c >=0 and c <= 0xf, "Invalid color: %d" % c)
+	assert(m >= 0 and m <= 0xff, "Invalid marker: %d" % m)
 	for i in range(0, cells.size(), 3):
 		cells[i] = c
 		cells[i + 1] = m

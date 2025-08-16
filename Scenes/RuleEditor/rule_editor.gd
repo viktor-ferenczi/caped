@@ -81,7 +81,7 @@ func reload_out_color():
 
 func reload_out_marker():
 	var out_marker_grid := Grid.create(Vector2i(1, 1))
-	out_marker_grid.fill(0xb, rule.output_marker, 0)
+	out_marker_grid.fill(0xf, rule.output_marker, 0)
 	out_marker.load_grid(out_marker_grid)
 	
 
@@ -125,7 +125,7 @@ func _on_rule_size_value_changed(value: float) -> void:
 @warning_ignore("unused_parameter")
 func _on_out_color_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
 	picker_mode = PickerMode.OutColor
-	picker.prepare_colors()
+	picker.prepare_picking_output_color()
 	picker.popup()
 
 
@@ -141,7 +141,7 @@ func _on_out_color_cell_right_clicked(cell_position: Vector2i, mouse_position: V
 @warning_ignore("unused_parameter")
 func _on_out_marker_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
 	picker_mode = PickerMode.OutMarker
-	picker.prepare_markers()
+	picker.prepare_picking_output_marker()
 	picker.popup()
 
 
@@ -173,7 +173,7 @@ func _on_nb_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i)
 	else:
 		picked_cell_position = cell_position
 		picker_mode = PickerMode.NbCell
-		picker.prepare_nb_cell()
+		picker.prepare_picking_neighborhood_cell_condition()
 		picker.popup()
 
 
@@ -188,10 +188,6 @@ func _on_nb_cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i
 
 
 func _on_picker_completed(selected_color: int, selected_marker: int) -> void:
-	if selected_color == 0xc:
-		cancel_picking()
-		return
-		
 	match picker_mode:
 		PickerMode.OutColor:
 			rule.output_color = selected_color
@@ -202,12 +198,12 @@ func _on_picker_completed(selected_color: int, selected_marker: int) -> void:
 		PickerMode.NbCell:
 			copied_color = 0xf
 			copied_marker = 0xff
-			if selected_color != 0xb:
-				rule.neighborhood.set_color(picked_cell_position, selected_color)
-				copied_color = selected_color
-			else:
+			if selected_color == 0xb:
 				rule.neighborhood.set_marker(picked_cell_position, selected_marker)
 				copied_marker = selected_marker
+			else:
+				rule.neighborhood.set_color(picked_cell_position, selected_color)
+				copied_color = selected_color
 			
 	cancel_picking()
 	refresh_notify()

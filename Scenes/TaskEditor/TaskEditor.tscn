@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://b6aoe8avmydjn"]
+[gd_scene load_steps=17 format=3 uid="uid://b6aoe8avmydjn"]
 
 [ext_resource type="Script" uid="uid://upuk6j65athd" path="res://Scenes/TaskEditor/task_editor.gd" id="1_c0cjm"]
 [ext_resource type="Texture2D" uid="uid://cju7rq15cncaw" path="res://Resources/Icons/GroupAdd.png" id="2_fm5jl"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://d240oyp0ix4ub" path="res://Scenes/SampleGrid/SampleGrid.tscn" id="5_02icr"]
 [ext_resource type="Texture2D" uid="uid://dxxcrypv0h3pe" path="res://Resources/Icons/Cut.png" id="5_3hcas"]
 [ext_resource type="Texture2D" uid="uid://bvd026017kwik" path="res://Resources/Icons/Undo.png" id="5_78sea"]
+[ext_resource type="Texture2D" uid="uid://ckx0gmp71q4pd" path="res://Resources/Icons/Copy.png" id="5_b6563"]
 [ext_resource type="Texture2D" uid="uid://cq3fwrf7hqank" path="res://Resources/Icons/Paste.png" id="6_b6563"]
 [ext_resource type="Texture2D" uid="uid://b631o2lqc8c3w" path="res://Resources/Icons/Redo.png" id="6_d4c4c"]
 [ext_resource type="Texture2D" uid="uid://3fphfxfxdlq4" path="res://Resources/Icons/Collapse.png" id="7_j087a"]
@@ -56,11 +57,17 @@ tooltip_text = "Add new rule"
 focus_mode = 0
 icon = ExtResource("3_u81lv")
 
-[node name="Copy" type="Button" parent="HSplit/ProgramEditor/Buttons"]
+[node name="Duplicate" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
 tooltip_text = "Duplicate the selected group or rule"
 focus_mode = 0
 icon = ExtResource("4_u81lv")
+
+[node name="Copy" type="Button" parent="HSplit/ProgramEditor/Buttons"]
+layout_mode = 2
+tooltip_text = "Duplicate the selected group or rule"
+focus_mode = 0
+icon = ExtResource("5_b6563")
 
 [node name="Cut" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
@@ -73,12 +80,6 @@ layout_mode = 2
 tooltip_text = "Duplicate the selected group or rule"
 focus_mode = 0
 icon = ExtResource("6_b6563")
-
-[node name="Duplicate" type="Button" parent="HSplit/ProgramEditor/Buttons"]
-layout_mode = 2
-tooltip_text = "Duplicate the selected group or rule"
-focus_mode = 0
-icon = ExtResource("4_u81lv")
 
 [node name="Undo" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
@@ -189,10 +190,10 @@ size_flags_vertical = 0
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/AddGroup" to="." method="_on_new_group_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/AddRule" to="." method="_on_new_rule_pressed"]
+[connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Duplicate" to="." method="_on_duplicate_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Copy" to="." method="_on_copy_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Cut" to="." method="_on_cut_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Paste" to="." method="_on_paste_pressed"]
-[connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Duplicate" to="." method="_on_duplicate_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Undo" to="." method="_on_undo_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Redo" to="." method="_on_redo_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Collapse" to="." method="_on_collapse_pressed"]
