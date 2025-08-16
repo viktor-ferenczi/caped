@@ -10,7 +10,7 @@ var selected_pnid: int = -1
 static func create() -> Program:
 	var program := Program.new()
 	program.root = Group.create()
-	program.root.title = "Program"
+	program.root.title = ""
 	program.root.children.append(Rule.create_default())
 	program.selected_pnid = program.root.pnid
 	return program

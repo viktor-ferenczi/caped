@@ -6,14 +6,14 @@ signal node_visibility_changed()
 signal rule_selected(node: ProgNode)
 signal unhandled_key_input(event: InputEvent)
 
-@onready var group_enabled_icon := preload("res://Resources/Icons/GroupEnabled.png")
-@onready var group_disabled_icon := preload("res://Resources/Icons/GroupDisabled.png")
-@onready var rule_enabled_icon := preload("res://Resources/Icons/RuleEnabled.png")
-@onready var rule_disabled_icon := preload("res://Resources/Icons/RuleDisabled.png")
-@onready var rule_repeat_icon := preload("res://Resources/Icons/Repeat.png")
-@onready var rule_single_icon := preload("res://Resources/Icons/Single.png")
-@onready var rule_pad_icon := preload("res://Resources/Icons/Pad.png")
-@onready var rule_crop_icon := preload("res://Resources/Icons/Crop.png")
+@onready var group_icon := [preload("res://Resources/Icons/GroupDisabled.png"), preload("res://Resources/Icons/GroupEnabled.png")]
+@onready var rule_icon := [preload("res://Resources/Icons/RuleDisabled.png"), preload("res://Resources/Icons/RuleEnabled.png")]
+@onready var rule_invert_icon := [preload("res://Resources/Icons/InvertDisabled.png"), preload("res://Resources/Icons/InvertEnabled.png")]
+@onready var rule_wrap_icon := [preload("res://Resources/Icons/WrapDisabled.png"), preload("res://Resources/Icons/WrapEnabled.png")]
+@onready var rule_single_icon := [preload("res://Resources/Icons/SingleDisabled.png"), preload("res://Resources/Icons/SingleEnabled.png")]
+@onready var rule_repeat_icon := [preload("res://Resources/Icons/RepeatDisabled.png"), preload("res://Resources/Icons/RepeatEnabled.png")]
+@onready var rule_pad_icon := [preload("res://Resources/Icons/PadDisabled.png"), preload("res://Resources/Icons/PadEnabled.png")]
+@onready var rule_crop_icon := [preload("res://Resources/Icons/CropDisabled.png"), preload("res://Resources/Icons/CropEnabled.png")]
 
 
 var root: Group = null
@@ -45,13 +45,12 @@ func load_group(parent: TreeItem, group: Group, enabled: bool) -> int:
 	item.set_metadata(0, group)
 	item.set_text(0, group.title)
 	
-	if group.enable:
-		item.set_icon(0, group_enabled_icon)
-	else:
-		item.set_icon(0, group_disabled_icon)
+	var e := int(group.enable)
+	item.set_icon(0, group_icon[e])
 
+	var s = IconSetter.create(item, columns)
 	if group.repeat:
-		item.set_icon(4, rule_repeat_icon)
+		s.add(rule_repeat_icon[e])
 
 	var rule_count := 0
 	for child in group.children:
@@ -66,7 +65,7 @@ func load_group(parent: TreeItem, group: Group, enabled: bool) -> int:
 		return 0
 	
 	if rule_count != 0:
-		item.set_text(0, "%s (%d)" % [group.title, rule_count])
+		item.set_text(0, ("%s (%d)" % [group.title, rule_count]).strip_edges())
 		
 	return rule_count
 
@@ -78,25 +77,40 @@ func load_rule(parent: TreeItem, rule: Rule) -> void:
 	item.set_metadata(0, rule)	
 	item.set_text(0, rule.title)
 
-	if rule.enable:
-		item.set_icon(0, rule_enabled_icon)
-	else:
-		item.set_icon(0, rule_disabled_icon)
+	var e := int(rule.enable)
+	item.set_icon(0, rule_icon[e])
 
+	var s = IconSetter.create(item, columns)
+	s.add(GridGraphicsProvider.render_cell(24, rule.output_color, rule.output_marker, true).texture)
 	if rule.crop:
-		item.set_icon(1, rule_crop_icon)
-	
-	if rule.pad:
-		item.set_icon(2, rule_pad_icon)
-	
-	if rule.single:
-		item.set_icon(3, rule_single_icon)
-		
+		s.add(rule_crop_icon[e])
+	if rule.pad and not rule.crop:
+		s.add(rule_pad_icon[e])
 	if rule.repeat:
-		item.set_icon(4, rule_repeat_icon)
+		s.add(rule_repeat_icon[e])
+	if rule.single:
+		s.add(rule_single_icon[e])
+	if rule.wrap_:
+		s.add(rule_wrap_icon[e])
+	if rule.invert:
+		s.add(rule_invert_icon[e])
 
-	var icon := GridGraphicsProvider.render_cell(24, rule.output_color, rule.output_marker, true)
-	item.set_icon(5, icon.texture)
+
+class IconSetter:
+	var item: TreeItem
+	var next: int
+	
+	static func create(item_: TreeItem, columns_: int) -> IconSetter:
+		var obj = IconSetter.new()
+		obj.item = item_
+		obj.next = columns_ - 1
+		return obj
+	
+	func add(icon: Texture2D) -> void:
+		assert(next > 0)
+		item.set_icon(next, icon)
+		next -= 1
+
 
 ### Selection
 

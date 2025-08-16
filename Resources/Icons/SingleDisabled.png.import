@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://3dg8y70k6shl"
-path="res://.godot/imported/Pad.png-1e5bff3ea69ee0c070fc7edc788dce26.ctex"
+uid="uid://c3qe0ro8qyjcu"
+path="res://.godot/imported/SingleDisabled.png-5ea9e661315b6684132e5284875b08fe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/Icons/Pad.png"
-dest_files=["res://.godot/imported/Pad.png-1e5bff3ea69ee0c070fc7edc788dce26.ctex"]
+source_file="res://Resources/Icons/SingleDisabled.png"
+dest_files=["res://.godot/imported/SingleDisabled.png-5ea9e661315b6684132e5284875b08fe.ctex"]
 
 [params]
 

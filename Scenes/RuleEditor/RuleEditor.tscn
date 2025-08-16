@@ -177,7 +177,7 @@ text = "0x0"
 
 [node name="Delete" type="Button" parent="Nb/Size"]
 layout_mode = 2
-tooltip_text = " Delete this rule"
+tooltip_text = " Delete this rule [DEL]"
 icon = ExtResource("2_1wxdd")
 
 [node name="Picker" parent="." instance=ExtResource("8_uwlyr")]

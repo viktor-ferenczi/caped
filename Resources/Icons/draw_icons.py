@@ -12,7 +12,7 @@ TARGET_SIZE = (32, 32)
 ENABLED = np.array([124, 210, 132, 255], np.uint8).reshape((1, 1, 4))
 DISABLED = np.array([153, 153, 153, 255], np.uint8).reshape((1, 1, 4))
 TREE_NODE = np.array([192, 192, 192, 255], np.uint8).reshape((1, 1, 4))
-TREE_FLAG = np.array([242, 242, 242, 255], np.uint8).reshape((1, 1, 4))
+NODE_FLAG = np.array([242, 242, 242, 255], np.uint8).reshape((1, 1, 4))
 
 M = 255
 PALETTE_BGRA = np.array([
@@ -143,18 +143,16 @@ def write(name: str, suffix: str, fn: Callable[[np.ndarray], np.ndarray]):
 
 
 def main():
-    write('Duplicate', '', lambda original: multiply(original, ENABLED))
-    write('Undo', '', lambda original: multiply(original, ENABLED))
-    write('Redo', '', lambda original: multiply(original, ENABLED))
+    for name in ( 'Collapse', 'Duplicate', 'Expand', 'Redo', 'Undo'):
+        write(name, '', lambda original: multiply(original, ENABLED))
+
     write('Node', '', lambda original: multiply(original, TREE_NODE))
     write('Node', 'Collapsed', lambda original: rotate(multiply(original, TREE_NODE)))
     write('Node', 'CollapsedMirrored', lambda original: rotate(multiply(original, TREE_NODE))[:, ::-1])
-    write('Collapse', '', lambda original: multiply(original, ENABLED))
-    write('Expand', '', lambda original: multiply(original, ENABLED))
-    write('Repeat', '', lambda original: multiply(original, TREE_FLAG))
-    write('Single', '', lambda original: multiply(original, TREE_FLAG))
-    write('Pad', '', lambda original: multiply(original, TREE_FLAG))
-    write('Crop', '', lambda original: multiply(original, TREE_FLAG))
+
+    for name in ('Crop', 'Invert', 'Pad', 'Repeat', 'Single', 'Wrap'):
+        write(name, 'Enabled', lambda original: multiply(original, NODE_FLAG))
+        write(name, 'Disabled', lambda original: multiply(original, DISABLED))
 
     for name in ('Rule', 'Group'):
         write(name, 'Enabled', lambda original: multiply(original, ENABLED))

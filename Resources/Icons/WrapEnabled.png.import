@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d2fmn3yemivm0"
-path="res://.godot/imported/Crop.png-9292e2bc366935cee5d9d35812c3c1f0.ctex"
+uid="uid://d55nlrmb8prt"
+path="res://.godot/imported/WrapEnabled.png-c8f921122ab24044732e68336392a69d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/Icons/Crop.png"
-dest_files=["res://.godot/imported/Crop.png-9292e2bc366935cee5d9d35812c3c1f0.ctex"]
+source_file="res://Resources/Icons/WrapEnabled.png"
+dest_files=["res://.godot/imported/WrapEnabled.png-c8f921122ab24044732e68336392a69d.ctex"]
 
 [params]
 
