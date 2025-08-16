@@ -53,9 +53,9 @@ static func render_cell(size: int, color: int = 0xf, marker: int = 0xff, for_rul
 
 
 static func render_cell_internal(size: int, color: int, marker: int, for_rule: bool) -> Image:
-	var tiles := get_tiles()
+	var loaded_tiles := get_tiles()
 	
-	var button_image := tiles[color].duplicate()
+	var button_image := loaded_tiles[color].duplicate()
 	button_image.resize(size, size, Image.INTERPOLATE_LANCZOS)
 	
 	if marker < 0 or marker >= MARKER_COUNT:

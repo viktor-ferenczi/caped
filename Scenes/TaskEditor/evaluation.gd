@@ -38,7 +38,7 @@ func update_iteration_label():
 	iteration_label.text = "%d / %d" % [1 + iteration_slider.value, 1 + iteration_slider.max_value]
 
 
-func _on_slider_value_changed(value: float) -> void:
+func _on_slider_value_changed(_value: float) -> void:
 	update_iteration_label()
 
 

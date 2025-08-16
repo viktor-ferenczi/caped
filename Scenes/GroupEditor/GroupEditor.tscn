@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://cx0tfoyhcyl5c"]
+[gd_scene load_steps=4 format=3 uid="uid://cx0tfoyhcyl5c"]
 
 [ext_resource type="Script" uid="uid://7ne1fg8jrw76" path="res://Scenes/GroupEditor/group_editor.gd" id="1_hpxwe"]
 [ext_resource type="Texture2D" uid="uid://cguu68thtxr6j" path="res://Resources/Icons/GroupDel.png" id="2_asq24"]
+[ext_resource type="Texture2D" uid="uid://dllivaosel6po" path="res://Resources/Icons/RepeatEnabled.png" id="2_qgyi5"]
 
 [node name="GroupEditor" type="VBoxContainer"]
 anchors_preset = 15
@@ -23,16 +24,18 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 tooltip_text = "Apply this group if enabled, otherwise copy its input"
-text = "Enable"
+focus_mode = 0
 
-[node name="Repeat" type="CheckButton" parent="Options"]
+[node name="Repeat" type="Button" parent="Options"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 tooltip_text = "Repeat this group as long as it changes its output (max iteration count is configurable)"
-text = "Repeat"
+focus_mode = 0
+toggle_mode = true
+icon = ExtResource("2_qgyi5")
 
-[node name="Spacer" type="Label" parent="Options"]
+[node name="Spacer" type="Control" parent="Options"]
 custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -40,6 +43,7 @@ size_flags_horizontal = 3
 [node name="Delete" type="Button" parent="Options"]
 layout_mode = 2
 tooltip_text = "Delete this group and all its children [DEL]"
+focus_mode = 0
 icon = ExtResource("2_asq24")
 
 [connection signal="toggled" from="Options/Enable" to="." method="_on_enable_toggled"]

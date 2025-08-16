@@ -83,16 +83,16 @@ focus_mode = 0
 icon = ExtResource("8_txfjc")
 
 [node name="ProgramTree" parent="HSplit/ProgramEditor" instance=ExtResource("3_02icr")]
-custom_minimum_size = Vector2(400, 160)
+custom_minimum_size = Vector2(416, 160)
 layout_mode = 2
 
 [node name="GroupEditor" parent="HSplit/ProgramEditor" instance=ExtResource("4_1dtdn")]
-custom_minimum_size = Vector2(0, 340)
+custom_minimum_size = Vector2(0, 280)
 layout_mode = 2
 size_flags_horizontal = 1
 
 [node name="RuleEditor" parent="HSplit/ProgramEditor" instance=ExtResource("4_02icr")]
-custom_minimum_size = Vector2(0, 340)
+custom_minimum_size = Vector2(0, 280)
 layout_mode = 2
 size_flags_horizontal = 1
 

@@ -143,6 +143,8 @@ def write(name: str, suffix: str, fn: Callable[[np.ndarray], np.ndarray]):
 
 
 def main():
+    write('Arrow', '', lambda original: multiply(original, NODE_FLAG))
+
     for name in ( 'Collapse', 'Duplicate', 'Expand', 'Redo', 'Undo'):
         write(name, '', lambda original: multiply(original, ENABLED))
 

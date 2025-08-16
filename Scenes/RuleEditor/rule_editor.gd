@@ -23,6 +23,8 @@ signal delete(rule: Rule)
 @onready var out_marker := $Options/OutMarker as GridControl
 @onready var picker := $Picker
 
+@onready var flags := [flag_repeat, flag_pad, flag_crop, flag_wrap, flag_single, flag_invert]
+
 var rule: Rule
 
 
@@ -63,6 +65,13 @@ func reload_flags():
 	flag_single.set_pressed_no_signal(rule.single)
 	flag_invert.set_pressed_no_signal(rule.invert)
 	
+	for flag in flags:
+		flag.disabled = not rule.enable
+		
+	if rule.crop:
+		flag_pad.disabled = true
+	if rule.pad:
+		flag_crop.disabled = true
 
 func reload_out_color():	
 	var out_color_grid := Grid.create(Vector2i(1, 1))
@@ -91,7 +100,7 @@ func cancel_picking():
 
 
 func refresh_notify():
-	reload_flags()	
+	reload_flags()
 	out_color.refresh()
 	out_marker.refresh()
 	rule_nb.refresh()

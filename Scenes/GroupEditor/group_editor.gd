@@ -26,7 +26,7 @@ func unload() -> void:
 func reload_flags():
 	flag_enable.set_pressed_no_signal(group.enable)
 	flag_repeat.set_pressed_no_signal(group.repeat)
-	
+	flag_repeat.disabled = not group.enable
 
 
 func refresh_notify():
