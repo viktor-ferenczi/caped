@@ -5,6 +5,8 @@ import numpy as np
 import cv2
 from scipy.signal import convolve2d
 
+from Resources.Icons.draw_icons import near_vcenter, near_hcenter
+
 DRAW_GRID = False
 ADD_DIGITS = True
 ADD_DOMINOS = False
@@ -20,6 +22,7 @@ Q = H // 2
 O = Q // 2
 U = O // 2
 V = U // 2
+W = V // 2
 
 ARC_COLORS_BGR = cv2.imread('ArcColors.png').reshape(10, 3)
 DIGITS = np.swapaxes(cv2.imread('Digits.png', cv2.IMREAD_UNCHANGED).reshape((64, 10, 64, 4)), 0, 1)
@@ -56,11 +59,11 @@ def near_edge(x, y, w) -> bool:
 
 
 def near_center_1d(x, w) -> bool:
-    return abs(x - H) < w
+    return abs(x - C) < w
 
 
 def near_center_2d(x, y, w) -> bool:
-    return abs(x - H) < w and abs(y - H) < w
+    return abs(x - C) < w and abs(y - C) < w
 
 
 def near_diagonal(x, y, w) -> bool:
@@ -97,7 +100,7 @@ def dot(x, y, a: int) -> int:
 
 
 def circle(x, y, a: int) -> int:
-    return a if in_circle(x, y, H - O) and not in_circle(x, y, O + U) else 0
+    return a if in_circle(x, y, C - O) and not in_circle(x, y, O + U) else 0
 
 
 def dash(x, y, a: int) -> int:
@@ -109,7 +112,7 @@ def plus(x, y, a: int) -> int:
 
 
 def diagonal(x, y, a: int) -> int:
-    return a if near_diagonal(x, y, O) and near_antidiagonal(x, y, H - O) else 0
+    return a if near_diagonal(x, y, O) and near_antidiagonal(x, y, C - O) else 0
 
 
 def cross(x, y, a: int) -> int:
@@ -121,15 +124,16 @@ def remove_output(x, y, a: int) -> int:
 
 
 def target(x, y, a: int) -> int:
-    return a if near_edge(x, y, U) else 0
+    scale = near_vcenter(x, y, O) and abs(y - C) % Q < U or near_hcenter(x, y, O) and abs(x - C) % Q < U
+    return a if (near_vcenter(x, y, U) or near_hcenter(x, y, U) or scale) and not near_edge(x, y, U) and not near_center_2d(x, y, O - V) else 0
 
 
 def dash_arrow(x, y, a: int) -> int:
-    return a if in_hhead(x, y) or (dash(x, y, 1) and x < H + O) else 0
+    return a if in_hhead(x, y) or (dash(x, y, 1) and x < C + O) else 0
 
 
 def diagonal_arrow(x, y, a: int) -> int:
-    return a if in_vhead(x, y) or diagonal(x, y, 1) and x + y < S + H else 0
+    return a if in_vhead(x, y) or diagonal(x, y, 1) and x + y < S + C else 0
 
 
 DOMINO_CELL_SIZE = S // 7
@@ -164,7 +168,7 @@ def flag(x, y, a: int, b: int) -> int:
     w = from_diag(Q) - 2
     if near_antidiagonal(x, 2 * y + m, w):
         return a
-    if near_antidiagonal(x, 2 * y + m - H + 1, w):
+    if near_antidiagonal(x, 2 * y + m - C + 1, w):
         return b
     return 0
 
@@ -227,7 +231,9 @@ def draw_delete_marker():
 
 
 def draw_target_marker():
-    return draw_without_outline(target, 5)
+    img = draw_without_outline(target, 5)
+    img[:, :, 3] //= 2
+    return img
 
 
 def draw_empty_cell(inset: bool):

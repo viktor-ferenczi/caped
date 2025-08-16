@@ -49,6 +49,10 @@ void fragment() {
 		if ((cmf.z & flag_highlight) != 0) {
 			color = mix(color, vec4(1.), 0.5);
 		}
+		if ((cmf.z & flag_target) != 0) {
+			vec4 target = texture(atlas, vec3(uv - vec2(inset ? 1./32. : 0.), float(0x10)));
+			color = mix(color, target, target.a);
+		}
 		if ((cmf.z & flag_match) != 0) {
 			color = mix(color, pulsing_white, 0.25);
 		}
