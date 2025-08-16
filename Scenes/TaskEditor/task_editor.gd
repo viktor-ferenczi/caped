@@ -4,6 +4,9 @@ class_name TaskEditor
 @onready var program_tree := $HSplit/ProgramEditor/ProgramTree
 @onready var group_editor := $HSplit/ProgramEditor/GroupEditor
 @onready var rule_editor := $HSplit/ProgramEditor/RuleEditor
+@onready var copy_button := $HSplit/ProgramEditor/Buttons/Duplicate
+@onready var cut_button := $HSplit/ProgramEditor/Buttons/Cut
+@onready var paste_button := $HSplit/ProgramEditor/Buttons/Paste
 @onready var duplicate_button := $HSplit/ProgramEditor/Buttons/Duplicate
 @onready var undo_button := $HSplit/ProgramEditor/Buttons/Undo
 @onready var redo_button := $HSplit/ProgramEditor/Buttons/Redo
@@ -109,6 +112,8 @@ func update_button_availability():
 	var root := task.program.root
 	var is_root_selected := task.program.selected_pnid == root.pnid
 	
+	copy_button.disabled = is_root_selected
+	cut_button.disabled = is_root_selected
 	duplicate_button.disabled = is_root_selected
 	
 	undo_button.disabled = task.next_version < 2
@@ -223,6 +228,7 @@ func save_program(cooldown_timer: CooldownTimer = null):
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
 	save_program(autosave_cooldown_timer)
+	detect_clipboard_content()
 	
 	
 ### Signal handlers
@@ -321,18 +327,23 @@ func _on_program_tree_unhandled_key_input(event: InputEvent) -> void:
 
 func on_program_tree_keypress(event: InputEventKey) -> void:
 	var selected_node := task.program.get_selected_node()
+	
 	match event.keycode:
 		KEY_DELETE:
 			delete_prognode(selected_node)
-		KEY_D:
-			if event.is_command_or_control_pressed():
+			
+	if event.is_command_or_control_pressed():
+		match event.keycode:
+			KEY_D:
 				duplicate_prognode(selected_node)
-		KEY_Z:
-			if event.is_command_or_control_pressed():
+			KEY_Z:
 				_on_undo_pressed()
-		KEY_Y:
-			if event.is_command_or_control_pressed():
-				_on_redo_pressed()
+			KEY_C:
+				_on_copy_pressed()
+			KEY_X:
+				_on_cut_pressed()
+			KEY_V:
+				_on_paste_pressed()
 
 
 func _on_iteration_slider_value_changed(_value: float) -> void:
@@ -345,3 +356,81 @@ func _on_tree_exiting() -> void:
 
 func _on_focus_exited() -> void:
 	save_program()
+
+
+### Clipboard
+
+
+func _on_copy_pressed() -> void:
+	var selected_node := task.program.get_selected_node()
+	if is_same(selected_node, task.program.root):
+		return
+	copy(selected_node)
+
+
+func _on_cut_pressed() -> void:
+	var selected_node := task.program.get_selected_node()
+	if is_same(selected_node, task.program.root):
+		return
+	copy(selected_node)
+	delete_prognode(selected_node)
+	run()
+	
+
+func _on_paste_pressed() -> void:
+	var selected_node := task.program.get_selected_node()
+	if selected_node is Group:
+		paste(selected_node)
+	else:
+		var parent := task.program.root.find_parent(selected_node)
+		paste(parent, parent.children.find(selected_node))
+	run()
+
+
+func detect_clipboard_content():
+	if DisplayServer.clipboard_has():
+		paste_button.disabled = not DisplayServer.clipboard_get().contains("\"CAPED\"")
+	else:
+		paste_button.disabled = true
+
+
+func copy(node: ProgNode):
+	var data = node.to_json()
+	var type = "Group" if node is Group else "Rule"
+	Application.add_data_version(data, type)
+	var json := JSON.stringify(data, "  ", false)
+	DisplayServer.clipboard_set(json)
+
+
+func paste(parent: Group, index: int = -1):
+	if not DisplayServer.clipboard_has():
+		return
+	
+	var json := DisplayServer.clipboard_get()
+	var data = JSON.parse_string(json)
+	if data == null:
+		return
+	
+	var type = data.get("type", "")
+	if type != "Group" and type != "Rule":
+		return
+		
+	var error := Application.verify_data_version(data, type)
+	if error != "":
+		print("WARNING: Attempted to paste unsupported data. %s", error)
+		return
+	
+	var node: ProgNode
+	match type:
+		"Group":
+			node = Group.from_json(data)
+		"Rule":
+			node = Rule.from_json(data)
+		
+	if index < 0:
+		parent.children.append(node)
+	else:
+		parent.children.insert(index, node)
+
+	task.program.selected_pnid = node.pnid
+	run()

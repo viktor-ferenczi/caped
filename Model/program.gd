@@ -32,18 +32,15 @@ func duplicate():
 
 func to_json() -> Variant:
 	return {
-		"application": "CAPED",
-		"format_version": Application.FORMAT_VERSION,
-		"type": "Program",
 		"root": root.to_json(),
 	}
-
+	
 
 static func from_json(data: Variant) -> Program:
-	assert(data["application"] == "CAPED", "Not CAPED JSON data")
-	assert(data[	"format_version"] == Application.FORMAT_VERSION, "Unsupported format version %s, current format version is %d" % [data[	"format_version"], Application.FORMAT_VERSION])
-	assert(data["type"] == "Program", "Not a program")
-	
+	var error := Application.verify_data_version(data, "Program")
+	if error != "":
+		print("WARNING: Attempted to load unsupported data as a program. %s", error)
+		return
 	var program := Program.new()
 	program.root = Group.from_json(data["root"])
 	program.selected_pnid = program.root.pnid

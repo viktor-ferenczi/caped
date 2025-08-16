@@ -63,9 +63,6 @@ func get_sort_tuple() -> Array[Variant]:
 
 func to_json() -> Variant:
 	return {
-		"application": "CAPED",
-		"format_version": Application.FORMAT_VERSION,
-		"type": "Task",
 		"tid": tid,
 		"size_kind": size_kind,
 		"color_kind": color_kind,
@@ -77,10 +74,6 @@ func to_json() -> Variant:
 
 
 static func from_json(data: Variant) -> Task:
-	assert(data["application"] == "CAPED", "Not CAPED JSON data")
-	assert(data[	"format_version"] == Application.FORMAT_VERSION, "Unsupported format version %s, current format version is %d" % [data[	"format_version"], Application.FORMAT_VERSION])
-	assert(data["type"] == "Task", "Not a task")
-	
 	var task := Task.new()
 	task.tid = data["tid"]
 	task.size_kind = data["size_kind"]
@@ -146,10 +139,12 @@ func try_load_program() -> bool:
 	if not FileAccess.file_exists(path):
 		return false
 		
-	var program_json := FileAccess.get_file_as_string(path)
-	var program_data = JSON.parse_string(program_json)
-	program = Program.from_json(program_data)
-	
+	var json := FileAccess.get_file_as_string(path)
+	var data = JSON.parse_string(json)
+	if data == null:
+		return false
+		
+	program = Program.from_json(data)	
 	return true
 
 
@@ -162,6 +157,7 @@ func save_program() -> bool:
 	var path_bak := "%s.bak" % path
 
 	var program_data = program.to_json()
+	Application.add_data_version(program_data, "Program")
 	var program_json := JSON.stringify(program_data, "  ", false)
 	
 	if not DirAccess.dir_exists_absolute(Application.program_dir):

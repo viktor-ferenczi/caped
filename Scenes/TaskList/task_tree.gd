@@ -61,8 +61,14 @@ func load_taskset(filename: String):
 	var data: Dictionary = JSON.parse_string(text)
 	
 	for task_data in data["tasks"]:
+		#var error := Application.verify_data_version(task_data, "TaskSet")
+		#if error != "":
+		#	print('WARNING: Attempted to load unsupported data as a task. %s' % error)
+		#	continue
+		
 		var task := Task.from_json(task_data)
 		tasks[task.tid] = task
+
 
 func refresh_tree(filter: TaskFilter):
 	if filter.source_index != current_source:

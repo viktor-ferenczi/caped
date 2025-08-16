@@ -3,7 +3,8 @@ class_name Application
 
 const DEBUG = true
 const TRACE = false
-const FORMAT_VERSION = 1
+
+const FORMAT_VERSION = "caped-0.1"
 
 @onready var task_list := $TaskList
 @onready var task_editor_scene := preload("res://Scenes/TaskEditor/TaskEditor.tscn")
@@ -14,12 +15,30 @@ static var program_dir: String = "user://Programs"
 static var autosave_period: int = 10 # s
 
 
+static func add_data_version(data: Variant, type: String) -> void:
+	data["application"] = "CAPED"
+	data["format_version"] = Application.FORMAT_VERSION
+	data["type"] = type
+
+
+static func verify_data_version(data: Variant, type: String) -> String:
+	if data.get("application", "") != "CAPED":
+		return "Not CAPED JSON data."
+	if data.get(	"format_version", "") != Application.FORMAT_VERSION:
+		return "Wrong format version. Expected: %s" % Application.FORMAT_VERSION
+	if data.get("type", "") != type:
+		return "Wrong type. Expected: %s" % type
+	return ""
+
+
 func _ready():
 	#var screen := DisplayServer.window_get_current_screen()
 	#var screen_size := DisplayServer.screen_get_size(screen)
 	#ui_scale = round(screen_size.x / 1920.0 * 8.0) / 8.0  # FIXME: Make it configurable
+	
 	if Application.DEBUG:
 		print("UI scale: %.3f" % ui_scale)
+		
 	var root := get_tree().root
 	root.content_scale_factor = ui_scale
 

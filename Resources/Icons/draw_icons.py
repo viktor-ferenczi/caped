@@ -152,7 +152,7 @@ def main():
     write('Arrow', '', lambda original: multiply(original, NODE_FLAG))
     write('CloseTab', '', lambda original: multiply(original, LIGHT_GRAY))
 
-    for name in ( 'Collapse', 'Duplicate', 'Expand', 'Redo', 'Undo'):
+    for name in ( 'Collapse', 'Duplicate', 'Expand', 'Redo', 'Undo', 'Copy', 'Cut', 'Paste'):
         write(name, '', lambda original: multiply(original, ENABLED))
 
     write('Node', '', lambda original: multiply(original, TREE_NODE))
