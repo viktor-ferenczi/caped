@@ -10,17 +10,15 @@ static func v2i_from_json(data :Variant) -> Vector2i:
 	return Vector2i(data["x"], data["y"])
 
 
-static func texture_array_from_atlas(atlas: Texture2D, tile_size: Vector2i) -> Texture2DArray:
+static func split_atlas(atlas: Texture2D, tile_size: Vector2i) -> Array[Image]:
 	var img := atlas.get_image()
-	var tiles := img.get_size() / tile_size
+	var count := img.get_size() / tile_size
 	
-	var regions: Array[Image] = []
-	for y in range(tiles.y):
-		for x in range(tiles.x):
+	var tiles: Array[Image] = []
+	for y in range(count.y):
+		for x in range(count.x):
 			var rc := Rect2i(x * tile_size.x, y * tile_size.y, tile_size.x, tile_size.y)
-			var region := img.get_region(rc)
-			regions.append(region)
+			var tile := img.get_region(rc)
+			tiles.append(tile)
 			
-	var tex_array := Texture2DArray.new()
-	tex_array.create_from_images(regions)
-	return tex_array
+	return tiles

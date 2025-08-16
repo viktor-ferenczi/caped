@@ -67,7 +67,7 @@ func prepare_markers() -> void:
 	grid_control.grid = Grid.create(Vector2i(PICKER_GRID_COLUMNS, 12))
 	grid_control.grid.fill(0xc, 0xff, 0)
 	
-	for i in range(GridControl.MARKER_COUNT):
+	for i in range(GridImageProvider.MARKER_COUNT):
 		@warning_ignore("integer_division")
 		var x := i % COLUMNS
 		@warning_ignore("integer_division")
@@ -95,7 +95,7 @@ func prepare_nb_cell(limit_to_grid: Grid = null) -> void:
 	grid_control.grid.set_color(Vector2i(11, 0), 0xe)
 	grid_control.grid.set_color(Vector2i(13, 0), 0xf)
 
-	for i in range(GridControl.MARKER_COUNT):
+	for i in range(GridImageProvider.MARKER_COUNT):
 		@warning_ignore("integer_division")
 		var x := i % COLUMNS
 		@warning_ignore("integer_division")

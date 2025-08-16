@@ -113,7 +113,7 @@ func get_marker(p: Vector2i) -> int:
 
 
 func set_marker(p: Vector2i, m: int) -> bool:
-	assert(m >= 0 and m <= GridControl.MARKER_COUNT or m == 0xff, "Invalid marker: %d" % m)
+	assert(m >= 0 and m <= GridImageProvider.MARKER_COUNT or m == 0xff, "Invalid marker: %d" % m)
 	if not is_valid_position(p):
 		return false
 		
@@ -186,7 +186,7 @@ func get_highest_marker() -> int:
 
 func fill(c: int, m: int, f: int) -> void:
 	assert(c >=0 and c <= 0xf and c != 0xa and c != 0xd, "Invalid color: %d" % c)
-	assert(m >= 0 and m <= GridControl.MARKER_COUNT or m == 0xff, "Invalid marker: %d" % m)
+	assert(m >= 0 and m <= GridImageProvider.MARKER_COUNT or m == 0xff, "Invalid marker: %d" % m)
 	for i in range(0, cells.size(), 3):
 		cells[i] = c
 		cells[i + 1] = m

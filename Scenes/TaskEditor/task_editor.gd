@@ -337,7 +337,7 @@ func on_program_tree_keypress(event: InputEventKey) -> void:
 				_on_redo_pressed()
 
 
-func _on_iteration_slider_value_changed(value: float) -> void:
+func _on_iteration_slider_value_changed(_value: float) -> void:
 	show_iteration()
 
 

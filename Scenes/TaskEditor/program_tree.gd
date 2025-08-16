@@ -95,7 +95,7 @@ func load_rule(parent: TreeItem, rule: Rule) -> void:
 	if rule.repeat:
 		item.set_icon(4, rule_repeat_icon)
 
-	var image := GridControl.get_cell_image(24, rule.output_color, rule.output_marker, true)
+	var image := GridImageProvider.render_cell(24, rule.output_color, rule.output_marker, true)
 	var texture := ImageTexture.create_from_image(image)
 	item.set_icon(5, texture)
 	
