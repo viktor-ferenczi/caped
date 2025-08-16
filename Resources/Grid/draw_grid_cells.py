@@ -32,7 +32,9 @@ DIGITS = np.swapaxes(cv2.imread('Digits.png', cv2.IMREAD_UNCHANGED).reshape((256
 
 TRANSPARENT_BGRA = np.zeros(4, np.uint8)
 BLACK_BGRA = np.array([0, 0, 0, 255], np.uint8)
-GRAY_BGRA = np.array([192, 192, 192, 255], np.uint8)
+LIGHT_GRAY_BGRA = np.array([192, 192, 192, 255], np.uint8)
+GRAY_BGRA = np.array([128, 128, 128, 255], np.uint8)
+DARK_GRAY_BGRA = np.array([64, 64, 64, 255], np.uint8)
 WHITE_BGRA = np.array([255, 255, 255, 255], np.uint8)
 WINDOW_BACKGROUND_BGRA = np.array([46, 46, 46, 255], np.uint8)
 

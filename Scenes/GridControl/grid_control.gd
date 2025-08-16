@@ -59,7 +59,7 @@ static func get_atlas_texture() -> Texture2DArray:
 		return atlas_texture
 		
 	atlas_texture = Texture2DArray.new()
-	var tiles := GridImageProvider.get_tiles()
+	var tiles := GridGraphicsProvider.get_tiles()
 	atlas_texture.create_from_images(tiles)
 	return atlas_texture
 

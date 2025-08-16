@@ -87,10 +87,12 @@ custom_minimum_size = Vector2(400, 160)
 layout_mode = 2
 
 [node name="GroupEditor" parent="HSplit/ProgramEditor" instance=ExtResource("4_1dtdn")]
+custom_minimum_size = Vector2(0, 340)
 layout_mode = 2
 size_flags_horizontal = 1
 
 [node name="RuleEditor" parent="HSplit/ProgramEditor" instance=ExtResource("4_02icr")]
+custom_minimum_size = Vector2(0, 340)
 layout_mode = 2
 size_flags_horizontal = 1
 
@@ -127,6 +129,7 @@ rounded = true
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 24
+text = "1 / 1"
 
 [node name="Scroll" type="ScrollContainer" parent="HSplit/Evaluation"]
 layout_mode = 2
@@ -183,4 +186,5 @@ size_flags_vertical = 0
 [connection signal="resized" from="HSplit/Evaluation" to="." method="_on_generation_resized"]
 [connection signal="gui_input" from="HSplit/Evaluation/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_gui_input"]
 [connection signal="value_changed" from="HSplit/Evaluation/Iteration/Slider" to="." method="_on_iteration_slider_value_changed"]
+[connection signal="value_changed" from="HSplit/Evaluation/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_value_changed"]
 [connection signal="gui_input" from="HSplit/Evaluation/Scroll" to="HSplit/Evaluation" method="_on_scroll_gui_input"]

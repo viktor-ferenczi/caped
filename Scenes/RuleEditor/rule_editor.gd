@@ -9,9 +9,9 @@ signal changed(rule: Rule)
 signal delete(rule: Rule)
 
 
-@onready var rule_nb := $Nb/Nb as GridControl
-@onready var rule_size := $Nb/HBox/Size
-@onready var rule_nb_label := $Nb/Label
+@onready var rule_nb := $Nb/Center/Nb as GridControl
+@onready var rule_size := $Nb/Size/Slider
+@onready var rule_nb_label := $Nb/Size/Label
 @onready var flag_enable := $Options/Enable
 @onready var flag_repeat := $Options/Repeat
 @onready var flag_pad := $Options/Pad
@@ -79,7 +79,7 @@ func reload_out_marker():
 func reload_nb():
 	var s := rule.neighborhood.size.x
 	rule_size.value = s
-	rule_nb_label.text = "Neighborhood of %dx%d" % [s, s]
+	rule_nb_label.text = "%dx%d" % [s, s]
 	@warning_ignore("integer_division")
 	rule_nb.zoom = min(32, 384 / s)
 	rule_nb.load_grid(rule.neighborhood)

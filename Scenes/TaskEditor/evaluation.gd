@@ -24,17 +24,22 @@ func control_iteration_slider_with_wheel(event: InputEvent):
 
 
 func set_iteration(count: int, iteration: int):
-	assert(count > 0)
-	assert(iteration >= 0 and iteration < count)
-	
-	iteration_slider.max_value = count - 1
+	iteration_slider.max_value = max(0, count - 1)
 	iteration_slider.set_value_no_signal(iteration)
 	
 	var color := Color.WHITE if count > 1 else Color.TRANSPARENT
 	iteration_slider.modulate = color
 	iteration_label.modulate = color
 	
+	update_iteration_label()
+	
+	
+func update_iteration_label():
 	iteration_label.text = "%d / %d" % [1 + iteration_slider.value, 1 + iteration_slider.max_value]
+
+
+func _on_slider_value_changed(value: float) -> void:
+	update_iteration_label()
 
 
 func _on_scroll_gui_input(_event: InputEvent) -> void:

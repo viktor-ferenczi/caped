@@ -1,6 +1,8 @@
 extends TabContainer
 class_name Application
 
+const DEBUG = true
+const TRACE = false
 const FORMAT_VERSION = 1
 
 @onready var task_list := $TaskList
@@ -15,7 +17,8 @@ func _ready():
 	#var screen := DisplayServer.window_get_current_screen()
 	#var screen_size := DisplayServer.screen_get_size(screen)
 	#ui_scale = round(screen_size.x / 1920.0 * 8.0) / 8.0  # FIXME: Make it configurable
-	print("UI scale: %.3f" % ui_scale)
+	if Application.DEBUG:
+		print("UI scale: %.3f" % ui_scale)
 	var root := get_tree().root
 	root.content_scale_factor = ui_scale
 
@@ -37,6 +40,9 @@ func _on_task_list_task_activated(task: Task) -> void:
 	add_child(new_tab)
 	set_tab_title(tab_count, task.tid)
 	set_tab_metadata(tab_count, task.tid)
-	print("Loading task: " + task.tid)	
+	
+	if Application.DEBUG:
+		print("Loading task: " + task.tid)
+		
 	new_tab.load_task(task)
 	current_tab = tab_count

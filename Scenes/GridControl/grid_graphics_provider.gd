@@ -1,5 +1,5 @@
 extends Node
-class_name GridImageProvider
+class_name GridGraphicsProvider
 
 
 # Keep these in sync with what draw_grid_cells.py prints out
@@ -9,11 +9,14 @@ const FIRST_MARKER_INDEX = ATLAS_COLUMNS * 2
 const ATLAS_TILE_SIZE = Vector2i(64, 64)
 const ATLAS_TILE_RECT = Rect2i(0, 0, ATLAS_TILE_SIZE.x, ATLAS_TILE_SIZE.y)
 
+const cache_max_len: int = 2000
+
+class CellGraphics:
+	var image: Image
+	var texture: Texture2D
 
 static var tiles: Array[Image] = []
-static var cell_cache: Dictionary[int, Image] = {}
-static var cell_cache_len: int
-const cell_cache_max_size: int = 0x2000000  # 32MB
+static var cache: Dictionary[int, CellGraphics] = {}
 
 
 static func get_tiles() -> Array[Image]:
@@ -23,28 +26,36 @@ static func get_tiles() -> Array[Image]:
 	return tiles
 
 
-static func render_cell(size: int, color: int, marker: int, for_rule: bool) -> Image:
-	var cache_key := color + 0x100 * marker + 0x10000 * size
-	var cached_image := cell_cache.get(cache_key) as Image
-	if cached_image != null:
-		return cached_image
-	
-	var image := GridImageProvider.render_cell_internal(size, color, marker, for_rule)
+static func render_cell(size: int, color: int = 0xf, marker: int = 0xff, for_rule: bool = false, gray: bool = false) -> CellGraphics:
+	var cache_key := (int(gray) << 25) | (int(for_rule) << 24) | (size << 16) | (marker << 8) | color
+	var cached := cache.get(cache_key) as CellGraphics
+	if cached != null:
+		return cached
 
-	var size_estimate := 256 + size * size * 4
-	cell_cache_len += size_estimate
-	if cell_cache_len > cell_cache_max_size:
-		cell_cache.clear()
-		cell_cache_len = size_estimate
+	var image := GridGraphicsProvider.render_cell_internal(size, color, marker, for_rule)
 	
-	cell_cache[cache_key] = image
-	return image
+	if gray:
+		image.convert(Image.FORMAT_LA8)
+
+	var graphics = CellGraphics.new()
+	graphics.image = image
+	graphics.texture = ImageTexture.create_from_image(image)
+
+	if len(cache) >= cache_max_len:
+		cache.clear()
+		
+	cache[cache_key] = graphics
+	
+	if Application.TRACE:
+		print("Grid graphics cache length: %d" % len(cache))
+	
+	return graphics
 
 
 static func render_cell_internal(size: int, color: int, marker: int, for_rule: bool) -> Image:
 	var tiles := get_tiles()
 	
-	var button_image := tiles[color]
+	var button_image := tiles[color].duplicate()
 	button_image.resize(size, size, Image.INTERPOLATE_LANCZOS)
 	
 	if marker < 0 or marker >= MARKER_COUNT:
@@ -57,7 +68,7 @@ static func render_cell_internal(size: int, color: int, marker: int, for_rule: b
 		else:
 			return button_image
 	
-	var marker_image := tiles[marker_index]
+	var marker_image := tiles[marker_index].duplicate()
 	marker_image.resize(size, size, Image.INTERPOLATE_LANCZOS)
 	
 	button_image.blend_rect(marker_image, ATLAS_TILE_RECT, Vector2i(0, 0))

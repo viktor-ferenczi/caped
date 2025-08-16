@@ -28,7 +28,8 @@ func load_task(_task: Task) -> void:
 	self.task = _task
 	
 	if task.try_load_program():
-		print('Program loaded')
+		if Application.DEBUG:
+			print("Program loaded for task %s" % task.tid)
 		last_saved_program = task.program
 		
 	if task.program == null:
@@ -71,7 +72,7 @@ func update_iteration_slider():
 	var selected_node = task.program.get_selected_node()
 	var evaluation_count := task_evaluator.get_max_evaluation_count(selected_node.pnid)
 	var iteration = max(0, evaluation_count - 1) if selected_node.repeat else 0
-	evaluation_box.set_iteration(evaluation_count, iteration)
+	evaluation_box.set_iteration(evaluation_count, iteration)	
 	show_iteration()
 	
 
@@ -214,7 +215,8 @@ func autosave_program():
 		return
 	
 	if task.save_program():
-		print('Saved program')
+		if Application.DEBUG:
+			print("Program saved for task %s" % task.tid)
 		last_autosave = time
 		last_saved_program = task.program
 

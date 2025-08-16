@@ -77,7 +77,7 @@ func load_rule(parent: TreeItem, rule: Rule) -> void:
 	
 	item.set_metadata(0, rule)	
 	item.set_text(0, rule.title)
-	
+
 	if rule.enable:
 		item.set_icon(0, rule_enabled_icon)
 	else:
@@ -95,10 +95,8 @@ func load_rule(parent: TreeItem, rule: Rule) -> void:
 	if rule.repeat:
 		item.set_icon(4, rule_repeat_icon)
 
-	var image := GridImageProvider.render_cell(24, rule.output_color, rule.output_marker, true)
-	var texture := ImageTexture.create_from_image(image)
-	item.set_icon(5, texture)
-	
+	var icon := GridGraphicsProvider.render_cell(24, rule.output_color, rule.output_marker, true)
+	item.set_icon(5, icon.texture)
 
 ### Selection
 
