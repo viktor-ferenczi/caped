@@ -5,8 +5,14 @@ class_name Group
 # Child groups or rules
 var children: Array[ProgNode] = []
 
+# Rule permutations
+var permutations: Array[Permutation] = []
+
 # Whether this node should be shown collapsed (not presisted)
 var collapsed: bool
+
+# Set at runtime to indicate that this is the root node (not persisted)
+var is_root: bool
 
 
 static func create() -> Group:
@@ -39,6 +45,7 @@ func to_json() -> Variant:
 	var data: Variant = dump_json()
 	data["type"] = "Group"
 	data["children"] = children_to_json()
+	data["permutations"] = permutations_to_json()
 	return data
 
 
@@ -48,6 +55,7 @@ static func from_json(data: Variant) -> Group:
 	group.init_pnid()
 	group.load_json(data)
 	group.children_from_json(data["children"])
+	group.permutations_from_json(data["permutations"])
 	return group
 
 
@@ -59,15 +67,27 @@ func children_to_json() -> Variant:
 
 
 func children_from_json(children_data: Variant):
-	for child_data in children_data:
-		var type: String = child_data["type"]
+	for data in children_data:
+		var type: String = data["type"]
 		match type:
 			"Group":
-				children.append(Group.from_json(child_data))
+				children.append(Group.from_json(data))
 			"Rule":
-				children.append(Rule.from_json(child_data))
+				children.append(Rule.from_json(data))
 			_:
 				assert(false, 'Unknown node type: %s' % type)
+
+
+func permutations_to_json() -> Variant:
+	var data: Array[Variant] = []
+	for permutation in permutations:
+		data.append(permutation.to_json())
+	return data
+
+
+func permutations_from_json(children_data: Variant):
+	for data in children_data:
+		permutations.append(Permutation.from_json(data))
 
 
 ### Informational
@@ -161,6 +181,18 @@ func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	if not enable:
 		return grid
 
+	if permutations.is_empty():
+		return evaluate_with_repeat(evaluator, grid)
+		
+	for permutation in permutations:
+		evaluator.permutation_stack.push_back(permutation)
+		grid = evaluate_with_repeat(evaluator, grid)
+		evaluator.permutation_stack.pop_back()
+
+	return grid
+
+
+func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	for iteration in range(1024):
 		var previous := grid
 		

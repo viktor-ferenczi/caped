@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://5yvulomo75pb"]
+[gd_scene load_steps=15 format=3 uid="uid://5yvulomo75pb"]
 
 [ext_resource type="Script" uid="uid://kgbfx1hd8vrv" path="res://Scenes/RuleEditor/rule_editor.gd" id="1_v1stt"]
 [ext_resource type="Texture2D" uid="uid://cmwxuqldjymfm" path="res://Resources/Icons/RuleDel.png" id="2_1wxdd"]
@@ -14,13 +14,6 @@
 [ext_resource type="PackedScene" uid="uid://bach1nqvaiixw" path="res://Scenes/Picker/Picker.tscn" id="8_uwlyr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_a204j"]
-resource_local_to_scene = true
-shader = ExtResource("3_uwlyr")
-shader_parameter/time = 0.0
-shader_parameter/size = Vector2i(0, 0)
-shader_parameter/showing_rule = false
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_uwlyr"]
 resource_local_to_scene = true
 shader = ExtResource("3_uwlyr")
 shader_parameter/time = 0.0
@@ -48,20 +41,19 @@ script = ExtResource("1_v1stt")
 [node name="Options" type="HBoxContainer" parent="."]
 layout_mode = 2
 size_flags_vertical = 0
+theme_override_constants/separation = 4
 
 [node name="Enable" type="CheckButton" parent="Options"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 tooltip_text = "Apply this rule if enabled, otherwise copy its input"
-focus_mode = 0
 
 [node name="Invert" type="Button" parent="Options"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 tooltip_text = "Invert match"
-focus_mode = 0
 toggle_mode = true
 icon = ExtResource("4_5qbss")
 
@@ -70,7 +62,6 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 tooltip_text = "Enables wrapping around of coordinates while matching, so all cells of the neighborhood are valid (considers outside cells as empty with no marker otherwise)"
-focus_mode = 0
 toggle_mode = true
 icon = ExtResource("6_5un7e")
 
@@ -79,7 +70,6 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 tooltip_text = "Process only the first match on each iteration (the order of evaluation is top to bottom, left to right)"
-focus_mode = 0
 toggle_mode = true
 icon = ExtResource("3_5hcbf")
 
@@ -88,7 +78,6 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 tooltip_text = "Repeat this rule as long as it changes its output (max iteration count is configurable)"
-focus_mode = 0
 toggle_mode = true
 icon = ExtResource("2_wkxrb")
 
@@ -97,7 +86,6 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 tooltip_text = "Pad the output once the rule application is finished, adds a line of empty cells along each edge (considers only cell colors, markers are ignored)"
-focus_mode = 0
 toggle_mode = true
 icon = ExtResource("5_mgfjd")
 
@@ -106,34 +94,27 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 tooltip_text = "Crop the output once the rule application is finished, removes one line of empty cells along each edge (considers only cell colors, markers are ignored)"
-focus_mode = 0
 toggle_mode = true
 icon = ExtResource("7_r6ilw")
 
-[node name="Spacer" type="CenterContainer" parent="Options"]
+[node name="Spacer" type="Control" parent="Options"]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Arrow" type="TextureRect" parent="Options/Spacer"]
+[node name="Arrow" type="TextureRect" parent="Options"]
 modulate = Color(0.752941, 0.752941, 0.752941, 1)
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
 texture = ExtResource("8_5qbss")
 
-[node name="OutColor" parent="Options" instance=ExtResource("2_a204j")]
+[node name="Output" parent="Options" instance=ExtResource("2_a204j")]
 material = SubResource("ShaderMaterial_a204j")
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
-zoom = 32
-showing_rule = true
-
-[node name="OutMarker" parent="Options" instance=ExtResource("2_a204j")]
-material = SubResource("ShaderMaterial_uwlyr")
-custom_minimum_size = Vector2(32, 32)
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
+focus_mode = 2
 zoom = 32
 showing_rule = true
 
@@ -153,6 +134,7 @@ material = SubResource("ShaderMaterial_di7oc")
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+focus_mode = 2
 zoom = 24
 showing_rule = true
 
@@ -185,7 +167,6 @@ text = "0x0"
 [node name="Delete" type="Button" parent="Nb/Size"]
 layout_mode = 2
 tooltip_text = " Delete this rule [DEL]"
-focus_mode = 0
 icon = ExtResource("2_1wxdd")
 
 [node name="Picker" parent="." instance=ExtResource("8_uwlyr")]
@@ -198,10 +179,8 @@ visible = false
 [connection signal="toggled" from="Options/Repeat" to="." method="_on_repeat_toggled"]
 [connection signal="toggled" from="Options/Pad" to="." method="_on_pad_toggled"]
 [connection signal="toggled" from="Options/Crop" to="." method="_on_crop_toggled"]
-[connection signal="cell_left_clicked" from="Options/OutColor" to="." method="_on_out_color_cell_left_clicked"]
-[connection signal="cell_right_clicked" from="Options/OutColor" to="." method="_on_out_color_cell_right_clicked"]
-[connection signal="cell_left_clicked" from="Options/OutMarker" to="." method="_on_out_marker_cell_left_clicked"]
-[connection signal="cell_right_clicked" from="Options/OutMarker" to="." method="_on_out_marker_cell_right_clicked"]
+[connection signal="cell_left_clicked" from="Options/Output" to="." method="_on_output_cell_left_clicked"]
+[connection signal="cell_right_clicked" from="Options/Output" to="." method="_on_output_cell_right_clicked"]
 [connection signal="cell_left_clicked" from="Nb/Center/Nb" to="." method="_on_nb_cell_left_clicked"]
 [connection signal="cell_right_clicked" from="Nb/Center/Nb" to="." method="_on_nb_cell_right_clicked"]
 [connection signal="value_changed" from="Nb/Size/Slider" to="." method="_on_rule_size_value_changed"]

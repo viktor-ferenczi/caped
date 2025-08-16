@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3 uid="uid://b6aoe8avmydjn"]
+[gd_scene load_steps=23 format=3 uid="uid://b6aoe8avmydjn"]
 
 [ext_resource type="Script" uid="uid://upuk6j65athd" path="res://Scenes/TaskEditor/task_editor.gd" id="1_c0cjm"]
 [ext_resource type="Texture2D" uid="uid://cju7rq15cncaw" path="res://Resources/Icons/GroupAdd.png" id="2_fm5jl"]
@@ -16,6 +16,24 @@
 [ext_resource type="Texture2D" uid="uid://3fphfxfxdlq4" path="res://Resources/Icons/Collapse.png" id="7_j087a"]
 [ext_resource type="Texture2D" uid="uid://dtufsktgbukxa" path="res://Resources/Icons/Expand.png" id="8_txfjc"]
 [ext_resource type="Script" uid="uid://coe3x0nkcrbh2" path="res://Scenes/TaskEditor/evaluation.gd" id="12_hjj3c"]
+[ext_resource type="PackedScene" uid="uid://blbr14yyhke52" path="res://Scenes/Permutations/Permutations.tscn" id="16_8lrcg"]
+[ext_resource type="PackedScene" uid="uid://bguocotq8s8je" path="res://Scenes/GridControl/GridControl.tscn" id="17_ihvb2"]
+[ext_resource type="Texture2D" uid="uid://bqn1lrin1vtp8" path="res://Resources/Icons/Arrow.png" id="18_6hmct"]
+[ext_resource type="Shader" uid="uid://dsnfybbfh1vbe" path="res://Scenes/GridControl/grid_control.gdshader" id="18_bfx0p"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6hmct"]
+resource_local_to_scene = true
+shader = ExtResource("18_bfx0p")
+shader_parameter/time = 0.0
+shader_parameter/size = Vector2i(0, 0)
+shader_parameter/showing_rule = false
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cugx4"]
+resource_local_to_scene = true
+shader = ExtResource("18_bfx0p")
+shader_parameter/time = 0.0
+shader_parameter/size = Vector2i(0, 0)
+shader_parameter/showing_rule = false
 
 [node name="TaskEditor" type="MarginContainer"]
 anchors_preset = 15
@@ -39,68 +57,58 @@ theme_override_constants/separation = 24
 
 [node name="ProgramEditor" type="VBoxContainer" parent="HSplit"]
 layout_mode = 2
-theme_override_constants/separation = 16
 
 [node name="Buttons" type="HBoxContainer" parent="HSplit/ProgramEditor"]
 layout_mode = 2
 size_flags_vertical = 0
+theme_override_constants/separation = 4
 
 [node name="AddGroup" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
 tooltip_text = "Add new group"
-focus_mode = 0
 icon = ExtResource("2_fm5jl")
 
 [node name="AddRule" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
 tooltip_text = "Add new rule"
-focus_mode = 0
 icon = ExtResource("3_u81lv")
 
 [node name="Duplicate" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
 tooltip_text = "Duplicate the selected group or rule"
-focus_mode = 0
 icon = ExtResource("4_u81lv")
 
 [node name="Copy" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
 tooltip_text = "Duplicate the selected group or rule"
-focus_mode = 0
 icon = ExtResource("5_b6563")
 
 [node name="Cut" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
 tooltip_text = "Duplicate the selected group or rule"
-focus_mode = 0
 icon = ExtResource("5_3hcas")
 
 [node name="Paste" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
 tooltip_text = "Duplicate the selected group or rule"
-focus_mode = 0
 icon = ExtResource("6_b6563")
 
 [node name="Undo" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
-focus_mode = 0
 icon = ExtResource("5_78sea")
 
 [node name="Redo" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
-focus_mode = 0
 icon = ExtResource("6_d4c4c")
 
 [node name="Collapse" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
 tooltip_text = "Collapse all groups"
-focus_mode = 0
 icon = ExtResource("7_j087a")
 
 [node name="Expand" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
 tooltip_text = "Expand all groups"
-focus_mode = 0
 icon = ExtResource("8_txfjc")
 
 [node name="ProgramTree" parent="HSplit/ProgramEditor" instance=ExtResource("3_02icr")]
@@ -128,14 +136,57 @@ text = "This node has not been evaluated."
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 0
-theme_override_constants/separation = 16
 script = ExtResource("12_hjj3c")
+
+[node name="Actual" type="HBoxContainer" parent="HSplit/Evaluation"]
+layout_mode = 2
+
+[node name="Spacer1" type="Control" parent="HSplit/Evaluation/Actual"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Rule" type="HBoxContainer" parent="HSplit/Evaluation/Actual"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+size_flags_stretch_ratio = 0.5
+
+[node name="Neighborhood" parent="HSplit/Evaluation/Actual/Rule" instance=ExtResource("17_ihvb2")]
+material = SubResource("ShaderMaterial_6hmct")
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+zoom = 20
+
+[node name="Arrow" type="TextureRect" parent="HSplit/Evaluation/Actual/Rule"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture = ExtResource("18_6hmct")
+
+[node name="Output" parent="HSplit/Evaluation/Actual/Rule" instance=ExtResource("17_ihvb2")]
+material = SubResource("ShaderMaterial_cugx4")
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+zoom = 24
+
+[node name="Spacer" type="Control" parent="HSplit/Evaluation/Actual/Rule"]
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+
+[node name="PermutationStack" parent="HSplit/Evaluation/Actual" instance=ExtResource("16_8lrcg")]
+layout_mode = 2
+editable = false
+
+[node name="Spacer3" type="Control" parent="HSplit/Evaluation/Actual"]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Iteration" type="HBoxContainer" parent="HSplit/Evaluation"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-theme_override_constants/separation = 16
 
 [node name="Slider" type="HSlider" parent="HSplit/Evaluation/Iteration"]
 custom_minimum_size = Vector2(640, 0)

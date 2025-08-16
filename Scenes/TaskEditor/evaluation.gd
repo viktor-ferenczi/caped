@@ -13,24 +13,20 @@ func control_iteration_slider_with_wheel(event: InputEvent):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			if cooldown_timer.check():
-				iteration_slider.value += wheel_direction
 				cooldown_timer.reset()
+				iteration_slider.value += wheel_direction
 			accept_event()
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			if cooldown_timer.check():
-				iteration_slider.value -= wheel_direction
 				cooldown_timer.reset()
+				iteration_slider.value -= wheel_direction
 			accept_event()
 
 
 func set_iteration(count: int, iteration: int):
+	iteration_box.modulate.a = 1.0 if count > 1 else 0.0
 	iteration_slider.max_value = max(0, count - 1)
 	iteration_slider.set_value_no_signal(iteration)
-	
-	var color := Color.WHITE if count > 1 else Color.TRANSPARENT
-	iteration_slider.modulate = color
-	iteration_label.modulate = color
-	
 	update_iteration_label()
 	
 	

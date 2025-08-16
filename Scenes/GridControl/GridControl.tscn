@@ -5,7 +5,7 @@
 
 [node name="GridControl" type="ColorRect"]
 material = ExtResource("1_4ymuy")
-custom_minimum_size = Vector2(240, 240)
+custom_minimum_size = Vector2(4, 4)
 script = ExtResource("2_gt780")
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input"]

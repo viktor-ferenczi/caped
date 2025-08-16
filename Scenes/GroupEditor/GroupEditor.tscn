@@ -1,8 +1,11 @@
-[gd_scene load_steps=4 format=3 uid="uid://cx0tfoyhcyl5c"]
+[gd_scene load_steps=7 format=3 uid="uid://cx0tfoyhcyl5c"]
 
 [ext_resource type="Script" uid="uid://7ne1fg8jrw76" path="res://Scenes/GroupEditor/group_editor.gd" id="1_hpxwe"]
 [ext_resource type="Texture2D" uid="uid://cguu68thtxr6j" path="res://Resources/Icons/GroupDel.png" id="2_asq24"]
 [ext_resource type="Texture2D" uid="uid://dllivaosel6po" path="res://Resources/Icons/RepeatEnabled.png" id="2_qgyi5"]
+[ext_resource type="Texture2D" uid="uid://diclvrr0d4fy0" path="res://Resources/Icons/PermutationAdd.png" id="3_t7cvb"]
+[ext_resource type="PackedScene" uid="uid://blbr14yyhke52" path="res://Scenes/Permutations/Permutations.tscn" id="4_2um5h"]
+[ext_resource type="Texture2D" uid="uid://bfgg2rfwgi7y4" path="res://Resources/Icons/PermutationDel.png" id="4_pxhi6"]
 
 [node name="GroupEditor" type="VBoxContainer"]
 anchors_preset = 15
@@ -24,16 +27,29 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 tooltip_text = "Apply this group if enabled, otherwise copy its input"
-focus_mode = 0
 
 [node name="Repeat" type="Button" parent="Options"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 tooltip_text = "Repeat this group as long as it changes its output (max iteration count is configurable)"
-focus_mode = 0
 toggle_mode = true
 icon = ExtResource("2_qgyi5")
+
+[node name="Separator" type="VSeparator" parent="Options"]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="AddPermutation" type="Button" parent="Options"]
+layout_mode = 2
+tooltip_text = "Add a new rule permutation"
+icon = ExtResource("3_t7cvb")
+
+[node name="DelPermutation" type="Button" parent="Options"]
+layout_mode = 2
+tooltip_text = "Delete the selected rule permutation(s)"
+icon = ExtResource("4_pxhi6")
 
 [node name="Spacer" type="Control" parent="Options"]
 custom_minimum_size = Vector2(50, 0)
@@ -43,9 +59,15 @@ size_flags_horizontal = 3
 [node name="Delete" type="Button" parent="Options"]
 layout_mode = 2
 tooltip_text = "Delete this group and all its children [DEL]"
-focus_mode = 0
 icon = ExtResource("2_asq24")
+
+[node name="Permutations" parent="." instance=ExtResource("4_2um5h")]
+layout_mode = 2
 
 [connection signal="toggled" from="Options/Enable" to="." method="_on_enable_toggled"]
 [connection signal="toggled" from="Options/Repeat" to="." method="_on_repeat_toggled"]
+[connection signal="pressed" from="Options/AddPermutation" to="." method="_on_add_permutation_pressed"]
+[connection signal="pressed" from="Options/DelPermutation" to="." method="_on_del_permutation_pressed"]
 [connection signal="pressed" from="Options/Delete" to="." method="_on_delete_pressed"]
+[connection signal="changed" from="Permutations" to="." method="_on_permutations_changed"]
+[connection signal="selection_changed" from="Permutations" to="." method="_on_permutations_selection_changed"]

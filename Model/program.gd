@@ -12,6 +12,7 @@ static func create() -> Program:
 	program.root = Group.create()
 	program.root.title = ""
 	program.root.children.append(Rule.create_default())
+	program.root.is_root = true
 	program.selected_pnid = program.root.pnid
 	return program
 
@@ -43,6 +44,7 @@ static func from_json(data: Variant) -> Program:
 		return
 	var program := Program.new()
 	program.root = Group.from_json(data["root"])
+	program.root.is_root = true
 	program.selected_pnid = program.root.pnid
 	return program
 

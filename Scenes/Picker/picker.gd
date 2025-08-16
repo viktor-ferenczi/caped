@@ -1,8 +1,10 @@
 extends Window
 class_name Picker
 
-signal completed(selected_color: int, selected_marker: int)
-signal canceled()
+signal completed(target: Variant, selected_color: int, selected_marker: int)
+signal canceled(target: Variant)
+
+const INVALID_POSITION = Vector2i(-1, -1)
 
 # Keep in sync with COLUMNS in draw_grid_cells.py
 const COLUMNS: int = 25
@@ -15,37 +17,27 @@ const MARKER_COLUMN_SPACING: Array[int] = [
 ]
 const MAX_COLUMN_SPACING = 3
 
-const ATLAS_MARKER_COUNT = GridGraphicsProvider.ATLAS_MARKER_COUNT
+const ATLAS_MARKER_COUNT = GraphicsProvider.ATLAS_MARKER_COUNT
 const PICKER_GRID_COLUMNS = ATLAS_MARKER_COUNT + MAX_COLUMN_SPACING
 
+var target: Variant = null
 
 @onready var grid_control := $Margin/Center/GridControl
 
 
-func _unhandled_input(event):
-	if event.is_action_pressed("ui_cancel"):
-		hide()
-
-
-func _on_popup_hide() -> void:
-	canceled.emit()
-
-
-@warning_ignore("unused_parameter")
-func _on_grid_control_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
-	var grid: Grid = grid_control.grid
-	
-	var selected_color := grid.get_color(cell_position)
-	var selected_marker := grid.get_marker(cell_position)
-	
-	if selected_color == 0xc:
-		return
-	
-	completed.emit(selected_color, selected_marker)
+func _ready() -> void:
 	hide()
 
 
-func prepare_picking_output_color(limit_to_grid: Grid = null) -> void:
+func open_popup(control: Control, offset: Vector2i = INVALID_POSITION):
+	if offset == INVALID_POSITION:
+		offset = control.size
+	popup(Rect2i(control.global_position + Vector2(offset) + Vector2(0, -size.y), size))
+
+	
+func prepare_picking_color(target_: Variant, limit_to_grid: Grid = null) -> void:
+	self.target = target_
+	
 	grid_control.grid = Grid.create(Vector2i(14, 1))
 	grid_control.grid.fill(0xc, 0xff, 0)
 	
@@ -61,7 +53,9 @@ func prepare_picking_output_color(limit_to_grid: Grid = null) -> void:
 	reset_size()
 
 
-func prepare_picking_output_marker() -> void:
+func prepare_picking_marker(target_: Variant) -> void:
+	self.target = target_
+	
 	var columns := PICKER_GRID_COLUMNS
 	grid_control.grid = Grid.create(Vector2i(columns, 12))
 	grid_control.grid.fill(0xc, 0xff, 0)
@@ -82,7 +76,9 @@ func prepare_picking_output_marker() -> void:
 	reset_size()
 
 
-func prepare_picking_neighborhood_cell_condition(limit_to_grid: Grid = null) -> void:
+func prepare_picking_cell(target_: Variant, limit_to_grid: Grid = null) -> void:
+	self.target = target_
+	
 	var columns := PICKER_GRID_COLUMNS
 	grid_control.grid = Grid.create(Vector2i(columns, 12))
 	grid_control.grid.fill(0xc, 0xff, 0)
@@ -108,3 +104,29 @@ func prepare_picking_neighborhood_cell_condition(limit_to_grid: Grid = null) -> 
 	
 	grid_control.refresh()
 	reset_size()
+
+
+@warning_ignore("unused_parameter")
+func _on_grid_control_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
+	var grid: Grid = grid_control.grid
+	
+	var selected_color := grid.get_color(cell_position)
+	var selected_marker := grid.get_marker(cell_position)
+	
+	if selected_color == 0xc:
+		return
+	
+	completed.emit(target, selected_color, selected_marker)
+	target = null
+	hide()
+
+
+func _on_popup_hide() -> void:
+	if target != null:
+		canceled.emit(target)
+		target = null
+
+
+func _unhandled_input(event):
+	if event.is_action_pressed("ui_cancel"):
+		hide()

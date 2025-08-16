@@ -1,7 +1,7 @@
 extends ProgNode
 class_name Rule
 
-const MARKER_COUNT = 10 * GridGraphicsProvider.ATLAS_MARKER_COUNT
+const MARKER_COUNT = 10 * GraphicsProvider.ATLAS_MARKER_COUNT
 
 # Immutable
 
@@ -86,14 +86,24 @@ static func from_json(data: Variant) -> Rule:
 func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	if not enable:
 		return grid
-		
+
+	# Permutation application clones the rule every time
+	# FIXME: Optimize this
+	var rule := self
+	for permutation in evaluator.permutation_stack:
+		rule = permutation.apply(rule)
+
+	return rule.evaluate_with_repeat(evaluator, grid)
+	
+	
+func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	for iteration in range(1024):
 		var previous := grid
 		
 		# Having to clone due to the Match flags
 		# FIXME: The second argument is the match_flags, it may need
 		#        to be handled more optimally than cloning all the time
-		var eval := evaluator.new_evaluation(pnid, grid.clone())
+		var eval := evaluator.new_evaluation(pnid, grid.clone(), self)
 
 		grid = apply(grid, eval.input)
 		

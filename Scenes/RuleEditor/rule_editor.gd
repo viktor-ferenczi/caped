@@ -1,13 +1,8 @@
 extends VBoxContainer
 class_name RuleEditor
 
-const INVALID_POSITION = Vector2i(-1, -1)
-const ZERO_POSITION = Vector2i(0, 0)
-
-
 signal changed(rule: Rule)
 signal delete(rule: Rule)
-
 
 @onready var rule_nb := $Nb/Center/Nb as GridControl
 @onready var rule_size := $Nb/Size/Slider
@@ -19,35 +14,33 @@ signal delete(rule: Rule)
 @onready var flag_wrap := $Options/Wrap
 @onready var flag_single := $Options/Single
 @onready var flag_invert := $Options/Invert
-@onready var out_color := $Options/OutColor as GridControl
-@onready var out_marker := $Options/OutMarker as GridControl
-@onready var picker := $Picker as PopupPanel
+@onready var output_cell := $Options/Output as GridControl
+@onready var picker := $Picker
 
 @onready var flags := [flag_repeat, flag_pad, flag_crop, flag_wrap, flag_single, flag_invert]
 
 var rule: Rule
+var copied_color: int = -1
+var copied_marker: int = -1
 
 
-enum PickerMode {
-	None,
-	OutColor,
-	OutMarker,
-	NbCell,
-}
+class PickerTarget:
+	pass
 
-var picker_mode: PickerMode = PickerMode.None
-var picked_cell_position: Vector2i = INVALID_POSITION
-var copied_color: int = 0xf
-var copied_marker: int = 0xff
+class PickerTargetOutputCell extends PickerTarget:
+	pass
+	
+class PickerTargetNeghborhoodCell extends PickerTarget:
+	var picked_cell_position: Vector2i
+	func _init(picked_cell_position_: Vector2i) -> void:
+		picked_cell_position = picked_cell_position_
 
 
 func load_rule(_rule: Rule):	
 	self.rule = _rule
-	cancel_picking()
 	visible = true
 	reload_flags()
-	reload_out_color()
-	reload_out_marker()
+	reload_output()
 	reload_nb()
 
 
@@ -73,16 +66,11 @@ func reload_flags():
 	if rule.pad:
 		flag_crop.disabled = true
 
-func reload_out_color():	
+
+func reload_output():	
 	var out_color_grid := Grid.create(Vector2i(1, 1))
-	out_color_grid.fill(rule.output_color, 0xff, 0)
-	out_color.load_grid(out_color_grid)
-
-
-func reload_out_marker():
-	var out_marker_grid := Grid.create(Vector2i(1, 1))
-	out_marker_grid.fill(0xf, rule.output_marker, 0)
-	out_marker.load_grid(out_marker_grid)
+	out_color_grid.fill(rule.output_color, rule.output_marker, 0)
+	output_cell.load_grid(out_color_grid)
 	
 
 func reload_nb():
@@ -94,27 +82,17 @@ func reload_nb():
 	rule_nb.load_grid(rule.neighborhood)
 
 
-func open_popup(control: Control, offset: Vector2i = INVALID_POSITION):
-	if offset == INVALID_POSITION:
-		offset = control.size
-	picker.popup(Rect2i(control.global_position + Vector2(offset) + Vector2(0, -picker.size.y), picker.size))
-
-
-func cancel_picking():
-	if picker_mode == PickerMode.NbCell:
-		rule_nb.grid.clear_flag(picked_cell_position, Grid.Flags.Match)
-		rule_nb.refresh()
-
-	picker_mode = PickerMode.None
-	picked_cell_position = INVALID_POSITION
-
-
 func refresh_notify():
 	reload_flags()
-	out_color.refresh()
-	out_marker.refresh()
+	output_cell.refresh()
 	rule_nb.refresh()
 	changed.emit(rule)
+
+
+func clear_picked_cell_flag(target: PickerTarget):
+	if target is PickerTargetNeghborhoodCell:
+		rule_nb.grid.clear_flag(target.picked_cell_position, Grid.Flags.Match)
+		rule_nb.refresh()
 
 
 func _ready():
@@ -133,34 +111,18 @@ func _on_rule_size_value_changed(value: float) -> void:
 
 
 @warning_ignore("unused_parameter")
-func _on_out_color_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
-	picker_mode = PickerMode.OutColor
-	picker.prepare_picking_output_color()
-	open_popup(out_color)
+func _on_output_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
+	picker.prepare_picking_cell(PickerTargetOutputCell.new())
+	picker.open_popup(output_cell)
 
 
 @warning_ignore("unused_parameter")
-func _on_out_color_cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
-	copied_color = rule.neighborhood.get_color(cell_position)
-	copied_marker = 0xff
-	rule.output_color = 0xf
-	reload_out_color()
-	refresh_notify()
-
-
-@warning_ignore("unused_parameter")
-func _on_out_marker_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
-	picker_mode = PickerMode.OutMarker
-	picker.prepare_picking_output_marker()
-	open_popup(out_marker)
-
-
-@warning_ignore("unused_parameter")
-func _on_out_marker_cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
-	copied_color = 0xf
-	copied_marker = rule.neighborhood.get_marker(cell_position)
-	rule.output_marker = 0xff
-	reload_out_marker()
+func _on_output_cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
+	if rule.output_marker == 0xff or Input.is_key_pressed(KEY_CTRL):
+		rule.output_color = 0xf
+	else:
+		rule.output_marker = 0xff
+	reload_output()
 	refresh_notify()
 
 
@@ -172,59 +134,60 @@ func _on_nb_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i)
 		copied_marker = nb.get_marker(cell_position)
 	elif Input.is_key_pressed(KEY_SHIFT):
 		var modified := false
-		if copied_color != 0xf:
+		if copied_color >= 0:
 			if nb.set_color(cell_position, copied_color):
 				modified = true
-		if copied_marker != 0xff:
+		if copied_marker >= 0:
 			if nb.set_marker(cell_position, copied_marker):
 				modified = true
 		if modified:
 			refresh_notify()
 	else:
-		picked_cell_position = cell_position
-		picker_mode = PickerMode.NbCell
-		picker.prepare_picking_neighborhood_cell_condition()
 		rule_nb.grid.set_flag(cell_position, Grid.Flags.Match)
 		rule_nb.refresh()
-		open_popup(rule_nb, Vector2((cell_position + Vector2i(1, 1)) * rule_nb.zoom))
+		picker.prepare_picking_cell(PickerTargetNeghborhoodCell.new(cell_position))
+		picker.open_popup(rule_nb, Vector2((cell_position + Vector2i(1, 1)) * rule_nb.zoom))
 
 
 @warning_ignore("unused_parameter")
 func _on_nb_cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
-	var has_no_color := rule_nb.grid.get_color(cell_position) == 0xf
-	if has_no_color or Input.is_key_pressed(KEY_CTRL):
-		rule_nb.grid.set_marker(cell_position, 0xff)
-	else:
+	var marker = rule_nb.grid.get_marker(cell_position)
+	if marker == 0xff or Input.is_key_pressed(KEY_CTRL):
 		rule_nb.grid.set_color(cell_position, 0xf)
+	else:
+		rule_nb.grid.set_marker(cell_position, 0xff)
 	refresh_notify()
 
 
-func _on_picker_completed(selected_color: int, selected_marker: int) -> void:
-	match picker_mode:
-		PickerMode.OutColor:
-			rule.output_color = selected_color
-			reload_out_color()
-		PickerMode.OutMarker:
+func _on_picker_completed(target_: Variant, selected_color: int, selected_marker: int) -> void:
+	var target = target_ as PickerTarget
+	
+	if target is PickerTargetOutputCell:
+		if selected_color == 0xb:
 			rule.output_marker = selected_marker
-			reload_out_marker()
-		PickerMode.NbCell:
-			copied_color = 0xf
-			copied_marker = 0xff
-			if selected_color == 0xb:
-				rule.neighborhood.set_marker(picked_cell_position, selected_marker)
-				copied_marker = selected_marker
-			else:
-				rule.neighborhood.set_color(picked_cell_position, selected_color)
-				copied_color = selected_color
-			
-	cancel_picking()
+		else:
+			rule.output_color = selected_color
+		reload_output()
+		
+	if target is PickerTargetNeghborhoodCell:
+		copied_color = -1
+		copied_marker = -1
+		if selected_color == 0xb:
+			rule.neighborhood.set_marker(target.picked_cell_position, selected_marker)
+			copied_marker = selected_marker
+		else:
+			rule.neighborhood.set_color(target.picked_cell_position, selected_color)
+			copied_color = selected_color
+		reload_output()
+		clear_picked_cell_flag(target)
+		
 	refresh_notify()
 
 
-func _on_picker_canceled() -> void:
-	cancel_picking()
-
-
+func _on_picker_canceled(target: PickerTarget) -> void:
+	clear_picked_cell_flag(target)
+	
+	
 func _on_enable_toggled(toggled_on: bool) -> void:
 	rule.enable = toggled_on
 	refresh_notify()

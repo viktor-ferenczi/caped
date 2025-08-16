@@ -59,7 +59,7 @@ static func get_atlas_texture() -> Texture2DArray:
 		return atlas_texture
 		
 	atlas_texture = Texture2DArray.new()
-	var tiles := GridGraphicsProvider.get_tiles()
+	var tiles := GraphicsProvider.get_tiles()
 	atlas_texture.create_from_images(tiles)
 	return atlas_texture
 
@@ -70,6 +70,10 @@ func _process(delta):
 
 
 func _on_mouse_exited() -> void:
+	if grid == null:
+		# Not loaded yet
+		return
+	
 	grid.clear_flag_everywhere(Grid.Flags.Highlight | Grid.Flags.Pressed)
 	highlight_position = INVALID_POSITION
 	pressed_position = INVALID_POSITION
@@ -77,6 +81,10 @@ func _on_mouse_exited() -> void:
 
 
 func _on_gui_input(event: InputEvent) -> void:
+	if grid == null:
+		# Not loaded yet
+		return
+	
 	if event is InputEventMouseMotion:
 		on_mouse_move(event.position)
 	elif event is InputEventMouseButton:

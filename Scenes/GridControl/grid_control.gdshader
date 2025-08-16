@@ -10,6 +10,7 @@ const int ATLAS_TARGET_MARKER = 274;
 const int ATLAS_DELETE_MARKER = 275;
 const int ATLAS_MISSING_MARKER = 276;
 const int ATLAS_PADDING = 277;
+const int ATLAS_ORIENTATIONS = 278;
 
 // Keep in sync with Grid.Flags in GDScript code
 const int FLAG_PRESSED = 1;

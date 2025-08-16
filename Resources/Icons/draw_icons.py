@@ -152,6 +152,9 @@ def main():
     write('Arrow', '', lambda original: multiply(original, NODE_FLAG))
     write('CloseTab', '', lambda original: multiply(original, LIGHT_GRAY))
 
+    for i in range(8):
+        write(f'Orientation{i}', '', lambda original: original)
+
     for name in ( 'Collapse', 'Duplicate', 'Expand', 'Redo', 'Undo', 'Copy', 'Cut', 'Paste'):
         write(name, '', lambda original: multiply(original, ENABLED))
 
@@ -163,7 +166,7 @@ def main():
         write(name, 'Enabled', lambda original: multiply(original, NODE_FLAG))
         write(name, 'Disabled', lambda original: multiply(original, DISABLED))
 
-    for name in ('Rule', 'Group'):
+    for name in ('Group', 'Rule', 'Permutation'):
         write(name, 'Enabled', lambda original: multiply(original, ENABLED))
         write(name, 'Disabled', lambda original: multiply(original, DISABLED))
         write(name, 'Add', lambda original: merge(multiply(original, ENABLED), outline(S_PLUS, V)))

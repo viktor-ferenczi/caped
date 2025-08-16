@@ -1,9 +1,10 @@
 import math
-from typing import Callable, Union, Iterable, List, Dict, Tuple
+from typing import Callable, Union, Iterable, List, Dict, Tuple, Optional
 
 import numpy as np
 import cv2
-from scipy.signal import convolve2d
+
+from Resources.Icons.draw_icons import WHITE
 
 DRAW_GRID = False
 COLUMNS = 27
@@ -15,7 +16,7 @@ BUTTON_AZIMUTH = 0.25
 assert RENDER_TILE_SIZE >= ATLAS_TILE_SIZE
 
 S = RENDER_TILE_SIZE
-C = (S - 1) / 2
+C = (S - 1) // 2
 H = S // 2
 Q = H // 2
 O = Q // 2
@@ -39,8 +40,12 @@ TRenderFunction = Union[
 ]
 
 INTERPOLATION = cv2.INTER_AREA
+
 DIGITS = cv2.imread('Digits.png', cv2.IMREAD_UNCHANGED)
 DIGITS = np.swapaxes(cv2.resize(DIGITS, (10 * S, S), interpolation=INTERPOLATION).reshape((S, 10, S, 4)), 0, 1)
+
+ORIENTATIONS = cv2.imread('Orientations.png', cv2.IMREAD_UNCHANGED)
+ORIENTATIONS = np.swapaxes(cv2.resize(ORIENTATIONS, (8 * S, S), interpolation=INTERPOLATION).reshape((S, 8, S, 4)), 0, 1)
 
 
 def to_diag(v: float) -> float:
@@ -158,24 +163,51 @@ def flag(x, y) -> bool:
     return near_antidiagonal(x, 2 * y + m, C - O) and not near_edge(x, y, O)
 
 
-def add_outline(img: np.ndarray, width: float, color: np.ndarray):
-    r = int(width) + 1
-    ks = 2 * r + 1
-    xi, yi = np.meshgrid(np.arange(ks), np.arange(ks))
-    xi -= r
-    yi -= r
-    kernel = np.sqrt((xi * xi + yi * yi).astype(np.float32)) <= width
-    img_mask = img[:, :, 3] != 0
-    assert isinstance(img_mask, np.ndarray)
-    outline_mask = np.logical_xor(img_mask, convolve2d(img_mask.astype(np.uint8), kernel.astype(np.uint8), mode='same') != 0)
-    img[outline_mask, :] = color
+def orientation(x, y, i) -> bool:
+    i = (0, 5, 3, 6, 1, 7, 2, 4)[i]
+    if i & 1:
+        x = S - 1 - x
+    if i & 2:
+        y = S - 1 - y
+    if i & 4:
+        x, y = y, x
+    f = flag(2 * x - H - O, 2 * y - O)
+    p = near_center(x + Q - V, U) and not near_edge(x, y, O + V)
+    return p or f
+
+
+def draw_outline(img: np.ndarray, width: float, color: np.ndarray) -> np.ndarray:
+    u = int(math.ceil(width))
+    d = 2 * u
+    s = S + d
+    w2 = width * width
+    shadow = np.full((s, s), 0, np.uint8)
+    for dy in range(-u, u + 1):
+        y = u + dy
+        for dx in range(-u, u + 1):
+            if dx * dx + dy * dy > w2:
+                continue
+            x = u + dx
+            shadow[y:y + S, x:x + S] = np.maximum(shadow[y:y + S, x:x + S], img[:, :, 3])
+
+    outline = np.full((S, S, 4), color, np.uint8)
+    outline[:, :, 3] = shadow[u:u + S, u:u + S]
+
+    return mix(outline, img)
+
+
+def mix(base: np.ndarray, overlay: np.ndarray, alpha: Optional[np.ndarray] = None) -> np.ndarray:
+    if alpha is None:
+        alpha = overlay[:, :, 3]
+    alpha = alpha.reshape((S, S, 1))
+    return multiply(base, 255 - alpha) + multiply(overlay, alpha)
 
 
 draw_cache: Dict[str, np.ndarray] = {}
 
 
 def draw(color: np.ndarray, fn: TRenderFunction, *va: int) -> np.ndarray:
-    key = fn.__name__
+    key = (fn.__name__, ) + va
     mask = draw_cache.get(key)
     if mask is None:
         mask = np.array([[fn(x, y, *va) for x in range(S)] for y in range(S)], np.bool)
@@ -188,8 +220,7 @@ def draw(color: np.ndarray, fn: TRenderFunction, *va: int) -> np.ndarray:
 
 def draw_with_outline(outline_color, color: np.ndarray, fn: TRenderFunction, *va: int) -> np.ndarray:
     img = draw(color, fn, *va)
-    add_outline(img, OW, outline_color)
-    return img
+    return draw_outline(img, OW, outline_color)
 
 
 def draw_grayscale_button(color: np.ndarray, pressed: bool, azimuth: float = BUTTON_AZIMUTH) -> np.ndarray:
@@ -229,30 +260,38 @@ def draw_digit(outline_color: np.ndarray, color: np.ndarray, n: int, outline_wid
     #     outline_width = 0
     img = multiply(digit, color)
     if outline_width:
-        add_outline(img, outline_width, outline_color)
+        img = draw_outline(img, outline_width, outline_color)
     return img
 
 
-def draw_delete_marker():
+def draw_delete_marker() -> np.ndarray:
     return draw_with_outline(BLACK, RED, remove_output)
 
 
-def draw_missing_marker():
+def draw_missing_marker() -> np.ndarray:
     return draw_with_outline(BLACK, GRAY, remove_output)
 
 
-def draw_target_marker():
+def draw_target_marker() -> np.ndarray:
     img = draw_with_outline(BLACK, GREEN, target)
     img[:, :, :3] -= img[:, :, :3] // 4
     return img
 
 
-def draw_empty_cell(inset: bool):
+def draw_empty_cell(inset: bool) -> np.ndarray:
     return draw_grayscale_button(WINDOW_BACKGROUND, not inset)
 
 
-def draw_free_rule(inset: bool):
+def draw_free_rule(inset: bool) -> np.ndarray:
     return draw_grayscale_button(WINDOW_BACKGROUND, inset)
+
+
+def draw_orientation(i: int) -> np.ndarray:
+    return draw_with_outline(BLACK, WHITE, orientation, i)
+
+
+def draw_orientation_flag(i: int) -> np.ndarray:
+    return ORIENTATIONS[i]
 
 
 def tr(img: np.ndarray) -> np.ndarray:
@@ -323,6 +362,10 @@ def iter_textures(tiles: List[np.ndarray]) -> Iterable[np.ndarray]:
 
     print(f'const ATLAS_PADDING = {len(tiles)}')
     yield padding
+
+    print(f'const ATLAS_ORIENTATIONS = {len(tiles)}')
+    for i in range(8):
+        yield draw_orientation(i)
 
     while len(tiles) % COLUMNS:
         yield padding

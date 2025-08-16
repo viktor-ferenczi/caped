@@ -1,3 +1,5 @@
 [gd_resource type="Theme" format=3 uid="uid://d37pri2p1riyb"]
 
 [resource]
+HBoxContainer/constants/separation = 15
+VBoxContainer/constants/separation = 16

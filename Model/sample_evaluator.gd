@@ -2,6 +2,7 @@ extends Node
 class_name SampleEvaluator
 
 var sample: Sample
+var permutation_stack: Array[Permutation] = []
 var node_evals: Dictionary[int, Array] = {}  # Dictionary[int, Array[Evaluation]]
 var solved: bool
 
@@ -12,7 +13,7 @@ func evaluate(program: Program, sample_: Sample):
 	solved = output.has_same_colors(sample.output)
 
 
-func new_evaluation(pnid: int, input: Grid) -> Evaluation:
+func new_evaluation(pnid: int, input: Grid, actual_rule: Rule = null) -> Evaluation:
 	var evals: Variant = node_evals.get(pnid)
 	if evals == null:
 		evals = [] as Array[Evaluation]
@@ -22,6 +23,9 @@ func new_evaluation(pnid: int, input: Grid) -> Evaluation:
 	evals.append(eval)
 
 	eval.input = input
+	eval.actual_permutation_stack.append_array(permutation_stack)
+	eval.actual_rule = actual_rule
+	
 	return eval
 
 

@@ -1,9 +1,9 @@
 extends MarginContainer
 class_name TaskEditor
 
-@onready var program_tree := $HSplit/ProgramEditor/ProgramTree
-@onready var group_editor := $HSplit/ProgramEditor/GroupEditor
-@onready var rule_editor := $HSplit/ProgramEditor/RuleEditor
+@onready var program_tree := $HSplit/ProgramEditor/ProgramTree as ProgramTree
+@onready var group_editor := $HSplit/ProgramEditor/GroupEditor as GroupEditor
+@onready var rule_editor := $HSplit/ProgramEditor/RuleEditor as RuleEditor
 @onready var duplicate_button := $HSplit/ProgramEditor/Buttons/Duplicate
 @onready var copy_button := $HSplit/ProgramEditor/Buttons/Copy
 @onready var cut_button := $HSplit/ProgramEditor/Buttons/Cut
@@ -14,6 +14,10 @@ class_name TaskEditor
 @onready var expand_button := $HSplit/ProgramEditor/Buttons/Expand
 @onready var evaluation_disabled := $HSplit/EvaluationDisabled
 @onready var evaluation_box := $HSplit/Evaluation as Control
+@onready var actual_permutation_stack := $HSplit/Evaluation/Actual/PermutationStack
+@onready var actual_rule_box := $HSplit/Evaluation/Actual/Rule
+@onready var actual_rule_neighborhood := $HSplit/Evaluation/Actual/Rule/Neighborhood as GridControl
+@onready var actual_rule_output := $HSplit/Evaluation/Actual/Rule/Output as GridControl
 @onready var evaluation_iteration_slider := $HSplit/Evaluation/Iteration/Slider as HSlider
 @onready var evaluation_train := $HSplit/Evaluation/Scroll/VBox/TrainSamples as SampleGrid
 @onready var evaluation_test := $HSplit/Evaluation/Scroll/VBox/TestSamples as SampleGrid
@@ -60,10 +64,7 @@ func reload_group_or_rule():
 	var node := task.program.get_selected_node()
 	if node is Group:
 		rule_editor.unload()	
-		if not is_same(node, task.program.root):
-			group_editor.load_group(node)
-		else:
-			group_editor.unload()
+		group_editor.load_group(node)
 	else:
 		group_editor.unload()
 		rule_editor.load_rule(node)
@@ -75,7 +76,7 @@ func reload_group_or_rule():
 func update_iteration_slider():
 	var selected_node = task.program.get_selected_node()
 	var evaluation_count := task_evaluator.get_max_evaluation_count(selected_node.pnid)
-	var iteration = max(0, evaluation_count - 1) if selected_node.repeat else 0
+	var iteration = 0 if selected_node is Rule else max(0, evaluation_count - 1)
 	evaluation_box.set_iteration(evaluation_count, iteration)	
 	show_iteration()
 	
@@ -96,6 +97,19 @@ func reload_generation():
 	evaluation_disabled.visible = not evaluated
 	
 	if evaluated:
+		var evaluation = task_evaluator.train_evaluators[0].get_evaluation(selected_pnid, iteration)
+		
+		actual_permutation_stack.load_permutation_stack(evaluation.actual_permutation_stack)
+		
+		if evaluation.actual_rule == null:
+			actual_rule_box.modulate.a = 0.0
+		else:
+			var output_grid = Grid.create(Vector2i(1, 1))
+			output_grid.fill(evaluation.actual_rule.output_color, evaluation.actual_rule.output_marker, 0)
+			actual_rule_output.load_grid(output_grid)
+			actual_rule_neighborhood.load_grid(evaluation.actual_rule.neighborhood)			
+			actual_rule_box.modulate.a = 1.0
+		
 		evaluation_train.load_evaluations(task_evaluator.train_evaluators, selected_pnid, iteration)
 		evaluation_test.load_evaluations(task_evaluator.test_evaluators, selected_pnid, iteration)
 	else:

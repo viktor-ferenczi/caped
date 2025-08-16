@@ -81,7 +81,7 @@ func load_rule(parent: TreeItem, rule: Rule) -> void:
 	item.set_icon(0, rule_icon[e])
 
 	var s = IconSetter.create(item, columns)
-	s.add(GridGraphicsProvider.render_cell(32, rule.output_color, rule.output_marker).texture)
+	s.add(GraphicsProvider.render_cell(32, rule.output_color, rule.output_marker).texture)
 	if rule.crop:
 		s.add(rule_crop_icon[e])
 	if rule.pad and not rule.crop:
