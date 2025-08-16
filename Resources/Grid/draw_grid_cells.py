@@ -5,17 +5,19 @@ import numpy as np
 import cv2
 from scipy.signal import convolve2d
 
-from Resources.Icons.draw_icons import near_vcenter, near_hcenter
-
 DRAW_GRID = False
 ADD_DIGITS = True
 ADD_DOMINOS = False
 ADD_FLAGS = False
 COLUMNS = 25
-S = 64
-OUTLINE_WIDTH = 2.5
+RENDER_SIZE = 256
+ATLAS_SIZE = 64
+OUTLINE_WIDTH = 2.0
 BUTTON_AZIMUTH = 0.25
 
+assert RENDER_SIZE >= ATLAS_SIZE
+
+S = RENDER_SIZE
 C = (S - 1) / 2
 H = S // 2
 Q = H // 2
@@ -23,9 +25,10 @@ O = Q // 2
 U = O // 2
 V = U // 2
 W = V // 2
+OW = OUTLINE_WIDTH * S / 64
 
 ARC_COLORS_BGR = cv2.imread('ArcColors.png').reshape(10, 3)
-DIGITS = np.swapaxes(cv2.imread('Digits.png', cv2.IMREAD_UNCHANGED).reshape((64, 10, 64, 4)), 0, 1)
+DIGITS = np.swapaxes(cv2.imread('Digits.png', cv2.IMREAD_UNCHANGED).reshape((256, 10, 256, 4)), 0, 1)
 
 TRANSPARENT_BGRA = np.zeros(4, np.uint8)
 BLACK_BGRA = np.array([0, 0, 0, 255], np.uint8)
@@ -64,6 +67,14 @@ def near_center_1d(x, w) -> bool:
 
 def near_center_2d(x, y, w) -> bool:
     return abs(x - C) < w and abs(y - C) < w
+
+
+def near_hcenter(x: int, y: int, w: int) -> bool:
+    return abs(x - C) < w
+
+
+def near_vcenter(x: int, y: int, w: int) -> bool:
+    return abs(y - C) < w
 
 
 def near_diagonal(x, y, w) -> bool:
@@ -124,8 +135,7 @@ def remove_output(x, y, a: int) -> int:
 
 
 def target(x, y, a: int) -> int:
-    scale = near_vcenter(x, y, O) and abs(y - C) % Q < U or near_hcenter(x, y, O) and abs(x - C) % Q < U
-    return a if (near_vcenter(x, y, U) or near_hcenter(x, y, U) or scale) and not near_edge(x, y, U) and not near_center_2d(x, y, O - V) else 0
+    return a if (near_vcenter(x, y, U) or near_hcenter(x, y, U)) and not near_edge(x, y, U) and not near_center_2d(x, y, O - V) else 0
 
 
 def dash_arrow(x, y, a: int) -> int:
@@ -188,7 +198,7 @@ def add_outline(img: np.ndarray, width: float, color: np.ndarray):
 def draw_with_outline(color: np.ndarray, fn: TRenderFunction, *va: int) -> np.ndarray:
     indexed = np.array([[fn(x, y, *va) for x in range(S)] for y in range(S)], np.uint8)
     img = PALETTE_BGRA[indexed]
-    add_outline(img, OUTLINE_WIDTH, color)
+    add_outline(img, OW, color)
     return img
 
 
@@ -215,7 +225,7 @@ def draw_grayscale_button(color: np.ndarray, inset: bool, azimuth: float = BUTTO
         shape[f, f] = a
         shape[r, r] = e
 
-    shape = shape.reshape((64, 64, 1))
+    shape = shape.reshape((S, S, 1))
     color = color.reshape((1, 1, 4)).astype(np.float32)
 
     diffuse = (1.0 - np.abs(shape)) * color
@@ -231,8 +241,8 @@ def draw_delete_marker():
 
 
 def draw_target_marker():
-    img = draw_without_outline(target, 5)
-    img[:, :, 3] //= 2
+    img = draw_with_outline(BLACK_BGRA, target, 4)
+    img[:, :, :3] -= img[:, :, :3] // 4
     return img
 
 
@@ -281,8 +291,11 @@ def iter_textures(textures: List[np.ndarray]) -> Iterable[np.ndarray]:
         if ADD_DIGITS:
             for n in range(10):
                 digit = DIGITS[n]
+                dh, dw, _ = digit.shape
+                if dh != S:
+                    digit = cv2.resize(digit, (S, S), interpolation=cv2.INTER_AREA)
                 colored_digit = multiply(digit, PALETTE_BGRA[a])
-                add_outline(colored_digit, OUTLINE_WIDTH, outline_color)
+                add_outline(colored_digit, OW, outline_color)
                 yield colored_digit
 
         yield draw_with_outline(outline_color, dash_arrow, a)[:, ::-1]
@@ -290,10 +303,10 @@ def iter_textures(textures: List[np.ndarray]) -> Iterable[np.ndarray]:
         yield tr(draw_with_outline(outline_color, dash_arrow, a))[::-1]
         yield tr(draw_with_outline(outline_color, dash_arrow, a))
 
-        yield draw_with_outline(outline_color, diagonal_arrow, a)[::-1, ::-1]
         yield draw_with_outline(outline_color, diagonal_arrow, a)
         yield draw_with_outline(outline_color, diagonal_arrow, a)[:, ::-1]
         yield draw_with_outline(outline_color, diagonal_arrow, a)[::-1]
+        yield draw_with_outline(outline_color, diagonal_arrow, a)[::-1, ::-1]
 
         yield draw_with_outline(outline_color, dash, a)
         yield tr(draw_with_outline(outline_color, dash, a))
@@ -326,7 +339,7 @@ def main():
     textures: List[np.ndarray] = []
     for m in iter_textures(textures):
         assert m.dtype == np.uint8
-        assert m.shape == (64, 64, 4)
+        assert m.shape == (S, S, 4)
         textures.append(m)
 
     textures = np.array(textures, np.uint8)
@@ -340,6 +353,11 @@ def main():
 
     img = textures.reshape((-1, COLUMNS * S, 4))
     print(img.shape)
+
+    if ATLAS_SIZE != RENDER_SIZE:
+        h, w, _ = img.shape
+        img = cv2.resize(img, (w * ATLAS_SIZE // RENDER_SIZE, h * ATLAS_SIZE // RENDER_SIZE), interpolation=cv2.INTER_AREA)
+        print(img.shape)
 
     if DRAW_GRID:
         grid = np.zeros_like(img)
