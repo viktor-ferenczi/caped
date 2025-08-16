@@ -166,7 +166,6 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 tooltip_text = "The size of the neigborhood, which can be any odd size from 1x1 to 33x33"
-focus_mode = 0
 min_value = 1.0
 max_value = 33.0
 step = 2.0

@@ -17,8 +17,8 @@ class_name TaskEditor
 
 var task: Task
 var task_evaluator: TaskEvaluator
-var last_autosave: int
 var last_saved_program: Program
+var autosave_cooldown_timer := CooldownTimer.create(Application.autosave_period * 1000)
 
 
 ### Initialization
@@ -202,22 +202,18 @@ func duplicate_prognode(node: ProgNode) -> void:
 ### Storage
 
 
-func autosave_program():
+func save_program(cooldown_timer: CooldownTimer = null):
 	if task.program == null:
 		return
-		
-	if is_same(task.program, last_autosave):
-		return
-		
-	@warning_ignore("integer_division")
-	var time := Time.get_ticks_msec() / 1000
-	if time - last_autosave < Application.autosave_period:
-		return
 	
+	if cooldown_timer != null:
+		if not cooldown_timer.check():
+			return
+		cooldown_timer.reset()
+
 	if task.save_program():
 		if Application.DEBUG:
 			print("Program saved for task %s" % task.tid)
-		last_autosave = time
 		last_saved_program = task.program
 
 
@@ -226,7 +222,7 @@ func autosave_program():
 
 @warning_ignore("unused_parameter")
 func _process(delta: float) -> void:
-	autosave_program()
+	save_program(autosave_cooldown_timer)
 	
 	
 ### Signal handlers
@@ -344,8 +340,8 @@ func _on_iteration_slider_value_changed(_value: float) -> void:
 
 
 func _on_tree_exiting() -> void:
-	task.save_program()
+	save_program()
 
 
 func _on_focus_exited() -> void:
-	task.save_program()
+	save_program()

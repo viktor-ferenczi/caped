@@ -9,6 +9,12 @@ ORIGINALS_DIR = 'Originals'
 
 TARGET_SIZE = (32, 32)
 
+BLACK = np.array([0, 0, 0, 255], np.uint8)
+LIGHT_GRAY = np.array([192, 192, 192, 255], np.uint8)
+GRAY = np.array([128, 128, 128, 255], np.uint8)
+DARK_GRAY = np.array([64, 64, 64, 255], np.uint8)
+WHITE = np.array([255, 255, 255, 255], np.uint8)
+
 ENABLED = np.array([124, 210, 132, 255], np.uint8).reshape((1, 1, 4))
 DISABLED = np.array([153, 153, 153, 255], np.uint8).reshape((1, 1, 4))
 TREE_NODE = np.array([192, 192, 192, 255], np.uint8).reshape((1, 1, 4))
@@ -144,6 +150,7 @@ def write(name: str, suffix: str, fn: Callable[[np.ndarray], np.ndarray]):
 
 def main():
     write('Arrow', '', lambda original: multiply(original, NODE_FLAG))
+    write('CloseTab', '', lambda original: multiply(original, LIGHT_GRAY))
 
     for name in ( 'Collapse', 'Duplicate', 'Expand', 'Redo', 'Undo'):
         write(name, '', lambda original: multiply(original, ENABLED))

@@ -7,10 +7,11 @@ const FORMAT_VERSION = 1
 
 @onready var task_list := $TaskList
 @onready var task_editor_scene := preload("res://Scenes/TaskEditor/TaskEditor.tscn")
+@onready var close_tab_icon := preload("res://Resources/Icons/CloseTab.png")
 
 static var ui_scale: float = 1.0
 static var program_dir: String = "user://Programs"
-static var autosave_period: int = 10
+static var autosave_period: int = 10 # s
 
 
 func _ready():
@@ -38,6 +39,7 @@ func _on_task_list_task_activated(task: Task) -> void:
 	
 	var new_tab := task_editor_scene.instantiate()
 	add_child(new_tab)
+	set_tab_button_icon(new_tab.get_index(), close_tab_icon)
 	set_tab_title(tab_count, task.tid)
 	set_tab_metadata(tab_count, task.tid)
 	
@@ -46,3 +48,11 @@ func _on_task_list_task_activated(task: Task) -> void:
 		
 	new_tab.load_task(task)
 	current_tab = tab_count
+
+
+func _on_tab_button_pressed(tab: int) -> void:
+	var child = get_child(tab)
+	if child is TaskEditor:
+		child.save_program()
+		remove_child(child)
+		child.queue_free()
