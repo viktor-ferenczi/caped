@@ -1,8 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://bach1nqvaiixw"]
+[gd_scene load_steps=6 format=3 uid="uid://bach1nqvaiixw"]
 
 [ext_resource type="Script" uid="uid://dljnlkkpcc1ko" path="res://Scenes/Picker/picker.gd" id="1_7nhir"]
 [ext_resource type="PackedScene" uid="uid://bguocotq8s8je" path="res://Scenes/GridControl/GridControl.tscn" id="1_fdodl"]
 [ext_resource type="Shader" uid="uid://dsnfybbfh1vbe" path="res://Scenes/GridControl/grid_control.gdshader" id="2_7nhir"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s27me"]
+bg_color = Color(0, 0, 0, 0.933333)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_f2aue"]
 resource_local_to_scene = true
@@ -11,27 +14,27 @@ shader_parameter/time = 0.0
 shader_parameter/size = Vector2i(0, 0)
 shader_parameter/showing_rule = false
 
-[node name="Picker" type="Window"]
-initial_position = 4
-size = Vector2i(272, 272)
-wrap_controls = true
+[node name="Picker" type="PopupPanel"]
+size = Vector2i(280, 280)
+visible = true
 exclusive = true
-unresizable = true
-popup_window = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_s27me")
 script = ExtResource("1_7nhir")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Margin" type="MarginContainer" parent="."]
+offset_right = 280.0
+offset_bottom = 280.0
 theme_override_constants/margin_left = 16
 theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="GridControl" parent="MarginContainer" instance=ExtResource("1_fdodl")]
+[node name="Center" type="CenterContainer" parent="Margin"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="GridControl" parent="Margin/Center" instance=ExtResource("1_fdodl")]
 material = SubResource("ShaderMaterial_f2aue")
 layout_mode = 2
 size_flags_horizontal = 4
@@ -39,7 +42,5 @@ size_flags_vertical = 4
 zoom = 48
 showing_rule = true
 
-[connection signal="about_to_popup" from="." to="." method="_on_about_to_popup"]
-[connection signal="close_requested" from="." to="." method="_on_close_requested"]
-[connection signal="focus_exited" from="." to="." method="_on_focus_exited"]
-[connection signal="cell_left_clicked" from="MarginContainer/GridControl" to="." method="_on_grid_control_cell_left_clicked"]
+[connection signal="popup_hide" from="." to="." method="_on_popup_hide"]
+[connection signal="cell_left_clicked" from="Margin/Center/GridControl" to="." method="_on_grid_control_cell_left_clicked"]

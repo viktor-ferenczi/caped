@@ -21,7 +21,7 @@ signal delete(rule: Rule)
 @onready var flag_invert := $Options/Invert
 @onready var out_color := $Options/OutColor as GridControl
 @onready var out_marker := $Options/OutMarker as GridControl
-@onready var picker := $Picker
+@onready var picker := $Picker as PopupPanel
 
 @onready var flags := [flag_repeat, flag_pad, flag_crop, flag_wrap, flag_single, flag_invert]
 
@@ -94,7 +94,17 @@ func reload_nb():
 	rule_nb.load_grid(rule.neighborhood)
 
 
+func open_popup(control: Control, offset: Vector2i = INVALID_POSITION):
+	if offset == INVALID_POSITION:
+		offset = control.size
+	picker.popup(Rect2i(control.global_position + Vector2(offset) + Vector2(0, -picker.size.y), picker.size))
+
+
 func cancel_picking():
+	if picker_mode == PickerMode.NbCell:
+		rule_nb.grid.clear_flag(picked_cell_position, Grid.Flags.Match)
+		rule_nb.refresh()
+
 	picker_mode = PickerMode.None
 	picked_cell_position = INVALID_POSITION
 
@@ -126,7 +136,7 @@ func _on_rule_size_value_changed(value: float) -> void:
 func _on_out_color_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
 	picker_mode = PickerMode.OutColor
 	picker.prepare_picking_output_color()
-	picker.popup()
+	open_popup(out_color)
 
 
 @warning_ignore("unused_parameter")
@@ -142,7 +152,7 @@ func _on_out_color_cell_right_clicked(cell_position: Vector2i, mouse_position: V
 func _on_out_marker_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
 	picker_mode = PickerMode.OutMarker
 	picker.prepare_picking_output_marker()
-	picker.popup()
+	open_popup(out_marker)
 
 
 @warning_ignore("unused_parameter")
@@ -174,7 +184,9 @@ func _on_nb_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i)
 		picked_cell_position = cell_position
 		picker_mode = PickerMode.NbCell
 		picker.prepare_picking_neighborhood_cell_condition()
-		picker.popup()
+		rule_nb.grid.set_flag(cell_position, Grid.Flags.Match)
+		rule_nb.refresh()
+		open_popup(rule_nb, Vector2((cell_position + Vector2i(1, 1)) * rule_nb.zoom))
 
 
 @warning_ignore("unused_parameter")

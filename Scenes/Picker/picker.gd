@@ -19,25 +19,16 @@ const ATLAS_MARKER_COUNT = GridGraphicsProvider.ATLAS_MARKER_COUNT
 const PICKER_GRID_COLUMNS = ATLAS_MARKER_COUNT + MAX_COLUMN_SPACING
 
 
-@onready var grid_control := $MarginContainer/GridControl
+@onready var grid_control := $Margin/Center/GridControl
 
-
-func _on_close_requested() -> void:
-	cancel()
-	
 
 func _unhandled_input(event):
 	if event.is_action_pressed("ui_cancel"):
-		cancel()
+		hide()
 
 
-func _on_focus_exited() -> void:
-	pass # Replace with function body.
-
-
-func cancel():
+func _on_popup_hide() -> void:
 	canceled.emit()
-	hide()
 
 
 @warning_ignore("unused_parameter")
@@ -55,18 +46,19 @@ func _on_grid_control_cell_left_clicked(cell_position: Vector2i, mouse_position:
 
 
 func prepare_picking_output_color(limit_to_grid: Grid = null) -> void:
-	grid_control.grid = Grid.create(Vector2i(1, 14))
+	grid_control.grid = Grid.create(Vector2i(14, 1))
 	grid_control.grid.fill(0xc, 0xff, 0)
 	
 	for color in range(10):
 		if limit_to_grid == null or limit_to_grid.contains_color(color):
-			var p := Vector2i(0, color)
+			var p := Vector2i(color, 0)
 			grid_control.grid.set_color(p, color)
 		
-	grid_control.grid.set_color(Vector2i(0, 11), 0xe)
-	grid_control.grid.set_color(Vector2i(0, 13), 0xf)
+	grid_control.grid.set_color(Vector2i(11, 0), 0xe)
+	grid_control.grid.set_color(Vector2i(13, 0), 0xf)
 	
 	grid_control.refresh()
+	reset_size()
 
 
 func prepare_picking_output_marker() -> void:
@@ -87,25 +79,26 @@ func prepare_picking_output_marker() -> void:
 	grid_control.grid.set_marker(Vector2i(columns - 1, 11), 0xff)
 	
 	grid_control.refresh()
+	reset_size()
 
 
 func prepare_picking_neighborhood_cell_condition(limit_to_grid: Grid = null) -> void:
-	var columns := 2 + PICKER_GRID_COLUMNS
-	grid_control.grid = Grid.create(Vector2i(columns, 14))
+	var columns := PICKER_GRID_COLUMNS
+	grid_control.grid = Grid.create(Vector2i(columns, 12))
 	grid_control.grid.fill(0xc, 0xff, 0)
 	
 	for color in range(10):
 		if limit_to_grid == null or limit_to_grid.contains_color(color):
-			var p := Vector2i(0, color)
+			var p := Vector2i(color, 11)
 			grid_control.grid.set_color(p, color)
 		
 		for marker_shape in range(ATLAS_MARKER_COUNT):
-			var p :=  Vector2i(2 + marker_shape + MARKER_COLUMN_SPACING[marker_shape], color)
+			var p :=  Vector2i(marker_shape + MARKER_COLUMN_SPACING[marker_shape], color)
 			grid_control.grid.set_color(p, 0xb)
 			grid_control.grid.set_marker(p, ATLAS_MARKER_COUNT * color + marker_shape)
 	
-	grid_control.grid.set_color(Vector2i(0, 11), 0xe)
-	grid_control.grid.set_color(Vector2i(0, 13), 0xf)
+	grid_control.grid.set_color(Vector2i(11, 11), 0xe)
+	grid_control.grid.set_color(Vector2i(13, 11), 0xf)
 
 	grid_control.grid.set_color(Vector2i(columns - 3, 11), 0xb)
 	grid_control.grid.set_marker(Vector2i(columns - 3, 11), 0xfe)
@@ -114,3 +107,4 @@ func prepare_picking_neighborhood_cell_condition(limit_to_grid: Grid = null) -> 
 	grid_control.grid.set_marker(Vector2i(columns - 1, 11), 0xff)
 	
 	grid_control.refresh()
+	reset_size()
