@@ -90,7 +90,7 @@ func reload_nb():
 	rule_size.value = s
 	rule_nb_label.text = "%dx%d" % [s, s]
 	@warning_ignore("integer_division")
-	rule_nb.zoom = min(32, 384 / s)
+	rule_nb.zoom = min(32, size.x / s)
 	rule_nb.load_grid(rule.neighborhood)
 
 
