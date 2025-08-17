@@ -121,7 +121,7 @@ texture = ExtResource("8_5qbss")
 
 [node name="OutColor" parent="Options" instance=ExtResource("2_a204j")]
 material = SubResource("ShaderMaterial_a204j")
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -130,7 +130,7 @@ showing_rule = true
 
 [node name="OutMarker" parent="Options" instance=ExtResource("2_a204j")]
 material = SubResource("ShaderMaterial_uwlyr")
-custom_minimum_size = Vector2(24, 24)
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4

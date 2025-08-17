@@ -9,7 +9,7 @@ DRAW_GRID = False
 COLUMNS = 27
 RENDER_TILE_SIZE = 256
 ATLAS_TILE_SIZE = 64
-OUTLINE_WIDTH = 2.0
+OUTLINE_WIDTH = 3.0
 BUTTON_AZIMUTH = 0.25
 
 assert RENDER_TILE_SIZE >= ATLAS_TILE_SIZE
@@ -27,19 +27,20 @@ OW = OUTLINE_WIDTH * S / 64
 SQRT2 = math.sqrt(2)
 
 COLORS = cv2.imread('ArcColors.png', cv2.IMREAD_UNCHANGED).reshape(10, 4)
-DIGITS = np.swapaxes(cv2.imread('Digits.png', cv2.IMREAD_UNCHANGED).reshape((256, 10, 256, 4)), 0, 1)
-
+BLACK, BLUE, RED, GREEN, YELLOW, GRAY, MAGENTA, ORANGE, CYAN, MAROON = COLORS
 TRANSPARENT = np.array([0, 0, 0, 0], np.uint8)
 WINDOW_BACKGROUND = np.array([46, 46, 46, 255], np.uint8)
-BLACK, BLUE, RED, GREEN, YELLOW, GRAY, MAGENTA, ORANGE, CYAN, MAROON = COLORS
-
-INTERPOLATION = cv2.INTER_AREA
+DARK_GRAY = np.array([34, 34, 34, 255], np.uint8)
 
 TRenderFunction = Union[
     Callable[[int, int], int],
     Callable[[int, int, int], int],
     Callable[[int, int, int, int], int],
 ]
+
+INTERPOLATION = cv2.INTER_AREA
+DIGITS = cv2.imread('Digits.png', cv2.IMREAD_UNCHANGED)
+DIGITS = np.swapaxes(cv2.resize(DIGITS, (10 * S, S), interpolation=INTERPOLATION).reshape((S, 10, S, 4)), 0, 1)
 
 
 def to_diag(v: float) -> float:
@@ -220,13 +221,15 @@ def draw_grayscale_button(color: np.ndarray, pressed: bool, azimuth: float = BUT
     return np.round(img).astype(np.uint8)
 
 
-def draw_digit(outline_color: np.ndarray, color: np.ndarray, n: int) -> np.ndarray:
+def draw_digit(outline_color: np.ndarray, color: np.ndarray, n: int, outline_width: float = OW) -> np.ndarray:
     digit = DIGITS[n]
-    dh, dw, _ = digit.shape
-    if dh != S:
-        digit = cv2.resize(digit, (S, S), interpolation=INTERPOLATION)
+    # if np.all(color == BLACK):
+    #     digit = DIGITS[n]
+    #     color = DARK_GRAY
+    #     outline_width = 0
     img = multiply(digit, color)
-    add_outline(img, OW, outline_color)
+    if outline_width:
+        add_outline(img, outline_width, outline_color)
     return img
 
 
@@ -342,7 +345,6 @@ def main():
     if ATLAS_TILE_SIZE != RENDER_TILE_SIZE:
         h, w, _ = img.shape
         img = cv2.resize(img, (w * ATLAS_TILE_SIZE // RENDER_TILE_SIZE, h * ATLAS_TILE_SIZE // RENDER_TILE_SIZE), interpolation=INTERPOLATION)
-        print(img.shape)
 
     if DRAW_GRID:
         grid = np.zeros_like(img)
