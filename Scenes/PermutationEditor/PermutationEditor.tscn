@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://blbr14yyhke52"]
+
+[ext_resource type="Script" uid="uid://dygw8f8mmxvxx" path="res://Scenes/PermutationEditor/permutation_editor.gd" id="1_ljfp3"]
+[ext_resource type="Texture2D" uid="uid://7wjcy70t14jp" path="res://Resources/Icons/Generated/PermutationAdd.png" id="3_3m8n3"]
+[ext_resource type="Texture2D" uid="uid://dutmscnjhprwg" path="res://Resources/Icons/Generated/PermutationDel.png" id="4_5otcx"]
+
+[node name="PermutationEditor" type="HBoxContainer"]
+custom_minimum_size = Vector2(440, 52)
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ljfp3")
+
+[node name="Permutations" type="Tree" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/v_separation = 6
+theme_override_constants/button_margin = 0
+theme_override_constants/draw_guides = 0
+hide_folding = true
+hide_root = true
+select_mode = 2
+scroll_horizontal_enabled = false
+auto_tooltip = false
+
+[node name="Buttons" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="AddPermutation" type="Button" parent="Buttons"]
+layout_mode = 2
+tooltip_text = "Add a new rule permutation"
+icon = ExtResource("3_3m8n3")
+
+[node name="DelPermutation" type="Button" parent="Buttons"]
+layout_mode = 2
+tooltip_text = "Delete the selected rule permutation(s) [DEL]"
+icon = ExtResource("4_5otcx")
+
+[connection signal="button_clicked" from="Permutations" to="." method="_on_permutations_button_clicked"]
+[connection signal="multi_selected" from="Permutations" to="." method="_on_permutations_multi_selected"]
+[connection signal="pressed" from="Buttons/AddPermutation" to="." method="_on_add_permutation_pressed"]
+[connection signal="pressed" from="Buttons/DelPermutation" to="." method="_on_del_permutation_pressed"]

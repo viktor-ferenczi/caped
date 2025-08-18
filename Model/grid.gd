@@ -134,8 +134,6 @@ func clear_flag(p: Vector2i, f: int):
 	
 
 func fill(c: int, m: int, f: int = 0, a: int = 0) -> void:
-	assert(c >=0 and c <= 0xf, "Invalid color: %d" % c)
-	assert(m >= 0 and m <= 0xff, "Invalid marker: %d" % m)
 	cells.fill(Color.from_rgba8(c, m, f, a))
 
 
@@ -273,3 +271,35 @@ func reorient(orientation: int):
 			cells.rotate_180()
 		3:
 			cells.rotate_90(COUNTERCLOCKWISE)
+
+
+func reorient_markers(orientation: int):
+	if orientation == 0:
+		return
+	
+	var sz := cells.get_size()
+	for y in range(sz.y):
+		for x in range(sz.x):
+			var p := cells.get_pixel(x, y)
+			p.g8 = Grid.reorient_marker(p.g8, orientation)
+			cells.set_pixel(x, y, p)	
+
+
+# Keep this in sync with what is printed out by draw_grid_cells.py
+static var MARKER_ROTATIONS: Array[int] = [
+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 11, 10, 16, 14, 17, 15, 19, 18, 20, 22, 21, 23, 24,
+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 13, 12, 17, 16, 15, 14, 18, 19, 20, 21, 22, 23, 24,
+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 12, 10, 11, 15, 17, 14, 16, 19, 18, 20, 22, 21, 23, 24,
+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 12, 13, 15, 14, 17, 16, 18, 19, 20, 22, 21, 23, 24,
+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 12, 11, 10, 14, 16, 15, 17, 19, 18, 20, 21, 22, 23, 24,
+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 12, 16, 17, 14, 15, 18, 19, 20, 22, 21, 23, 24,
+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 10, 11, 17, 15, 16, 14, 19, 18, 20, 21, 22, 23, 24,
+]
+
+static func reorient_marker(m: int, orientation: int) -> int:
+	if m == 0xff:
+		return m
+	var mc := GraphicsProvider.ATLAS_MARKER_COUNT
+	var mv := m % mc
+	return m - mv + MARKER_ROTATIONS[orientation * mc + mv]

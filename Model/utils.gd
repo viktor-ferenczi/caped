@@ -10,7 +10,7 @@ static func v2i_from_json(data :Variant) -> Vector2i:
 	return Vector2i(data["x"], data["y"])
 
 
-static func split_atlas(atlas: Texture2D, tile_size: Vector2i) -> Array[Image]:
+static func split_atlas_to_images(atlas: Texture2D, tile_size: Vector2i) -> Array[Image]:
 	var img := atlas.get_image()
 	var count := img.get_size() / tile_size
 	
@@ -22,3 +22,10 @@ static func split_atlas(atlas: Texture2D, tile_size: Vector2i) -> Array[Image]:
 			tiles.append(tile)
 			
 	return tiles
+
+
+static func split_atlas_to_textures(atlas: Texture2D, tile_size: Vector2i) -> Array[Texture2D]:
+	var textures: Array[Texture2D] = []
+	for image in split_atlas_to_images(atlas, tile_size):
+		textures.append(ImageTexture.create_from_image(image))
+	return textures

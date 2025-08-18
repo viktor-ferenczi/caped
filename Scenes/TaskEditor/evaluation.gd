@@ -24,14 +24,14 @@ func control_iteration_slider_with_wheel(event: InputEvent):
 
 
 func set_iteration(count: int, iteration: int):
-	iteration_box.modulate.a = 1.0 if count > 1 else 0.0
+	iteration_box.modulate.a = 1.0 if count > 1 else 0.5
 	iteration_slider.max_value = max(0, count - 1)
 	iteration_slider.set_value_no_signal(iteration)
 	update_iteration_label()
 	
 	
 func update_iteration_label():
-	iteration_label.text = "%d / %d" % [1 + iteration_slider.value, 1 + iteration_slider.max_value]
+	iteration_label.text = "%d / %d" % [1 + iteration_slider.value, 1 + iteration_slider.max_value] if iteration_slider.max_value > 1 else ""
 
 
 func _on_slider_value_changed(_value: float) -> void:

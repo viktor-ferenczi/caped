@@ -11,6 +11,8 @@ func evaluate(program: Program, sample_: Sample):
 	sample = sample_
 	var output := program.root.evaluate(self, sample.input)
 	solved = output.has_same_colors(sample.output)
+	if solved:
+		print('SOLVED!')
 
 
 func new_evaluation(pnid: int, input: Grid, actual_rule: Rule = null) -> Evaluation:

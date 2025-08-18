@@ -1,24 +1,24 @@
 [gd_scene load_steps=23 format=3 uid="uid://b6aoe8avmydjn"]
 
 [ext_resource type="Script" uid="uid://upuk6j65athd" path="res://Scenes/TaskEditor/task_editor.gd" id="1_c0cjm"]
-[ext_resource type="Texture2D" uid="uid://cju7rq15cncaw" path="res://Resources/Icons/GroupAdd.png" id="2_fm5jl"]
-[ext_resource type="PackedScene" uid="uid://bccbc3x60w8vw" path="res://Scenes/TaskEditor/ProgramTree.tscn" id="3_02icr"]
-[ext_resource type="Texture2D" uid="uid://berq6ii4w86sw" path="res://Resources/Icons/RuleAdd.png" id="3_u81lv"]
+[ext_resource type="Texture2D" uid="uid://b14yxk4fh2c4u" path="res://Resources/Icons/Generated/GroupAdd.png" id="2_fm5jl"]
+[ext_resource type="PackedScene" uid="uid://bccbc3x60w8vw" path="res://Scenes/ProgramTree/ProgramTree.tscn" id="3_02icr"]
+[ext_resource type="Texture2D" uid="uid://fdy6y1yiiatf" path="res://Resources/Icons/Generated/RuleAdd.png" id="3_u81lv"]
 [ext_resource type="PackedScene" uid="uid://cx0tfoyhcyl5c" path="res://Scenes/GroupEditor/GroupEditor.tscn" id="4_1dtdn"]
 [ext_resource type="PackedScene" uid="uid://5yvulomo75pb" path="res://Scenes/RuleEditor/RuleEditor.tscn" id="4_02icr"]
-[ext_resource type="Texture2D" uid="uid://c4cu8436wp1y2" path="res://Resources/Icons/Duplicate.png" id="4_u81lv"]
+[ext_resource type="Texture2D" uid="uid://b8yaj5r75jv3v" path="res://Resources/Icons/Generated/Duplicate.png" id="4_u81lv"]
 [ext_resource type="PackedScene" uid="uid://d240oyp0ix4ub" path="res://Scenes/SampleGrid/SampleGrid.tscn" id="5_02icr"]
-[ext_resource type="Texture2D" uid="uid://dxxcrypv0h3pe" path="res://Resources/Icons/Cut.png" id="5_3hcas"]
-[ext_resource type="Texture2D" uid="uid://bvd026017kwik" path="res://Resources/Icons/Undo.png" id="5_78sea"]
-[ext_resource type="Texture2D" uid="uid://ckx0gmp71q4pd" path="res://Resources/Icons/Copy.png" id="5_b6563"]
-[ext_resource type="Texture2D" uid="uid://cq3fwrf7hqank" path="res://Resources/Icons/Paste.png" id="6_b6563"]
-[ext_resource type="Texture2D" uid="uid://b631o2lqc8c3w" path="res://Resources/Icons/Redo.png" id="6_d4c4c"]
-[ext_resource type="Texture2D" uid="uid://3fphfxfxdlq4" path="res://Resources/Icons/Collapse.png" id="7_j087a"]
-[ext_resource type="Texture2D" uid="uid://dtufsktgbukxa" path="res://Resources/Icons/Expand.png" id="8_txfjc"]
+[ext_resource type="Texture2D" uid="uid://c5x8pkmadicic" path="res://Resources/Icons/Generated/Cut.png" id="5_3hcas"]
+[ext_resource type="Texture2D" uid="uid://c1drmn82vjs0s" path="res://Resources/Icons/Generated/Undo.png" id="5_78sea"]
+[ext_resource type="Texture2D" uid="uid://cwenlr2lpjs6r" path="res://Resources/Icons/Generated/Copy.png" id="5_b6563"]
+[ext_resource type="Texture2D" uid="uid://c3jnludbh2dyy" path="res://Resources/Icons/Generated/Paste.png" id="6_b6563"]
+[ext_resource type="Texture2D" uid="uid://ipe2uvv7mupb" path="res://Resources/Icons/Generated/Redo.png" id="6_d4c4c"]
+[ext_resource type="Texture2D" uid="uid://dqj14gql1uwg7" path="res://Resources/Icons/Generated/Collapse.png" id="7_j087a"]
+[ext_resource type="Texture2D" uid="uid://cojxs4sy1a5jd" path="res://Resources/Icons/Generated/Expand.png" id="8_txfjc"]
 [ext_resource type="Script" uid="uid://coe3x0nkcrbh2" path="res://Scenes/TaskEditor/evaluation.gd" id="12_hjj3c"]
-[ext_resource type="PackedScene" uid="uid://blbr14yyhke52" path="res://Scenes/Permutations/Permutations.tscn" id="16_8lrcg"]
+[ext_resource type="PackedScene" uid="uid://blbr14yyhke52" path="res://Scenes/PermutationEditor/PermutationEditor.tscn" id="16_8lrcg"]
 [ext_resource type="PackedScene" uid="uid://bguocotq8s8je" path="res://Scenes/GridControl/GridControl.tscn" id="17_ihvb2"]
-[ext_resource type="Texture2D" uid="uid://bqn1lrin1vtp8" path="res://Resources/Icons/Arrow.png" id="18_6hmct"]
+[ext_resource type="Texture2D" uid="uid://b8pfy5gitxpxw" path="res://Resources/Icons/Generated/Arrow.png" id="18_6hmct"]
 [ext_resource type="Shader" uid="uid://dsnfybbfh1vbe" path="res://Scenes/GridControl/grid_control.gdshader" id="18_bfx0p"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6hmct"]
@@ -61,7 +61,7 @@ layout_mode = 2
 [node name="Buttons" type="HBoxContainer" parent="HSplit/ProgramEditor"]
 layout_mode = 2
 size_flags_vertical = 0
-theme_override_constants/separation = 4
+theme_override_constants/separation = 8
 
 [node name="AddGroup" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
@@ -73,25 +73,31 @@ layout_mode = 2
 tooltip_text = "Add new rule"
 icon = ExtResource("3_u81lv")
 
+[node name="VSeparator1" type="VSeparator" parent="HSplit/ProgramEditor/Buttons"]
+layout_mode = 2
+
+[node name="Copy" type="Button" parent="HSplit/ProgramEditor/Buttons"]
+layout_mode = 2
+tooltip_text = "Copy the selected group or rule"
+icon = ExtResource("5_b6563")
+
+[node name="Cut" type="Button" parent="HSplit/ProgramEditor/Buttons"]
+layout_mode = 2
+tooltip_text = "Cut the selected group or rule"
+icon = ExtResource("5_3hcas")
+
+[node name="Paste" type="Button" parent="HSplit/ProgramEditor/Buttons"]
+layout_mode = 2
+tooltip_text = "Paste a group or rule"
+icon = ExtResource("6_b6563")
+
 [node name="Duplicate" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
 tooltip_text = "Duplicate the selected group or rule"
 icon = ExtResource("4_u81lv")
 
-[node name="Copy" type="Button" parent="HSplit/ProgramEditor/Buttons"]
+[node name="VSeparator2" type="VSeparator" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
-tooltip_text = "Duplicate the selected group or rule"
-icon = ExtResource("5_b6563")
-
-[node name="Cut" type="Button" parent="HSplit/ProgramEditor/Buttons"]
-layout_mode = 2
-tooltip_text = "Duplicate the selected group or rule"
-icon = ExtResource("5_3hcas")
-
-[node name="Paste" type="Button" parent="HSplit/ProgramEditor/Buttons"]
-layout_mode = 2
-tooltip_text = "Duplicate the selected group or rule"
-icon = ExtResource("6_b6563")
 
 [node name="Undo" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
@@ -100,6 +106,9 @@ icon = ExtResource("5_78sea")
 [node name="Redo" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
 icon = ExtResource("6_d4c4c")
+
+[node name="VSeparator3" type="VSeparator" parent="HSplit/ProgramEditor/Buttons"]
+layout_mode = 2
 
 [node name="Collapse" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
@@ -112,7 +121,7 @@ tooltip_text = "Expand all groups"
 icon = ExtResource("8_txfjc")
 
 [node name="ProgramTree" parent="HSplit/ProgramEditor" instance=ExtResource("3_02icr")]
-custom_minimum_size = Vector2(416, 160)
+custom_minimum_size = Vector2(600, 160)
 layout_mode = 2
 
 [node name="GroupEditor" parent="HSplit/ProgramEditor" instance=ExtResource("4_1dtdn")]
@@ -178,7 +187,7 @@ custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 
 [node name="PermutationStack" parent="HSplit/Evaluation/VBox/Actual" instance=ExtResource("16_8lrcg")]
-custom_minimum_size = Vector2(380, 104)
+custom_minimum_size = Vector2(440, 104)
 layout_mode = 2
 size_flags_horizontal = 4
 editable = false
@@ -216,7 +225,6 @@ theme_override_constants/separation = 16
 [node name="TrainLabel" type="Label" parent="HSplit/Evaluation/Scroll/VBox"]
 layout_mode = 2
 size_flags_vertical = 1
-theme_override_font_sizes/font_size = 24
 text = "TRAINING"
 horizontal_alignment = 1
 
@@ -229,7 +237,6 @@ layout_mode = 2
 
 [node name="TestLabel" type="Label" parent="HSplit/Evaluation/Scroll/VBox"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
 text = "TEST"
 horizontal_alignment = 1
 
@@ -241,22 +248,22 @@ size_flags_vertical = 0
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/AddGroup" to="." method="_on_new_group_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/AddRule" to="." method="_on_new_rule_pressed"]
-[connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Duplicate" to="." method="_on_duplicate_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Copy" to="." method="_on_copy_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Cut" to="." method="_on_cut_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Paste" to="." method="_on_paste_pressed"]
+[connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Duplicate" to="." method="_on_duplicate_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Undo" to="." method="_on_undo_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Redo" to="." method="_on_redo_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Collapse" to="." method="_on_collapse_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Expand" to="." method="_on_expand_pressed"]
 [connection signal="node_visibility_changed" from="HSplit/ProgramEditor/ProgramTree" to="." method="_on_program_tree_node_visibility_changed"]
-[connection signal="program_changed" from="HSplit/ProgramEditor/ProgramTree" to="." method="_on_program_tree_program_changed"]
+[connection signal="program_changed" from="HSplit/ProgramEditor/ProgramTree" to="." method="_on_program_tree_program_changed" flags=3]
 [connection signal="rule_selected" from="HSplit/ProgramEditor/ProgramTree" to="." method="_on_program_tree_rule_selected"]
 [connection signal="unhandled_key_input" from="HSplit/ProgramEditor/ProgramTree" to="." method="_on_program_tree_unhandled_key_input"]
-[connection signal="changed" from="HSplit/ProgramEditor/GroupEditor" to="." method="_on_group_editor_changed"]
-[connection signal="delete" from="HSplit/ProgramEditor/GroupEditor" to="." method="_on_group_editor_delete"]
-[connection signal="changed" from="HSplit/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_changed"]
-[connection signal="delete" from="HSplit/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_delete"]
+[connection signal="changed" from="HSplit/ProgramEditor/GroupEditor" to="." method="_on_group_editor_changed" flags=3]
+[connection signal="delete" from="HSplit/ProgramEditor/GroupEditor" to="." method="_on_group_editor_delete" flags=3]
+[connection signal="changed" from="HSplit/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_changed" flags=3]
+[connection signal="delete" from="HSplit/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_delete" flags=3]
 [connection signal="gui_input" from="HSplit/Evaluation" to="HSplit/Evaluation" method="_on_gui_input"]
 [connection signal="resized" from="HSplit/Evaluation" to="." method="_on_generation_resized"]
 [connection signal="gui_input" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_gui_input"]

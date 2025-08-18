@@ -1,0 +1,228 @@
+extends HBoxContainer
+
+signal changed()
+
+@export var editable: bool = true:
+	get:
+		return editable
+	set(value):
+		if editable == value:
+			return
+		editable = value
+		if buttons_box != null:
+			buttons_box.visible = editable
+
+@onready var permutations := $Permutations as Tree
+@onready var buttons_box := $Buttons
+@onready var add_permutation := $Buttons/AddPermutation
+@onready var del_permutation := $Buttons/DelPermutation
+
+@onready var empty_icon := preload("res://Resources/Icons/Generated/Empty.png")
+@onready var swap_arrow_icon := preload("res://Resources/Icons/Generated/SwapArrow.png")
+
+@onready var picker := get_tree().root.get_node("Application/Picker") as Picker
+
+var group: Group
+var root: TreeItem
+var button_index_by_id: Dictionary[int, int] = {}
+
+
+class PickerTarget:
+	var index: int
+	var button: int
+	func _init(index_: int, button_: int):
+		index = index_
+		button = button_
+
+
+func _ready() -> void:
+	picker.connect("completed", _on_picker_completed)
+	buttons_box.visible = editable
+
+
+func load_group(group_: Group):
+	self.group = group_
+	permutations.clear()
+	button_index_by_id.clear()
+	root = permutations.create_item(null)
+	assert(root != null)
+	for permutation in group.permutations:
+		load_permutation(permutation)
+	
+
+func load_permutation_stack(permutation_stack: Array[Permutation]):
+	var tmp_group := Group.new()
+	tmp_group.permutations.append_array(permutation_stack)
+	load_group(tmp_group)
+
+
+func unload():
+	permutations.clear()
+	group = null
+	root = null
+	button_index_by_id.clear()
+
+
+func load_permutation(p: Permutation):
+	var index = root.get_child_count()
+	var item := permutations.create_item(root)
+	assert(item != null)
+	
+	item.set_metadata(0, index)
+	item.set_text(0, str(1 + index))
+	
+	var disabled = not group.enable
+	add_color_button(item, 1, "First color to swap", p.color1, disabled)
+	add_swap_arrow(item)
+	add_color_button(item, 2, "Second color to swap", p.color2, disabled)
+	add_separator(item)
+	add_marker_button(item, 3, "First marker to swap", p.marker1, disabled)
+	add_swap_arrow(item)
+	add_marker_button(item, 4, "Second marker to swap", p.marker2, disabled)
+	add_separator(item)
+	add_orientation(item, 5, "Orientation", p.orientation, disabled)
+
+
+func add_swap_arrow(item: TreeItem):
+	item.add_button(0, swap_arrow_icon, -1, true)
+
+
+func add_separator(item: TreeItem):
+	item.add_button(0, empty_icon, -1, true)
+
+
+func add_color_button(item: TreeItem, id: int, tooltip: String, color: int, disabled: bool = false):
+	button_index_by_id[id] = item.get_button_count(0)
+	item.add_button(0, GraphicsProvider.render_cell(32, color, 0xff).texture, id, disabled, tooltip)
+
+
+func add_marker_button(item: TreeItem, id: int, tooltip: String, marker: int, disabled: bool = false):
+	button_index_by_id[id] = item.get_button_count(0)
+	item.add_button(0, GraphicsProvider.render_cell(32, 0xb, marker).texture, id, disabled, tooltip)
+
+
+func add_orientation(item: TreeItem, id: int, tooltip: String, orientation: int, disabled: bool = false):
+	button_index_by_id[id] = item.get_button_count(0)
+	item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_ORIENTATION + (orientation & 7), orientation != 0, not disabled), id, disabled, tooltip)
+
+
+func _on_permutations_button_clicked(item: TreeItem, _column: int, id: int, mouse_button_index: int) -> void:
+	if not editable:
+		return
+		
+	@warning_ignore("integer_division")
+	var index = item.get_metadata(0) as int
+	var permutation = group.permutations[index]
+	match id:
+		1, 2:
+			if mouse_button_index == 1:
+				picker.prepare_picking_color(PickerTarget.new(index, id))
+				open_picker(item, id)
+			else:
+				if id == 1:
+					permutation.color1 = 0xf
+				else:
+					permutation.color2 = 0xf
+				changed.emit()
+		3, 4:
+			if mouse_button_index == 1:
+				picker.prepare_picking_marker(PickerTarget.new(index, id))
+				open_picker(item, id)
+			else:
+				if id == 3:
+					permutation.marker1 = 0xff
+				else:
+					permutation.marker2 = 0xff
+				changed.emit()
+		5:
+			if mouse_button_index == 1:
+				var delta := 4 if Input.is_key_pressed(KEY_CTRL) else 1
+				permutation.orientation = (permutation.orientation + delta) & 7
+			else:
+				permutation.orientation = 0
+			changed.emit()
+
+
+func open_picker(item: TreeItem, id: int):
+	var button_index := button_index_by_id[id]
+	var button_rect := permutations.get_item_area_rect(item, 0, button_index)
+	picker.open_popup(self, button_rect.position + button_rect.size)
+
+
+func _on_picker_completed(target: Variant, selected_color: int, selected_marker: int) -> void:
+	if not editable:
+		return
+		
+	if not group:
+		return
+		
+	var index: int
+	var button: int
+	if target is PickerTarget:
+		index = target.index
+		button = target.button
+	else:
+		return
+		
+	var permutation = group.permutations[index]
+	match button:
+		1:
+			permutation.color1 = selected_color
+		2:
+			permutation.color2 = selected_color
+		3:
+			permutation.marker1 = selected_marker
+		4:
+			permutation.marker2 = selected_marker
+			
+	changed.emit()
+
+
+func _on_permutations_multi_selected(item: TreeItem, _column: int, selected: bool) -> void:
+	if root == null:
+		return
+		
+	if not editable:
+		return
+		
+	var index := item.get_metadata(0) as int
+	var p := group.permutations[index]
+	p.selected = selected
+	
+	var has_selection: bool
+	for permutation in group.permutations:
+		if permutation.selected:
+			has_selection = true
+			break
+	del_permutation.disabled = not has_selection
+
+
+func _on_add_permutation_pressed() -> void:
+	if not editable:
+		return
+		
+	var permutation = Permutation.new()
+	group.permutations.append(permutation)
+	changed.emit()
+
+
+func _on_del_permutation_pressed() -> void:
+	if not editable:
+		return
+		
+	var count := len(group.permutations)
+	if count == 0:
+		return
+	
+	var first_deleted: int = -1
+	for i in range(count):
+		var index := count - 1 - i
+		if group.permutations[index].selected:
+			group.permutations.remove_at(index)
+			first_deleted = index
+	
+	var select_index = min(len(group.permutations) - 1, first_deleted)
+	if select_index >= 0:
+		group.permutations[select_index].selected = true
+	
+	changed.emit()

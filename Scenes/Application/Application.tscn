@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://4wo8r5ytwhl8"]
+[gd_scene load_steps=4 format=3 uid="uid://4wo8r5ytwhl8"]
 
 [ext_resource type="Script" uid="uid://ds1opi7qgjm2x" path="res://Scenes/Application/application.gd" id="1_bpx1g"]
 [ext_resource type="PackedScene" uid="uid://cklbmjhmiih0c" path="res://Scenes/TaskList/TaskList.tscn" id="2_q3nw3"]
+[ext_resource type="PackedScene" uid="uid://bach1nqvaiixw" path="res://Scenes/Picker/Picker.tscn" id="3_pi3eu"]
 
 [node name="Application" type="TabContainer"]
 anchors_preset = 15
@@ -17,6 +18,8 @@ script = ExtResource("1_bpx1g")
 [node name="TaskList" parent="." instance=ExtResource("2_q3nw3")]
 layout_mode = 2
 metadata/_tab_index = 0
+
+[node name="Picker" parent="." instance=ExtResource("3_pi3eu")]
 
 [connection signal="tab_button_pressed" from="." to="." method="_on_tab_button_pressed"]
 [connection signal="tab_selected" from="." to="." method="_on_tab_selected"]

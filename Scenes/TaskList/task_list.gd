@@ -11,7 +11,7 @@ signal task_activated(task: Task)
 
 
 func load_task(task: Task) -> void:
-	preview_scroll.visible = true
+	preview_scroll.show()
 	train_preview.load_samples(task.train_samples)
 	test_preview.load_samples(task.test_samples)
 	update_preview_sizes()
@@ -28,7 +28,7 @@ func refresh_tree():
 
 
 func _ready():
-	preview_scroll.visible = false
+	preview_scroll.hide()
 	refresh_tree()
 
 

@@ -167,7 +167,6 @@ theme_override_constants/separation = 16
 
 [node name="Label" type="Label" parent="VBox/HBox/Scroll/Preview/Train"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
 text = "TRAINING"
 horizontal_alignment = 1
 
@@ -185,7 +184,6 @@ theme_override_constants/separation = 16
 
 [node name="Label" type="Label" parent="VBox/HBox/Scroll/Preview/Test"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
 text = "TEST"
 horizontal_alignment = 1
 

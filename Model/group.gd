@@ -27,7 +27,10 @@ func clone() -> Group:
 	group.clone_prog_node_fields_from(self)
 	for child in children:
 		group.children.append(child.clone())
+	for permutation in permutations:
+		group.permutations.append(permutation.clone())
 	group.collapsed = collapsed
+	group.is_root = is_root
 	return group
 
 
@@ -37,7 +40,8 @@ func duplicate() -> Group:
 	group.clone_prog_node_fields_from(self)
 	for child in children:
 		group.children.append(child.duplicate())
-	group.collapsed = collapsed
+	for permutation in permutations:
+		group.permutations.append(permutation.duplicate())
 	return group
 
 

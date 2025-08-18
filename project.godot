@@ -20,12 +20,13 @@ config/icon="uid://o5f877pp2tmn"
 
 [display]
 
-window/size/viewport_width=1920
-window/size/viewport_height=1080
+window/size/viewport_width=2560
+window/size/viewport_height=1440
 
 [gui]
 
 theme/custom="uid://d37pri2p1riyb"
+theme/custom_font="uid://bxqxvfv5le84a"
 
 [importer_defaults]
 

@@ -62,12 +62,19 @@ func run_and_reload() -> void:
 
 func reload_group_or_rule():
 	var node := task.program.get_selected_node()
+	
 	if node is Group:
 		rule_editor.unload()	
-		group_editor.load_group(node)
+		if node.is_root or not node.enable:
+			group_editor.unload()
+		else:
+			group_editor.load_group(node)
 	else:
 		group_editor.unload()
-		rule_editor.load_rule(node)
+		if node.enable:
+			rule_editor.load_rule(node)
+		else:
+			rule_editor.unload()
 	
 	update_iteration_slider()
 	update_button_availability()
@@ -76,7 +83,7 @@ func reload_group_or_rule():
 func update_iteration_slider():
 	var selected_node = task.program.get_selected_node()
 	var evaluation_count := task_evaluator.get_max_evaluation_count(selected_node.pnid)
-	var iteration = 0 if selected_node is Rule else max(0, evaluation_count - 1)
+	var iteration = max(0, evaluation_count - 1)
 	evaluation_box.set_iteration(evaluation_count, iteration)	
 	show_iteration()
 	
@@ -97,18 +104,23 @@ func reload_generation():
 	evaluation_disabled.visible = not evaluated
 	
 	if evaluated:
-		var evaluation = task_evaluator.train_evaluators[0].get_evaluation(selected_pnid, iteration)
-		
-		actual_permutation_stack.load_permutation_stack(evaluation.actual_permutation_stack)
-		
-		if evaluation.actual_rule == null:
-			actual_rule_box.modulate.a = 0.0
+		var evaluator := task_evaluator.train_evaluators[0]
+		var eval_count := evaluator.get_evaluation_count(selected_pnid)
+		if eval_count > 0:
+			var evaluation = evaluator.get_evaluation(selected_pnid, min(iteration, eval_count - 1))
+			actual_permutation_stack.load_permutation_stack(evaluation.actual_permutation_stack)
+			if evaluation.actual_rule == null:
+				actual_rule_box.modulate.a = 0.0
+			else:
+				var output_grid = Grid.new(Vector2i.ONE)
+				output_grid.fill(evaluation.actual_rule.output_color, evaluation.actual_rule.output_marker)
+				actual_rule_output.load_grid(output_grid)
+				actual_rule_neighborhood.load_grid(evaluation.actual_rule.neighborhood)			
+				actual_rule_box.modulate.a = 1.0
 		else:
-			var output_grid = Grid.new(Vector2i.ONE)
-			output_grid.fill(evaluation.actual_rule.output_color, evaluation.actual_rule.output_marker)
-			actual_rule_output.load_grid(output_grid)
-			actual_rule_neighborhood.load_grid(evaluation.actual_rule.neighborhood)			
-			actual_rule_box.modulate.a = 1.0
+			# FIXME: Missing cleanup code in this case
+			print('WARNING: Garbage code, garbage output')
+			actual_permutation_stack.unload()
 		
 		evaluation_train.load_evaluations(task_evaluator.train_evaluators, selected_pnid, iteration)
 		evaluation_test.load_evaluations(task_evaluator.test_evaluators, selected_pnid, iteration)
@@ -127,9 +139,8 @@ func update_button_availability():
 	var root := task.program.root
 	var is_root_selected := task.program.selected_pnid == root.pnid
 	
-	duplicate_button.disabled = is_root_selected
-	copy_button.disabled = is_root_selected
 	cut_button.disabled = is_root_selected
+	duplicate_button.disabled = is_root_selected
 	# NOTE: The paste button is disabled by periodic monitoring of the clipboard
 	
 	undo_button.disabled = task.next_version < 2
@@ -379,8 +390,6 @@ func _on_focus_exited() -> void:
 
 func _on_copy_pressed() -> void:
 	var selected_node := task.program.get_selected_node()
-	if is_same(selected_node, task.program.root):
-		return
 	copy(selected_node)
 
 
@@ -395,11 +404,7 @@ func _on_cut_pressed() -> void:
 
 func _on_paste_pressed() -> void:
 	var selected_node := task.program.get_selected_node()
-	if selected_node is Group:
-		paste(selected_node)
-	else:
-		var parent := task.program.root.find_parent(selected_node)
-		paste(parent, parent.children.find(selected_node))
+	paste(selected_node if selected_node is Group else task.program.root)
 	run()
 
 

@@ -101,14 +101,16 @@ func on_mouse_move(mouse_position: Vector2i) -> void:
 	if grid.is_valid_position(pressed_position):
 		if p == pressed_position:
 			return
-		grid.clear_flag(pressed_position, Grid.Flags.Pressed)
+		if grid.is_valid_position(pressed_position):
+			grid.clear_flag(pressed_position, Grid.Flags.Pressed)
 		pressed_position = p
 		grid.set_flag(p, Grid.Flags.Pressed)
 		load_textures()
 	else:
 		if p == highlight_position:
 			return
-		grid.clear_flag(highlight_position, Grid.Flags.Highlight)
+		if grid.is_valid_position(highlight_position):
+			grid.clear_flag(highlight_position, Grid.Flags.Highlight)
 		highlight_position = p
 		grid.set_flag(p, Grid.Flags.Highlight)
 		load_textures()
@@ -121,7 +123,8 @@ func on_mouse_button_pressed(mouse_position: Vector2i, button_index: int) -> voi
 		return
 	if p == pressed_position:
 		return
-	grid.clear_flag(pressed_position, Grid.Flags.Pressed)
+	if grid.is_valid_position(pressed_position):
+		grid.clear_flag(pressed_position, Grid.Flags.Pressed)
 	pressed_position = p
 	grid.set_flag(p, Grid.Flags.Pressed)
 	load_textures()
@@ -137,6 +140,7 @@ func on_mouse_button_released(mouse_position: Vector2i, button_index: int) -> vo
 		2:
 			cell_right_clicked.emit(pressed_position, mouse_position)
 	
-	grid.clear_flag(pressed_position, Grid.Flags.Pressed)
+	if grid.is_valid_position(pressed_position):
+		grid.clear_flag(pressed_position, Grid.Flags.Pressed)
 	pressed_position = INVALID_POSITION
 	load_textures()

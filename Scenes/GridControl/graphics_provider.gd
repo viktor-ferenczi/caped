@@ -34,7 +34,7 @@ class CachedGraphics:
 static func get_tiles() -> Array[Image]:
 	if tiles.is_empty():
 		var atlas := preload("res://Resources/Grid/Atlas.png")
-		tiles = Utils.split_atlas(atlas, Vector2i(64, 64))
+		tiles = Utils.split_atlas_to_images(atlas, Vector2i(64, 64))
 	return tiles
 
 

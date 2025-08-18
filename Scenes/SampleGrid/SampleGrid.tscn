@@ -17,24 +17,20 @@ script = ExtResource("1_bxtip")
 
 [node name="LabelOriginal" type="Label" parent="."]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
 text = "Original"
 horizontal_alignment = 1
 
 [node name="LabelBefore" type="Label" parent="."]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
 text = "Before"
 horizontal_alignment = 1
 
 [node name="LabelAfter" type="Label" parent="."]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
 text = "After"
 horizontal_alignment = 1
 
 [node name="LabelExpected" type="Label" parent="."]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
 text = "Expected"
 horizontal_alignment = 1

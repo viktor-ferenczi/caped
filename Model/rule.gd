@@ -5,12 +5,11 @@ const MARKER_COUNT = 10 * GraphicsProvider.ATLAS_MARKER_COUNT
 
 # Immutable
 
-# Flags
-var pad: bool
-var crop: bool
+# Options
+var invert: bool
 var wrap_: bool
 var single: bool
-var invert: bool
+var resize: int
 
 # Output
 var output_color: int = 0xf
@@ -36,11 +35,10 @@ func clone() -> Rule:
 	var rule := Rule.new()
 	rule.pnid = pnid
 	rule.clone_prog_node_fields_from(self)
-	rule.pad = pad
-	rule.crop = crop
+	rule.invert = invert
 	rule.wrap_ = wrap_
 	rule.single = single
-	rule.invert = invert
+	rule.resize = resize
 	rule.output_color = output_color
 	rule.output_marker = output_marker
 	rule.neighborhood = neighborhood.clone()
@@ -56,11 +54,10 @@ func duplicate() -> Rule:
 func to_json() -> Variant:
 	var data: Variant = dump_json()
 	data["type"] = "Rule"
-	data["pad"] = pad
-	data["crop"] = crop
+	data["invert"] = invert
 	data["wrap"] = wrap_
 	data["single"] = single
-	data["invert"] = invert
+	data["resize"] = resize
 	data["output_color"] = output_color
 	data["output_marker"] = output_marker
 	data["neighborhood"] = neighborhood.to_json()
@@ -72,18 +69,17 @@ static func from_json(data: Variant) -> Rule:
 	var rule := Rule.new()
 	rule.init_pnid()
 	rule.load_json(data)
-	rule.pad = data["pad"]
-	rule.crop = data["crop"]
+	rule.invert = data["invert"]
 	rule.wrap_ = data["wrap"]
 	rule.single = data["single"]
-	rule.invert = data["invert"]
+	rule.resize = data["resize"]
 	rule.output_color = data["output_color"]
 	rule.output_marker = data["output_marker"]
 	rule.neighborhood = Grid.from_json(data["neighborhood"])
 	return rule
 
 
-func resize(size: Vector2i):
+func resize_neighborhood(size: Vector2i):
 	neighborhood = neighborhood.create_resized_copy(size)
 
 
@@ -197,8 +193,7 @@ func has_same_content(other: Rule) -> bool:
 		output_marker == other.output_marker and
 		enable == other.enable and
 		repeat == other.repeat and 
-		pad == other.pad and
-		crop == other.crop and
+		invert == other.invert and
 		wrap_ == other.wrap_ and 
-		single == other.singe and 
-		invert == other.invert)
+		single == other.single and 
+		resize == other.resize)

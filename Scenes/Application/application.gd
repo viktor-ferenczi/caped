@@ -7,10 +7,12 @@ const TRACE = false
 const FORMAT_VERSION = "caped-0.1"
 
 @onready var task_list := $TaskList
-@onready var task_editor_scene := preload("res://Scenes/TaskEditor/TaskEditor.tscn")
-@onready var close_tab_icon := preload("res://Resources/Icons/CloseTab.png")
+@onready var picker := $Picker
 
-static var ui_scale: float = 1.0
+@onready var task_editor_scene := preload("res://Scenes/TaskEditor/TaskEditor.tscn")
+@onready var close_tab_icon := preload("res://Resources/Icons/Generated/CloseTab.png")
+
+static var ui_scale: float = 1.5
 static var program_dir: String = "user://Programs"
 static var autosave_period: int = 10 # s
 
@@ -41,6 +43,8 @@ func _ready():
 		
 	var root := get_tree().root
 	root.content_scale_factor = ui_scale
+	
+	picker.hide()
 
 
 func _on_tab_selected(tab: int) -> void:
@@ -58,7 +62,8 @@ func _on_task_list_task_activated(task: Task) -> void:
 	
 	var new_tab := task_editor_scene.instantiate()
 	add_child(new_tab)
-	set_tab_button_icon(new_tab.get_index(), close_tab_icon)
+	
+	set_tab_button_icon(tab_count, close_tab_icon)
 	set_tab_title(tab_count, task.tid)
 	set_tab_metadata(tab_count, task.tid)
 	
