@@ -68,8 +68,8 @@ func reload_flags():
 
 
 func reload_output():	
-	var out_color_grid := Grid.create(Vector2i(1, 1))
-	out_color_grid.fill(rule.output_color, rule.output_marker, 0)
+	var out_color_grid := Grid.new(Vector2i.ONE)
+	out_color_grid.fill(rule.output_color, rule.output_marker)
 	output_cell.load_grid(out_color_grid)
 	
 
@@ -105,14 +105,14 @@ func _on_rule_size_value_changed(value: float) -> void:
 	if rule != null and rule.neighborhood.size == sz:
 		return
 		
-	rule.neighborhood.resize(sz)
+	rule.resize(sz)
 	load_rule(rule)
 	changed.emit(rule)
 
 
 @warning_ignore("unused_parameter")
 func _on_output_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
-	picker.prepare_picking_cell(PickerTargetOutputCell.new())
+	picker.prepare_picking_cell(PickerTargetOutputCell.new(), true)
 	picker.open_popup(output_cell)
 
 
@@ -145,8 +145,8 @@ func _on_nb_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i)
 	else:
 		rule_nb.grid.set_flag(cell_position, Grid.Flags.Match)
 		rule_nb.refresh()
-		picker.prepare_picking_cell(PickerTargetNeghborhoodCell.new(cell_position))
-		picker.open_popup(rule_nb, Vector2((cell_position + Vector2i(1, 1)) * rule_nb.zoom))
+		picker.prepare_picking_cell(PickerTargetNeghborhoodCell.new(cell_position), false)
+		picker.open_popup(rule_nb, Vector2((cell_position + Vector2i.ONE) * rule_nb.zoom))
 
 
 @warning_ignore("unused_parameter")

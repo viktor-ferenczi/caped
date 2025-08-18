@@ -42,14 +42,8 @@ func load_grid(_grid: Grid):
 	
 
 func load_textures():
-	var sz := grid.size
-	assert(grid.cells.size() == sz.x * sz.y * 3)
-	
-	var grid_img := Image.create_from_data(sz.x, sz.y, false, Image.FORMAT_RGB8, grid.cells)
-	var grid_tex := ImageTexture.create_from_image(grid_img)
-	
-	material.set_shader_parameter("size", sz)
-	material.set_shader_parameter("grid", grid_tex)
+	material.set_shader_parameter("size", grid.size)
+	material.set_shader_parameter("grid", ImageTexture.create_from_image(grid.cells))
 	material.set_shader_parameter("atlas", GridControl.get_atlas_texture())
 	material.set_shader_parameter("showing_rule", showing_rule)
 	
@@ -74,9 +68,14 @@ func _on_mouse_exited() -> void:
 		# Not loaded yet
 		return
 	
-	grid.clear_flag_everywhere(Grid.Flags.Highlight | Grid.Flags.Pressed)
-	highlight_position = INVALID_POSITION
-	pressed_position = INVALID_POSITION
+	if highlight_position != INVALID_POSITION:
+		grid.clear_flag(highlight_position, Grid.Flags.Highlight | Grid.Flags.Pressed)
+		highlight_position = INVALID_POSITION
+
+	if pressed_position != INVALID_POSITION:
+		grid.clear_flag(pressed_position, Grid.Flags.Highlight | Grid.Flags.Pressed)
+		pressed_position = INVALID_POSITION
+
 	load_textures()
 
 

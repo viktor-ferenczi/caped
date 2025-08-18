@@ -1,8 +1,8 @@
-extends VBoxContainer
+extends VSplitContainer
 
-@onready var iteration_box := $Iteration
-@onready var iteration_slider := $Iteration/Slider
-@onready var iteration_label := $Iteration/Label
+@onready var iteration_box := $VBox/Iteration
+@onready var iteration_slider := $VBox/Iteration/Slider
+@onready var iteration_label := $VBox/Iteration/Label
 
 const wheel_direction: int = 1
 var wheel_scroll_enabled: bool

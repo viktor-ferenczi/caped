@@ -7,10 +7,10 @@ var root: Group
 var selected_pnid: int = -1
 
 
-static func create() -> Program:
+static func create(title: String = "") -> Program:
 	var program := Program.new()
 	program.root = Group.create()
-	program.root.title = ""
+	program.root.title = title
 	program.root.children.append(Rule.create_default())
 	program.root.is_root = true
 	program.selected_pnid = program.root.pnid

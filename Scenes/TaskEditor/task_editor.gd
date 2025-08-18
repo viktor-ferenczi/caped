@@ -14,11 +14,11 @@ class_name TaskEditor
 @onready var expand_button := $HSplit/ProgramEditor/Buttons/Expand
 @onready var evaluation_disabled := $HSplit/EvaluationDisabled
 @onready var evaluation_box := $HSplit/Evaluation as Control
-@onready var actual_permutation_stack := $HSplit/Evaluation/Actual/PermutationStack
-@onready var actual_rule_box := $HSplit/Evaluation/Actual/Rule
-@onready var actual_rule_neighborhood := $HSplit/Evaluation/Actual/Rule/Neighborhood as GridControl
-@onready var actual_rule_output := $HSplit/Evaluation/Actual/Rule/Output as GridControl
-@onready var evaluation_iteration_slider := $HSplit/Evaluation/Iteration/Slider as HSlider
+@onready var actual_permutation_stack := $HSplit/Evaluation/VBox/Actual/PermutationStack
+@onready var actual_rule_box := $HSplit/Evaluation/VBox/Actual/Rule
+@onready var actual_rule_neighborhood := $HSplit/Evaluation/VBox/Actual/Rule/Neighborhood as GridControl
+@onready var actual_rule_output := $HSplit/Evaluation/VBox/Actual/Rule/Output as GridControl
+@onready var evaluation_iteration_slider := $HSplit/Evaluation/VBox/Iteration/Slider as HSlider
 @onready var evaluation_train := $HSplit/Evaluation/Scroll/VBox/TrainSamples as SampleGrid
 @onready var evaluation_test := $HSplit/Evaluation/Scroll/VBox/TestSamples as SampleGrid
 
@@ -40,7 +40,7 @@ func load_task(_task: Task) -> void:
 		last_saved_program = task.program
 		
 	if task.program == null:
-		task.program = Program.create()
+		task.program = Program.create(task.tid)
 	
 	run_and_reload()
 	program_tree.select_node(task.program.root)
@@ -104,8 +104,8 @@ func reload_generation():
 		if evaluation.actual_rule == null:
 			actual_rule_box.modulate.a = 0.0
 		else:
-			var output_grid = Grid.create(Vector2i(1, 1))
-			output_grid.fill(evaluation.actual_rule.output_color, evaluation.actual_rule.output_marker, 0)
+			var output_grid = Grid.new(Vector2i.ONE)
+			output_grid.fill(evaluation.actual_rule.output_color, evaluation.actual_rule.output_marker)
 			actual_rule_output.load_grid(output_grid)
 			actual_rule_neighborhood.load_grid(evaluation.actual_rule.neighborhood)			
 			actual_rule_box.modulate.a = 1.0

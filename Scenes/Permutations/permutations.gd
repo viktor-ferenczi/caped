@@ -20,6 +20,7 @@ func load_group(group_: Group):
 	self.group = group_
 	clear()
 	root = create_item(null)
+	assert(root != null)
 	for permutation in group.permutations:
 		load_permutation(permutation)
 	
@@ -64,6 +65,7 @@ func delete_selected_permutations():
 func load_permutation(p: Permutation):
 	var index = root.get_child_count()
 	var item := create_item(root)
+	assert(item != null)
 	item.set_metadata(0, index)
 	item.set_text(0, str(1 + index))
 	var disabled = not group.enable
@@ -73,7 +75,6 @@ func load_permutation(p: Permutation):
 	add_marker_button(item, index, "Marker 1", p.marker1, disabled)
 	add_marker_button(item, index, "Marker 2", p.marker2, disabled)
 	add_orientation(item, index, "Orientation", p.orientation, disabled)
-	add_checkbox(item, index, "Transform markers", p.transform_markers, disabled)
 
 
 func add_color_button(item: TreeItem, index: int, tooltip: String, color: int, disabled: bool = false):
@@ -135,9 +136,6 @@ func _on_button_clicked(item: TreeItem, _column: int, id: int, mouse_button_inde
 		5:
 			var delta := 1 if mouse_button_index == 1 else 4
 			permutation.orientation = (permutation.orientation + delta) & 7
-			notify_change()
-		6:
-			permutation.transform_markers = not permutation.transform_markers
 			notify_change()
 
 

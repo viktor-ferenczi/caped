@@ -41,9 +41,11 @@ func _ready():
 func clear_tree():
 	clear()
 	root_item = create_item()
+	assert(root_item != null)
 	
 func add_task_to_tree(task: Task):
 	var row := create_item(root_item)
+	assert(row != null)
 	row.set_metadata(0, task.tid)
 	row.set_text(1, task.tid)
 	row.set_text(2, str(task.get_train_count()))

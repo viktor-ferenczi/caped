@@ -110,5 +110,5 @@ static func render_button_internal(size: int, button: int, icon: int) -> Image:
 	var marker_image := tiles[icon].duplicate()
 	marker_image.resize(size, size, Image.INTERPOLATE_LANCZOS)
 	
-	button_image.blend_rect(marker_image, ATLAS_TILE_RECT, Vector2i(0, 0))
+	button_image.blend_rect(marker_image, ATLAS_TILE_RECT, Vector2i.ZERO)
 	return button_image

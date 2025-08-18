@@ -38,8 +38,8 @@ func open_popup(control: Control, offset: Vector2i = INVALID_POSITION):
 func prepare_picking_color(target_: Variant, limit_to_grid: Grid = null) -> void:
 	self.target = target_
 	
-	grid_control.grid = Grid.create(Vector2i(14, 1))
-	grid_control.grid.fill(0xc, 0xff, 0)
+	grid_control.grid = Grid.new(Vector2i(14, 1))
+	grid_control.grid.fill(0xc, 0xff)
 	
 	for color in range(10):
 		if limit_to_grid == null or limit_to_grid.contains_color(color):
@@ -57,8 +57,8 @@ func prepare_picking_marker(target_: Variant) -> void:
 	self.target = target_
 	
 	var columns := PICKER_GRID_COLUMNS
-	grid_control.grid = Grid.create(Vector2i(columns, 12))
-	grid_control.grid.fill(0xc, 0xff, 0)
+	grid_control.grid = Grid.new(Vector2i(columns, 12))
+	grid_control.grid.fill(0xc, 0xff)
 	
 	for color in range(10):
 		for marker_shape in range(ATLAS_MARKER_COUNT):
@@ -76,12 +76,12 @@ func prepare_picking_marker(target_: Variant) -> void:
 	reset_size()
 
 
-func prepare_picking_cell(target_: Variant, limit_to_grid: Grid = null) -> void:
+func prepare_picking_cell(target_: Variant, output_cell: bool, limit_to_grid: Grid = null) -> void:
 	self.target = target_
 	
 	var columns := PICKER_GRID_COLUMNS
-	grid_control.grid = Grid.create(Vector2i(columns, 12))
-	grid_control.grid.fill(0xc, 0xff, 0)
+	grid_control.grid = Grid.new(Vector2i(columns, 12))
+	grid_control.grid.fill(0xc, 0xff)
 	
 	for color in range(10):
 		if limit_to_grid == null or limit_to_grid.contains_color(color):
@@ -97,7 +97,7 @@ func prepare_picking_cell(target_: Variant, limit_to_grid: Grid = null) -> void:
 	grid_control.grid.set_color(Vector2i(13, 11), 0xf)
 
 	grid_control.grid.set_color(Vector2i(columns - 3, 11), 0xb)
-	grid_control.grid.set_marker(Vector2i(columns - 3, 11), 0xfe)
+	grid_control.grid.set_marker(Vector2i(columns - 3, 11), 0xfd if output_cell else 0xfe)
 
 	grid_control.grid.set_color(Vector2i(columns - 1, 11), 0xb)
 	grid_control.grid.set_marker(Vector2i(columns - 1, 11), 0xff)

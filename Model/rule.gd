@@ -27,7 +27,7 @@ static func create_default() -> Rule:
 static func create(size: Vector2i) -> Rule:
 	var rule := Rule.new()
 	rule.init_pnid()
-	rule.neighborhood = Grid.create(size)
+	rule.neighborhood = Grid.new(size)
 	rule.neighborhood.set_flag(size / 2, Grid.Flags.Target)
 	return rule
 
@@ -81,6 +81,10 @@ static func from_json(data: Variant) -> Rule:
 	rule.output_marker = data["output_marker"]
 	rule.neighborhood = Grid.from_json(data["neighborhood"])
 	return rule
+
+
+func resize(size: Vector2i):
+	neighborhood = neighborhood.create_resized_copy(size)
 
 
 func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:

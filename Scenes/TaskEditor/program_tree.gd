@@ -39,6 +39,7 @@ func load_root_group(root_group: Group) -> void:
 
 func load_group(parent: TreeItem, group: Group, enabled: bool) -> int:
 	var item := create_item(parent)
+	assert(item != null)
 	items[group.pnid] = item
 	
 	item.collapsed = group.collapsed
@@ -72,6 +73,7 @@ func load_group(parent: TreeItem, group: Group, enabled: bool) -> int:
 
 func load_rule(parent: TreeItem, rule: Rule) -> void:
 	var item := create_item(parent)
+	assert(item != null)
 	items[rule.pnid] = item
 	
 	item.set_metadata(0, rule)	

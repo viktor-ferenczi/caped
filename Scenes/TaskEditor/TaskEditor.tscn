@@ -53,7 +53,7 @@ script = ExtResource("1_c0cjm")
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/separation = 24
+theme_override_constants/separation = 16
 
 [node name="ProgramEditor" type="VBoxContainer" parent="HSplit"]
 layout_mode = 2
@@ -132,63 +132,63 @@ size_flags_vertical = 0
 theme_override_font_sizes/font_size = 24
 text = "This node has not been evaluated."
 
-[node name="Evaluation" type="VBoxContainer" parent="HSplit"]
+[node name="Evaluation" type="VSplitContainer" parent="HSplit"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 0
+theme_override_constants/separation = 16
 script = ExtResource("12_hjj3c")
 
-[node name="Actual" type="HBoxContainer" parent="HSplit/Evaluation"]
+[node name="VBox" type="VBoxContainer" parent="HSplit/Evaluation"]
 layout_mode = 2
 
-[node name="Spacer1" type="Control" parent="HSplit/Evaluation/Actual"]
+[node name="Actual" type="HBoxContainer" parent="HSplit/Evaluation/VBox"]
 layout_mode = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 4
+size_flags_vertical = 3
 
-[node name="Rule" type="HBoxContainer" parent="HSplit/Evaluation/Actual"]
+[node name="Rule" type="HBoxContainer" parent="HSplit/Evaluation/VBox/Actual"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 size_flags_stretch_ratio = 0.5
 
-[node name="Neighborhood" parent="HSplit/Evaluation/Actual/Rule" instance=ExtResource("17_ihvb2")]
+[node name="Neighborhood" parent="HSplit/Evaluation/VBox/Actual/Rule" instance=ExtResource("17_ihvb2")]
 material = SubResource("ShaderMaterial_6hmct")
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 zoom = 20
 
-[node name="Arrow" type="TextureRect" parent="HSplit/Evaluation/Actual/Rule"]
+[node name="Arrow" type="TextureRect" parent="HSplit/Evaluation/VBox/Actual/Rule"]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 texture = ExtResource("18_6hmct")
 
-[node name="Output" parent="HSplit/Evaluation/Actual/Rule" instance=ExtResource("17_ihvb2")]
+[node name="Output" parent="HSplit/Evaluation/VBox/Actual/Rule" instance=ExtResource("17_ihvb2")]
 material = SubResource("ShaderMaterial_cugx4")
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 zoom = 24
 
-[node name="Spacer" type="Control" parent="HSplit/Evaluation/Actual/Rule"]
+[node name="Spacer" type="Control" parent="HSplit/Evaluation/VBox/Actual/Rule"]
 custom_minimum_size = Vector2(80, 0)
 layout_mode = 2
 
-[node name="PermutationStack" parent="HSplit/Evaluation/Actual" instance=ExtResource("16_8lrcg")]
+[node name="PermutationStack" parent="HSplit/Evaluation/VBox/Actual" instance=ExtResource("16_8lrcg")]
+custom_minimum_size = Vector2(380, 104)
 layout_mode = 2
+size_flags_horizontal = 4
 editable = false
 
-[node name="Spacer3" type="Control" parent="HSplit/Evaluation/Actual"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="Iteration" type="HBoxContainer" parent="HSplit/Evaluation"]
+[node name="Iteration" type="HBoxContainer" parent="HSplit/Evaluation/VBox"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 
-[node name="Slider" type="HSlider" parent="HSplit/Evaluation/Iteration"]
+[node name="Slider" type="HSlider" parent="HSplit/Evaluation/VBox/Iteration"]
 custom_minimum_size = Vector2(640, 0)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -197,7 +197,7 @@ max_value = 1.0
 page = 1.0
 rounded = true
 
-[node name="Label" type="Label" parent="HSplit/Evaluation/Iteration"]
+[node name="Label" type="Label" parent="HSplit/Evaluation/VBox/Iteration"]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 24
@@ -259,7 +259,7 @@ size_flags_vertical = 0
 [connection signal="delete" from="HSplit/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_delete"]
 [connection signal="gui_input" from="HSplit/Evaluation" to="HSplit/Evaluation" method="_on_gui_input"]
 [connection signal="resized" from="HSplit/Evaluation" to="." method="_on_generation_resized"]
-[connection signal="gui_input" from="HSplit/Evaluation/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_gui_input"]
-[connection signal="value_changed" from="HSplit/Evaluation/Iteration/Slider" to="." method="_on_iteration_slider_value_changed"]
-[connection signal="value_changed" from="HSplit/Evaluation/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_value_changed"]
+[connection signal="gui_input" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_gui_input"]
+[connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="." method="_on_iteration_slider_value_changed"]
+[connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_value_changed"]
 [connection signal="gui_input" from="HSplit/Evaluation/Scroll" to="HSplit/Evaluation" method="_on_scroll_gui_input"]

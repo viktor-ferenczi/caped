@@ -11,51 +11,38 @@ enum Flags {
 }
 
 
+# R: Color: 0..9 colors, 0xe empty (no color), 0xf free (rule only)
+# G: Marker: 0..249 markers, 0xfd delete marker (rule only), 0xfe no marker (rule only), 0xff unconstrained (rule only)
+# B: Bit flags: 1 pressed, 2 highlight, 4 rule target cell, 8 matching rule
+# A: Used as a mask for blending operations and optimization
+var cells: Image
+
+
 # Grid size in cells
-var size: Vector2i = Vector2i(0, 0)
-
-# Packed cell information, directly usable for the shader rendering the grid
-# index = (y * size.x + x) * 3
-# .r is color: 0 if no color, 1..10 are the colors, 255 is inactive in rule cells
-# .g is marker: 0 if no marker, 1..72 are the markers, 255 is inactive in rule cells
-# .b is bit flags: 1 is pressed, 2 is highlight, 4 is rule target cell, 8 is matching rule
-var cells: PackedByteArray = PackedByteArray()
+var size: Vector2i:
+	get:
+		return cells.get_size()
 
 
-static func create(nb_size: Vector2i) -> Grid:
-	var grid := Grid.new()
-	grid.size = nb_size
-	grid.cells.resize(nb_size.x * nb_size.y * 3)
-	grid.fill(0xf, 0xff, 0)
-	return grid
+func _init(sz: Vector2i):
+	if sz == Vector2i.ZERO:
+		return
+	assert(sz.x > 0 and sz.x <= 32 and sz.y > 0 and sz.y <= 32)
+	cells = Image.create_empty(sz.x, sz.y, false, Image.FORMAT_RGBA8)
+	fill(0xf, 0xff)
 
 
 func clone() -> Grid:
-	var grid := Grid.new()
-	grid.size = size
+	var grid := Grid.new(Vector2i.ZERO)
 	grid.cells = cells.duplicate()
 	return grid
 
 
-func resize(new_size: Vector2i):
-	var ot := size / 2
-	var nt := new_size / 2
-	var ng := Grid.create(new_size)
-	for oy in range(size.y):
-		for ox in range(size.x):
-			var op := Vector2i(ox, oy)
-			var np := op - ot + nt
-			if ng.is_valid_position(np):
-				ng.set_color(np, get_color(op))
-				ng.set_marker(np, get_marker(op))
-				ng.set_flags(np, get_flags(op))
-	
-	size = new_size
-	cells = ng.cells
-
-
 func to_json() -> Variant:
-	return {"size": Utils.v2i_to_json(size), "cells": cells.hex_encode()}
+	return {
+		"size": Utils.v2i_to_json(size), 
+		"cells": cells.get_data().hex_encode()
+	}
 
 
 static func from_json(data: Variant) -> Grid:
@@ -63,10 +50,12 @@ static func from_json(data: Variant) -> Grid:
 	if data is String:
 		return Grid.from_grid_text(data)
 	
-	var grid := Grid.new()
-	grid.size = Utils.v2i_from_json(data["size"])
-	grid.cells = data["cells"].hex_decode()
-	assert(grid.cells.size() == grid.size.x * grid.size.y * 3, "Invalid grid data (wrong size)")
+	var grid := Grid.new(Vector2i.ZERO)
+	var sz := Utils.v2i_from_json(data["size"])
+	assert(sz.x > 0 and sz.x <= 32 and sz.y > 0 and sz.y <= 32)
+	var hex_data := data["cells"] as String
+	assert(len(hex_data) == 8 * sz.x * sz.y)
+	grid.cells = Image.create_from_data(sz.x, sz.y, false, Image.FORMAT_RGBA8, hex_data.hex_decode())
 	return grid
 
 
@@ -74,85 +63,18 @@ static func from_grid_text(text: String) -> Grid:
 	var rows := text.split('\n')
 	var gh := len(rows)
 	var gw := len(rows[0])
-	var grid := Grid.create(Vector2i(gw, gh))
-	var cs := grid.cells
-	var i := 0
+	var grid := Grid.new(Vector2i(gw, gh))
+	var p := Vector2i.ZERO
 	for row in rows:
+		p.x = 0
 		for c in row:
 			if c >= '0' and c <= '9':
-				cs[i] = int(c)
+				grid.set_color(p, int(c))
 			else:
-				cs[i] = 0xe
-			i += 3
+				grid.set_color(p, 0xe)
+			p.x += 1
+		p.y += 1
 	return grid
-
-
-func get_color(p: Vector2i) -> int:
-	if not is_valid_position(p):
-		return 0xe
-	return cells[((p.y * size.x) + p.x) * 3]
-
-
-func set_color(p: Vector2i, c: int) -> bool:
-	assert(c >=0 and c <= 0xf and c != 0xa and c != 0xd, "Invalid color: %d" % c)
-	if not is_valid_position(p):
-		return false
-	
-	var i := ((p.y * size.x) + p.x) * 3
-	if cells[i] == c:
-		return false
-	
-	cells[i] = c
-	return true
-
-
-func get_marker(p: Vector2i) -> int:
-	if not is_valid_position(p):
-		return 0
-	return cells[((p.y * size.x) + p.x) * 3 + 1]
-
-
-func set_marker(p: Vector2i, m: int) -> bool:
-	assert(m >= 0 and m <= 0xff, "Invalid marker: %d" % m)
-	if not is_valid_position(p):
-		return false
-		
-	var i := ((p.y * size.x) + p.x) * 3 + 1
-	if cells[i] == m:
-		return false
-	
-	cells[i] = m
-	return true
-
-
-func get_flags(p: Vector2i) -> int:
-	if not is_valid_position(p):
-		return 0
-	return cells[((p.y * size.x) + p.x) * 3 + 2]
-
-
-func set_flags(p: Vector2i, f: int):
-	if not is_valid_position(p):
-		return
-	cells[((p.y * size.x) + p.x) * 3 + 2] = f
-
-
-func set_flag(p: Vector2i, f: int):
-	if not is_valid_position(p):
-		return
-	cells[((p.y * size.x) + p.x) * 3 + 2] |= f
-	
-	
-func clear_flag(p: Vector2i, f: int):
-	if not is_valid_position(p):
-		return
-	cells[((p.y * size.x) + p.x) * 3 + 2] &= ~f
-	
-
-func clear_flag_everywhere(f: int):
-	var c := ~f
-	for i in range(2, cells.size(), 3):
-		cells[i] &= c
 
 
 func is_valid_position(p: Vector2i) -> bool:
@@ -163,54 +85,99 @@ func wrap_position(gp: Vector2i) -> Vector2i:
 	return Vector2i((gp.x + size.x) % size.x, (gp.y + size.y) % size.y)
 
 
+func get_color(p: Vector2i) -> int:
+	return cells.get_pixelv(p).r8
+
+
+func get_marker(p: Vector2i) -> int:
+	return cells.get_pixelv(p).g8
+
+
+func get_flags(p: Vector2i) -> int:
+	return cells.get_pixelv(p).b8
+
+
+func set_color(p: Vector2i, v: int) -> bool:
+	var c = cells.get_pixelv(p)
+	if c.r8 == v:
+		return false
+	c.r8 = v
+	cells.set_pixelv(p, c)
+	return true
+
+
+func set_marker(p: Vector2i, v: int) -> bool:
+	var c = cells.get_pixelv(p)
+	if c.g8 == v:
+		return false
+	c.g8 = v
+	cells.set_pixelv(p, c)
+	return true
+
+
+func set_flags(p: Vector2i, v: int):
+	var c = cells.get_pixelv(p)
+	c.b8 = v
+	cells.set_pixelv(p, c)
+
+
+func set_flag(p: Vector2i, f: int):
+	var c = cells.get_pixelv(p)
+	c.b8 |= f
+	cells.set_pixelv(p, c)
+	
+	
+func clear_flag(p: Vector2i, f: int):
+	var c = cells.get_pixelv(p)
+	c.b8 &= ~f
+	cells.set_pixelv(p, c)
+	
+
+func fill(c: int, m: int, f: int = 0, a: int = 0) -> void:
+	assert(c >=0 and c <= 0xf, "Invalid color: %d" % c)
+	assert(m >= 0 and m <= 0xff, "Invalid marker: %d" % m)
+	cells.fill(Color.from_rgba8(c, m, f, a))
+
+
 func contains_color(c: int) -> bool:
-	for i in range(cells.size(), 3):
-		if cells[i] == c:
-			return true
+	var sz := cells.get_size()
+	for y in range(sz.y):
+		for x in range(sz.x):
+			var p := cells.get_pixel(x, y)
+			if p.r8 == c:
+				return true
 	return false
 
 
 func contains_marker(m: int) -> bool:
-	for i in range(1, cells.size(), 3):
-		if cells[i] == m:
-			return true
+	var sz := cells.get_size()
+	for y in range(sz.y):
+		for x in range(sz.x):
+			var p := cells.get_pixel(x, y)
+			if p.g8 == m:
+				return true
 	return false
 
 
-func get_highest_marker() -> int:
-	var m := 0
-	for i in range(1, cells.size(), 3):
-		m = max(m, cells[i])
-	return m
-
-
-func fill(c: int, m: int, f: int) -> void:
-	assert(c >=0 and c <= 0xf, "Invalid color: %d" % c)
-	assert(m >= 0 and m <= 0xff, "Invalid marker: %d" % m)
-	for i in range(0, cells.size(), 3):
-		cells[i] = c
-		cells[i + 1] = m
-		cells[i + 2] = f
-
-
 func is_filled_with(c: int, m: int, f: int, ignore_flags: int = 0) -> bool:
-	for i in range(0, cells.size(), 3):
-		if cells[i] != c or cells[i + 1] != m or cells[i + 2] & ~ignore_flags != f:
-			return false
+	var sz := cells.get_size()
+	var mask = ~ignore_flags
+	f &= ~ignore_flags
+	for y in range(sz.y):
+		for x in range(sz.x):
+			var p := cells.get_pixel(x, y)
+			if p.r8 != c or p.g8 != m or (p.b8 & mask) != f:
+				return false
 	return true
 
 
 func has_same_colors(other: Grid) -> bool:
-	if is_same(self, other):
-		return true
-	
-	if size != other.size:
-		return false
-		
-	for i in range(0, cells.size(), 3):
-		if cells[i] != other.cells[i]:
-			return false
-			
+	var sz := cells.get_size()
+	var oc = other.cells
+	for y in range(sz.y):
+		for x in range(sz.x):
+			if cells.get_pixel(x, y).r8 != oc.get_pixel(x, y).r8:
+				return false
 	return true
 
 
@@ -222,3 +189,87 @@ func has_same_content(other: Grid) -> bool:
 		return false
 		
 	return cells == other.cells
+
+
+func swap_colors(c1: int, c2: int):
+	var sz := cells.get_size()
+	for y in range(sz.y):
+		for x in range(sz.x):
+			var p := cells.get_pixel(x, y)
+			p.r8 = Grid.swap_value(p.r8, c1, c2)
+			cells.set_pixel(x, y, p)	
+
+func swap_markers(m1: int, m2: int):
+	var sz := cells.get_size()
+	for y in range(sz.y):
+		for x in range(sz.x):
+			var p := cells.get_pixel(x, y)
+			p.g8 = Grid.swap_value(p.g8, m1, m2)
+			cells.set_pixel(x, y, p)	
+
+func swap_marker_colors(c1: int, c2: int):
+	var sz := cells.get_size()
+	for y in range(sz.y):
+		for x in range(sz.x):
+			var p := cells.get_pixel(x, y)
+			p.g8 = Grid.swap_marker_color(p.g8, c1, c2)
+			cells.set_pixel(x, y, p)	
+
+
+static func swap_value(v: int, v1: int, v2: int) -> int:
+	if v == v1:
+		return v2
+	if v == v2:
+		return v1
+	return v
+
+
+static func swap_marker_color(marker: int, c1: int, c2: int) -> int:
+	var count := GraphicsProvider.ATLAS_MARKER_COUNT
+	if marker >= 10 * count:
+		return marker
+		
+	@warning_ignore("unused_variable")
+	var shape = marker % count
+	
+	@warning_ignore("integer_division")
+	var color = marker / count
+	
+	if color == c1:
+		return c2 * count + shape
+	if color == c2:
+		return c1 * count + shape
+	return marker
+
+
+func create_resized_copy(new_size: Vector2i) -> Grid:
+	# Let's prepare for a growing grid
+	var rc := Rect2i(Vector2i.ZERO, size)	
+	var ds := new_size - size  # Always even, since the sizes are odd
+	var dp := ds / 2
+	
+	# Correct if the grid is shrinking
+	var cv = dp.clamp(-new_size, Vector2i.ZERO)
+	dp += cv
+	rc.position += cv
+	rc.size -= 2 * cv
+	
+	# Copy over the retained cells
+	var new_grid := Grid.new(new_size)
+	new_grid.cells.blit_rect(cells, rc, dp)
+	return new_grid
+
+
+func reorient(orientation: int):
+	if (orientation & 4) != 0:
+		cells.flip_x()
+		
+	match orientation & 3:
+		0:
+			pass
+		1:
+			cells.rotate_90(CLOCKWISE)
+		2:
+			cells.rotate_180()
+		3:
+			cells.rotate_90(COUNTERCLOCKWISE)
