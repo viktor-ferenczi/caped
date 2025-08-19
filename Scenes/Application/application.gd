@@ -1,4 +1,4 @@
-extends TabContainer
+extends MarginContainer
 class_name Application
 
 const DEBUG = true
@@ -6,11 +6,11 @@ const TRACE = false
 
 const FORMAT_VERSION = "caped-0.1"
 
-@onready var task_list := $TaskList
-@onready var picker := $Picker
+@onready var tab_container := $TabContainer as TabContainer
+@onready var task_list := $TabContainer/TaskList as TaskList
 
 @onready var task_editor_scene := preload("res://Scenes/TaskEditor/TaskEditor.tscn")
-@onready var close_tab_icon := preload("res://Resources/Icons/Generated/CloseTab.png")
+@onready var close_tab_icon := preload("res://Resources/Icons/CloseTabSmall.png")
 
 static var ui_scale: float = 1.5
 static var program_dir: String = "user://Programs"
@@ -43,8 +43,6 @@ func _ready():
 		
 	var root := get_tree().root
 	root.content_scale_factor = ui_scale
-	
-	picker.hide()
 
 
 func _on_tab_selected(tab: int) -> void:
@@ -52,31 +50,31 @@ func _on_tab_selected(tab: int) -> void:
 		task_list.refresh_tree()
 
 
+func _on_tab_button_pressed(tab: int) -> void:
+	var child = tab_container.get_child(tab)
+	if child is TaskEditor:
+		child.save_program()
+		tab_container.remove_child(child)
+		child.queue_free()
+
+
 func _on_task_list_task_activated(task: Task) -> void:
-	var tab_count := get_tab_count()
+	var tab_count := tab_container.get_tab_count()
 	for tab_index in range(tab_count):
-		var tid: Variant = get_tab_metadata(tab_index)
+		var tid: Variant = tab_container.get_tab_metadata(tab_index)
 		if tid == task.tid:
-			current_tab = tab_index
+			tab_container.current_tab = tab_index
 			return
 	
 	var new_tab := task_editor_scene.instantiate()
-	add_child(new_tab)
+	tab_container.add_child(new_tab)
 	
-	set_tab_button_icon(tab_count, close_tab_icon)
-	set_tab_title(tab_count, task.tid)
-	set_tab_metadata(tab_count, task.tid)
+	tab_container.set_tab_button_icon(tab_count, close_tab_icon)
+	tab_container.set_tab_title(tab_count, task.tid)
+	tab_container.set_tab_metadata(tab_count, task.tid)
 	
 	if Application.DEBUG:
 		print("Loading task: " + task.tid)
 		
 	new_tab.load_task(task)
-	current_tab = tab_count
-
-
-func _on_tab_button_pressed(tab: int) -> void:
-	var child = get_child(tab)
-	if child is TaskEditor:
-		child.save_program()
-		remove_child(child)
-		child.queue_free()
+	tab_container.current_tab = tab_count

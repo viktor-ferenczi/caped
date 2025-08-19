@@ -266,7 +266,7 @@ def main():
     with Atlas('IconAtlas', 'ICON_ATLAS') as atlas:
         col = 0
 
-        for name in ('CheckButtonOff', 'CheckButtonOn', 'Repeat', 'Invert', 'Single', 'Wrap', 'SameSize', 'Crop', 'Pad', 'Permutation'):
+        for name in ('CheckButtonOff', 'CheckButtonOn', 'Repeat', 'Invert', 'Single', 'Wrap', 'SameSize', 'Pad', 'Crop', 'Permutation'):
             atlas.write(0, col, name, lambda original: multiply(original, HIDDEN))
             atlas.write(1, col, name, lambda original: multiply(original, SHOWN))
             atlas.write(2, col, name, lambda original: multiply(original, HIDDEN_DISABLED))

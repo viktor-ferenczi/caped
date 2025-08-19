@@ -58,6 +58,8 @@ func run_and_reload() -> void:
 	program_tree.load_root_group(task.program.root)
 	restore_node_selection()
 	reload_group_or_rule()
+	if Application.DEBUG and task_evaluator.solved:
+		print("Solved %s" % task.tid)
 
 
 func reload_group_or_rule():
@@ -235,7 +237,7 @@ func duplicate_prognode(node: ProgNode) -> void:
 
 
 func save_program(cooldown_timer: CooldownTimer = null):
-	if task.program == null:
+	if task == null or task.program == null:
 		return
 	
 	if cooldown_timer != null:

@@ -5,11 +5,13 @@ var task: Task
 var program: Program
 var train_evaluators: Array[SampleEvaluator] = []
 var test_evaluators: Array[SampleEvaluator] = []
+var solved: bool
 
 
 func evaluate(task_: Task):
 	task = task_
 	program = task.program
+	solved = true
 	train_evaluators = evaluate_samples(task.train_samples)
 	test_evaluators = evaluate_samples(task.test_samples)
 
@@ -20,17 +22,8 @@ func evaluate_samples(samples: Array[Sample]) -> Array[SampleEvaluator]:
 		var sa := SampleEvaluator.new()
 		sa.evaluate(program, sample)
 		evaluators.append(sa)
+		solved = solved and sa.solved
 	return evaluators
-
-
-func is_solved() -> bool:
-	for sa in train_evaluators:
-		if not sa.solved:
-			return false
-	for sa in test_evaluators:
-		if not sa.solved:
-			return false
-	return true
 
 
 func get_max_evaluation_count(pnid: int) -> int:

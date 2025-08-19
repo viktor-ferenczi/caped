@@ -71,10 +71,10 @@ MARKER_ORIENTATIONS = np.array([
     [0, 1],
     [0, -1],
 
-    [-2, -2],  # Diagonal arrows
-    [2, -2],
-    [-2, 2],
+    [-2, 2],  # Diagonal arrows
     [2, 2],
+    [-2, -2],
+    [2, -2],
 
     [3, 0],  # -
     [0, 3],  # |
@@ -461,7 +461,7 @@ def render_marker_rotations(atlas: np.ndarray, marker_rotations: np.ndarray):
 
 
 def print_marker_rotations(marker_rotations):
-    print('var MARKER_ROTATIONS: Array[int] = [')
+    print('static var MARKER_ROTATIONS: Array[int] = [')
     for o in range(8):
         print('\t' + ' '.join('%d,' % v for v in marker_rotations[o]))
     print(']')

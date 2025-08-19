@@ -20,7 +20,7 @@ signal changed()
 @onready var empty_icon := preload("res://Resources/Icons/Generated/Empty.png")
 @onready var swap_arrow_icon := preload("res://Resources/Icons/Generated/SwapArrow.png")
 
-@onready var picker := get_tree().root.get_node("Application/Picker") as Picker
+@onready var picker := get_tree().root.get_node("/root/Application/Picker") as Picker
 
 var group: Group
 var root: TreeItem
@@ -226,3 +226,15 @@ func _on_del_permutation_pressed() -> void:
 		group.permutations[select_index].selected = true
 	
 	changed.emit()
+
+
+func _get_drag_data(at_position: Vector2) -> Variant:
+	return null
+
+
+func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
+	return false
+
+
+func _drop_data(at_position: Vector2, data: Variant) -> void:
+	pass

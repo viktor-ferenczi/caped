@@ -107,6 +107,12 @@ func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 
 		grid = apply(grid, eval.input)
 		
+		match resize:
+			1:
+				grid = pad(grid)
+			2:
+				grid = crop(grid)
+		
 		if grid.has_same_content(previous):
 			grid = previous
 
@@ -174,12 +180,12 @@ func is_matching(grid: Grid, tp: Vector2i) -> bool:
 				gc = 0xe
 				gm = 0xff
 				
-			if nc < 10 and gc != nc:
+			if nc != 0xf and gc != nc:
 				return false
 				
 			if nm == 0xfe and gm != 0xff:
 				return false
-			elif nm <= MARKER_COUNT and gm != nm:
+			elif nm < MARKER_COUNT and gm != nm:
 				return false
 				
 	return true
@@ -197,3 +203,15 @@ func has_same_content(other: Rule) -> bool:
 		wrap_ == other.wrap_ and 
 		single == other.single and 
 		resize == other.resize)
+
+
+func pad(grid: Grid) -> Grid:
+	if grid.size.x > 29 or grid.size.y > 29:
+		return grid
+	return grid.create_resized_copy(grid.size + Vector2i.ONE * 2, 0xe)
+	
+	
+func crop(grid: Grid) -> Grid:
+	while grid.has_empty_frame():
+		grid = grid.create_resized_copy(grid.size - Vector2i.ONE * 2)
+	return grid

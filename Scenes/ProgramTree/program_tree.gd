@@ -12,7 +12,7 @@ signal unhandled_key_input(event: InputEvent)
 @onready var group_icon := [preload("res://Resources/Icons/Generated/GroupDisabled.png"), preload("res://Resources/Icons/Generated/GroupEnabled.png")]
 @onready var rule_icon := [preload("res://Resources/Icons/Generated/RuleDisabled.png"), preload("res://Resources/Icons/Generated/RuleEnabled.png")]
 
-@onready var picker := get_tree().root.get_node("Application/Picker") as Picker
+@onready var picker := get_tree().root.get_node("/root/Application/Picker") as Picker
 
 var root: Group = null
 var items: Dictionary[int, TreeItem] = {}

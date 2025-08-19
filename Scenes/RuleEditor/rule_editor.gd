@@ -8,7 +8,7 @@ signal delete(rule: Rule)
 @onready var rule_size := $Size/Slider
 @onready var rule_nb_label := $Size/Label
 
-@onready var picker := get_tree().root.get_node("Application/Picker") as Picker
+@onready var picker := get_tree().root.get_node("/root/Application/Picker") as Picker
 
 var rule: Rule
 var copied_color: int = -1

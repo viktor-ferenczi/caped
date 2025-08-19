@@ -172,6 +172,8 @@ horizontal_alignment = 1
 
 [node name="Samples" parent="VBox/HBox/Scroll/Preview/Train" instance=ExtResource("6_ck8yc")]
 layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 2
 
 [node name="HSeparator" type="VSeparator" parent="VBox/HBox/Scroll/Preview"]
 layout_mode = 2
@@ -189,6 +191,8 @@ horizontal_alignment = 1
 
 [node name="Samples" parent="VBox/HBox/Scroll/Preview/Test" instance=ExtResource("6_ck8yc")]
 layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 2
 
 [connection signal="modified" from="VBox/TaskFilter" to="." method="_on_task_filter_modified"]
 [connection signal="item_selected" from="VBox/TaskFilter/SourceSelector" to="VBox/TaskFilter" method="_on_source_selector_item_selected"]

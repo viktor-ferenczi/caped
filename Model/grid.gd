@@ -240,7 +240,7 @@ static func swap_marker_color(marker: int, c1: int, c2: int) -> int:
 	return marker
 
 
-func create_resized_copy(new_size: Vector2i) -> Grid:
+func create_resized_copy(new_size: Vector2i, c: int = 0xf, m: int = 0xff, f: int = 0, a: int = 0) -> Grid:
 	# Let's prepare for a growing grid
 	var rc := Rect2i(Vector2i.ZERO, size)	
 	var ds := new_size - size  # Always even, since the sizes are odd
@@ -254,6 +254,8 @@ func create_resized_copy(new_size: Vector2i) -> Grid:
 	
 	# Copy over the retained cells
 	var new_grid := Grid.new(new_size)
+	if dp != Vector2i.ZERO:
+		new_grid.fill(c, m, f, a)
 	new_grid.cells.blit_rect(cells, rc, dp)
 	return new_grid
 
@@ -288,13 +290,13 @@ func reorient_markers(orientation: int):
 # Keep this in sync with what is printed out by draw_grid_cells.py
 static var MARKER_ROTATIONS: Array[int] = [
 	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
-	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 11, 10, 16, 14, 17, 15, 19, 18, 20, 22, 21, 23, 24,
+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 11, 10, 15, 17, 14, 16, 19, 18, 20, 22, 21, 23, 24,
 	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 13, 12, 17, 16, 15, 14, 18, 19, 20, 21, 22, 23, 24,
-	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 12, 10, 11, 15, 17, 14, 16, 19, 18, 20, 22, 21, 23, 24,
+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 12, 10, 11, 16, 14, 17, 15, 19, 18, 20, 22, 21, 23, 24,
 	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 12, 13, 15, 14, 17, 16, 18, 19, 20, 22, 21, 23, 24,
-	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 12, 11, 10, 14, 16, 15, 17, 19, 18, 20, 21, 22, 23, 24,
+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 12, 11, 10, 17, 15, 16, 14, 19, 18, 20, 21, 22, 23, 24,
 	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 12, 16, 17, 14, 15, 18, 19, 20, 22, 21, 23, 24,
-	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 10, 11, 17, 15, 16, 14, 19, 18, 20, 21, 22, 23, 24,
+	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 10, 11, 14, 16, 15, 17, 19, 18, 20, 21, 22, 23, 24,
 ]
 
 static func reorient_marker(m: int, orientation: int) -> int:
@@ -303,3 +305,28 @@ static func reorient_marker(m: int, orientation: int) -> int:
 	var mc := GraphicsProvider.ATLAS_MARKER_COUNT
 	var mv := m % mc
 	return m - mv + MARKER_ROTATIONS[orientation * mc + mv]
+
+
+func has_empty_frame() -> bool:
+	if size.x < 3 or size.y < 3:
+		return false
+		
+	var w := size.x
+	var h := size.y
+	
+	var mx := w - 1;
+	var my := h - 1;
+	
+	for y in range(size.y):
+		if get_color(Vector2i(0, y)) != 0xe:
+			return false
+		if get_color(Vector2i(mx, y)) != 0xe:
+			return false
+	
+	for x in range(1, mx):
+		if get_color(Vector2i(x, 0)) != 0xe:
+			return false
+		if get_color(Vector2i(x, my)) != 0xe:
+			return false
+
+	return true
