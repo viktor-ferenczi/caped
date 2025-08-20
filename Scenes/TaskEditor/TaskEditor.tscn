@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://b6aoe8avmydjn"]
+[gd_scene load_steps=28 format=3 uid="uid://b6aoe8avmydjn"]
 
 [ext_resource type="Script" uid="uid://upuk6j65athd" path="res://Scenes/TaskEditor/task_editor.gd" id="1_c0cjm"]
 [ext_resource type="Texture2D" uid="uid://b14yxk4fh2c4u" path="res://Resources/Icons/Generated/GroupAdd.png" id="2_fm5jl"]
@@ -24,6 +24,7 @@
 [ext_resource type="PackedScene" uid="uid://bguocotq8s8je" path="res://Scenes/GridControl/GridControl.tscn" id="17_ihvb2"]
 [ext_resource type="Texture2D" uid="uid://b8pfy5gitxpxw" path="res://Resources/Icons/Generated/Arrow.png" id="18_6hmct"]
 [ext_resource type="Shader" uid="uid://dsnfybbfh1vbe" path="res://Scenes/GridControl/grid_control.gdshader" id="18_bfx0p"]
+[ext_resource type="Texture2D" uid="uid://0cypday0ypal" path="res://Resources/Icons/Solved.png" id="24_vlm85"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6hmct"]
 resource_local_to_scene = true
@@ -186,6 +187,7 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
+theme_override_constants/separation = 32
 
 [node name="Rule" type="HBoxContainer" parent="HSplit/Evaluation/VBox/Actual"]
 layout_mode = 2
@@ -213,15 +215,20 @@ size_flags_horizontal = 0
 size_flags_vertical = 4
 zoom = 24
 
-[node name="Spacer" type="Control" parent="HSplit/Evaluation/VBox/Actual/Rule"]
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-
 [node name="PermutationStack" parent="HSplit/Evaluation/VBox/Actual" instance=ExtResource("16_8lrcg")]
 custom_minimum_size = Vector2(440, 104)
 layout_mode = 2
 size_flags_horizontal = 4
 editable = false
+
+[node name="Solved" type="TextureRect" parent="HSplit/Evaluation/VBox/Actual"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("24_vlm85")
+expand_mode = 3
+stretch_mode = 4
 
 [node name="Iteration" type="HBoxContainer" parent="HSplit/Evaluation/VBox"]
 layout_mode = 2

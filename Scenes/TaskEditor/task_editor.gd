@@ -25,6 +25,7 @@ signal task_changed(task: Task)
 @onready var evaluation_iteration_slider := $HSplit/Evaluation/VBox/Iteration/Slider as HSlider
 @onready var evaluation_train := $HSplit/Evaluation/Scroll/VBox/TrainSamples as SampleGrid
 @onready var evaluation_test := $HSplit/Evaluation/Scroll/VBox/TestSamples as SampleGrid
+@onready var solved_icon := $HSplit/Evaluation/VBox/Actual/Solved
 
 @onready var info_dialog := get_tree().root.get_node("/root/Application/InfoDialog") as Window
 @onready var file_dialog := get_tree().root.get_node("/root/Application/FileDialog") as FileDialog
@@ -77,12 +78,14 @@ func run_and_reload() -> void:
 	task_evaluator.evaluate(task)
 	if Application.DEBUG:
 		eval_stopper.finish()
-
+		
 	if task.program.solved != task_evaluator.solved:
 		task.set_solved(task_evaluator.solved)
 		task_changed.emit(task)
 		if Application.DEBUG and task.program.solved:
 			print("Solved %s" % task.tid)
+
+	solved_icon.visible = task.program.solved
 
 	program_tree.load_root_group(task.program.root)
 	restore_node_selection()
