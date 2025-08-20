@@ -139,7 +139,10 @@ icon = ExtResource("13_5xmlk")
 
 [node name="EditableTitles" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
-tooltip_text = "Enabled editing node titles (they are only to inform humans)"
+tooltip_text = "When turned ot it enables editing node titles. They are only to inform humans.
+
+Turing this ON will make reordering the tree harder,
+therefore it is turned OFF by default for every task loaded."
 toggle_mode = true
 icon = ExtResource("14_5xmlk")
 

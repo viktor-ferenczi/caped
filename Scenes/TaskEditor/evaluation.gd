@@ -31,7 +31,7 @@ func set_iteration(count: int, iteration: int):
 	
 	
 func update_iteration_label():
-	iteration_label.text = "%d / %d" % [1 + iteration_slider.value, 1 + iteration_slider.max_value] if iteration_slider.max_value > 1 else ""
+	iteration_label.text = "%d / %d" % [1 + iteration_slider.value, 1 + iteration_slider.max_value] if iteration_slider.max_value > 0.5 else ""
 
 
 func _on_slider_value_changed(_value: float) -> void:
