@@ -45,6 +45,12 @@ func to_json() -> Variant:
 	}
 
 
+static func from_cells(cells: Image) -> Grid:
+	var grid = Grid.new(Vector2i.ZERO)
+	grid.cells = cells
+	return grid
+
+
 static func from_json(data: Variant) -> Grid:
 	# FIXME: Hack, remove the need for the grid text format
 	if data is String:
@@ -330,3 +336,14 @@ func has_empty_frame() -> bool:
 			return false
 
 	return true
+
+
+func checksum(properties: Dictionary = {}) -> String:
+	return Utils.checksum_image(cells, properties)
+
+
+func get_memory_size() -> int:
+	if cells == null:
+		return 256
+	var sz = size
+	return 256 + sz.x * sz.y * 4

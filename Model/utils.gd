@@ -29,3 +29,13 @@ static func split_atlas_to_textures(atlas: Texture2D, tile_size: Vector2i) -> Ar
 	for image in split_atlas_to_images(atlas, tile_size):
 		textures.append(ImageTexture.create_from_image(image))
 	return textures
+
+
+static func checksum_image(img: Image, properties: Dictionary = {}) -> String:
+	var data: PackedByteArray = img.get_data()
+	var ctx := HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA256)
+	ctx.update(data)
+	if not properties.is_empty():
+		ctx.update(JSON.stringify(properties).to_ascii_buffer())
+	return ctx.finish().hex_encode()

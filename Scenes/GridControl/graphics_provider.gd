@@ -96,7 +96,7 @@ static func render_button(size: int, button: int, icon: int, gray: bool = false)
 	cache[cache_key] = graphics
 	
 	if Application.TRACE:
-		print("Graphics cache length: %d" % len(cache))
+		print("Graphics cache: %d items" % len(cache))
 	
 	return graphics
 

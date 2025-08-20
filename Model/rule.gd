@@ -51,7 +51,7 @@ func duplicate() -> Rule:
 	return rule
 
 
-func to_json() -> Variant:
+func to_json(with_neighborhood: bool = true) -> Variant:
 	var data: Variant = dump_json()
 	data["type"] = "Rule"
 	data["invert"] = invert
@@ -60,7 +60,8 @@ func to_json() -> Variant:
 	data["resize"] = resize
 	data["output_color"] = output_color
 	data["output_marker"] = output_marker
-	data["neighborhood"] = neighborhood.to_json()
+	if with_neighborhood:
+		data["neighborhood"] = neighborhood.to_json()
 	return data
 
 
@@ -77,6 +78,12 @@ static func from_json(data: Variant) -> Rule:
 	rule.output_marker = data["output_marker"]
 	rule.neighborhood = Grid.from_json(data["neighborhood"])
 	return rule
+
+
+func evaluation_checksum() -> String:
+	var data: Variant = to_json(false)
+	data.erase("title")
+	return neighborhood.checksum(data)
 
 
 func resize_neighborhood(size: Vector2i):
@@ -124,6 +131,15 @@ func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 
 
 func apply(input: Grid, match_flags: Grid) -> Grid:
+	var cache_key := cache.format_key(self, input)
+	var cached_application := cache.lookup(cache_key)
+	
+	if cached_application != null:
+		match_flags.cells = cached_application.match_flags.cells
+		if not cached_application.modified:
+			return input
+		return cached_application.output
+	
 	var output = input.clone()
 	
 	var matched := false
@@ -150,6 +166,13 @@ func apply(input: Grid, match_flags: Grid) -> Grid:
 						
 				if single:
 					break
+	
+	cached_application = CachedApplication.new()
+	cached_application.modified = modified
+	cached_application.match_flags = match_flags
+	if modified:
+		cached_application.output = output	
+	cache.store(cache_key, cached_application)
 	
 	if not modified:
 		return input
@@ -215,3 +238,66 @@ func crop(grid: Grid) -> Grid:
 	while grid.has_empty_frame():
 		grid = grid.create_resized_copy(grid.size - Vector2i.ONE * 2)
 	return grid
+
+
+#region Optimization: Caching rule applications
+
+class CachedApplication:
+	var modified: bool
+	var match_flags: Grid
+	var output: Grid
+	var size: int
+
+
+class ApplicationCache:
+	# FIXME: Make this configurable
+	# A typical item is at most 7.4kB
+	var max_cache_size: int = (32 if OS.get_name() == "Web" else 256) * 0x100000
+	var cache: Dictionary[String, CachedApplication] = {}
+	var cache_size: int
+	var rng = RandomNumberGenerator.new()
+	
+	func format_key(rule: Rule, input: Grid) -> String:
+		return rule.evaluation_checksum() + input.checksum()
+	
+	func lookup(key: String) -> CachedApplication:
+		return cache.get(key)
+		
+	func store(key: String, cached_application: CachedApplication):
+		if cache_size > max_cache_size:
+			clean()
+		
+		var size := 256 + cached_application.match_flags.get_memory_size()
+		if cached_application.output != null:
+			size += cached_application.output.get_memory_size()
+		cached_application.size = size
+		
+		cache[key] = cached_application
+		cache_size += size
+		
+		key = ""
+		
+		if Application.TRACE:
+			@warning_ignore("integer_division")
+			print("Evaluation cache: %d items, %d MB, avg %d B/item" % [len(cache), cache_size >> 20, cache_size / max(1, len(cache))])
+
+	func clean():
+		if Application.DEBUG:
+			print("Evaluation cache before cleanup:")
+			@warning_ignore("integer_division")
+			print("- Before: %d items, %d MB, avg %d B/item" % [len(cache), cache_size >> 20, cache_size / max(1, len(cache))])
+		
+		cache_size = 0
+		for k in cache.keys().duplicate():
+			if (rng.randi() & 1) != 0:
+				cache.erase(k)
+			else:
+				cache_size += cache[k].size
+				
+		if Application.DEBUG:
+			@warning_ignore("integer_division")
+			print("- After: %d items, %d MB, avg %d B/item" % [len(cache), cache_size >> 20, cache_size / max(1, len(cache))])
+	
+static var cache: ApplicationCache = ApplicationCache.new()
+
+#endregion
