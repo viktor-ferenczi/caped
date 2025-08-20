@@ -254,19 +254,22 @@ static func swap_marker_color(marker: int, c1: int, c2: int) -> int:
 
 func create_resized_copy(new_size: Vector2i, offset: Vector2i = Vector2i.MAX, c: int = 0xf, m: int = 0xff, f: int = 0, a: int = 0) -> Grid:
 	# Let's prepare for a growing grid
-	var rc := Rect2i(Vector2i.ZERO, size)	
 	var ds := new_size - size  # Always even, since the sizes are odd
+	if ds == Vector2i.ZERO:
+		return clone()
 	var dp := ds / 2 if offset == Vector2i.MAX else offset
 	
 	# Correct if the grid is shrinking
 	var cv = dp.clamp(-new_size, Vector2i.ZERO)
 	dp += cv
+	var rc := Rect2i(Vector2i.ZERO, size)	
 	rc.position += cv
 	rc.size -= 2 * cv
 	
 	# Copy over the retained cells
 	var new_grid := Grid.new(new_size)
-	if dp != Vector2i.ZERO:
+	var growing := ds.x > 0 or ds.y > 0
+	if growing:
 		new_grid.fill(c, m, f, a)
 	new_grid.cells.blit_rect(cells, rc, dp)
 	return new_grid
