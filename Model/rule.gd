@@ -242,15 +242,51 @@ func has_same_content(other: Rule) -> bool:
 
 
 func pad(grid: Grid) -> Grid:
-	if grid.size.x > 29 or grid.size.y > 29:
+	var sz := Vector2i(grid.size)
+	var offset : =Vector2i.ZERO
+	
+	if sz.x < 31 and not grid.has_empty_left_edge():
+		sz.x += 1
+		offset.x += 1
+		
+	if sz.x < 31 and not grid.has_empty_right_edge():
+		sz.x += 1
+
+	if sz.y < 31 and not grid.has_empty_top_edge():
+		sz.y += 1
+		offset.y += 1
+		
+	if sz.y < 31 and not grid.has_empty_bottom_edge():
+		sz.y += 1
+
+	if sz == grid.size:
 		return grid
-	return grid.create_resized_copy(grid.size + Vector2i.ONE * 2, 0xe)
+
+	return grid.create_resized_copy(sz, offset, 0xe)
 	
 	
 func crop(grid: Grid) -> Grid:
-	while grid.has_empty_frame():
-		grid = grid.create_resized_copy(grid.size - Vector2i.ONE * 2)
-	return grid
+	var sz := Vector2i(grid.size)
+	var offset : =Vector2i.ZERO
+	
+	if sz.x > 1 and grid.has_empty_left_edge():
+		sz.x -= 1
+		offset.x -= 1
+		
+	if sz.x > 1 and grid.has_empty_right_edge():
+		sz.x -= 1
+
+	if sz.y > 1 and grid.has_empty_top_edge():
+		sz.y -= 1
+		offset.y -= 1
+		
+	if sz.y > 1 and grid.has_empty_bottom_edge():
+		sz.y -= 1
+
+	if sz == grid.size:
+		return grid
+
+	return grid.create_resized_copy(sz, offset, 0xe)
 
 
 #region Optimization: Caching rule applications

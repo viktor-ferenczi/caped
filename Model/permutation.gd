@@ -61,8 +61,8 @@ func apply(rule: Rule) -> Rule:
 	assert(marker1 >= 0 and marker2 >= 0)
 	assert(orientation >= 0 and orientation < 8)
 
-	var swaps_colors = color1 != 0xf and color2 != 0xf
-	var swaps_markers = marker1 != 0xff and marker2 != 0xff
+	var swaps_colors = color1 != 0xf and color2 != 0xf and color1 != color2
+	var swaps_markers = marker1 != 0xff and marker2 != 0xff and marker1 != marker2
 	var reorients = orientation != 0
 	
 	if swaps_colors or swaps_markers or reorients:

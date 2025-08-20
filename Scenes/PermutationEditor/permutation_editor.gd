@@ -16,6 +16,7 @@ signal changed()
 @onready var buttons_box := $Buttons
 @onready var add_permutation := $Buttons/AddPermutation
 @onready var del_permutation := $Buttons/DelPermutation
+@onready var rotate_colors_button := $Buttons/RotateColors
 
 @onready var empty_icon := preload("res://Resources/Icons/Generated/Empty.png")
 @onready var swap_arrow_icon := preload("res://Resources/Icons/Generated/SwapArrow.png")
@@ -48,7 +49,7 @@ func load_group(group_: Group):
 	assert(root != null)
 	for permutation in group.permutations:
 		load_permutation(permutation)
-	
+	update_button_availability()
 
 func load_permutation_stack(permutation_stack: Array[Permutation]):
 	var tmp_group := Group.new()
@@ -92,6 +93,12 @@ func count_selected_items() -> int:
 		if item.is_selected(0):
 			count += 1
 	return count
+
+
+func update_button_availability():
+	var selected_count := count_selected_items()
+	del_permutation.disabled = selected_count == 0
+	rotate_colors_button.disabled = group.permutations.is_empty()
 
 
 func add_swap_arrow(item: TreeItem):
@@ -250,8 +257,8 @@ func _on_add_direction_permutations_pressed() -> void:
 func _on_add_color_permutations_pressed() -> void:
 	for c in range(10):
 		var permutation = Permutation.new()
-		permutation.color1 = 0xf if c == 0 else 0
-		permutation.color2 = 0xf if c == 0 else c
+		permutation.color1 = 1
+		permutation.color2 = (1 + c) % 10
 		group.permutations.append(permutation)
 	changed.emit()
 
@@ -267,6 +274,20 @@ func _on_rotate_colors_pressed() -> void:
 		if permutation.color2 != 0xf:
 			permutation.color2 = (permutation.color2 + 1) % 10
 	changed.emit()
+
+
+func _on_permutations_unhandled_key_input(event: InputEvent) -> void:
+	if not permutations.has_focus():
+		return
+		
+	if event is InputEventKey and event.is_pressed():
+		on_permutations_tree_keypress(event)
+
+
+func on_permutations_tree_keypress(event: InputEventKey) -> void:
+	match event.keycode:
+		KEY_DELETE:
+			_on_del_permutation_pressed()
 
 
 func _get_drag_data(at_position: Vector2) -> Variant:

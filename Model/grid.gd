@@ -45,9 +45,9 @@ func to_json() -> Variant:
 	}
 
 
-static func from_cells(cells: Image) -> Grid:
+static func from_cells(cells_: Image) -> Grid:
 	var grid = Grid.new(Vector2i.ZERO)
-	grid.cells = cells
+	grid.cells = cells_
 	return grid
 
 
@@ -176,6 +176,12 @@ func is_filled_with(c: int, m: int, f: int, ignore_flags: int = 0) -> bool:
 
 
 func has_same_colors(other: Grid) -> bool:
+	if is_same(self, other):
+		return true
+		
+	if size != other.size:
+		return false
+		
 	var sz := cells.get_size()
 	var oc = other.cells
 	for y in range(sz.y):
@@ -246,11 +252,11 @@ static func swap_marker_color(marker: int, c1: int, c2: int) -> int:
 	return marker
 
 
-func create_resized_copy(new_size: Vector2i, c: int = 0xf, m: int = 0xff, f: int = 0, a: int = 0) -> Grid:
+func create_resized_copy(new_size: Vector2i, offset: Vector2i = Vector2i.MAX, c: int = 0xf, m: int = 0xff, f: int = 0, a: int = 0) -> Grid:
 	# Let's prepare for a growing grid
 	var rc := Rect2i(Vector2i.ZERO, size)	
 	var ds := new_size - size  # Always even, since the sizes are odd
-	var dp := ds / 2
+	var dp := ds / 2 if offset == Vector2i.MAX else offset
 	
 	# Correct if the grid is shrinking
 	var cv = dp.clamp(-new_size, Vector2i.ZERO)
@@ -313,28 +319,37 @@ static func reorient_marker(m: int, orientation: int) -> int:
 	return m - mv + MARKER_ROTATIONS[orientation * mc + mv]
 
 
-func has_empty_frame() -> bool:
-	if size.x < 3 or size.y < 3:
-		return false
-		
-	var w := size.x
-	var h := size.y
-	
-	var mx := w - 1;
-	var my := h - 1;
-	
+func has_empty_left_edge() -> bool:
 	for y in range(size.y):
-		if get_color(Vector2i(0, y)) != 0xe:
+		var p = cells.get_pixel(0, y)
+		if p.r8 != 0xe or p.g8 != 0xff:
 			return false
-		if get_color(Vector2i(mx, y)) != 0xe:
-			return false
-	
-	for x in range(1, mx):
-		if get_color(Vector2i(x, 0)) != 0xe:
-			return false
-		if get_color(Vector2i(x, my)) != 0xe:
-			return false
+	return true
 
+
+func has_empty_right_edge() -> bool:
+	var x := size.x - 1
+	for y in range(size.y):
+		var p = cells.get_pixel(x, y)
+		if p.r8 != 0xe or p.g8 != 0xff:
+			return false
+	return true
+
+
+func has_empty_top_edge() -> bool:
+	for x in range(size.x):
+		var p = cells.get_pixel(x, 0)
+		if p.r8 != 0xe or p.g8 != 0xff:
+			return false
+	return true
+
+
+func has_empty_bottom_edge() -> bool:
+	var y := size.y - 1
+	for x in range(size.x):
+		var p = cells.get_pixel(x, y)
+		if p.r8 != 0xe or p.g8 != 0xff:
+			return false
 	return true
 
 

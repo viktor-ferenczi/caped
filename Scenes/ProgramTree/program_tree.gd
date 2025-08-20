@@ -57,7 +57,7 @@ func load_group(parent: TreeItem, group: Group, enabled: bool):
 		item.add_button(0, empty_icon, -1, true)
 		item.add_button(0, empty_icon, -1, true)
 		item.add_button(0, empty_icon, -1, true)
-		item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_REPEAT, group.repeat, group.enable), 7, disabled, "Repeat untile there is no change")
+		item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_REPEAT, group.repeat, group.enable), 7, disabled, "Repeat until there is no change")
 
 	for child in group.children:
 		if child is Group:

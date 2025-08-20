@@ -408,7 +408,17 @@ func _on_program_tree_unhandled_key_input(event: InputEvent) -> void:
 
 func on_program_tree_keypress(event: InputEventKey) -> void:
 	var selected_node := task.program.get_selected_node()
-	
+
+	if event.is_command_or_control_pressed():
+		match event.keycode:
+			KEY_Z:
+				_on_undo_pressed()
+			KEY_Y:
+				_on_redo_pressed()
+
+	if not program_tree.has_focus():
+		return
+
 	match event.keycode:
 		KEY_DELETE:
 			delete_prognode(selected_node)
@@ -417,8 +427,6 @@ func on_program_tree_keypress(event: InputEventKey) -> void:
 		match event.keycode:
 			KEY_D:
 				duplicate_prognode(selected_node)
-			KEY_Z:
-				_on_undo_pressed()
 			KEY_C:
 				_on_copy_pressed()
 			KEY_X:

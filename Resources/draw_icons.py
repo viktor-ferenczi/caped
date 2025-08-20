@@ -88,7 +88,7 @@ def draw(fn: TRenderFunction) -> np.ndarray:
 
 
 def multiply(a: np.ndarray, b: np.ndarray) -> np.ndarray:
-    return ((a.astype(np.uint16) * b.astype(np.uint16)) // 255).astype(np.uint8)
+    return (((a.astype(np.uint16) * b.astype(np.uint16)) + 128) // 255).astype(np.uint8)
 
 
 def merge(a: np.ndarray, b: np.ndarray) -> np.ndarray:
