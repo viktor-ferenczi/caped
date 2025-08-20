@@ -181,6 +181,7 @@ func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
 		if dragged_node.contains_node_at_any_depth(over_node):
 			return false
 		
+	drop_mode_flags = DROP_MODE_ON_ITEM | DROP_MODE_INBETWEEN
 	return true
 
 
@@ -194,6 +195,12 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 	if over_item == null:
 		over_item = get_root()
 		
+	# -1: before item, 0: on item, 1: after item
+	var drop_position := get_drop_section_at_position(at_position)
+	if drop_position == -100:
+		drop_position = 0
+		over_item = get_root()
+		
 	var over_node := over_item.get_metadata(0) as ProgNode
 	if over_node == null:
 		return
@@ -204,9 +211,12 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 
 	var from_index := from_parent.find_child(dragged_node)
 
-	if over_node is Group:
+	if over_node is Group and drop_position != -1:
 		from_parent.children.remove_at(from_index)
-		over_node.children.append(dragged_node)
+		if drop_position == 0:
+			over_node.children.append(dragged_node)
+		else:
+			over_node.children.insert(0, dragged_node)
 		collapse(over_node, false)
 		program_changed.emit()
 		return
@@ -217,7 +227,13 @@ func _drop_data(at_position: Vector2, data: Variant) -> void:
 
 	var to_index := to_parent.find_child(over_node)
 	from_parent.children.remove_at(from_index)
-	to_parent.children.insert(to_index, dragged_node)
+	if drop_position == 1:
+		if to_index + 1 < to_parent.child_count():
+			to_parent.children.insert(to_index, dragged_node)
+		else:
+			to_parent.children.append(dragged_node)
+	else:
+		to_parent.children.insert(to_index, dragged_node)
 	collapse(to_parent, false)
 	program_changed.emit()
 

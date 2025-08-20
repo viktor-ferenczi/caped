@@ -112,7 +112,7 @@ func reload_group_or_rule():
 func update_iteration_slider():
 	var selected_node = task.program.get_selected_node()
 	var evaluation_count := task_evaluator.get_max_evaluation_count(selected_node.pnid)
-	var iteration = max(0, evaluation_count - 1)
+	var iteration = task_evaluator.get_the_most_intuitive_iteration_to_show(selected_node.pnid)
 	evaluation_box.set_iteration(evaluation_count, iteration)	
 	show_iteration()
 	

@@ -48,6 +48,13 @@ static func from_json(data: Variant) -> Permutation:
 	return permutation
 
 
+func checksum() -> String:
+	var ctx := HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA256)
+	var data: Variant = to_json()
+	ctx.update(JSON.stringify(data).to_ascii_buffer())
+	return ctx.finish().hex_encode()
+
 
 func apply(rule: Rule) -> Rule:
 	assert(color1 >= 0 and color2 >= 0)

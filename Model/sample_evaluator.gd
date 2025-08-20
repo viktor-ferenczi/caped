@@ -37,3 +37,22 @@ func get_evaluation_count(pnid: int) -> int:
 
 func get_evaluation(pnid: int, iteration: int) -> Evaluation:
 	return node_evals[pnid][iteration]
+
+
+func get_the_most_intuitive_iteration_to_show(pnid: int) -> int:
+	var evals := node_evals[pnid]
+	if len(evals) < 2:
+		return 0
+		
+	var iteration := 0
+	var first_permutation_stack := ""	
+	for i in range(len(evals)):
+		var eval := evals[i] as Evaluation
+		var psdj := JSON.stringify(eval.get_actual_permutation_stack_data())
+		if i == 0:
+			first_permutation_stack = psdj
+		elif psdj != first_permutation_stack:
+			break
+		iteration = i
+	
+	return iteration
