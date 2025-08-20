@@ -229,7 +229,9 @@ func duplicate_prognode(node: ProgNode) -> void:
 		return
 		
 	var index := parent.find_child(node)
-	parent.children.insert(index + 1, node.duplicate())
+	var dupe = node.duplicate()
+	task.program.selected_pnid = dupe.pnid
+	parent.children.insert(index + 1, dupe)
 	run()
 
 
