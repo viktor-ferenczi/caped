@@ -53,13 +53,21 @@ func run() -> void:
 	
 
 func run_and_reload() -> void:
+	var eval_stopper := Stopper.new("Evaluation")
 	task_evaluator = TaskEvaluator.new()
 	task_evaluator.evaluate(task)
+	if Application.DEBUG:
+		eval_stopper.finish()
+
+	if Application.DEBUG and task_evaluator.solved:
+		print("Solved %s" % task.tid)
+
+	var load_stopper := Stopper.new("Loading into UI")
 	program_tree.load_root_group(task.program.root)
 	restore_node_selection()
 	reload_group_or_rule()
-	if Application.DEBUG and task_evaluator.solved:
-		print("Solved %s" % task.tid)
+	if Application.DEBUG:
+		load_stopper.finish()
 
 
 func reload_group_or_rule():
