@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://4wo8r5ytwhl8"]
+[gd_scene load_steps=5 format=3 uid="uid://4wo8r5ytwhl8"]
 
 [ext_resource type="Script" uid="uid://ds1opi7qgjm2x" path="res://Scenes/Application/application.gd" id="1_bpx1g"]
+[ext_resource type="PackedScene" uid="uid://b2giwvooav5by" path="res://Scenes/InfoDialog/InfoDialog.tscn" id="2_nk4vf"]
 [ext_resource type="PackedScene" uid="uid://cklbmjhmiih0c" path="res://Scenes/TaskList/TaskList.tscn" id="2_q3nw3"]
 [ext_resource type="PackedScene" uid="uid://bach1nqvaiixw" path="res://Scenes/Picker/Picker.tscn" id="3_pi3eu"]
 
@@ -14,7 +15,17 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_bpx1g")
 
+[node name="InfoDialog" parent="." instance=ExtResource("2_nk4vf")]
+visible = false
+
+[node name="FileDialog" type="FileDialog" parent="."]
+title = "Open a File"
+ok_button_text = "Open"
+file_mode = 0
+use_native_dialog = true
+
 [node name="Picker" parent="." instance=ExtResource("3_pi3eu")]
+visible = false
 
 [node name="TabContainer" type="TabContainer" parent="."]
 layout_mode = 2

@@ -65,7 +65,7 @@ func update_sizes(width: int) -> void:
 	var available := width - padding_and_scrollbar
 	
 	@warning_ignore("integer_division")
-	zoom = min(24, max(8, available / cell_count))
+	zoom = min(24, max(6, available / cell_count))
 	set_zoom_on_grids()
 	
 	updating_sizes = false

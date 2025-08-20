@@ -12,6 +12,8 @@ class_name TaskEditor
 @onready var redo_button := $HSplit/ProgramEditor/Buttons/Redo
 @onready var collapse_button := $HSplit/ProgramEditor/Buttons/Collapse
 @onready var expand_button := $HSplit/ProgramEditor/Buttons/Expand
+@onready var save_button := $HSplit/ProgramEditor/Buttons/Save
+@onready var load_button := $HSplit/ProgramEditor/Buttons/Load
 @onready var evaluation_disabled := $HSplit/EvaluationDisabled
 @onready var evaluation_box := $HSplit/Evaluation as Control
 @onready var actual_permutation_stack := $HSplit/Evaluation/VBox/Actual/PermutationStack
@@ -22,13 +24,28 @@ class_name TaskEditor
 @onready var evaluation_train := $HSplit/Evaluation/Scroll/VBox/TrainSamples as SampleGrid
 @onready var evaluation_test := $HSplit/Evaluation/Scroll/VBox/TestSamples as SampleGrid
 
+@onready var info_dialog := get_tree().root.get_node("/root/Application/InfoDialog") as Window
+@onready var file_dialog := get_tree().root.get_node("/root/Application/FileDialog") as FileDialog
+
 var task: Task
 var task_evaluator: TaskEvaluator
 var last_saved_program: Program
 var autosave_cooldown_timer := CooldownTimer.create(Application.autosave_period * 1000)
+var file_operation := FileDialogOperation.None
+
+enum FileDialogOperation {
+	None,
+	Load,
+	Save,
+}
 
 
-### Initialization
+#region Initialization
+
+
+func _ready() -> void:
+	file_dialog.connect("file_selected", Callable(self, "_on_file_dialog_file_selected"))
+	file_dialog.connect("canceled", Callable(self, "_on_file_dialog_canceled"))
 
 
 func load_task(_task: Task) -> void:
@@ -144,7 +161,9 @@ func update_sizes() -> void:
 
 func update_button_availability():
 	var root := task.program.root
-	var is_root_selected := task.program.selected_pnid == root.pnid
+	var selected_node := task.program.get_selected_node()
+	var is_root_selected := selected_node.pnid == task.program.root.pnid
+	var is_group_selected := selected_node is Group
 	
 	cut_button.disabled = is_root_selected
 	duplicate_button.disabled = is_root_selected
@@ -156,13 +175,16 @@ func update_button_availability():
 	collapse_button.disabled = root.has_all_group_in_collapsed_state(true)
 	expand_button.disabled = root.has_all_group_in_collapsed_state(false)
 
+	save_button.disabled = not is_group_selected
 
 func restore_node_selection():
 	var node := task.program.root.get_node(task.program.selected_pnid)
 	program_tree.select_node(node)
 
+#endregion
 
-### Node operations
+
+#region Node operations
 
 
 func add_new_group(parent: Group) -> void:
@@ -240,7 +262,9 @@ func duplicate_prognode(node: ProgNode) -> void:
 	run()
 
 
-### Storage
+#endregion
+
+#region Storage
 
 
 func save_program(cooldown_timer: CooldownTimer = null):
@@ -258,7 +282,9 @@ func save_program(cooldown_timer: CooldownTimer = null):
 		last_saved_program = task.program
 
 
-### Overrides
+#endregion
+
+#region Overrides
 
 
 @warning_ignore("unused_parameter")
@@ -267,7 +293,14 @@ func _process(delta: float) -> void:
 	detect_clipboard_content()
 	
 	
-### Signal handlers
+#endregion
+
+
+#region Signal handlers
+
+
+func _on_info_pressed() -> void:
+	info_dialog.popup_centered()
 
 
 func _on_program_tree_rule_selected(node: ProgNode) -> void:
@@ -348,6 +381,10 @@ func _on_expand_pressed() -> void:
 	program_tree.collapse_all(false)
 
 
+func _on_editable_titles_toggled(toggled_on: bool) -> void:
+	program_tree.set_titles_editable(toggled_on)
+
+
 func _on_program_tree_program_changed() -> void:
 	run()
 
@@ -394,7 +431,10 @@ func _on_focus_exited() -> void:
 	save_program()
 
 
-### Clipboard
+#endregion
+
+
+#region Clipboard
 
 
 func _on_copy_pressed() -> void:
@@ -464,3 +504,49 @@ func paste(parent: Group, index: int = -1):
 
 	task.program.selected_pnid = node.pnid
 	run()
+
+
+#endregion
+
+
+#region File operations
+
+
+func _on_load_pressed() -> void:
+	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	file_dialog.access = FileDialog.ACCESS_FILESYSTEM
+	file_dialog.filters = ["*.json"]
+	file_operation = FileDialogOperation.Load
+	file_dialog.show()
+
+
+func _on_save_pressed() -> void:
+	file_dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
+	file_dialog.access = FileDialog.ACCESS_FILESYSTEM
+	file_dialog.filters = ["*.json"]
+	file_operation = FileDialogOperation.Save
+	file_dialog.show()
+
+
+func _on_file_dialog_file_selected(path: String) -> void:
+	match file_operation:
+		FileDialogOperation.Load:
+			var json := FileAccess.get_file_as_string(path)
+			var data: Variant = JSON.parse_string(json)
+			var group := Group.from_json(data)
+			task.program.root.children.insert(0, group)
+			run()
+		FileDialogOperation.Save:
+			var group := task.program.get_selected_node() as Group
+			var data: Variant = group.to_json()
+			var json := JSON.stringify(data)
+			var file := FileAccess.open(path, FileAccess.WRITE)
+			file.store_string(json)
+	file_operation = FileDialogOperation.None
+
+
+func _on_file_dialog_canceled() -> void:
+	file_operation = FileDialogOperation.None
+
+
+#endregion

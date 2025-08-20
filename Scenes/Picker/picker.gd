@@ -25,10 +25,6 @@ var target: Variant = null
 @onready var grid_control := $Margin/Center/GridControl
 
 
-func _ready() -> void:
-	hide()
-
-
 func open_popup(control: Control, offset: Vector2i = INVALID_POSITION):
 	if offset == INVALID_POSITION:
 		offset = control.size

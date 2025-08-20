@@ -43,6 +43,10 @@ func _ready():
 		
 	var root := get_tree().root
 	root.content_scale_factor = ui_scale
+	
+	$InfoDialog.hide()
+	$FileDialog.hide()
+	$Picker.hide()
 
 
 func _on_tab_selected(tab: int) -> void:

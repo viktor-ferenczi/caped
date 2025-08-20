@@ -6,8 +6,6 @@ signal node_visibility_changed()
 signal rule_selected(node: ProgNode)
 signal unhandled_key_input(event: InputEvent)
 
-@export var editable_titles: bool = false
-
 @onready var empty_icon := preload("res://Resources/Icons/Generated/Empty.png")
 @onready var group_icon := [preload("res://Resources/Icons/Generated/GroupDisabled.png"), preload("res://Resources/Icons/Generated/GroupEnabled.png")]
 @onready var rule_icon := [preload("res://Resources/Icons/Generated/RuleDisabled.png"), preload("res://Resources/Icons/Generated/RuleEnabled.png")]
@@ -16,6 +14,7 @@ signal unhandled_key_input(event: InputEvent)
 
 var root: Group = null
 var items: Dictionary[int, TreeItem] = {}
+var editable_titles: bool
 
 
 class PickerTarget:
@@ -128,6 +127,16 @@ func collapse_all(collapsed: bool):
 func collapse(group: Group, collapsed: bool) -> void:
 	group.collapsed = collapsed
 	items[group.pnid].collapsed = collapsed
+
+
+### Title editing
+
+
+func set_titles_editable(editable: bool):
+	editable_titles = editable
+	for item: TreeItem in items.values():
+		item.set_editable(0, editable)
+
 
 
 ### Signal handlers
