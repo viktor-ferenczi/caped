@@ -250,7 +250,7 @@ def main():
     make_icon('Arrow', '', lambda original: multiply(original, LIGHT_GRAY))
     make_icon('SwapArrow', '', lambda original: multiply(original, LIGHT_GRAY))
 
-    for name in ('Collapse', 'Duplicate', 'Expand', 'Redo', 'Undo', 'Copy', 'Cut', 'Paste'):
+    for name in ('Collapse', 'Duplicate', 'Expand', 'Redo', 'Undo', 'Copy', 'Cut', 'Paste', 'Load', 'Save', 'Info', 'Play', 'Pause'):
         make_icon(name, '', lambda original: multiply(original, ENABLED))
 
     make_icon('Node', '', lambda original: multiply(original, TREE_NODE))
