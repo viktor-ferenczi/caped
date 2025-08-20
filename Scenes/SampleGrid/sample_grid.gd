@@ -2,10 +2,10 @@ extends GridContainer
 class_name SampleGrid
 
 @export var shows_rule_input_output: bool
-@export_range(1, 64, 1) var min_zoom: int = 6
+@export_range(1, 64, 1) var min_zoom: int = 2
 @export_range(1, 64, 1) var max_zoom: int = 24
-@export_range(1, 64, 1) var zoom_sample: int = 16
-@export_range(1, 64, 1) var zoom_rule: int = 16
+@export_range(1, 64, 1) var zoom_sample: int = 8
+@export_range(1, 64, 1) var zoom_rule: int = 8
 
 @onready var label_input := $LabelOriginal
 @onready var label_before := $LabelBefore
@@ -50,32 +50,36 @@ func load_evaluations(evaluations: Array[SampleEvaluator], pnid: int, iteration:
 
 func add_grid(grid: Grid, is_rule: bool) -> void:
 	var grid_control: GridControl = grid_control_scene.instantiate()
-	grid_control.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	grid_control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid_control.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	add_child(grid_control)
+	grid_control.zoom = 0
 	grid_control.load_grid(grid)
 	var i = int(is_rule)
 	max_sample_widths[i] = max(max_sample_widths[i], grid.size.x)
 
 
 func update_sizes(available_width: int) -> void:
-	if updating_sizes or available_width < 256 + columns * 24:
+	if updating_sizes:
 		return
 		
+	var cs := max_sample_widths[0]
+	var cr := max_sample_widths[1]
+	if cs + cr == 0:
+		return
+	
+	var grid_horizontal_spacing := 24  # NOTE: Must match the horizontal spacing of the grid
+	var active_columns := 4 if shows_rule_input_output else 2
+	available_width -= (active_columns - 1) * grid_horizontal_spacing
+	
+	var units := 2 * (cs * zoom_sample + cr * zoom_rule)
+	var unit := available_width / float(units)
+	var zs = int(max(min_zoom, min(max_zoom, unit * zoom_sample)))
+	var zr = int(max(min_zoom, min(max_zoom, unit * zoom_rule)))
+	var zoom_sizes: Array[int] = [zs, zr, zr, zs]
+
 	updating_sizes = true
-
-	var padding_and_scrollbar := columns * 24
-
-	var width := padding_and_scrollbar
-	width += max_sample_widths[0] * 2 * zoom_sample
-	width += max_sample_widths[1] * 2 * zoom_rule
-	
-	var ratio = float(width) / available_width
-	var zr = int(max(min_zoom, min(max_zoom, zoom_rule / ratio)))
-	var zs = int(max(min_zoom, min(max_zoom, zoom_sample / ratio)))
-	
-	set_zoom_on_grids([zs, zr, zr, zs])
-	
+	set_zoom_on_grids(zoom_sizes)
 	updating_sizes = false
 
 

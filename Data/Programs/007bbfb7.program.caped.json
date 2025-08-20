@@ -1,0 +1,897 @@
+{
+  "root": {
+    "title": "007bbfb7",
+    "enable": true,
+    "repeat": false,
+    "type": "Group",
+    "children": [
+      {
+        "title": "",
+        "enable": true,
+        "repeat": false,
+        "type": "Group",
+        "children": [
+          {
+            "title": "Mark the center",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 0,
+            "output_color": 15,
+            "output_marker": 73,
+            "neighborhood": {
+              "size": {
+                "x": 5,
+                "y": 5
+              },
+              "cells": "0fff00000eff00000fff00000eff00000fff00000eff00000fff00000fff00000fff00000eff00000fff00000fff00000fff04000fff00000fff00000eff00000fff00000fff00000fff00000eff00000fff00000eff00000fff00000eff00000fff0000"
+            }
+          },
+          {
+            "title": "Pad 3x",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 1,
+            "output_color": 15,
+            "output_marker": 255,
+            "neighborhood": {
+              "size": {
+                "x": 3,
+                "y": 3
+              },
+              "cells": "0fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff0000"
+            }
+          },
+          {
+            "title": "",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 1,
+            "output_color": 15,
+            "output_marker": 23,
+            "neighborhood": {
+              "size": {
+                "x": 3,
+                "y": 3
+              },
+              "cells": "0fff00000fff00000fff00000fff00000eff04000fff00000fff00000fff00000fff0000"
+            }
+          },
+          {
+            "title": "",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 1,
+            "output_color": 15,
+            "output_marker": 23,
+            "neighborhood": {
+              "size": {
+                "x": 3,
+                "y": 3
+              },
+              "cells": "0fff00000fff00000fff00000fff00000eff04000fff00000fff00000fff00000fff0000"
+            }
+          },
+          {
+            "title": "",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 0,
+            "output_color": 15,
+            "output_marker": 253,
+            "neighborhood": {
+              "size": {
+                "x": 1,
+                "y": 1
+              },
+              "cells": "0f170400"
+            }
+          }
+        ],
+        "permutations": []
+      },
+      {
+        "title": "For each color",
+        "enable": true,
+        "repeat": false,
+        "type": "Group",
+        "children": [
+          {
+            "title": "Mark filled cells",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 0,
+            "output_color": 15,
+            "output_marker": 174,
+            "neighborhood": {
+              "size": {
+                "x": 1,
+                "y": 1
+              },
+              "cells": "06fe0400"
+            }
+          },
+          {
+            "title": "Copy pattern diagonally",
+            "enable": true,
+            "repeat": false,
+            "type": "Group",
+            "children": [
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 15,
+                "output_marker": 164,
+                "neighborhood": {
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  },
+                  "cells": "0eff00000eff00000fff00000eff00000fae04000fff00000fff00000fff00000fff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa400000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa400000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa400000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa400000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa400000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa400000fff00000fff00000fff00000fff00000fff00000fff000006ff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa400000fff000006ff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa4000006ff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006a40000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 15,
+                "output_marker": 253,
+                "neighborhood": {
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fa404000fff00000fff00000fff00000fff0000"
+                }
+              }
+            ],
+            "permutations": [
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 1
+              },
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 2
+              },
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 3
+              }
+            ]
+          },
+          {
+            "title": "Copy pattern straight",
+            "enable": true,
+            "repeat": false,
+            "type": "Group",
+            "children": [
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 15,
+                "output_marker": 162,
+                "neighborhood": {
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  },
+                  "cells": "0fff00000eff00000fff00000fff00000fae04000fff00000fff00000fff00000fff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fa200000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff00000fff00000fff00000fff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fa200000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff00000fff00000fff00000fff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa200000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff00000fff00000fff00000fff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa200000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff00000fff00000fff00000fff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa200000fff00000fff00000fff00000fff00000fff00000fff000006ff00000fff00000fff00000fff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa200000fff00000fff00000fff00000fff00000fff000006ff00000fff00000fff00000fff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa2000006ff00000fff00000fff00000fff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006a200000fff00000fff00000fff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 6,
+                "output_marker": 255,
+                "neighborhood": {
+                  "size": {
+                    "x": 7,
+                    "y": 7
+                  },
+                  "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff00000fa200000fff00000fff0000"
+                }
+              },
+              {
+                "title": "",
+                "enable": true,
+                "repeat": false,
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 15,
+                "output_marker": 253,
+                "neighborhood": {
+                  "size": {
+                    "x": 1,
+                    "y": 1
+                  },
+                  "cells": "0fa20400"
+                }
+              }
+            ],
+            "permutations": [
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 1
+              },
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 2
+              },
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 3
+              }
+            ]
+          }
+        ],
+        "permutations": [
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 255,
+            "marker2": 255,
+            "orientation": 0
+          },
+          {
+            "color1": 6,
+            "color2": 1,
+            "marker1": 255,
+            "marker2": 255,
+            "orientation": 0
+          },
+          {
+            "color1": 6,
+            "color2": 2,
+            "marker1": 255,
+            "marker2": 255,
+            "orientation": 0
+          },
+          {
+            "color1": 6,
+            "color2": 3,
+            "marker1": 255,
+            "marker2": 255,
+            "orientation": 0
+          },
+          {
+            "color1": 6,
+            "color2": 4,
+            "marker1": 255,
+            "marker2": 255,
+            "orientation": 0
+          },
+          {
+            "color1": 6,
+            "color2": 5,
+            "marker1": 255,
+            "marker2": 255,
+            "orientation": 0
+          },
+          {
+            "color1": 6,
+            "color2": 7,
+            "marker1": 255,
+            "marker2": 255,
+            "orientation": 0
+          },
+          {
+            "color1": 6,
+            "color2": 8,
+            "marker1": 255,
+            "marker2": 255,
+            "orientation": 0
+          }
+        ]
+      },
+      {
+        "title": "Remove center pattern if needed",
+        "enable": true,
+        "repeat": false,
+        "type": "Group",
+        "children": [
+          {
+            "title": "",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 0,
+            "output_color": 0,
+            "output_marker": 255,
+            "neighborhood": {
+              "size": {
+                "x": 3,
+                "y": 3
+              },
+              "cells": "004900000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff0000"
+            }
+          },
+          {
+            "title": "",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 0,
+            "output_color": 0,
+            "output_marker": 255,
+            "neighborhood": {
+              "size": {
+                "x": 3,
+                "y": 3
+              },
+              "cells": "0fff0000004900000fff00000fff00000fff04000fff00000fff00000fff00000fff0000"
+            }
+          },
+          {
+            "title": "",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 0,
+            "output_color": 0,
+            "output_marker": 255,
+            "neighborhood": {
+              "size": {
+                "x": 3,
+                "y": 3
+              },
+              "cells": "0fff00000fff0000004900000fff00000fff04000fff00000fff00000fff00000fff0000"
+            }
+          },
+          {
+            "title": "",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 0,
+            "output_color": 0,
+            "output_marker": 255,
+            "neighborhood": {
+              "size": {
+                "x": 3,
+                "y": 3
+              },
+              "cells": "0fff00000fff00000fff0000004900000fff04000fff00000fff00000fff00000fff0000"
+            }
+          },
+          {
+            "title": "",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 0,
+            "output_color": 0,
+            "output_marker": 255,
+            "neighborhood": {
+              "size": {
+                "x": 3,
+                "y": 3
+              },
+              "cells": "0fff00000fff00000fff00000fff00000fff0400004900000fff00000fff00000fff0000"
+            }
+          },
+          {
+            "title": "",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 0,
+            "output_color": 0,
+            "output_marker": 255,
+            "neighborhood": {
+              "size": {
+                "x": 3,
+                "y": 3
+              },
+              "cells": "0fff00000fff00000fff00000fff00000fff04000fff0000004900000fff00000fff0000"
+            }
+          },
+          {
+            "title": "",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 0,
+            "output_color": 0,
+            "output_marker": 255,
+            "neighborhood": {
+              "size": {
+                "x": 3,
+                "y": 3
+              },
+              "cells": "0fff00000fff00000fff00000fff00000fff04000fff00000fff0000004900000fff0000"
+            }
+          },
+          {
+            "title": "",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 0,
+            "output_color": 0,
+            "output_marker": 255,
+            "neighborhood": {
+              "size": {
+                "x": 3,
+                "y": 3
+              },
+              "cells": "0fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff000000490000"
+            }
+          },
+          {
+            "title": "",
+            "enable": true,
+            "repeat": false,
+            "type": "Rule",
+            "invert": false,
+            "wrap": false,
+            "single": false,
+            "resize": 0,
+            "output_color": 15,
+            "output_marker": 253,
+            "neighborhood": {
+              "size": {
+                "x": 1,
+                "y": 1
+              },
+              "cells": "0f490400"
+            }
+          }
+        ],
+        "permutations": []
+      },
+      {
+        "title": "Cleanup",
+        "enable": true,
+        "repeat": false,
+        "type": "Rule",
+        "invert": false,
+        "wrap": false,
+        "single": false,
+        "resize": 0,
+        "output_color": 0,
+        "output_marker": 255,
+        "neighborhood": {
+          "size": {
+            "x": 1,
+            "y": 1
+          },
+          "cells": "0eff0400"
+        }
+      }
+    ],
+    "permutations": []
+  },
+  "solved": true,
+  "application": "CAPED",
+  "format_version": "caped-0.1",
+  "type": "Program"
+}

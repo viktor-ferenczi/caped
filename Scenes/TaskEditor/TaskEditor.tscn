@@ -26,14 +26,14 @@
 [ext_resource type="Shader" uid="uid://dsnfybbfh1vbe" path="res://Scenes/GridControl/grid_control.gdshader" id="18_bfx0p"]
 [ext_resource type="Texture2D" uid="uid://0cypday0ypal" path="res://Resources/Icons/Solved.png" id="24_vlm85"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6hmct"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vlm85"]
 resource_local_to_scene = true
 shader = ExtResource("18_bfx0p")
 shader_parameter/time = 0.0
 shader_parameter/size = Vector2i(0, 0)
 shader_parameter/showing_rule = false
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_cugx4"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_118mp"]
 resource_local_to_scene = true
 shader = ExtResource("18_bfx0p")
 shader_parameter/time = 0.0
@@ -196,7 +196,7 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 0.5
 
 [node name="Neighborhood" parent="HSplit/Evaluation/VBox/Actual/Rule" instance=ExtResource("17_ihvb2")]
-material = SubResource("ShaderMaterial_6hmct")
+material = SubResource("ShaderMaterial_vlm85")
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -209,7 +209,7 @@ size_flags_vertical = 4
 texture = ExtResource("18_6hmct")
 
 [node name="Output" parent="HSplit/Evaluation/VBox/Actual/Rule" instance=ExtResource("17_ihvb2")]
-material = SubResource("ShaderMaterial_cugx4")
+material = SubResource("ShaderMaterial_118mp")
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -254,39 +254,39 @@ text = "1 / 1"
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="VBox" type="VBoxContainer" parent="HSplit/Evaluation/Scroll"]
+[node name="SamplesVBox" type="VBoxContainer" parent="HSplit/Evaluation/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 16
 
-[node name="TrainLabel" type="Label" parent="HSplit/Evaluation/Scroll/VBox"]
+[node name="TrainLabel" type="Label" parent="HSplit/Evaluation/Scroll/SamplesVBox"]
 layout_mode = 2
 size_flags_vertical = 1
 text = "TRAINING"
 horizontal_alignment = 1
 
-[node name="TrainSamples" parent="HSplit/Evaluation/Scroll/VBox" instance=ExtResource("5_02icr")]
+[node name="TrainSamples" parent="HSplit/Evaluation/Scroll/SamplesVBox" instance=ExtResource("5_02icr")]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 shows_rule_input_output = true
-zoom_sample = 8
+zoom_rule = 16
 
-[node name="HSeparator" type="HSeparator" parent="HSplit/Evaluation/Scroll/VBox"]
+[node name="HSeparator" type="HSeparator" parent="HSplit/Evaluation/Scroll/SamplesVBox"]
 layout_mode = 2
 
-[node name="TestLabel" type="Label" parent="HSplit/Evaluation/Scroll/VBox"]
+[node name="TestLabel" type="Label" parent="HSplit/Evaluation/Scroll/SamplesVBox"]
 layout_mode = 2
 text = "TEST"
 horizontal_alignment = 1
 
-[node name="TestSamples" parent="HSplit/Evaluation/Scroll/VBox" instance=ExtResource("5_02icr")]
+[node name="TestSamples" parent="HSplit/Evaluation/Scroll/SamplesVBox" instance=ExtResource("5_02icr")]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 shows_rule_input_output = true
-zoom_sample = 8
+zoom_rule = 16
 
 [connection signal="focus_exited" from="." to="." method="_on_focus_exited"]
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
@@ -318,3 +318,4 @@ zoom_sample = 8
 [connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="." method="_on_iteration_slider_value_changed"]
 [connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_value_changed"]
 [connection signal="gui_input" from="HSplit/Evaluation/Scroll" to="HSplit/Evaluation" method="_on_scroll_gui_input"]
+[connection signal="resized" from="HSplit/Evaluation/Scroll" to="." method="_on_scroll_resized" flags=3]

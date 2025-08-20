@@ -23,8 +23,9 @@ signal task_changed(task: Task)
 @onready var actual_rule_neighborhood := $HSplit/Evaluation/VBox/Actual/Rule/Neighborhood as GridControl
 @onready var actual_rule_output := $HSplit/Evaluation/VBox/Actual/Rule/Output as GridControl
 @onready var evaluation_iteration_slider := $HSplit/Evaluation/VBox/Iteration/Slider as HSlider
-@onready var evaluation_train := $HSplit/Evaluation/Scroll/VBox/TrainSamples as SampleGrid
-@onready var evaluation_test := $HSplit/Evaluation/Scroll/VBox/TestSamples as SampleGrid
+@onready var evaluation_scroll := $HSplit/Evaluation/Scroll as ScrollContainer
+@onready var evaluation_train := $HSplit/Evaluation/Scroll/SamplesVBox/TrainSamples as SampleGrid
+@onready var evaluation_test := $HSplit/Evaluation/Scroll/SamplesVBox/TestSamples as SampleGrid
 @onready var solved_icon := $HSplit/Evaluation/VBox/Actual/Solved
 
 @onready var info_dialog := get_tree().root.get_node("/root/Application/InfoDialog") as Window
@@ -162,8 +163,14 @@ func reload_generation():
 		evaluation_test.clear()
 
 
+func _on_scroll_resized() -> void:
+	update_sizes()
+
+
 func update_sizes() -> void:
-	var width := int(evaluation_box.size.x)
+	if not is_node_ready():
+		return
+	var width := int(evaluation_scroll.size.x) - 24
 	evaluation_train.update_sizes(width)
 	evaluation_test.update_sizes(width)
 

@@ -17,25 +17,23 @@ const source_filenames: Array[String] = [
 
 
 func _ready():
-	set_columns(7)
-	set_column_title(0, "")
-	set_column_title(1, "Task ID")
-	set_column_title(2, "#Train")
-	set_column_title(3, "#Test")
-	set_column_title(4, "Size")
-	set_column_title(5, "Colors")
-	set_column_title(6, "Program")
+	set_columns(6)
+	set_column_title(0, "Task ID")
+	set_column_title(1, "#Train")
+	set_column_title(2, "#Test")
+	set_column_title(3, "Size")
+	set_column_title(4, "Colors")
+	set_column_title(5, "Program")
 	
 	for i in range(columns):
 		set_column_title_alignment(i, HORIZONTAL_ALIGNMENT_LEFT)
 		
-	set_column_custom_minimum_width(0, 0)
-	set_column_custom_minimum_width(1, 100)
+	set_column_custom_minimum_width(0, 100)
+	set_column_custom_minimum_width(1, 40)
 	set_column_custom_minimum_width(2, 40)
-	set_column_custom_minimum_width(3, 40)
+	set_column_custom_minimum_width(3, 60)
 	set_column_custom_minimum_width(4, 60)
 	set_column_custom_minimum_width(5, 60)
-	set_column_custom_minimum_width(6, 60)
 	
 	
 func clear_tree():
@@ -52,12 +50,12 @@ func add_task_to_tree(task: Task):
 	
 
 func update_task_fields(row: TreeItem, task: Task) -> void:
-	row.set_text(1, task.tid)
-	row.set_text(2, str(task.get_train_count()))
-	row.set_text(3, str(task.get_test_count()))
-	row.set_text(4, Task.SizeKind.keys()[task.size_kind])
-	row.set_text(5, Task.ColorKind.keys()[task.color_kind])
-	row.set_text(6, Task.ProgramKind.keys()[task.program_kind])
+	row.set_text(0, task.tid)
+	row.set_text(1, str(task.get_train_count()))
+	row.set_text(2, str(task.get_test_count()))
+	row.set_text(3, Task.SizeKind.keys()[task.size_kind])
+	row.set_text(4, Task.ColorKind.keys()[task.color_kind])
+	row.set_text(5, Task.ProgramKind.keys()[task.program_kind])
 
 
 func update_task(task: Task) -> void:
