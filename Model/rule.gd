@@ -140,6 +140,9 @@ func apply(input: Grid, match_flags: Grid) -> Grid:
 			return input
 		return cached_application.output
 	
+	# Optimization: Collecting the constrained rule cells only once
+	var constraints := get_constraints()
+	
 	var output = input.clone()
 	
 	var matched := false
@@ -149,7 +152,7 @@ func apply(input: Grid, match_flags: Grid) -> Grid:
 			break
 		for tx in range(input.size.x):
 			var tp := Vector2i(tx, ty)
-			if is_matching(input, tp) != invert:
+			if is_matching(constraints, input, tp) != invert:
 				matched = true
 				match_flags.set_flag(tp, Grid.Flags.Match)
 				
@@ -180,36 +183,46 @@ func apply(input: Grid, match_flags: Grid) -> Grid:
 	return output
 
 
-func is_matching(grid: Grid, tp: Vector2i) -> bool:
+func get_constraints() -> Array[Vector4i]:
+	var constraints: Array[Vector4i] = []
+	var cells := neighborhood.cells
+	var w := neighborhood.size.x
+	for y in range(neighborhood.size.y):
+		for x in range(w):
+			var p:= cells.get_pixel(x, y)
+			if p.r8 == 0xf and p.g8 == 0xff:
+				continue
+			constraints.append(Vector4i(x, y, p.r8, p.g8))
+	return constraints
+	
+
+func is_matching(constraints: Array[Vector4i], grid: Grid, tp: Vector2i) -> bool:
 	var h := neighborhood.size / 2
 	var gc: int
 	var gm: int
-	for ny in range(neighborhood.size.y):
-		for nx in range(neighborhood.size.x):
-			var np := Vector2i(nx, ny)
-			var nc := neighborhood.get_color(np)
-			var nm := neighborhood.get_marker(np)
-			if nc == 0xf and nm == 0xff:
-				continue
-				
-			var gp := tp + np - h
-			if wrap_:
-				gp = grid.wrap_position(gp)
+	for co in constraints:
+		var np := Vector2i(co.x, co.y)
+		var nc := co.z
+		var nm := co.w
 			
-			if wrap_ or grid.is_valid_position(gp):
-				gc = grid.get_color(gp)
-				gm = grid.get_marker(gp)
-			else:
-				gc = 0xe
-				gm = 0xff
-				
-			if nc != 0xf and gc != nc:
-				return false
-				
-			if nm == 0xfe and gm != 0xff:
-				return false
-			elif nm < MARKER_COUNT and gm != nm:
-				return false
+		var gp := tp + np - h
+		if wrap_:
+			gp = grid.wrap_position(gp)
+		
+		if wrap_ or grid.is_valid_position(gp):
+			gc = grid.get_color(gp)
+			gm = grid.get_marker(gp)
+		else:
+			gc = 0xe
+			gm = 0xff
+			
+		if nc != 0xf and gc != nc:
+			return false
+			
+		if nm == 0xfe and gm != 0xff:
+			return false
+		elif nm < MARKER_COUNT and gm != nm:
+			return false
 				
 	return true
 
