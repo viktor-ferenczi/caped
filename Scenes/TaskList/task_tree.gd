@@ -43,16 +43,29 @@ func clear_tree():
 	root_item = create_item()
 	assert(root_item != null)
 	
+
 func add_task_to_tree(task: Task):
 	var row := create_item(root_item)
 	assert(row != null)
 	row.set_metadata(0, task.tid)
+	update_task_fields(row, task)
+	
+
+func update_task_fields(row: TreeItem, task: Task) -> void:
 	row.set_text(1, task.tid)
 	row.set_text(2, str(task.get_train_count()))
 	row.set_text(3, str(task.get_test_count()))
-	row.set_text(4, Task.SizeKind.keys()[task.size_kind-1])
-	row.set_text(5, Task.ColorKind.keys()[task.color_kind-1])
-	row.set_text(6, Task.ProgramKind.keys()[task.program_kind-1])
+	row.set_text(4, Task.SizeKind.keys()[task.size_kind])
+	row.set_text(5, Task.ColorKind.keys()[task.color_kind])
+	row.set_text(6, Task.ProgramKind.keys()[task.program_kind])
+
+
+func update_task(task: Task) -> void:
+	for item in root_item.get_children():
+		if item.get_metadata(0) as String == task.tid:
+			update_task_fields(item, task)
+			break
+
 
 func load_taskset(filename: String):
 	tasks.clear()
@@ -83,18 +96,27 @@ func refresh_tree(filter: TaskFilter):
 	for task in tasks.values():
 		var sort_key: Variant = task.get_sort_tuple()[filter.sort_column - 1]
 		sorted_tasks.append([sort_key, task.tid, task])
+		
 	sorted_tasks.sort()
+	
 	if filter.sort_reverse:
 		sorted_tasks.reverse()
 	
 	var count := 0
 	for t in sorted_tasks:
 		var task: Task = t[2]
+		
+		if task.program == null:
+			if task.try_load_program():
+				if Application.TRACE:
+					print("Task list: Loaded program for task %s" % task.tid)
+		
 		if filter.is_task_visible(task):
 			add_task_to_tree(task)
 			count += 1
 		
 	row_count_changed.emit(count)
+
 
 func _on_item_activated() -> void:
 	var tree_item := get_selected()

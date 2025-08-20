@@ -17,6 +17,10 @@ func load_task(task: Task) -> void:
 	update_preview_sizes()
 
 
+func update_task(task: Task) -> void:
+	task_tree.update_task(task)
+
+
 func update_preview_sizes() -> void:
 	var width: int = int(preview_scroll.size.x / 2) - 16
 	train_preview.update_sizes(width)

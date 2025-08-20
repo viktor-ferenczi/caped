@@ -9,7 +9,7 @@ var size_kind: Task.SizeKind = Task.SizeKind.Any
 var color_kind: Task.ColorKind = Task.ColorKind.Any
 var program_kind: Task.ProgramKind = Task.ProgramKind.Any
 
-var sort_column: int
+var sort_column: int = 1
 var sort_reverse: bool
 
 @onready var row_count_label := $RowCount

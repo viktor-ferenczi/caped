@@ -23,7 +23,7 @@ enum ProgramKind {
 	Any=0,
 	Missing,
 	Failed,
-	Worked,
+	Solved,
 }
 
 var tid: String
@@ -137,15 +137,23 @@ func try_load_program() -> bool:
 	var filename := "%s.program.caped.json" % tid
 	var path := "%s/%s" % [Application.program_dir, filename]
 	if not FileAccess.file_exists(path):
+		program_kind = ProgramKind.Missing
 		return false
 		
 	var json := FileAccess.get_file_as_string(path)
 	var data = JSON.parse_string(json)
 	if data == null:
+		program_kind = ProgramKind.Missing
 		return false
 		
-	program = Program.from_json(data)	
+	program = Program.from_json(data)
+	set_solved(program.solved)
 	return true
+
+
+func set_solved(solved: bool):
+	program.solved = solved
+	program_kind = ProgramKind.Solved if solved else ProgramKind.Failed
 
 
 func save_program() -> bool:

@@ -1,6 +1,8 @@
 extends MarginContainer
 class_name TaskEditor
 
+signal task_changed(task: Task)
+
 @onready var program_tree := $HSplit/ProgramEditor/ProgramTree as ProgramTree
 @onready var group_editor := $HSplit/ProgramEditor/GroupEditor as GroupEditor
 @onready var rule_editor := $HSplit/ProgramEditor/RuleEditor as RuleEditor
@@ -65,8 +67,8 @@ func load_task(_task: Task) -> void:
 
 
 func run() -> void:
-	task.save_version()
 	run_and_reload()
+	task.save_version()
 	
 
 func run_and_reload() -> void:
@@ -76,8 +78,11 @@ func run_and_reload() -> void:
 	if Application.DEBUG:
 		eval_stopper.finish()
 
-	if Application.DEBUG and task_evaluator.solved:
-		print("Solved %s" % task.tid)
+	if task.program.solved != task_evaluator.solved:
+		task.set_solved(task_evaluator.solved)
+		task_changed.emit(task)
+		if Application.DEBUG and task.program.solved:
+			print("Solved %s" % task.tid)
 
 	program_tree.load_root_group(task.program.root)
 	restore_node_selection()

@@ -73,6 +73,8 @@ func _on_task_list_task_activated(task: Task) -> void:
 	var new_tab := task_editor_scene.instantiate()
 	tab_container.add_child(new_tab)
 	
+	new_tab.connect("task_changed", _on_task_changed)
+	
 	tab_container.set_tab_button_icon(tab_count, close_tab_icon)
 	tab_container.set_tab_title(tab_count, task.tid)
 	tab_container.set_tab_metadata(tab_count, task.tid)
@@ -82,3 +84,8 @@ func _on_task_list_task_activated(task: Task) -> void:
 		
 	new_tab.load_task(task)
 	tab_container.current_tab = tab_count
+
+
+func _on_task_changed(task: Task):
+	task_list.update_task(task)
+	
