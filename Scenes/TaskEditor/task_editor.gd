@@ -34,6 +34,7 @@ var task: Task
 var task_evaluator: TaskEvaluator
 var last_saved_program: Program
 var autosave_cooldown_timer := CooldownTimer.create(Application.autosave_period * 1000)
+var clipboard_check_timer := CooldownTimer.create(Application.clipboard_check_period)
 var file_operation := FileDialogOperation.None
 
 enum FileDialogOperation {
@@ -474,6 +475,14 @@ func _on_paste_pressed() -> void:
 
 
 func detect_clipboard_content():
+	if OS.get_name() == "Web":
+		# It causes issues on Firefox
+		return
+		
+	if not clipboard_check_timer.check():
+		return
+	clipboard_check_timer.reset()
+	
 	if DisplayServer.clipboard_has():
 		paste_button.disabled = not DisplayServer.clipboard_get().contains("\"CAPED\"")
 	else:
