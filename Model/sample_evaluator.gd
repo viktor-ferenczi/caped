@@ -40,6 +40,10 @@ func get_evaluation(pnid: int, iteration: int) -> Evaluation:
 
 
 func get_the_most_intuitive_iteration_to_show(pnid: int) -> int:
+	if pnid not in node_evals:
+		# FIXME: It should not happen
+		return 0
+	
 	var evals := node_evals[pnid]
 	if len(evals) < 2:
 		return 0
