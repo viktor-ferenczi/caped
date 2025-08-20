@@ -12,7 +12,7 @@ const FORMAT_VERSION = "caped-0.1"
 @onready var task_editor_scene := preload("res://Scenes/TaskEditor/TaskEditor.tscn")
 @onready var close_tab_icon := preload("res://Resources/Icons/CloseTabSmall.png")
 
-static var ui_scale: float = 1.5
+static var ui_scale: float = 1.0
 static var program_dir: String = "user://Programs"
 static var autosave_period: int = 10 # s
 
