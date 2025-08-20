@@ -138,7 +138,6 @@ func set_titles_editable(editable: bool):
 		item.set_editable(0, editable)
 
 
-
 ### Signal handlers
 
 
