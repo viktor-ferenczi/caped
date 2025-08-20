@@ -14,8 +14,7 @@ signal unhandled_key_input(event: InputEvent)
 
 var root: Group = null
 var items: Dictionary[int, TreeItem] = {}
-var editable_titles: bool
-
+var editable_item: TreeItem
 
 class PickerTarget:
 	var rule: Rule
@@ -45,7 +44,6 @@ func load_group(parent: TreeItem, group: Group, enabled: bool):
 	item.collapsed = group.collapsed
 	item.set_metadata(0, group)
 	item.set_text(0, group.title)
-	item.set_editable(0, editable_titles)
 	item.set_icon(0, group_icon[int(group.enable)])
 	
 	if not group.is_root:
@@ -73,7 +71,6 @@ func load_rule(parent: TreeItem, rule: Rule):
 	
 	item.set_metadata(0, rule)	
 	item.set_text(0, rule.title)
-	item.set_editable(0, editable_titles)
 	item.set_icon(0, rule_icon[int(rule.enable)])
 	
 	var disabled := not rule.enable
@@ -127,15 +124,6 @@ func collapse_all(collapsed: bool):
 func collapse(group: Group, collapsed: bool) -> void:
 	group.collapsed = collapsed
 	items[group.pnid].collapsed = collapsed
-
-
-### Title editing
-
-
-func set_titles_editable(editable: bool):
-	editable_titles = editable
-	for item: TreeItem in items.values():
-		item.set_editable(0, editable)
 
 
 ### Signal handlers
@@ -242,12 +230,23 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 
 func _on_item_selected() -> void:
+	if editable_item != null:
+		editable_item.set_editable(0, false)
+		editable_item = null
 	notify_rule_selected()
 
 
 func _on_item_activated() -> void:
+	start_editing()
+
+func _on_item_icon_double_clicked() -> void:
+	start_editing()
+
+func start_editing():
 	var item := get_selected()
-	item.collapsed = not item.collapsed
+	item.set_editable(0, true)
+	editable_item = item	
+	edit_selected(true)
 
 
 func _on_button_clicked(item: TreeItem, _column: int, id: int, mouse_button_index: int) -> void:

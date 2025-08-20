@@ -32,4 +32,5 @@ script = ExtResource("1_7167g")
 [connection signal="item_activated" from="." to="." method="_on_item_activated"]
 [connection signal="item_collapsed" from="." to="." method="_on_item_collapsed"]
 [connection signal="item_edited" from="." to="." method="_on_item_edited"]
+[connection signal="item_icon_double_clicked" from="." to="." method="_on_item_icon_double_clicked"]
 [connection signal="item_selected" from="." to="." method="_on_item_selected"]

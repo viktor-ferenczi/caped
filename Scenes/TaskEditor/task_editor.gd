@@ -397,10 +397,6 @@ func _on_expand_pressed() -> void:
 	program_tree.collapse_all(false)
 
 
-func _on_editable_titles_toggled(toggled_on: bool) -> void:
-	program_tree.set_titles_editable(toggled_on)
-
-
 func _on_program_tree_program_changed() -> void:
 	run()
 

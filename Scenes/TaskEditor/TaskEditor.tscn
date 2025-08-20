@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3 uid="uid://b6aoe8avmydjn"]
+[gd_scene load_steps=27 format=3 uid="uid://b6aoe8avmydjn"]
 
 [ext_resource type="Script" uid="uid://upuk6j65athd" path="res://Scenes/TaskEditor/task_editor.gd" id="1_c0cjm"]
 [ext_resource type="Texture2D" uid="uid://b14yxk4fh2c4u" path="res://Resources/Icons/Generated/GroupAdd.png" id="2_fm5jl"]
@@ -18,7 +18,6 @@
 [ext_resource type="Texture2D" uid="uid://dwqdy8nljusya" path="res://Resources/Icons/Generated/Load.png" id="12_boejo"]
 [ext_resource type="Script" uid="uid://coe3x0nkcrbh2" path="res://Scenes/TaskEditor/evaluation.gd" id="12_hjj3c"]
 [ext_resource type="Texture2D" uid="uid://bp015aomhvqsq" path="res://Resources/Icons/Generated/Save.png" id="13_5xmlk"]
-[ext_resource type="Texture2D" uid="uid://csi6uigrn37vq" path="res://Resources/Icons/Generated/EditTitles.png" id="14_5xmlk"]
 [ext_resource type="Texture2D" uid="uid://c52jydx2ifrg3" path="res://Resources/Icons/Generated/Info.png" id="14_vlm85"]
 [ext_resource type="PackedScene" uid="uid://blbr14yyhke52" path="res://Scenes/PermutationEditor/PermutationEditor.tscn" id="16_8lrcg"]
 [ext_resource type="PackedScene" uid="uid://bguocotq8s8je" path="res://Scenes/GridControl/GridControl.tscn" id="17_ihvb2"]
@@ -26,14 +25,14 @@
 [ext_resource type="Shader" uid="uid://dsnfybbfh1vbe" path="res://Scenes/GridControl/grid_control.gdshader" id="18_bfx0p"]
 [ext_resource type="Texture2D" uid="uid://0cypday0ypal" path="res://Resources/Icons/Solved.png" id="24_vlm85"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vlm85"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5xmlk"]
 resource_local_to_scene = true
 shader = ExtResource("18_bfx0p")
 shader_parameter/time = 0.0
 shader_parameter/size = Vector2i(0, 0)
 shader_parameter/showing_rule = false
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_118mp"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vlm85"]
 resource_local_to_scene = true
 shader = ExtResource("18_bfx0p")
 shader_parameter/time = 0.0
@@ -138,14 +137,9 @@ layout_mode = 2
 tooltip_text = "Save the selected group to file (JSON)"
 icon = ExtResource("13_5xmlk")
 
-[node name="EditableTitles" type="Button" parent="HSplit/ProgramEditor/Buttons"]
+[node name="VSeparator5" type="VSeparator" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
-tooltip_text = "When turned ot it enables editing node titles. They are only to inform humans.
-
-Turing this ON will make reordering the tree harder,
-therefore it is turned OFF by default for every task loaded."
-toggle_mode = true
-icon = ExtResource("14_5xmlk")
+size_flags_horizontal = 3
 
 [node name="Info" type="Button" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
@@ -196,7 +190,7 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 0.5
 
 [node name="Neighborhood" parent="HSplit/Evaluation/VBox/Actual/Rule" instance=ExtResource("17_ihvb2")]
-material = SubResource("ShaderMaterial_vlm85")
+material = SubResource("ShaderMaterial_5xmlk")
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -209,7 +203,7 @@ size_flags_vertical = 4
 texture = ExtResource("18_6hmct")
 
 [node name="Output" parent="HSplit/Evaluation/VBox/Actual/Rule" instance=ExtResource("17_ihvb2")]
-material = SubResource("ShaderMaterial_118mp")
+material = SubResource("ShaderMaterial_vlm85")
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -302,7 +296,6 @@ zoom_rule = 16
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Expand" to="." method="_on_expand_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Load" to="." method="_on_load_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Save" to="." method="_on_save_pressed"]
-[connection signal="toggled" from="HSplit/ProgramEditor/Buttons/EditableTitles" to="." method="_on_editable_titles_toggled"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Info" to="." method="_on_info_pressed"]
 [connection signal="node_visibility_changed" from="HSplit/ProgramEditor/ProgramTree" to="." method="_on_program_tree_node_visibility_changed"]
 [connection signal="program_changed" from="HSplit/ProgramEditor/ProgramTree" to="." method="_on_program_tree_program_changed" flags=3]
