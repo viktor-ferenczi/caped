@@ -71,6 +71,9 @@ func load_permutation(p: Permutation):
 	item.set_metadata(0, index)
 	item.set_text(0, str(1 + index))
 	
+	if p.selected:
+		item.select(0)
+	
 	var disabled = not group.enable
 	add_color_button(item, 1, "First color to swap", p.color1, disabled)
 	add_swap_arrow(item)
@@ -81,6 +84,14 @@ func load_permutation(p: Permutation):
 	add_marker_button(item, 4, "Second marker to swap", p.marker2, disabled)
 	add_separator(item)
 	add_orientation(item, 5, "Orientation", p.orientation, disabled)
+
+
+func count_selected_items() -> int:
+	var count := 0
+	for item in root.get_children():
+		if item.is_selected(0):
+			count += 1
+	return count
 
 
 func add_swap_arrow(item: TreeItem):
@@ -225,6 +236,36 @@ func _on_del_permutation_pressed() -> void:
 	if select_index >= 0:
 		group.permutations[select_index].selected = true
 	
+	changed.emit()
+
+
+func _on_add_direction_permutations_pressed() -> void:
+	for o in range(4):
+		var permutation = Permutation.new()
+		permutation.orientation = o
+		group.permutations.append(permutation)
+	changed.emit()
+
+
+func _on_add_color_permutations_pressed() -> void:
+	for c in range(10):
+		var permutation = Permutation.new()
+		permutation.color1 = 0xf if c == 0 else 0
+		permutation.color2 = 0xf if c == 0 else c
+		group.permutations.append(permutation)
+	changed.emit()
+
+
+func _on_rotate_colors_pressed() -> void:
+	var all := count_selected_items() == 0
+	for item in root.get_children():
+		if not (all or item.is_selected(0)):
+			continue
+		var permutation := group.permutations[item.get_metadata(0) as int]
+		if permutation.color1 != 0xf:
+			permutation.color1 = (permutation.color1 + 1) % 10
+		if permutation.color2 != 0xf:
+			permutation.color2 = (permutation.color2 + 1) % 10
 	changed.emit()
 
 

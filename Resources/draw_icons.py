@@ -250,6 +250,10 @@ def main():
     make_icon('Arrow', '', lambda original: multiply(original, LIGHT_GRAY))
     make_icon('SwapArrow', '', lambda original: multiply(original, LIGHT_GRAY))
 
+    make_icon('RotateColors', '', lambda original: original)
+    for name in ('AddDirectionPermutations', 'AddColorPermutations'):
+        make_icon(name, '', lambda original: merge(multiply(original, ENABLED), outline(S_PLUS, V)))
+
     for name in ('Collapse', 'Duplicate', 'Expand', 'Redo', 'Undo', 'Copy', 'Cut', 'Paste', 'Load', 'Save', 'Info', 'Play', 'Pause', 'EditTitles'):
         make_icon(name, '', lambda original: multiply(original, ENABLED))
 
