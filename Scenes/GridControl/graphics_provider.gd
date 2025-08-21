@@ -3,25 +3,25 @@ class_name GraphicsProvider
 
 
 # Keep these in sync with what draw_grid_cells.py prints out
-const ATLAS_COLUMNS = 27
-const ATLAS_TILE_SIZE = Vector2i(64, 64)
-const ATLAS_MARKER_COUNT = 25
-const ATLAS_FREE_RULE = 270
-const ATLAS_EMPTY_CELL = 272
-const ATLAS_TARGET_MARKER = 274
-const ATLAS_DELETE_MARKER = 275
-const ATLAS_MISSING_MARKER = 276
-const ATLAS_PADDING = 277
-const ATLAS_ORIENTATIONS = 278
+const ATLAS_COLUMNS := 27
+const ATLAS_TILE_SIZE := Vector2i(64, 64)
+const ATLAS_MARKER_COUNT := 25
+const ATLAS_FREE_RULE := 270
+const ATLAS_EMPTY_CELL := 272
+const ATLAS_TARGET_MARKER := 274
+const ATLAS_DELETE_MARKER := 275
+const ATLAS_MISSING_MARKER := 276
+const ATLAS_PADDING := 277
+const ATLAS_ORIENTATIONS := 278
 
 # Additional tile indices
-const ATLAS_GRAY_X = 160
+const ATLAS_GRAY_X := 160
 
 # Calculated values
-const ATLAS_TILE_RECT = Rect2i(0, 0, ATLAS_TILE_SIZE.x, ATLAS_TILE_SIZE.y)
+const ATLAS_TILE_RECT := Rect2i(0, 0, ATLAS_TILE_SIZE.x, ATLAS_TILE_SIZE.y)
 
 # Cache
-const CACHE_MAX_LEN: int = 4000
+const CACHE_MAX_LEN := 4000
 static var tiles: Array[Image] = []
 static var cache: Dictionary[int, CachedGraphics] = {}
 

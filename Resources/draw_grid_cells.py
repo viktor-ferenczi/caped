@@ -381,29 +381,29 @@ def iter_textures(tiles: List[np.ndarray]) -> Iterable[np.ndarray]:
         while len(tiles) % COLUMNS:
             yield padding
 
-    print(f'const ATLAS_COLUMNS = {COLUMNS}')
-    print(f'const ATLAS_TILE_SIZE = Vector2i({ATLAS_TILE_SIZE}, {ATLAS_TILE_SIZE})')
-    print(f'const ATLAS_MARKER_COUNT = {COLUMNS - 2}')
+    print(f'const ATLAS_COLUMNS := {COLUMNS}')
+    print(f'const ATLAS_TILE_SIZE := Vector2i({ATLAS_TILE_SIZE}, {ATLAS_TILE_SIZE})')
+    print(f'const ATLAS_MARKER_COUNT := {COLUMNS - 2}')
     assert COLUMNS - 2 == MARKER_COUNT
 
-    print(f'const ATLAS_FREE_RULE = {len(tiles)}')
+    print(f'const ATLAS_FREE_RULE := {len(tiles)}')
     yield draw_free_rule(False)
     yield draw_free_rule(True)
 
-    print(f'const ATLAS_EMPTY_CELL = {len(tiles)}')
+    print(f'const ATLAS_EMPTY_CELL := {len(tiles)}')
     yield draw_empty_cell(False)
     yield draw_empty_cell(True)
 
-    print(f'const ATLAS_TARGET_MARKER = {len(tiles)}')
+    print(f'const ATLAS_TARGET_MARKER := {len(tiles)}')
     yield draw_target_marker()
 
-    print(f'const ATLAS_DELETE_MARKER = {len(tiles)}')
+    print(f'const ATLAS_DELETE_MARKER := {len(tiles)}')
     yield draw_delete_marker()
 
-    print(f'const ATLAS_MISSING_MARKER = {len(tiles)}')
+    print(f'const ATLAS_MISSING_MARKER := {len(tiles)}')
     yield draw_missing_marker()
 
-    print(f'const ATLAS_PADDING = {len(tiles)}')
+    print(f'const ATLAS_PADDING := {len(tiles)}')
     yield padding
 
     # print(f'const ATLAS_ORIENTATIONS = {len(tiles)}')

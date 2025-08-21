@@ -143,15 +143,20 @@ func reload_generation():
 		var evaluator := task_evaluator.train_evaluators[0]
 		var eval_count := evaluator.get_evaluation_count(selected_pnid)
 		if eval_count > 0:
-			var evaluation = evaluator.get_evaluation(selected_pnid, min(iteration, eval_count - 1))
+			var evaluation := evaluator.get_evaluation(selected_pnid, min(iteration, eval_count - 1))
 			actual_permutation_stack.load_permutation_stack(evaluation.actual_permutation_stack)
-			if evaluation.actual_rule == null:
+			
+			var actual_rule := evaluation.actual_rule
+			if actual_rule == null:
 				actual_rule_box.modulate.a = 0.0
 			else:
-				var output_grid = Grid.new(Vector2i.ONE)
-				output_grid.fill(evaluation.actual_rule.output_color, evaluation.actual_rule.output_marker)
+				var output_grid := Grid.new(Vector2i.ONE)
+				output_grid.fill(actual_rule.output_color, actual_rule.output_marker)
 				actual_rule_output.load_grid(output_grid)
-				actual_rule_neighborhood.load_grid(evaluation.actual_rule.neighborhood)			
+				
+				var nb = actual_rule.neighborhood
+				actual_rule_neighborhood.zoom = max(6, int(round(24 - max(0, nb.size.x - 5) / 2.4)))
+				actual_rule_neighborhood.load_grid(nb)			
 				actual_rule_box.modulate.a = 1.0
 		else:
 			# FIXME: Missing cleanup code in this case

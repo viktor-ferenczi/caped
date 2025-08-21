@@ -56,6 +56,31 @@ func checksum() -> String:
 	return ctx.finish().hex_encode()
 
 
+func rotate_colors():
+	if color1 != 0xf:
+		color1 = (color1 + 1) % 10
+	if color2 != 0xf:
+		color2 = (color2 + 1) % 10
+
+
+func rotate_digits():
+	var mc = int(GraphicsProvider.ATLAS_MARKER_COUNT)	
+	
+	if marker1 != 0xff:
+		@warning_ignore("integer_division")
+		var c: int = marker1 / mc
+		var m: int = marker1 % mc
+		if m < 10:
+			marker1 = mc * c + (m + 1) % 10
+			
+	if marker2 != 0xff:
+		@warning_ignore("integer_division")
+		var c: int = marker2 / mc
+		var m: int = marker2 % mc
+		if m < 10:
+			marker2 = mc * c + (m + 1) % 10
+
+
 func apply(rule: Rule) -> Rule:
 	assert(color1 >= 0 and color2 >= 0)
 	assert(marker1 >= 0 and marker2 >= 0)

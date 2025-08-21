@@ -9,14 +9,21 @@ signal changed()
 		if editable == value:
 			return
 		editable = value
-		if buttons_box != null:
-			buttons_box.visible = editable
+		if buttons_box1 != null:
+			buttons_box1.visible = editable
+			buttons_box2.visible = editable
+		if permutations != null:
+			permutations.deselect_all()
 
 @onready var permutations := $Permutations as Tree
-@onready var buttons_box := $Buttons
-@onready var add_permutation := $Buttons/AddPermutation
-@onready var del_permutation := $Buttons/DelPermutation
-@onready var rotate_colors_button := $Buttons/RotateColors
+@onready var buttons_box1 := $Buttons1
+@onready var buttons_box2 := $Buttons2
+@onready var add_digit_permutations_button := $Buttons1/AddDigitPermutations
+@onready var add_permutation := $Buttons1/AddPermutation
+@onready var del_permutation := $Buttons1/DelPermutation
+@onready var rotate_colors_button := $Buttons2/RotateColors
+@onready var rotate_digits_button := $Buttons2/RotateDigits
+@onready var del_all_permutations := $Buttons2/DelAllPermutations
 
 @onready var empty_icon := preload("res://Resources/Icons/Generated/Empty.png")
 @onready var swap_arrow_icon := preload("res://Resources/Icons/Generated/SwapArrow.png")
@@ -36,9 +43,14 @@ class PickerTarget:
 		button = button_
 
 
+class DigitColorPickerTarget:
+	pass
+
+
 func _ready() -> void:
 	picker.connect("completed", _on_picker_completed)
-	buttons_box.visible = editable
+	buttons_box1.visible = editable
+	buttons_box2.visible = editable
 
 
 func load_group(group_: Group):
@@ -49,6 +61,7 @@ func load_group(group_: Group):
 	assert(root != null)
 	for permutation in group.permutations:
 		load_permutation(permutation)
+	permutations.deselect_all()
 	update_button_availability()
 
 func load_permutation_stack(permutation_stack: Array[Permutation]):
@@ -98,7 +111,10 @@ func count_selected_items() -> int:
 func update_button_availability():
 	var selected_count := count_selected_items()
 	del_permutation.disabled = selected_count == 0
-	rotate_colors_button.disabled = group.permutations.is_empty()
+	var no_permutations := group.permutations.is_empty()
+	del_all_permutations.disabled = no_permutations
+	rotate_colors_button.disabled = no_permutations
+	rotate_digits_button.disabled = no_permutations
 
 
 func add_swap_arrow(item: TreeItem):
@@ -174,6 +190,10 @@ func _on_picker_completed(target: Variant, selected_color: int, selected_marker:
 	if not group:
 		return
 		
+	if target is DigitColorPickerTarget:
+		add_digit_permutations(selected_color)
+		return
+		
 	var index: int
 	var button: int
 	if target is PickerTarget:
@@ -246,6 +266,14 @@ func _on_del_permutation_pressed() -> void:
 	changed.emit()
 
 
+func _on_del_all_permutations_pressed() -> void:
+	if not editable:
+		return
+		
+	group.permutations.clear()
+	changed.emit()
+
+
 func _on_add_direction_permutations_pressed() -> void:
 	for o in range(4):
 		var permutation = Permutation.new()
@@ -263,16 +291,36 @@ func _on_add_color_permutations_pressed() -> void:
 	changed.emit()
 
 
+func _on_add_digit_permutations_pressed() -> void:
+	picker.prepare_picking_color(DigitColorPickerTarget.new(), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
+	picker.open_popup(add_digit_permutations_button)
+	
+	
+func add_digit_permutations(color: int):
+	var m = GraphicsProvider.ATLAS_MARKER_COUNT * color
+	for d in range(10):
+		var permutation = Permutation.new()
+		permutation.marker1 = m + d
+		permutation.marker2 = m + (d + 1) % 10
+		group.permutations.append(permutation)
+	changed.emit()
+
+
 func _on_rotate_colors_pressed() -> void:
 	var all := count_selected_items() == 0
 	for item in root.get_children():
-		if not (all or item.is_selected(0)):
-			continue
-		var permutation := group.permutations[item.get_metadata(0) as int]
-		if permutation.color1 != 0xf:
-			permutation.color1 = (permutation.color1 + 1) % 10
-		if permutation.color2 != 0xf:
-			permutation.color2 = (permutation.color2 + 1) % 10
+		if all or item.is_selected(0):
+			var permutation := group.permutations[item.get_metadata(0) as int]
+			permutation.rotate_colors()
+	changed.emit()
+
+
+func _on_rotate_digits_pressed() -> void:
+	var all := count_selected_items() == 0
+	for item in root.get_children():
+		if all or item.is_selected(0):
+			var permutation := group.permutations[item.get_metadata(0) as int]
+			permutation.rotate_digits()
 	changed.emit()
 
 
@@ -290,13 +338,13 @@ func on_permutations_tree_keypress(event: InputEventKey) -> void:
 			_on_del_permutation_pressed()
 
 
-func _get_drag_data(at_position: Vector2) -> Variant:
-	return null
+#func _get_drag_data(at_position: Vector2) -> Variant:
+	#return null
 
 
-func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
-	return false
+#func _can_drop_data(at_position: Vector2, data: Variant) -> bool:
+	#return false
 
 
-func _drop_data(at_position: Vector2, data: Variant) -> void:
-	pass
+#func _drop_data(at_position: Vector2, data: Variant) -> void:
+	#pass

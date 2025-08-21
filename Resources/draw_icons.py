@@ -80,11 +80,9 @@ INTERPOLATION = cv2.INTER_AREA
 
 EMPTY = np.zeros((TS, TS, 4), np.uint8)
 CONTROL = np.full((TS, TS, 4), OPTION_BACKGROUND, np.uint8)
-
-
-def draw(fn: TRenderFunction) -> np.ndarray:
-    indexed = np.array([[fn(x, y) for x in range(S)] for y in range(S)], np.uint8)
-    return PALETTE_BGRA[indexed]
+ADD = cv2.imread(os.path.join(ORIGINALS_DIR, 'Add.png'), cv2.IMREAD_UNCHANGED)
+REMOVE = cv2.imread(os.path.join(ORIGINALS_DIR, 'Remove.png'), cv2.IMREAD_UNCHANGED)
+REMOVE_ALL = cv2.imread(os.path.join(ORIGINALS_DIR, 'RemoveAll.png'), cv2.IMREAD_UNCHANGED)
 
 
 def multiply(a: np.ndarray, b: np.ndarray) -> np.ndarray:
@@ -103,78 +101,41 @@ def rotate(img: np.ndarray, count: int = 1) -> np.ndarray:
     return img
 
 
-def outline(img: np.ndarray, width: int) -> np.ndarray:
-    f = width
-    r = S - f
-    mask = img[f:r, f:r, 3] != 0
-    for y in range(-width, width + 1):
-        for x in range(-width, width + 1):
-            img[f + y:r + y, f + x:r + x, 3][mask] = 255
-    return img
+def outline(img: np.ndarray, width: float) -> np.ndarray:
+    return draw_outline(img, width, BLACK)
+
+
+def draw_outline(img: np.ndarray, width: float, color: np.ndarray) -> np.ndarray:
+    u = int(math.ceil(width))
+    d = 2 * u
+    s = S + d
+    w2 = width * width
+    shadow = np.full((s, s), 0, np.uint8)
+    for dy in range(-u, u + 1):
+        y = u + dy
+        for dx in range(-u, u + 1):
+            if dx * dx + dy * dy > w2:
+                continue
+            x = u + dx
+            shadow[y:y + S, x:x + S] = np.maximum(shadow[y:y + S, x:x + S], img[:, :, 3])
+
+    outline = np.full((S, S, 4), color, np.uint8)
+    outline[:, :, 3] = shadow[u:u + S, u:u + S]
+
+    return blend(outline, img)
+
+
+def blend(base: np.ndarray, overlay: np.ndarray, alpha: Optional[np.ndarray] = None) -> np.ndarray:
+    if alpha is None:
+        alpha = overlay[:, :, 3]
+    alpha = alpha.reshape((S, S, 1))
+    return multiply(base, 255 - alpha) + multiply(overlay, alpha)
 
 
 def resize(a: np.ndarray, sz: Tuple[int, int], background: np.ndarray) -> np.ndarray:
     # Fix "alpha border"
     a[a[:, :, 3] == 0] = background
     return cv2.resize(a, sz, interpolation=cv2.INTER_AREA)
-
-
-def to_diag(v: int) -> int:
-    return int(round(v * SQRT2))
-
-
-def from_diag(v: int) -> int:
-    return int(round(v / SQRT2))
-
-
-def is_valid(x: int, y: int) -> bool:
-    return 0 <= x < S and 0 <= y < S
-
-
-def in_frame(x: int, y: int, b: int) -> bool:
-    r = S - b
-    return b <= x < r and b <= y < r
-
-
-def near_hcenter(x: int, y: int, w: int) -> bool:
-    return H - w <= y < H + w
-
-
-def near_vcenter(x: int, y: int, w: int) -> bool:
-    return H - w <= x < H + w
-
-
-def near_diagonal(x, y, w) -> bool:
-    return is_valid(x, y) and from_diag(abs(x - y)) < w
-
-
-def near_antidiagonal(x, y, w) -> bool:
-    return is_valid(x, y) and from_diag(abs(x + y - S)) < w
-
-
-def plus(x: int, y: int, w: int, b: int) -> bool:
-    return in_frame(x, y, b) and (near_hcenter(x, y, w) or near_vcenter(x, y, w))
-
-
-def dash(x: int, y: int, w: int, b: int) -> bool:
-    return in_frame(x, y, b) and near_hcenter(x, y, w)
-
-
-def diagonal(x, y, w: int, b: int) -> bool:
-    return near_diagonal(x, y, w) and near_antidiagonal(x, y, H - b)
-
-
-def antidiagonal(x, y, w: int, b: int) -> bool:
-    return near_antidiagonal(x, y, w) and near_diagonal(x, y, H - b)
-
-
-def cross(x, y, w: int, b: int) -> bool:
-    return diagonal(x, y, w, b) or antidiagonal(x, y, w, b)
-
-
-S_PLUS = draw(lambda x, y: plus(2 * x - S, 2 * y, O, O) * 8)
-S_DASH = draw(lambda x, y: dash(2 * x - S, 2 * y, O, O) * 3)
-S_CROSS = draw(lambda x, y: cross(2 * x - S, 2 * y, O, U) * 3)
 
 
 def make_icon(name: str, suffix: str, fn: Callable[[np.ndarray], np.ndarray]):
@@ -232,7 +193,7 @@ class Atlas:
             x = col * TS
             atlas[y:y + TS, x:x + TS] = tile
         cv2.imwrite(os.path.join(GENERATED_DIR, f'{self.name}.png'), atlas)
-        print(f'const {self.const}_COLUMNS = {cols}')
+        print(f'const {self.const}_COLUMNS := {cols}')
 
 
 def clean_generated_dir():
@@ -250,9 +211,11 @@ def main():
     make_icon('Arrow', '', lambda original: multiply(original, LIGHT_GRAY))
     make_icon('SwapArrow', '', lambda original: multiply(original, LIGHT_GRAY))
 
-    make_icon('RotateColors', '', lambda original: original)
-    for name in ('AddDirectionPermutations', 'AddColorPermutations'):
-        make_icon(name, '', lambda original: merge(multiply(original, ENABLED), outline(S_PLUS, V)))
+    for name in ('RotateColors', 'RotateDigits'):
+        make_icon(name, '', lambda original: original)
+
+    for name in ('DirectionPermutations', 'ColorPermutations', 'DigitPermutations'):
+        make_icon(name, 'Add', lambda original: merge(original, outline(ADD, V)))
 
     for name in ('Collapse', 'Duplicate', 'Expand', 'Redo', 'Undo', 'Copy', 'Cut', 'Paste', 'Load', 'Save', 'Info', 'Play', 'Pause', 'EditTitles'):
         make_icon(name, '', lambda original: multiply(original, ENABLED))
@@ -264,8 +227,9 @@ def main():
     for name in ('Group', 'Rule', 'Permutation'):
         make_icon(name, 'Enabled', lambda original: multiply(original, ENABLED))
         make_icon(name, 'Disabled', lambda original: multiply(original, DISABLED))
-        make_icon(name, 'Add', lambda original: merge(multiply(original, ENABLED), outline(S_PLUS, V)))
-        make_icon(name, 'Del', lambda original: merge(multiply(original, ENABLED), outline(S_CROSS, V)))
+        make_icon(name, 'Add', lambda original: merge(multiply(original, ENABLED), outline(ADD, V)))
+        make_icon(name, 'Del', lambda original: merge(multiply(original, ENABLED), outline(REMOVE, V)))
+        make_icon(name, 'DelAll', lambda original: merge(multiply(original, ENABLED), outline(REMOVE_ALL, V)))
 
     with Atlas('IconAtlas', 'ICON_ATLAS') as atlas:
         col = 0

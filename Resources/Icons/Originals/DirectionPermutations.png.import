@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cinb0lpehdgth"
-path="res://.godot/imported/AddDirectionPermutations.png-b8e18a81993f2ef6957beeea1680f0d7.ctex"
+path="res://.godot/imported/DirectionPermutations.png-e3e424b47f16a17575723cb25adc0963.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/Icons/Originals/AddDirectionPermutations.png"
-dest_files=["res://.godot/imported/AddDirectionPermutations.png-b8e18a81993f2ef6957beeea1680f0d7.ctex"]
+source_file="res://Resources/Icons/Originals/DirectionPermutations.png"
+dest_files=["res://.godot/imported/DirectionPermutations.png-e3e424b47f16a17575723cb25adc0963.ctex"]
 
 [params]
 

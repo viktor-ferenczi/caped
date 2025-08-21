@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnuqas0q85eb4"
-path="res://.godot/imported/AddColorPermutations.png-e7a98ab10e220c413270e3afdf5d6da1.ctex"
+uid="uid://cso53oix4m4vs"
+path="res://.godot/imported/Add.svg-3f794f926ae29bdac71752e875ee764c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/Icons/Originals/AddColorPermutations.png"
-dest_files=["res://.godot/imported/AddColorPermutations.png-e7a98ab10e220c413270e3afdf5d6da1.ctex"]
+source_file="res://Resources/Icons/Originals/Add.svg"
+dest_files=["res://.godot/imported/Add.svg-3f794f926ae29bdac71752e875ee764c.ctex"]
 
 [params]
 
@@ -32,3 +32,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=0
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false

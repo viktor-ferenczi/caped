@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ch38tahmwwn7f"
-path="res://.godot/imported/AddColorPermutations.png-efcbe88e0fcf629f9e3e5451491d8efb.ctex"
+uid="uid://dd72jxpgw0bwy"
+path="res://.godot/imported/PermutationDelAll.png-94639585193d4e03359c82803de8e575.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/Icons/Generated/AddColorPermutations.png"
-dest_files=["res://.godot/imported/AddColorPermutations.png-efcbe88e0fcf629f9e3e5451491d8efb.ctex"]
+source_file="res://Resources/Icons/Generated/PermutationDelAll.png"
+dest_files=["res://.godot/imported/PermutationDelAll.png-94639585193d4e03359c82803de8e575.ctex"]
 
 [params]
 

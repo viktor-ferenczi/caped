@@ -31,19 +31,22 @@ func open_popup(control: Control, offset: Vector2i = INVALID_POSITION):
 	popup(Rect2i(control.global_position + Vector2(offset) + Vector2(0, -size.y), size))
 
 	
-func prepare_picking_color(target_: Variant, limit_to_grid: Grid = null) -> void:
+func prepare_picking_color(target_: Variant, available: Array[int] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xe, 0xf]) -> void:
 	self.target = target_
 	
 	grid_control.grid = Grid.new(Vector2i(14, 1))
 	grid_control.grid.fill(0xc, 0xff)
 	
 	for color in range(10):
-		if limit_to_grid == null or limit_to_grid.contains_color(color):
+		if color in available:
 			var p := Vector2i(color, 0)
 			grid_control.grid.set_color(p, color)
 		
-	grid_control.grid.set_color(Vector2i(11, 0), 0xe)
-	grid_control.grid.set_color(Vector2i(13, 0), 0xf)
+	if 0xe in available:
+		grid_control.grid.set_color(Vector2i(11, 0), 0xe)
+		
+	if 0xf in available:
+		grid_control.grid.set_color(Vector2i(13, 0), 0xf)
 	
 	grid_control.refresh()
 	reset_size()

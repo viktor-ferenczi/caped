@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7t0jsk5g6p3"
-path="res://.godot/imported/AddDirectionPermutations.png-1f5ad8dc34b569dbbae082768625de51.ctex"
+uid="uid://c0gld7d0dwadr"
+path="res://.godot/imported/Remove.png-4de66befcb58e1e30a03004d95d4c402.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Resources/Icons/Generated/AddDirectionPermutations.png"
-dest_files=["res://.godot/imported/AddDirectionPermutations.png-1f5ad8dc34b569dbbae082768625de51.ctex"]
+source_file="res://Resources/Icons/Originals/Remove.png"
+dest_files=["res://.godot/imported/Remove.png-4de66befcb58e1e30a03004d95d4c402.ctex"]
 
 [params]
 

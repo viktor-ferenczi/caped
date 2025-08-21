@@ -140,7 +140,6 @@ icon = ExtResource("13_5xmlk")
 [node name="VSeparator5" type="VSeparator" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
 size_flags_horizontal = 0
-size_flags_vertical = 4
 
 [node name="Spacer" type="Control" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
@@ -195,6 +194,7 @@ size_flags_stretch_ratio = 0.5
 
 [node name="Neighborhood" parent="HSplit/Evaluation/VBox/Actual/Rule" instance=ExtResource("17_ihvb2")]
 material = SubResource("ShaderMaterial_5xmlk")
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -214,7 +214,7 @@ size_flags_vertical = 4
 zoom = 24
 
 [node name="PermutationStack" parent="HSplit/Evaluation/VBox/Actual" instance=ExtResource("16_8lrcg")]
-custom_minimum_size = Vector2(440, 104)
+custom_minimum_size = Vector2(440, 120)
 layout_mode = 2
 size_flags_horizontal = 4
 editable = false
