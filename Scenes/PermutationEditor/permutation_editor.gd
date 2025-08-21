@@ -300,8 +300,8 @@ func add_digit_permutations(color: int):
 	var m = GraphicsProvider.ATLAS_MARKER_COUNT * color
 	for d in range(10):
 		var permutation = Permutation.new()
-		permutation.marker1 = m + d
-		permutation.marker2 = m + (d + 1) % 10
+		permutation.marker1 = m
+		permutation.marker2 = m + d
 		group.permutations.append(permutation)
 	changed.emit()
 
