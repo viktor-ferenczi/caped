@@ -130,6 +130,12 @@ func show_iteration():
 	update_button_availability()
 
 
+func update_sizes() -> void:
+	var width := evaluation_box.size.x - scrollbar_width
+	evaluation_train.update_sizes(width)
+	evaluation_test.update_sizes(width)
+
+
 func reload_generation():
 	var selected_pnid := task.program.selected_pnid
 	var iteration = int(evaluation_iteration_slider.value)
@@ -171,15 +177,8 @@ func reload_generation():
 
 
 func _on_scroll_resized() -> void:
-	update_sizes()
-
-
-func update_sizes() -> void:
-	if not is_node_ready():
-		return
-	var width := evaluation_box.size.x - scrollbar_width
-	evaluation_train.update_sizes(width)
-	evaluation_test.update_sizes(width)
+	if is_node_ready():
+		update_sizes()
 
 
 func update_button_availability():
