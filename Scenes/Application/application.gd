@@ -38,7 +38,7 @@ func _ready():
 	# FIXME: Make the UI scale configurable
 	var screen := DisplayServer.window_get_current_screen()
 	var screen_size := DisplayServer.screen_get_size(screen)
-	ui_scale = round(screen_size.x / 1920.0 * 8.0) / 8.0
+	ui_scale = round(screen_size.x / 2560.0 * 8.0) / 8.0
 	if Application.DEBUG:
 		print("UI scale: %.3f" % ui_scale)
 		

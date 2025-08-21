@@ -15,7 +15,7 @@ class_name SampleGrid
 var updating_sizes: bool
 var max_sample_widths: Array[int] = [0, 0]
 
-const grid_horizontal_spacing := 16
+const grid_horizontal_spacing := 24
 
 
 func clear(for_rule: bool = false):
