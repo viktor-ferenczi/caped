@@ -1,0 +1,147 @@
+{
+  "title": "Nested permutation test for 03560426, look at the second training sample",
+  "enable": true,
+  "repeat": false,
+  "type": "Group",
+  "children": [
+    {
+      "title": "",
+      "enable": true,
+      "repeat": false,
+      "type": "Group",
+      "children": [
+        {
+          "title": "",
+          "enable": true,
+          "repeat": false,
+          "type": "Rule",
+          "invert": false,
+          "wrap": false,
+          "single": false,
+          "resize": 0,
+          "output_color": 15,
+          "output_marker": 1,
+          "neighborhood": {
+            "size": {
+              "x": 3,
+              "y": 3
+            },
+            "cells": "0fff00000fff00000fff00000fff000001ff04000fff00000fff00000fff00000fff0000"
+          }
+        },
+        {
+          "title": "",
+          "enable": true,
+          "repeat": false,
+          "type": "Rule",
+          "invert": false,
+          "wrap": false,
+          "single": false,
+          "resize": 0,
+          "output_color": 15,
+          "output_marker": 2,
+          "neighborhood": {
+            "size": {
+              "x": 3,
+              "y": 3
+            },
+            "cells": "0fff00000fff00000fff00000fff000002ff04000fff00000fff00000fff00000fff0000"
+          }
+        },
+        {
+          "title": "",
+          "enable": true,
+          "repeat": false,
+          "type": "Rule",
+          "invert": false,
+          "wrap": false,
+          "single": false,
+          "resize": 0,
+          "output_color": 15,
+          "output_marker": 3,
+          "neighborhood": {
+            "size": {
+              "x": 3,
+              "y": 3
+            },
+            "cells": "0fff00000fff00000fff00000fff000003ff04000fff00000fff00000fff00000fff0000"
+          }
+        },
+        {
+          "title": "",
+          "enable": true,
+          "repeat": false,
+          "type": "Rule",
+          "invert": false,
+          "wrap": false,
+          "single": false,
+          "resize": 0,
+          "output_color": 15,
+          "output_marker": 4,
+          "neighborhood": {
+            "size": {
+              "x": 3,
+              "y": 3
+            },
+            "cells": "0fff00000fff00000fff00000fff000004ff04000fff00000fff00000fff00000fff0000"
+          }
+        }
+      ],
+      "permutations": [
+        {
+          "color1": 2,
+          "color2": 2,
+          "marker1": 255,
+          "marker2": 255,
+          "orientation": 0
+        },
+        {
+          "color1": 2,
+          "color2": 3,
+          "marker1": 255,
+          "marker2": 255,
+          "orientation": 0
+        },
+        {
+          "color1": 2,
+          "color2": 4,
+          "marker1": 255,
+          "marker2": 255,
+          "orientation": 0
+        }
+      ]
+    }
+  ],
+  "permutations": [
+    {
+      "color1": 1,
+      "color2": 1,
+      "marker1": 255,
+      "marker2": 255,
+      "orientation": 0
+    },
+    {
+      "color1": 1,
+      "color2": 2,
+      "marker1": 255,
+      "marker2": 255,
+      "orientation": 0
+    },
+    {
+      "color1": 1,
+      "color2": 3,
+      "marker1": 255,
+      "marker2": 255,
+      "orientation": 0
+    },
+    {
+      "color1": 1,
+      "color2": 4,
+      "marker1": 255,
+      "marker2": 255,
+      "orientation": 0
+    }
+  ],
+  "application": "CAPED",
+  "format_version": "caped-0.1"
+}
