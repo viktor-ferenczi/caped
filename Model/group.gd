@@ -60,6 +60,7 @@ static func from_json(data: Variant) -> Group:
 	group.load_json(data)
 	group.children_from_json(data["children"])
 	group.permutations_from_json(data["permutations"])
+	group.collapsed = not group.enable
 	return group
 
 
