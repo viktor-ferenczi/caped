@@ -155,12 +155,12 @@ icon = ExtResource("14_vlm85")
 layout_mode = 2
 
 [node name="GroupEditor" parent="HSplit/ProgramEditor" instance=ExtResource("4_1dtdn")]
-custom_minimum_size = Vector2(0, 280)
+custom_minimum_size = Vector2(0, 272)
 layout_mode = 2
 size_flags_horizontal = 1
 
 [node name="RuleEditor" parent="HSplit/ProgramEditor" instance=ExtResource("4_02icr")]
-custom_minimum_size = Vector2(0, 280)
+custom_minimum_size = Vector2(0, 272)
 layout_mode = 2
 size_flags_horizontal = 1
 
