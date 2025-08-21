@@ -18,7 +18,7 @@ config/use_custom_user_dir=true
 config/features=PackedStringArray("4.4", "GL Compatibility")
 boot_splash/fullsize=false
 boot_splash/use_filter=false
-boot_splash/image="uid://o5f877pp2tmn"
+boot_splash/image="uid://dylhfyyffx0tt"
 config/icon="uid://o5f877pp2tmn"
 
 [display]
