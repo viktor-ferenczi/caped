@@ -68,8 +68,14 @@ func _on_rule_size_value_changed(value: float) -> void:
 	changed.emit(rule)
 
 
-@warning_ignore("unused_parameter")
-func _on_nb_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
+func _on_neighborhood_cell_clicked(grid: Grid, cell_position: Vector2i, button_index: int) -> void:
+	if button_index == 1:
+		on_nb_cell_left_clicked(grid, cell_position)
+	elif button_index == 2:
+		on_nb_cell_right_clicked(grid, cell_position)
+
+
+func on_nb_cell_left_clicked(grid: Grid, cell_position: Vector2i) -> void:
 	var nb := rule_nb.grid
 	if Input.is_key_pressed(KEY_CTRL):
 		copied_color = nb.get_color(cell_position)
@@ -88,16 +94,16 @@ func _on_nb_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i)
 		rule_nb.grid.set_flag(cell_position, Grid.Flags.Match)
 		rule_nb.refresh()
 		picker.prepare_picking_cell(PickerTarget.new(cell_position), false)
-		picker.open_popup(rule_nb, Vector2((cell_position + Vector2i.ONE) * rule_nb.zoom))
+		var cell_coordinates := rule_nb.get_cell_coordinates(cell_position + Vector2i.ONE)
+		picker.open_popup(rule_nb, cell_coordinates)
 
 
-@warning_ignore("unused_parameter")
-func _on_nb_cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
-	var marker = rule_nb.grid.get_marker(cell_position)
+func on_nb_cell_right_clicked(grid: Grid, cell_position: Vector2i) -> void:
+	var marker = grid.get_marker(cell_position)
 	if marker == 0xff or Input.is_key_pressed(KEY_CTRL):
-		rule_nb.grid.set_color(cell_position, 0xf)
+		grid.set_color(cell_position, 0xf)
 	else:
-		rule_nb.grid.set_marker(cell_position, 0xff)
+		grid.set_marker(cell_position, 0xff)
 	refresh_notify()
 
 

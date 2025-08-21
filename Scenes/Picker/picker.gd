@@ -25,10 +25,10 @@ var target: Variant = null
 @onready var grid_control := $Margin/Center/GridControl
 
 
-func open_popup(control: Control, offset: Vector2i = INVALID_POSITION):
-	if offset == INVALID_POSITION:
+func open_popup(control: Control, offset: Vector2 = Vector2.INF):
+	if offset == Vector2.INF:
 		offset = control.size
-	popup(Rect2i(control.global_position + Vector2(offset) + Vector2(0, -size.y), size))
+	popup(Rect2i(control.global_position + offset + Vector2(0, -size.y), size))
 
 	
 func prepare_picking_color(target_: Variant, available: Array[int] = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0xe, 0xf]) -> void:
@@ -106,9 +106,7 @@ func prepare_picking_cell(target_: Variant, output_cell: bool, limit_to_grid: Gr
 
 
 @warning_ignore("unused_parameter")
-func _on_grid_control_cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i) -> void:
-	var grid: Grid = grid_control.grid
-	
+func _on_grid_control_cell_clicked(grid: Grid, cell_position: Vector2i, button_index: int) -> void:
 	var selected_color := grid.get_color(cell_position)
 	var selected_marker := grid.get_marker(cell_position)
 	

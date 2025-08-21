@@ -13,7 +13,5 @@ script = ExtResource("2_gt780")
 material = ExtResource("1_4ymuy")
 layout_mode = 2
 
-[connection signal="gui_input" from="." to="." method="_on_gui_input"]
-[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="gui_input" from="ColorRect" to="." method="_on_color_rect_gui_input"]
 [connection signal="mouse_exited" from="ColorRect" to="." method="_on_color_rect_mouse_exited"]

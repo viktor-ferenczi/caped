@@ -4,8 +4,7 @@ class_name GridControl
 
 const INVALID_POSITION = Vector2i(-1, -1)
 
-signal cell_left_clicked(cell_position: Vector2i, mouse_position: Vector2i)
-signal cell_right_clicked(cell_position: Vector2i, mouse_position: Vector2i)
+signal cell_clicked(grid: Grid, cell_position: Vector2i, button_index: int)
 
 @export_range(1, 64, 1) var zoom: int = 8:
 	get:
@@ -92,9 +91,9 @@ func _on_color_rect_gui_input(event: InputEvent) -> void:
 		on_mouse_move(event.position)
 	elif event is InputEventMouseButton:
 		if event.is_pressed():
-			on_mouse_button_pressed(event.position, event.button_index)
+			on_mouse_button_pressed(event.button_index, event.position)
 		if event.is_released():
-			on_mouse_button_released(event.position, event.button_index)
+			on_mouse_button_released(event.button_index)
 
 
 func on_mouse_move(mouse_position: Vector2i) -> void:
@@ -121,7 +120,7 @@ func on_mouse_move(mouse_position: Vector2i) -> void:
 
 	
 @warning_ignore("unused_parameter")
-func on_mouse_button_pressed(mouse_position: Vector2i, button_index: int) -> void:
+func on_mouse_button_pressed(button_index: int, mouse_position: Vector2i) -> void:
 	var p := mouse_position / zoom
 	if not grid.is_valid_position(p):
 		return
@@ -134,17 +133,17 @@ func on_mouse_button_pressed(mouse_position: Vector2i, button_index: int) -> voi
 	load_textures()
 
 
-func on_mouse_button_released(mouse_position: Vector2i, button_index: int) -> void:
+func on_mouse_button_released(button_index: int) -> void:
 	if not grid.is_valid_position(pressed_position):
 		return
 	
-	match button_index:
-		1:
-			cell_left_clicked.emit(pressed_position, mouse_position)
-		2:
-			cell_right_clicked.emit(pressed_position, mouse_position)
-	
 	if grid.is_valid_position(pressed_position):
+		cell_clicked.emit(grid, pressed_position, button_index)
 		grid.clear_flag(pressed_position, Grid.Flags.Pressed)
+		
 	pressed_position = INVALID_POSITION
 	load_textures()
+
+
+func get_cell_coordinates(cell_position: Vector2i) -> Vector2:
+	return color_rect.position + Vector2(cell_position * zoom)

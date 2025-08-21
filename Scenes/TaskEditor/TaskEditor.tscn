@@ -314,3 +314,5 @@ shows_rule_input_output = true
 [connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_value_changed"]
 [connection signal="gui_input" from="HSplit/Evaluation/Scroll" to="HSplit/Evaluation" method="_on_scroll_gui_input"]
 [connection signal="resized" from="HSplit/Evaluation/Scroll" to="." method="_on_scroll_resized" flags=3]
+[connection signal="cell_clicked" from="HSplit/Evaluation/Scroll/SamplesVBox/TrainSamples" to="." method="_on_sample_cell_clicked"]
+[connection signal="cell_clicked" from="HSplit/Evaluation/Scroll/SamplesVBox/TestSamples" to="." method="_on_sample_cell_clicked"]

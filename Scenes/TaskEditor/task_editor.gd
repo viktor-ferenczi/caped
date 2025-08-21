@@ -584,3 +584,9 @@ func _on_file_dialog_canceled() -> void:
 
 
 #endregion
+
+
+func _on_sample_cell_clicked(grid: Grid, cell_position: Vector2i, mouse_button: int) -> void:
+	if mouse_button == 1:
+		rule_editor.copied_color = grid.get_color(cell_position)
+		rule_editor.copied_marker = grid.get_marker(cell_position)

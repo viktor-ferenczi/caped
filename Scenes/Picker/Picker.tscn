@@ -43,4 +43,4 @@ zoom = 48
 showing_rule = true
 
 [connection signal="popup_hide" from="." to="." method="_on_popup_hide"]
-[connection signal="cell_left_clicked" from="Margin/Center/GridControl" to="." method="_on_grid_control_cell_left_clicked"]
+[connection signal="cell_clicked" from="Margin/Center/GridControl" to="." method="_on_grid_control_cell_clicked"]

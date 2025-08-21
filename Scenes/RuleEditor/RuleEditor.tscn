@@ -62,7 +62,6 @@ layout_mode = 2
 tooltip_text = "Delete this rule [DEL]F"
 icon = ExtResource("4_2f0vt")
 
-[connection signal="cell_left_clicked" from="Neighborhood" to="." method="_on_nb_cell_left_clicked"]
-[connection signal="cell_right_clicked" from="Neighborhood" to="." method="_on_nb_cell_right_clicked"]
+[connection signal="cell_clicked" from="Neighborhood" to="." method="_on_neighborhood_cell_clicked"]
 [connection signal="value_changed" from="Size/Slider" to="." method="_on_rule_size_value_changed"]
 [connection signal="pressed" from="Size/Delete" to="." method="_on_delete_pressed"]

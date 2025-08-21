@@ -56,8 +56,5 @@ static func from_json(data: Variant) -> Program:
 	return program
 
 
-### Informational
-
-
 func get_selected_node() -> ProgNode:
 	return root.get_node(selected_pnid)

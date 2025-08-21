@@ -1,6 +1,8 @@
 extends GridContainer
 class_name SampleGrid
 
+signal cell_clicked(grid: Grid, cell_position: Vector2i, mouse_button: int)
+
 @export var shows_rule_input_output: bool
 @export_range(1, 64, 1) var min_zoom: int = 2
 @export_range(1, 64, 1) var max_zoom: int = 24
@@ -52,11 +54,16 @@ func add_grid(grid: Grid, is_rule: bool) -> void:
 	var grid_control: GridControl = grid_control_scene.instantiate()
 	grid_control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	grid_control.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	grid_control.connect("cell_clicked", on_grid_control_cell_clicked)
 	add_child(grid_control)
 	grid_control.zoom = 0
 	grid_control.load_grid(grid)
 	var i = int(is_rule)
 	max_sample_widths[i] = max(max_sample_widths[i], grid.size.x)
+
+
+func on_grid_control_cell_clicked(grid: Grid, cell_position: Vector2i, button_index: int) -> void:
+	cell_clicked.emit(grid, cell_position, button_index)
 
 
 func update_sizes(available_width: float) -> void:
