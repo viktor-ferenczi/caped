@@ -4,18 +4,18 @@ class_name SampleGrid
 @export var shows_rule_input_output: bool
 @export_range(1, 64, 1) var min_zoom: int = 2
 @export_range(1, 64, 1) var max_zoom: int = 24
-@export_range(1, 64, 1) var zoom_sample: int = 8
-@export_range(1, 64, 1) var zoom_rule: int = 8
 
 @onready var label_input := $LabelOriginal
 @onready var label_before := $LabelBefore
 @onready var label_after := $LabelAfter
 @onready var label_output := $LabelExpected
 
+@onready var grid_control_scene = preload("res://Scenes/GridControl/GridControl.tscn")
+
 var updating_sizes: bool
 var max_sample_widths: Array[int] = [0, 0]
 
-@onready var grid_control_scene = preload("res://Scenes/GridControl/GridControl.tscn")
+const grid_horizontal_spacing := 16
 
 
 func clear(for_rule: bool = false):
@@ -59,24 +59,27 @@ func add_grid(grid: Grid, is_rule: bool) -> void:
 	max_sample_widths[i] = max(max_sample_widths[i], grid.size.x)
 
 
-func update_sizes(available_width: int) -> void:
+func update_sizes(available_width: float) -> void:
 	if updating_sizes:
 		return
 		
-	var cs := max_sample_widths[0]
-	var cr := max_sample_widths[1]
-	if cs + cr == 0:
+	var sc := max_sample_widths[0] * 2
+	var rc := max_sample_widths[1] * 2
+	if sc + rc == 0 or available_width < (sc + rc) * min_zoom:
 		return
 	
-	var grid_horizontal_spacing := 24  # NOTE: Must match the horizontal spacing of the grid
-	var active_columns := 4 if shows_rule_input_output else 2
-	available_width -= (active_columns - 1) * grid_horizontal_spacing
-	
-	var units := 2 * (cs * zoom_sample + cr * zoom_rule)
-	var unit := available_width / float(units)
-	var zs = int(max(min_zoom, min(max_zoom, unit * zoom_sample)))
-	var zr = int(max(min_zoom, min(max_zoom, unit * zoom_rule)))
-	var zoom_sizes: Array[int] = [zs, zr, zr, zs]
+	var sz: int
+	var rz: int
+	var zoom_sizes: Array[int]
+	if shows_rule_input_output:
+		available_width -= 3 * grid_horizontal_spacing
+		rz = max(min_zoom, min(max_zoom, int((available_width - sc * min_zoom) / rc)))
+		sz = max(min_zoom, min(max_zoom, int((available_width - rz * rc) / sc)))
+		zoom_sizes = [sz, rz, rz, sz]
+	else:
+		available_width -= grid_horizontal_spacing
+		sz = max(min_zoom, min(max_zoom, int(available_width / sc)))
+		zoom_sizes = [sz, sz, sz, sz]
 
 	updating_sizes = true
 	set_zoom_on_grids(zoom_sizes)

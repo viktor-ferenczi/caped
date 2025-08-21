@@ -11,6 +11,8 @@ signal task_activated(task: Task)
 @onready var test_box := $VBox/HBox/Scroll/Preview/Test
 @onready var test_preview := $VBox/HBox/Scroll/Preview/Test/Samples
 
+const separator_plus_scrollbar_width := 24 + 24
+
 
 func load_task(task: Task) -> void:
 	preview_scroll.show()
@@ -22,8 +24,8 @@ func load_task(task: Task) -> void:
 func update_preview_sizes() -> void:
 	if not is_node_ready():
 		return
-	train_preview.update_sizes(train_box.size.x - 24)
-	test_preview.update_sizes(test_box.size.x - 24)
+	train_preview.update_sizes(train_box.size.x - separator_plus_scrollbar_width)
+	test_preview.update_sizes(test_box.size.x - separator_plus_scrollbar_width)
 
 
 func update_task(task: Task) -> void:
@@ -65,9 +67,9 @@ func _on_task_tree_item_selected() -> void:
 
 func _on_train_resized() -> void:
 	if is_node_ready():
-		train_preview.update_sizes(train_box.size.x - 24)
+		train_preview.update_sizes(train_box.size.x - separator_plus_scrollbar_width)
 
 
 func _on_test_resized() -> void:
 	if is_node_ready():
-		test_preview.update_sizes(test_box.size.x - 24)
+		test_preview.update_sizes(test_box.size.x - separator_plus_scrollbar_width)

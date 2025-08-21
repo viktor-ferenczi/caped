@@ -7,7 +7,7 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s27me"]
 bg_color = Color(0, 0, 0, 0.933333)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_f2aue"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s27me"]
 resource_local_to_scene = true
 shader = ExtResource("2_7nhir")
 shader_parameter/time = 0.0
@@ -35,7 +35,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="GridControl" parent="Margin/Center" instance=ExtResource("1_fdodl")]
-material = SubResource("ShaderMaterial_f2aue")
+material = SubResource("ShaderMaterial_s27me")
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4

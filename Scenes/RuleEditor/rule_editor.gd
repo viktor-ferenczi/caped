@@ -4,7 +4,7 @@ class_name RuleEditor
 signal changed(rule: Rule)
 signal delete(rule: Rule)
 
-@onready var rule_nb := $Center/Nb as GridControl
+@onready var rule_nb := $Neighborhood as GridControl
 @onready var rule_size := $Size/Slider
 @onready var rule_nb_label := $Size/Label
 

@@ -44,6 +44,8 @@ enum FileDialogOperation {
 	Save,
 }
 
+const scrollbar_width := 32
+
 
 #region Initialization
 
@@ -170,7 +172,7 @@ func _on_scroll_resized() -> void:
 func update_sizes() -> void:
 	if not is_node_ready():
 		return
-	var width := int(evaluation_scroll.size.x) - 24
+	var width := evaluation_box.size.x - scrollbar_width
 	evaluation_train.update_sizes(width)
 	evaluation_test.update_sizes(width)
 

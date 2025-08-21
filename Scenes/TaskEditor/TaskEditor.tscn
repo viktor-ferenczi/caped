@@ -139,6 +139,11 @@ icon = ExtResource("13_5xmlk")
 
 [node name="VSeparator5" type="VSeparator" parent="HSplit/ProgramEditor/Buttons"]
 layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="Spacer" type="Control" parent="HSplit/ProgramEditor/Buttons"]
+layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Info" type="Button" parent="HSplit/ProgramEditor/Buttons"]
@@ -147,7 +152,6 @@ tooltip_text = "Help and legal information"
 icon = ExtResource("14_vlm85")
 
 [node name="ProgramTree" parent="HSplit/ProgramEditor" instance=ExtResource("3_02icr")]
-custom_minimum_size = Vector2(600, 160)
 layout_mode = 2
 
 [node name="GroupEditor" parent="HSplit/ProgramEditor" instance=ExtResource("4_1dtdn")]
@@ -230,7 +234,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 
 [node name="Slider" type="HSlider" parent="HSplit/Evaluation/VBox/Iteration"]
-custom_minimum_size = Vector2(640, 0)
+custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -265,7 +269,6 @@ layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 shows_rule_input_output = true
-zoom_rule = 16
 
 [node name="HSeparator" type="HSeparator" parent="HSplit/Evaluation/Scroll/SamplesVBox"]
 layout_mode = 2
@@ -280,7 +283,6 @@ layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 shows_rule_input_output = true
-zoom_rule = 16
 
 [connection signal="focus_exited" from="." to="." method="_on_focus_exited"]
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]

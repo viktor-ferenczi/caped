@@ -53,7 +53,6 @@ Contact: viktor@ferenczi.eu
 
 https://www.linkedin.com/in/viktorferenczi/"
 editable = false
-scroll_vertical = 6.0
 
 [node name="ARC AGI 2 Data" type="MarginContainer" parent="TabContainer/About/TabContainer"]
 visible = false
@@ -264,7 +263,6 @@ text = "                                     Apache License
    See the License for the specific language governing permissions and
    limitations under the License."
 editable = false
-scroll_vertical = 201.0
 
 [node name="Godot Game Engine" type="MarginContainer" parent="TabContainer/About/TabContainer"]
 visible = false
@@ -294,7 +292,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE."
 editable = false
-scroll_vertical = 20.0
 
 [node name="DejaVu Font" type="MarginContainer" parent="TabContainer/About/TabContainer"]
 visible = false
@@ -489,6 +486,5 @@ Modern fonts, Professor Donald Knuth, creator of the Computer Modern faces,
 has requested that any alterations which yield different font metrics be
 given a different name."
 editable = false
-scroll_vertical = 185.0
 
 [connection signal="close_requested" from="." to="." method="_on_close_requested"]
