@@ -16,6 +16,9 @@ config/version="0.1.0"
 run/main_scene="uid://4wo8r5ytwhl8"
 config/use_custom_user_dir=true
 config/features=PackedStringArray("4.4", "GL Compatibility")
+boot_splash/fullsize=false
+boot_splash/use_filter=false
+boot_splash/image="uid://o5f877pp2tmn"
 config/icon="uid://o5f877pp2tmn"
 
 [display]
