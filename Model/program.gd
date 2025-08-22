@@ -51,6 +51,7 @@ static func from_json(data: Variant) -> Program:
 	var program := Program.new()
 	program.root = Group.from_json(data["root"])
 	program.root.is_root = true
+	program.root.collapsed = false
 	program.solved = data.get("solved", false)
 	program.selected_pnid = program.root.pnid
 	return program
