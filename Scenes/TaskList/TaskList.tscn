@@ -168,13 +168,12 @@ horizontal_scroll_mode = 0
 [node name="Preview" type="HBoxContainer" parent="VBox/HBox/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 0
+size_flags_vertical = 3
 theme_override_constants/separation = 16
 
 [node name="Train" type="VBoxContainer" parent="VBox/HBox/Scroll/Preview"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 0
 theme_override_constants/separation = 16
 
 [node name="Label" type="Label" parent="VBox/HBox/Scroll/Preview/Train"]
@@ -190,26 +189,25 @@ size_flags_vertical = 0
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="Test" type="VBoxContainer" parent="VBox/HBox/Scroll/Preview"]
+[node name="Test" type="VSplitContainer" parent="VBox/HBox/Scroll/Preview"]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 0
 theme_override_constants/separation = 16
+split_offset = -300
 
 [node name="Leaderboard" parent="VBox/HBox/Scroll/Preview/Test" instance=ExtResource("5_nrmyy")]
-visible = false
 layout_mode = 2
 
-[node name="Separator" type="HSeparator" parent="VBox/HBox/Scroll/Preview/Test"]
-visible = false
+[node name="VBox" type="VBoxContainer" parent="VBox/HBox/Scroll/Preview/Test"]
 layout_mode = 2
+size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="VBox/HBox/Scroll/Preview/Test"]
+[node name="Label" type="Label" parent="VBox/HBox/Scroll/Preview/Test/VBox"]
 layout_mode = 2
 text = "TEST"
 horizontal_alignment = 1
 
-[node name="Samples" parent="VBox/HBox/Scroll/Preview/Test" instance=ExtResource("6_ck8yc")]
+[node name="Samples" parent="VBox/HBox/Scroll/Preview/Test/VBox" instance=ExtResource("6_ck8yc")]
 layout_mode = 2
 size_flags_vertical = 0
 

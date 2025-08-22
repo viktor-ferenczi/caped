@@ -1,6 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://d1p338f368pla"]
+[gd_scene load_steps=5 format=3 uid="uid://d1p338f368pla"]
 
 [ext_resource type="Script" uid="uid://i74muuhx3ola" path="res://Scenes/Leaderboard/leaderboard.gd" id="1_fyh68"]
+[ext_resource type="Texture2D" uid="uid://df71f1mecbvyk" path="res://Resources/Icons/Node.png" id="2_l5pwd"]
+[ext_resource type="Texture2D" uid="uid://csr41d5lskr7d" path="res://Resources/Icons/NodeCollapsedMirrored.png" id="3_vdepy"]
+[ext_resource type="Texture2D" uid="uid://cnmnfmfmfhesb" path="res://Resources/Icons/NodeCollapsed.png" id="4_yem2f"]
 
 [node name="Leaderboard" type="MarginContainer"]
 custom_minimum_size = Vector2(0, 200)
@@ -9,7 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-size_flags_horizontal = 3
+size_flags_horizontal = 4
 size_flags_vertical = 3
 theme_override_constants/margin_left = 0
 theme_override_constants/margin_top = 0
@@ -19,7 +22,22 @@ script = ExtResource("1_fyh68")
 
 [node name="Tree" type="Tree" parent="."]
 layout_mode = 2
+theme_override_constants/h_separation = 4
+theme_override_constants/v_separation = 4
+theme_override_constants/item_margin = 32
+theme_override_constants/draw_guides = 1
+theme_override_constants/draw_relationship_lines = 1
+theme_override_constants/relationship_line_width = 2
+theme_override_constants/parent_hl_line_width = 4
+theme_override_constants/children_hl_line_width = 4
+theme_override_constants/parent_hl_line_margin = 4
+theme_override_icons/select_arrow = ExtResource("2_l5pwd")
+theme_override_icons/arrow_collapsed_mirrored = ExtResource("3_vdepy")
+theme_override_icons/arrow_collapsed = ExtResource("4_yem2f")
 columns = 3
 column_titles_visible = true
 hide_root = true
 select_mode = 1
+scroll_horizontal_enabled = false
+
+[connection signal="item_activated" from="Tree" to="." method="_on_tree_item_activated"]

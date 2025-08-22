@@ -9,8 +9,8 @@ signal task_activated(task: Task)
 @onready var train_box := $VBox/HBox/Scroll/Preview/Train
 @onready var train_preview := $VBox/HBox/Scroll/Preview/Train/Samples as SampleGrid
 @onready var test_box := $VBox/HBox/Scroll/Preview/Test
-@onready var test_preview := $VBox/HBox/Scroll/Preview/Test/Samples as SampleGrid
 @onready var leaderboard := $VBox/HBox/Scroll/Preview/Test/Leaderboard as Leaderboard
+@onready var test_preview := $VBox/HBox/Scroll/Preview/Test/VBox/Samples as SampleGrid
 
 @onready var info_dialog := get_tree().root.get_node("/root/Application/InfoDialog") as Window
 
@@ -22,6 +22,11 @@ func load_task(task: Task) -> void:
 	train_preview.load_samples(task.train_samples)
 	test_preview.load_samples(task.test_samples)
 	call_deferred("update_preview_sizes")
+	call_deferred("load_leaderboard", task.tid)
+	
+	
+func load_leaderboard(tid: String):
+	leaderboard.load_task(tid)
 
 
 func update_preview_sizes() -> void:
