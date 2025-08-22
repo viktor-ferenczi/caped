@@ -8,6 +8,10 @@ bg_color = Color(0.3, 0.3, 0.3, 1)
 
 [resource]
 HBoxContainer/constants/separation = 16
+MarginContainer/constants/margin_bottom = 16
+MarginContainer/constants/margin_left = 16
+MarginContainer/constants/margin_right = 16
+MarginContainer/constants/margin_top = 16
 Tree/styles/hovered = SubResource("StyleBoxFlat_6yau5")
 Tree/styles/hovered_dimmed = SubResource("StyleBoxFlat_yt1tq")
 VBoxContainer/constants/separation = 16

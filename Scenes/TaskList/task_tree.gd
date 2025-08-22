@@ -67,10 +67,7 @@ func update_task(task: Task) -> void:
 
 func load_taskset(filename: String):
 	tasks.clear()
-	
-	var path := "res://Data/" + filename
-	var file := FileAccess.open(path, FileAccess.READ)
-	var text := file.get_as_text()
+	var text := FileAccess.get_file_as_string("res://Resources/Data/" + filename)
 	var data: Dictionary = JSON.parse_string(text)
 	
 	for task_data in data["tasks"]:

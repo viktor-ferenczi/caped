@@ -1,40 +1,47 @@
 # Cellular Automata Program Editor
 
-A research tool for the manual design of cellular automata (CA) programs.
-
-It is useful while working on the ARC 1 and 2 reasoning challenges:
-- [ARC Prize](https://arcprize.org/) Home
-- [ARC AGI 2](https://www.kaggle.com/competitions/arc-prize-2025) Kaggle competition
+This is a **research tool** and a **fun puzzle game** for the manual design and debugging of [Cellular Automata](https://en.wikipedia.org/wiki/Cellular_automaton) (CA) programs solving tasks from the ARC AGI 2 challenge:
 
 This application allows for the development of CA programs to solve ARC tasks.
 
+- [ARC Prize](https://arcprize.org/) Home
+- [ARC AGI 2](https://www.kaggle.com/competitions/arc-prize-2025) Kaggle competition
+
+If you like my work, please consider [supporting me](https://www.paypal.com/paypalme/vferenczi/).
+
+If you need specific software development work, then please feel free to reach out directly.
+
+Contact: [viktor@ferenczi.eu](mailto:viktor@ferenczi.eu)
+
+[LinkedIn](https://www.linkedin.com/in/viktorferenczi/)
+
+Thank you for playing or doing your research work! Enjoy!
+
+
+
 ## Task
 
-A task is a grid transformation demonstrated by a set of training samples.
-A sample is a pair of input and output grids.
+A task is a grid transformation demonstrated by a set of training samples. A sample is a pair of input and output grids.
 
-The solution for the task is a program successfully transforming all samples.
-The correctness of the solution is verified on the test samples.
+The solution for the task is a program successfully transforming all samples. The correctness of the solution is verified on one or more test samples.
 
-The program should generalize to a greater domain, lousily defined as
-"easy to solve by humans". It is non-trivial to encode this "human prior"
-in a way efficient for program synthesis. 
+These tasks generalize to a greater domain, lousily defined as "easy to solve by humans". It is non-trivial to encode this "human prior" in a way efficient for program synthesis.
+
+In this application I attempt to implement a simple CA variation, which allows solving the ARC AGI 2 tasks in a concise, interpretable way. This should serve as a research and debugging tool while working on a machine learning solution which automates the writing of such CA programs.
 
 ### Sources
 
-Tasks can be loaded from multiple sources as configured in the `sources.json`
-configuration file.
+By default, the ARC AGI 2 Training and Evaluation tasks are provided.
 
-By default, the ARC AGI 2 Train and Evaluation tasks are provided.
+Currently, there is no way to load a different set of tasks.
 
 ### Sample
 
-A pair of input and output grids. Each cell of the input and the output
-has a valid color and no marker. All cells are part of the grid,
-there are no holes. 
+A pair of input and output grids. Each cell of the input and the output has a valid color and no marker. All cells are part of the grid, there are no holes. 
 
-The size of the input and output grids may differ. Resizing of the grid
-may be part of the transformation.
+The size of the input and output grids may differ. Resizing of the grid may be part of the transformation.
+
+
 
 ## Grid
 
@@ -42,157 +49,198 @@ A square shaped, 2D arrangement of cells from 1x1 to 32x32 in size.
 
 ### Grid cell
 
-Each grid call may have a color and a marker independently.
+Each grid cell independently have a color and a marker.
 
 #### Cell color
 
 - 0..9: Specific color
-- 14: Empty cell (has no color)
+- 14 (0x0e): Empty cell (has no color)
 
-No cells of the sample input and output grids are empty.
-Empty cells may happen in internal states during program execution.
+No cells of the sample input and output grids are empty. Empty cells may only happen in internal states during program execution, they allow for changing the grid size (pad and crop).
 
 #### Cell marker
 
-- 0: No marker
-- 1..216: Markers
+- 0..249: Specific marker
+- 255: No marker
 
-Input and output grids have no markers.
-During program execution some cells may be empty or have markers.
-Markers are ignored while comparing the program state to the expected output.
+Input and output grids have no markers. During program execution some cells may be empty or have markers. Markers are ignored while verifying the program's output, however it is nice to clear the markers at the end of program for easier comprehension by humans.
+
+
 
 ## Rule
 
-A rule matches neighborhoods anywhere in the grid, including cells
-outside the grid. On a match the target (center) cell is modified
-according to the rule's output.
+A rule matches a neighborhood of cells anywhere in the grid, including cells outside the grid. On match the color and/or the marker on the target (center) cell may be modified according to the rule's output.
 
-A rule is first matches everywhere, then the matching target cells
-are updated. A rule is repeated as long as there is any change or
-up to the maximum repetition specified by the rule.
+Each rule is applied in each position independently, taking the previous step's output as input. (The first rule takes the sample's input.) For each matching position the target cell is updated according to the rule's output specifications.
+
+Each rule has only a single target cell. However, it does not reduce generality. The rule can set a marker on the target cell, then use subsequent rules to write any pattern around the target cell. 
+
+See also: [Rule options](#Rule options)
+
 
 ### Neighborhood
 
-Square of cell rules of an odd number:
+Cell rules are a square of cells of an odd number:
 
 - 1x1
 - 3x3
 - ...
 - 31x31
 
+Since cell rules can be unconstrained, it does not reduce generality at all. Distances greater than 15 can be bridged using markers, but it should be a really rare case. Large neighborhoods are expected to be sparse, but this is not a requirement. 
+
+The maximum grid and rule sizes are designed to fit in 32x32, allowing for more efficient CA engine implementations. This also allows a single cell of padding around the maximum ARC AGI grid size of 30x30.
+
 #### Cell rule
 
 - 0..9: Condition on a specific color
-- 14: Empty cell (no color)
-- 15: Unconditional (anything)
+- 14 (0x0e): Empty cell
+- 15 (0x0f): Unconditional (free)
 
 #### Marker rule
 
-- 0: No marker
-- 1..216: Specific marker
-- 255: Unconditional (anything)
+- 0..249: Specific marker
+- 254 (0xfe): No marker
+- 255 (0xff): Unconditional (free)
 
-Cells outside the grid are accounted for as empty cells (no color)
-with no marker.
+Cells outside the grid are treated as empty cells (no color) with no marker.
+
+See also: [Rule options](#Rule options)
 
 ### Output
 
-The center cell of the neighborhood is the target cell. Where the rule
-matches the target cell is overwritten according to the rule's output.
+The center cell of the neighborhood is the target cell. Where the rule matches the target cell is overwritten according to the rule's output.
 
-No output (no color, no marker) is allowed, because it is useful
-for padding or cropping the grid without making any other changes. 
+No output (no color, no marker) is allowed, because it is useful for padding or cropping the grid without making any other changes. 
 
 #### Output color
 
 Specifies how to change the color of the target cell on a rule match.
 
-- 0..9: Set the color
-- 14: Set the cell empty
-- 15: Do not change the color
+- 0..9: Set a specific color
+- 14 (0x0e): Empty the cell
+- 15 (0x0f): Do not change the color
 
 #### Output marker
 
 Specifies how to change the marker of the target cell on a rule match.
 
-- 0: Clear the marker
-- 1..216: Set the marker
-- 255: Do not change the marker
+- 0..249: Set a specific marker
+- 253 (0xfd): Delete the marker (if any)
+- 255 (0xff): Do not change the marker
+
 
 ### Rule options
 
 #### Enable
 
-Allows for toggling a single rule.
+Allows for toggling a single rule. It allows for experimenting with different approaches in the same tree without having to remove anything.
 
-#### Repeat
+#### Invert
 
-Allow for repeating the rule as there is any change.
+Inverts the match result. The rule's action will only be taken at positions which do not match the neighborhood.
 
-There is a configurable sanity limit of 1024 repetitions. The
-program fails with a clear error message on reaching this limit.
+#### Single
+
+Matches only a single position, which is the first matching one in top-to-bottom, left-to-right order. It allows for processing each matching cell separately by placing a unique marker on it. 
 
 #### Wrap
 
-Neighborhood cells outside the grid are considered empty (no color, no marker) by default.
-Enabling the wrap flag causes the neighborhood to wrap around on the edges instead.
+By default, any neighborhood cells which lie outside the grid's boundary are considered as empty (no color, no marker).  Enabling the wrap flag causes the neighborhood to wrap around on the edges instead.
 
-#### Pad
+#### Keep, pad or crop
 
-Before each evaluation of this rule the input grid is padded by empty cells along
-each edge which contains at least one cell with a color. Markers are ignored. 
+After each evaluation of the rule the grid's size may be changed by up to one cell:
 
-Up to one pixel of padding is added along each of the four directions.
-Padding is skipped along an axis if the grid size has reached the maximum of 32.
+- Keep: No change
+- Pad: Add a row/column of empty cells along each non-empty edge
+- Crop: Remove a row/column of empty cells along each empty edge
 
-Padding happens before each evaluation of the rule, therefore the same rule can
-gradually grow of the grid.
+An edge is empty if it consists only of empty cells. Each edge in the four directions are processed separately.
 
-#### Crop
+Padding won't happen in a direction if the grid has already reached it maximum size of 31. Cropping will not happen in a direction where the grid size is already 1.
 
-After each evaluation of this rule the output grid is cropped by removing any edge
-which contains no color. Markers are ignored. Up to one pixel wide edge is removed
-along each of the four directions after each evaluation. 
+In order to pad by multiple rows/columns something (a color or marker) has to be placed on each newly added row/column of cells, so the repeated padding is effective. This allows for the precise control of padding.
 
-The resulting grid may still contain holes of empty cells, they are not filled. 
-The minimum grid size of 1x1 is honored.
+#### Repeat
 
-Cropping happens after each evaluation of the rule, therefore the same rule can
-gradually shrink of the grid.
+If enabled, the rule will be applied repeatedly as long as there is a change. There is a sanity limit of 1024 repetitions.
+
+
 
 ## Group
 
-Rules are stored inside a nested tree of groups. There is a Root group
-(hidden in the UI), which cannot be deleted. Each group contains
-a sequence of rules and groups. On running the program each
-enabled group and rule is applied to each sample in 
-depth first, left to right order of tree traversal. 
+Rules are stored inside a nested tree of groups. There is a root group (the program itself), which cannot be deleted. 
+
+Each group may contain a sequence of rules and groups. On running the program each enabled group and rule is applied to each sample in a depth first, left to right order of tree traversal.
 
 ### Group options
 
 #### Enable
 
-Allows for toggling a group of rules. This flag allows for working on
-multiple approaches inside the same program.
+Allows for toggling a group of rules. This flag allows for working on multiple approaches inside the same program.
 
 #### Repeat
 
-Allow for repeating the group as long as there is any change.
+If enabled, the group is repeated as there is any change. There is a configurable sanity limit of 1024 repetitions.
 
-There is a configurable sanity limit of 1024 repetitions. The
-program fails with a clear error message on reaching this limit.
+#### Permutations
+
+If the group has no permutations defined, then the group will run its children once with no change.
+
+If there are permutations listed, then the group will run its children once for each permutation.
+
+Each permutation may swap two colors (including the markers colors), two markers (applied after the color change) or change the orientation of the rule.
+
+There are 8 orientations in total:
+
+- Each of the 4 directions
+- Normal or mirrored along the X axis (Y symmetry plane)
+
+The UI provides some convenience in adding the typical list of color, digit marker and direction permutations.
+
+CTRL-click on direction permutations mirror them. Right click resets them.
+
+
 
 ## Program
 
-A CA programs consists of a sequence of rules. 
-A program with zero rules reproduces its input as output. 
-There is no hardcoded upper limit on the number of rules in a program.
+A CA programs consists of rules arranged in a tree of groups. The program is represented by the contents of its root group. A program (or a group) with zero rules reproduces its input as output. 
 
-### Evaluation
+There is no hardcoded upper limit on the number of rules in a program, however practicality prefers small, explainable programs.
 
-Programs opened in the editor are evaluated automatically on load and after each change to the rules.
+The program execution is fully deterministic per design.
 
-## Configuration
+### Saving/loading programs
+
+On desktop platforms use the Open and Save buttons to load/save a local JSON file.
+
+On the Web it can only be done via the clipboard, which provides JSON output.
+
+### Autosave
+
+The application automatically saves the program on change, but at most once every 10 seconds or when the task's tab or the application is closed. For each program a backup (`.bak`) file is also kept.
+
+Autosave locations:
+
+#### Linux
+
+`~/.local/share/CAPED/Programs/`
+
+#### Windows
+
+`%APPDATA%\CAPED\Programs\`
+
+
+
+## CLI/API
+
+An CLI or API is planned to connect this application to an automated program synthesis system. This will be useful for machine learning research.
+
+Please reach out if you're interested in integrating this application as a debugging tool or developing it into a full game.
+
+
+## TBD: Configuration
 
 Configuration files are saved into the respective folder when the program is first run.
 
@@ -204,13 +252,8 @@ to edit them only while the program is not running, so your changes are not over
 
 ### Linux
 
-- `~/.config/caped`
+`~/.local/share/CAPED/config.toml`
 
 ### Windows
 
-- `%AppData%\caped`
-
-## API
-
-TBD: Connecting Python code as client or server to the program for automated program synthesis
-or to replace the CA evaluation with custom rules.
+`%AppData%\CAPED\config.toml`

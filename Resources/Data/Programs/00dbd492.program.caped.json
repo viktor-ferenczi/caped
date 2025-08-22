@@ -6,7 +6,7 @@
     "type": "Group",
     "children": [
       {
-        "title": "Record gap size",
+        "title": "Measure",
         "enable": true,
         "repeat": false,
         "type": "Group",
@@ -21,13 +21,13 @@
             "single": false,
             "resize": 0,
             "output_color": 15,
-            "output_marker": 217,
+            "output_marker": 201,
             "neighborhood": {
               "size": {
                 "x": 3,
                 "y": 3
               },
-              "cells": "02ff000002ff00000fff000002ff000000ff04000fff00000fff00000fff00000fff0000"
+              "cells": "02ff000002ff00000fff000002ff00000fff04000fff00000fff00000fff00000fff0000"
             }
           },
           {
@@ -40,13 +40,13 @@
             "single": false,
             "resize": 0,
             "output_color": 15,
-            "output_marker": 117,
+            "output_marker": 102,
             "neighborhood": {
               "size": {
                 "x": 3,
                 "y": 3
               },
-              "cells": "0fd900000fff00000fff00000fff000000ff04000fff00000fff00000fff00000fff0000"
+              "cells": "0fc900000fff00000fff00000fff000000ff04000fff00000fff00000fff00000fff0000"
             }
           },
           {
@@ -59,26 +59,26 @@
             "single": false,
             "resize": 0,
             "output_color": 15,
-            "output_marker": 92,
+            "output_marker": 78,
             "neighborhood": {
               "size": {
                 "x": 3,
                 "y": 3
               },
-              "cells": "0f7500000fff00000fff00000fff000000ff04000fff00000fff00000fff00000fff0000"
+              "cells": "0f6600000fff00000fff00000fff000000ff04000fff00000fff00000fff00000fff0000"
             }
           }
         ],
         "permutations": []
       },
       {
-        "title": "Fo each color",
+        "title": "Fill",
         "enable": true,
         "repeat": false,
         "type": "Group",
         "children": [
           {
-            "title": "Fill at the marker",
+            "title": "",
             "enable": true,
             "repeat": false,
             "type": "Rule",
@@ -93,74 +93,65 @@
                 "x": 3,
                 "y": 3
               },
-              "cells": "0fff00000fff00000fff00000fff00000f5c04000fff00000fff00000fff00000fff0000"
+              "cells": "0fff00000fff00000fff00000fff00000f4e04000fff00000fff00000fff00000fff0000"
             }
           },
           {
-            "title": "Repeatedly",
+            "title": "",
             "enable": true,
             "repeat": true,
             "type": "Group",
             "children": [
               {
-                "title": "In each direction",
+                "title": "",
                 "enable": true,
                 "repeat": false,
-                "type": "Group",
-                "children": [
-                  {
-                    "title": "Flood fill",
-                    "enable": true,
-                    "repeat": false,
-                    "type": "Rule",
-                    "invert": false,
-                    "wrap": false,
-                    "single": false,
-                    "resize": 0,
-                    "output_color": 3,
-                    "output_marker": 253,
-                    "neighborhood": {
-                      "size": {
-                        "x": 3,
-                        "y": 3
-                      },
-                      "cells": "0fff000003ff00000fff00000fff000000ff04000fff00000fff00000fff00000fff0000"
-                    }
-                  }
-                ],
-                "permutations": [
-                  {
-                    "color1": 15,
-                    "color2": 15,
-                    "marker1": 255,
-                    "marker2": 255,
-                    "orientation": 0
+                "type": "Rule",
+                "invert": false,
+                "wrap": false,
+                "single": false,
+                "resize": 0,
+                "output_color": 3,
+                "output_marker": 253,
+                "neighborhood": {
+                  "size": {
+                    "x": 3,
+                    "y": 3
                   },
-                  {
-                    "color1": 15,
-                    "color2": 15,
-                    "marker1": 255,
-                    "marker2": 255,
-                    "orientation": 1
-                  },
-                  {
-                    "color1": 15,
-                    "color2": 15,
-                    "marker1": 255,
-                    "marker2": 255,
-                    "orientation": 2
-                  },
-                  {
-                    "color1": 15,
-                    "color2": 15,
-                    "marker1": 255,
-                    "marker2": 255,
-                    "orientation": 3
-                  }
-                ]
+                  "cells": "0fff00000fff00000fff000003ff000000ff04000fff00000fff00000fff00000fff0000"
+                }
               }
             ],
-            "permutations": []
+            "permutations": [
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 1
+              },
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 2
+              },
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 3
+              }
+            ]
           }
         ],
         "permutations": [
@@ -174,15 +165,15 @@
           {
             "color1": 3,
             "color2": 4,
-            "marker1": 255,
-            "marker2": 255,
+            "marker1": 103,
+            "marker2": 102,
             "orientation": 0
           },
           {
             "color1": 3,
             "color2": 8,
-            "marker1": 255,
-            "marker2": 255,
+            "marker1": 203,
+            "marker2": 201,
             "orientation": 0
           }
         ]

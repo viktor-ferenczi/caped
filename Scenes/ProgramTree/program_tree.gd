@@ -271,6 +271,7 @@ func _on_button_clicked(item: TreeItem, _column: int, id: int, mouse_button_inde
 func on_output_clicked(node: ProgNode, mouse_button_index):
 	if node is Rule:
 		if mouse_button_index == 1:
+			select_node(node)
 			picker.prepare_picking_cell(PickerTarget.new(node), true)
 			var item := items[node.pnid]
 			var button_rect := get_item_area_rect(item, 0, 0)

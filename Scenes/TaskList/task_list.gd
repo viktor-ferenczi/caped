@@ -11,6 +11,8 @@ signal task_activated(task: Task)
 @onready var test_box := $VBox/HBox/Scroll/Preview/Test
 @onready var test_preview := $VBox/HBox/Scroll/Preview/Test/Samples
 
+@onready var info_dialog := get_tree().root.get_node("/root/Application/InfoDialog") as Window
+
 const separator_plus_scrollbar_width := 24 + 24
 
 
@@ -73,3 +75,7 @@ func _on_train_resized() -> void:
 func _on_test_resized() -> void:
 	if is_node_ready():
 		test_preview.update_sizes(test_box.size.x - separator_plus_scrollbar_width)
+
+
+func _on_info_pressed() -> void:
+	info_dialog.popup_centered()

@@ -576,6 +576,7 @@ func _on_file_dialog_file_selected(path: String) -> void:
 			var json := JSON.stringify(data)
 			var file := FileAccess.open(path, FileAccess.WRITE)
 			file.store_string(json)
+			file.close()
 	file_operation = FileDialogOperation.None
 
 
