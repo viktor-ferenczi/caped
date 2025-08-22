@@ -7,9 +7,10 @@ signal task_activated(task: Task)
 @onready var task_tree := $VBox/HBox/TaskTree as TaskTree
 @onready var preview_scroll := $VBox/HBox/Scroll as ScrollContainer
 @onready var train_box := $VBox/HBox/Scroll/Preview/Train
-@onready var train_preview := $VBox/HBox/Scroll/Preview/Train/Samples
+@onready var train_preview := $VBox/HBox/Scroll/Preview/Train/Samples as SampleGrid
 @onready var test_box := $VBox/HBox/Scroll/Preview/Test
-@onready var test_preview := $VBox/HBox/Scroll/Preview/Test/Samples
+@onready var test_preview := $VBox/HBox/Scroll/Preview/Test/Samples as SampleGrid
+@onready var leaderboard := $VBox/HBox/Scroll/Preview/Test/Leaderboard as Leaderboard
 
 @onready var info_dialog := get_tree().root.get_node("/root/Application/InfoDialog") as Window
 

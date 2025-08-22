@@ -1,14 +1,14 @@
-[gd_scene load_steps=5 format=3 uid="uid://cklbmjhmiih0c"]
+[gd_scene load_steps=6 format=3 uid="uid://cklbmjhmiih0c"]
 
 [ext_resource type="Script" uid="uid://dut5aeowv4u2m" path="res://Scenes/TaskList/task_filter.gd" id="2_5byqf"]
 [ext_resource type="Script" uid="uid://dtxuwa6pqihp1" path="res://Scenes/TaskList/task_list.gd" id="2_ldygb"]
 [ext_resource type="Script" uid="uid://bhffkloeuglpj" path="res://Scenes/TaskList/task_tree.gd" id="4_qapiu"]
+[ext_resource type="PackedScene" uid="uid://d1p338f368pla" path="res://Scenes/Leaderboard/Leaderboard.tscn" id="5_nrmyy"]
 [ext_resource type="PackedScene" uid="uid://d240oyp0ix4ub" path="res://Scenes/SampleGrid/SampleGrid.tscn" id="6_ck8yc"]
 
 [node name="TaskList" type="MarginContainer"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+offset_right = 1228.0
+offset_bottom = 200.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_ldygb")
@@ -186,7 +186,7 @@ horizontal_alignment = 1
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="HSeparator" type="VSeparator" parent="VBox/HBox/Scroll/Preview"]
+[node name="Separator" type="VSeparator" parent="VBox/HBox/Scroll/Preview"]
 layout_mode = 2
 size_flags_horizontal = 4
 
@@ -195,6 +195,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 theme_override_constants/separation = 16
+
+[node name="Leaderboard" parent="VBox/HBox/Scroll/Preview/Test" instance=ExtResource("5_nrmyy")]
+visible = false
+layout_mode = 2
+
+[node name="Separator" type="HSeparator" parent="VBox/HBox/Scroll/Preview/Test"]
+visible = false
+layout_mode = 2
 
 [node name="Label" type="Label" parent="VBox/HBox/Scroll/Preview/Test"]
 layout_mode = 2

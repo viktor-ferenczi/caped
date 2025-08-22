@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://d1p338f368pla"]
+
+[ext_resource type="Script" uid="uid://i74muuhx3ola" path="res://Scenes/Leaderboard/leaderboard.gd" id="1_fyh68"]
+
+[node name="Leaderboard" type="MarginContainer"]
+custom_minimum_size = Vector2(0, 200)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+script = ExtResource("1_fyh68")
+
+[node name="Tree" type="Tree" parent="."]
+layout_mode = 2
+columns = 3
+column_titles_visible = true
+hide_root = true
+select_mode = 1

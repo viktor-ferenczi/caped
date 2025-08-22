@@ -7,7 +7,7 @@ const TRACE = false
 const FORMAT_VERSION = "caped-0.1"
 
 @onready var tab_container := $TabContainer as TabContainer
-@onready var task_list := $TabContainer/TaskList as TaskList
+@onready var task_list := $TabContainer/Tasks as TaskList
 
 @onready var task_editor_scene := preload("res://Scenes/TaskEditor/TaskEditor.tscn")
 @onready var close_tab_icon := preload("res://Resources/Icons/CloseTabSmall.png")
@@ -37,7 +37,7 @@ static func verify_data_version(data: Variant, type: String) -> String:
 func _ready():
 	# FIXME: Make the UI scale configurable
 	var screen := DisplayServer.window_get_current_screen()
-	var screen_size := DisplayServer.screen_get_size(screen)
+	var screen_size := get_viewport().get_visible_rect().size if OS.get_name() == "Web" else Vector2(DisplayServer.screen_get_size(screen))
 	ui_scale = round(min(screen_size.x / 1920.0, screen_size.y / 1080.0) * 8.0) / 8.0
 	if Application.DEBUG:
 		print("UI scale: %.3f" % ui_scale)

@@ -35,10 +35,10 @@ visible = false
 layout_mode = 2
 current_tab = 0
 
-[node name="TaskList" parent="TabContainer" instance=ExtResource("2_q3nw3")]
+[node name="Tasks" parent="TabContainer" instance=ExtResource("2_q3nw3")]
 layout_mode = 2
 metadata/_tab_index = 0
 
 [connection signal="tab_button_pressed" from="TabContainer" to="." method="_on_tab_button_pressed"]
 [connection signal="tab_selected" from="TabContainer" to="." method="_on_tab_selected"]
-[connection signal="task_activated" from="TabContainer/TaskList" to="." method="_on_task_list_task_activated"]
+[connection signal="task_activated" from="TabContainer/Tasks" to="." method="_on_task_list_task_activated"]
