@@ -52,6 +52,9 @@ func load_task(tid: String):
 			}
 		]
 	}
+	
+	for i in range(9):
+		data["players"].append(data["players"][0])
 
 	if data["players"].is_empty():
 		var row := tree.create_item() as TreeItem

@@ -8,7 +8,7 @@ signal task_activated(task: Task)
 @onready var preview_scroll := $VBox/HBox/Scroll as ScrollContainer
 @onready var train_box := $VBox/HBox/Scroll/Preview/Train
 @onready var train_preview := $VBox/HBox/Scroll/Preview/Train/Samples as SampleGrid
-@onready var test_box := $VBox/HBox/Scroll/Preview/Test
+@onready var test_vsplit := $VBox/HBox/Scroll/Preview/Test
 @onready var leaderboard := $VBox/HBox/Scroll/Preview/Test/Leaderboard as Leaderboard
 @onready var test_preview := $VBox/HBox/Scroll/Preview/Test/VBox/Samples as SampleGrid
 
@@ -26,6 +26,7 @@ func load_task(task: Task) -> void:
 	
 	
 func load_leaderboard(tid: String):
+	test_vsplit.split_offset = -test_vsplit.size.y
 	leaderboard.load_task(tid)
 
 
@@ -33,7 +34,7 @@ func update_preview_sizes() -> void:
 	if not is_node_ready():
 		return
 	train_preview.update_sizes(train_box.size.x - separator_plus_scrollbar_width)
-	test_preview.update_sizes(test_box.size.x - separator_plus_scrollbar_width)
+	test_preview.update_sizes(test_vsplit.size.x - separator_plus_scrollbar_width)
 
 
 func update_task(task: Task) -> void:
@@ -80,7 +81,7 @@ func _on_train_resized() -> void:
 
 func _on_test_resized() -> void:
 	if is_node_ready():
-		test_preview.update_sizes(test_box.size.x - separator_plus_scrollbar_width)
+		test_preview.update_sizes(test_vsplit.size.x - separator_plus_scrollbar_width)
 
 
 func _on_info_pressed() -> void:
