@@ -22,7 +22,7 @@ const int FLAG_MATCH = 8;
 uniform float time; // Time in seconds, wraps around every hour
 uniform ivec2 size; // Grid size
 uniform sampler2D grid; // RGB8 texture with grid cell values: R=color, G=marker, B=flags (1=pushed, 2=highlight)
-uniform sampler2DArray atlas: source_color; // 1024x1024 RGBA8 atlas of all the button and cell textures
+uniform sampler2DArray atlas: source_color; // RGBA8 atlas of all the button and cell textures
 uniform bool showing_rule; // True for rule visualization, false for input/output grids
 
 // Optimization: Precalculated variables constant for all pixels rendered

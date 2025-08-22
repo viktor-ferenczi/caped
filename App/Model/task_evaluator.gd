@@ -5,6 +5,7 @@ var task: Task
 var program: Program
 var train_evaluators: Array[SampleEvaluator] = []
 var test_evaluators: Array[SampleEvaluator] = []
+var reached_maximum_iteration: bool
 var solved: bool
 
 
@@ -22,7 +23,10 @@ func evaluate_samples(samples: Array[Sample]) -> Array[SampleEvaluator]:
 		var sa := SampleEvaluator.new()
 		sa.evaluate(program, sample)
 		evaluators.append(sa)
-		solved = solved and sa.solved
+		if sa.reached_maximum_iteration:
+			reached_maximum_iteration = true
+		if not sa.solved:
+			solved = false
 	return evaluators
 
 

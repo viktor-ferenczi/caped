@@ -89,6 +89,10 @@ func run_and_reload() -> void:
 	if Application.DEBUG:
 		eval_stopper.finish()
 		
+	if task_evaluator.reached_maximum_iteration:
+		print("WARNING: Reached the maximum iteration limit of %d" % Application.max_iteration_count)
+		# TODO: Implement user visible warning
+		
 	if task.program.solved != task_evaluator.solved:
 		task.set_solved(task_evaluator.solved)
 		if Application.DEBUG and task.program.solved:

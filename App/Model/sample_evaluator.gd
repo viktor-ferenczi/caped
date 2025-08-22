@@ -4,6 +4,7 @@ class_name SampleEvaluator
 var sample: Sample
 var permutation_stack: Array[Permutation] = []
 var node_evals: Dictionary[int, Array] = {}  # Dictionary[int, Array[Evaluation]]
+var reached_maximum_iteration: bool
 var solved: bool
 
 
@@ -18,6 +19,10 @@ func new_evaluation(pnid: int, input: Grid, actual_rule: Rule = null) -> Evaluat
 	if evals == null:
 		evals = [] as Array[Evaluation]
 		node_evals[pnid] = evals
+	
+	if len(evals) >= Application.max_iteration_count:
+		reached_maximum_iteration = true
+		return null
 	
 	var eval := Evaluation.new()
 	evals.append(eval)

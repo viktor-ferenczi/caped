@@ -207,9 +207,14 @@ CTRL-click on direction permutations mirror them. Right click resets them.
 
 A CA programs consists of rules arranged in a tree of groups. The program is represented by the contents of its root group. A program (or a group) with zero rules reproduces its input as output. 
 
-There is no hardcoded upper limit on the number of rules in a program, however practicality prefers small, explainable programs.
+The program execution is fully deterministic by design.
 
-The program execution is fully deterministic per design.
+Practicality prefers small, explainable programs.
+
+Technical upper limits established by the CA execution engine and UI usability:
+- 4095 groups and rules in total in one program (too much to be explainable)
+- Maximum group depth of 255 (should not ever be needed)
+- Maximum iteration count of 65536 (runtime limit and memory limit for debugging)
 
 ### Saving/loading programs
 

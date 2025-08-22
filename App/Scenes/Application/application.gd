@@ -16,6 +16,7 @@ static var ui_scale: float = 1.0
 static var program_dir: String = "user://Programs"
 static var autosave_period: int = 10 # s
 static var clipboard_check_period: int = 1000 # ms
+static var max_iteration_count: int = 65536
 
 
 static func add_data_version(data: Variant, type: String) -> void:

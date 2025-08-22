@@ -7,8 +7,6 @@ This application allows for the development of CA programs to solve ARC tasks.
 - [ARC Prize](https://arcprize.org/) Home
 - [ARC AGI 2](https://www.kaggle.com/competitions/arc-prize-2025) Kaggle competition
 
-This application allows for the development of CA programs to solve ARC tasks.
-
 If you like my work, please consider [supporting me](https://www.paypal.com/paypalme/vferenczi/).
 
 If you need specific software development work, then please feel free to reach out directly.
@@ -89,7 +87,7 @@ Cell rules are a square of cells of an odd number:
 - ...
 - 31x31
 
-Since cell rules can be unconstrained, it does not reduce generality at all. Distances greater than 15 can be bridged using markers, but it should be a really rare case. Large neighborhoods are expected to be sparse, but this is not a requirement.
+Since cell rules can be unconstrained, it does not reduce generality at all. Distances greater than 15 can be bridged using markers, but it should be a really rare case. Large neighborhoods are expected to be sparse, but this is not a requirement. 
 
 The maximum grid and rule sizes are designed to fit in 32x32, allowing for more efficient CA engine implementations. This also allows a single cell of padding around the maximum ARC AGI grid size of 30x30.
 
@@ -209,9 +207,14 @@ CTRL-click on direction permutations mirror them. Right click resets them.
 
 A CA programs consists of rules arranged in a tree of groups. The program is represented by the contents of its root group. A program (or a group) with zero rules reproduces its input as output. 
 
-There is no hardcoded upper limit on the number of rules in a program, however practicality prefers small, explainable programs.
+The program execution is fully deterministic by design.
 
-The program execution is fully deterministic per design.
+Practicality prefers small, explainable programs.
+
+Technical upper limits established by the CA execution engine and UI usability:
+- 4095 groups and rules in total in one program (too much to be explainable)
+- Maximum group depth of 255 (should not ever be needed)
+- Maximum iteration count of 65536 (runtime limit and memory limit for debugging)
 
 ### Saving/loading programs
 

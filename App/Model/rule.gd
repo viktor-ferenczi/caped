@@ -104,13 +104,16 @@ func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	
 	
 func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
-	for iteration in range(1024):
+	for iteration in range(Application.max_iteration_count + 1):
 		var previous := grid
 		
 		# Having to clone due to the Match flags
 		# FIXME: The second argument is the match_flags, it may need
 		#        to be handled more optimally than cloning all the time
 		var eval := evaluator.new_evaluation(pnid, grid.clone(), self)
+		if eval == null:
+			# Reached the maximum iteration count
+			break
 
 		grid = apply(grid, eval.input)
 		

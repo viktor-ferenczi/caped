@@ -198,10 +198,13 @@ func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 
 
 func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
-	for iteration in range(1024):
+	for iteration in range(Application.max_iteration_count + 1):
 		var previous := grid
 		
 		var eval := evaluator.new_evaluation(pnid, grid)
+		if eval == null:
+			# Reached the maximum iteration count
+			break
 	
 		for child in children:
 			grid = child.evaluate(evaluator, grid)
