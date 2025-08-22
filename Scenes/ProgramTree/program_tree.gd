@@ -305,7 +305,7 @@ func _on_picker_completed(target: Variant, selected_color: int, selected_marker:
 
 func on_enabled_clicked(node: ProgNode):
 	node.enable = not node.enable
-	if node is Group:
+	if node is Group and not node.enable:
 		node.collapsed = true
 	program_changed.emit()
 	
