@@ -425,7 +425,7 @@
         "permutations": []
       },
       {
-        "title": "Clear below the digits",
+        "title": "Remove color",
         "enable": true,
         "repeat": false,
         "type": "Group",
