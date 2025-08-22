@@ -6,7 +6,6 @@
 .import/
 export.cfg
 export_credentials.cfg
-Export/
 
 # Imported translations (automatically generated from CSV files)
 *.translation
@@ -25,3 +24,9 @@ __pycache__
 *.pyc
 *.pyo
 *.pyd
+
+# Project
+*.bak
+/Temp/
+/App/Export/
+/App/Resource/Icons/Generated/
