@@ -1,0 +1,14 @@
+export CAPED_SERVER_DIR=$HOME/server
+export CAPED_BACKUP_DIR=$HOME/backup
+export CAPED_DATA_DIR=$HOME/data
+export CAPED_LOG_DIR=$HOME/log
+
+export CAPED_SAVE_PERIOD=60
+
+export CAPED_BASE_URI=http://localhost:5010
+export CAPED_TIMEOUT=3
+
+export CAPED_BACKUP_REMOTE_NAME=drive
+export CAPED_BACKUP_REMOTE_DIR=PluginLoaderBackups
+
+export ASPNETCORE_LOGGING__CONSOLE__DISABLECOLORS=true
