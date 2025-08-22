@@ -138,8 +138,8 @@ func on_mouse_button_released(button_index: int) -> void:
 		return
 	
 	if grid.is_valid_position(pressed_position):
-		cell_clicked.emit(grid, pressed_position, button_index)
 		grid.clear_flag(pressed_position, Grid.Flags.Pressed)
+		cell_clicked.emit(grid, pressed_position, button_index)
 		
 	pressed_position = INVALID_POSITION
 	load_textures()

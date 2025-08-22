@@ -91,9 +91,9 @@ func run_and_reload() -> void:
 		
 	if task.program.solved != task_evaluator.solved:
 		task.set_solved(task_evaluator.solved)
-		task_changed.emit(task)
 		if Application.DEBUG and task.program.solved:
 			print("Solved %s" % task.tid)
+		task_changed.emit(task)
 
 	solved_icon.visible = task.program.solved
 
