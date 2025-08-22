@@ -353,3 +353,26 @@ class ApplicationCache:
 static var cache: ApplicationCache = ApplicationCache.new()
 
 #endregion
+
+
+func count_colors_and_markers(cc: ComplexityCalculation):
+	if output_color != 0xf:
+		cc.used_colors[output_color] = true
+	
+	if output_marker != 0xff:
+		cc.used_markers[output_marker if output_marker != 0xfd else 0xfe] = true
+	
+	var sz := neighborhood.size
+	for y in range(sz.y):
+		for x in range(sz.x):
+			var p := Vector2i(x, y)
+			cc.used_colors[neighborhood.get_color(p)] = true
+			cc.used_markers[neighborhood.get_marker(p)] = true
+	
+	
+func sum_complexity(cc: ComplexityCalculation) -> float:
+	if not enable:
+		return 0.0
+	
+	var sz := neighborhood.size
+	return cc.rule_options_complexity + (sz.x * sz.y + 1) * (1 + cc.cell_complexity)

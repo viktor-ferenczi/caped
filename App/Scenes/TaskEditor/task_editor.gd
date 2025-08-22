@@ -23,6 +23,7 @@ signal task_changed(task: Task)
 @onready var actual_rule_neighborhood := $HSplit/Evaluation/VBox/Actual/Rule/Neighborhood as GridControl
 @onready var actual_rule_output := $HSplit/Evaluation/VBox/Actual/Rule/Output as GridControl
 @onready var evaluation_iteration_slider := $HSplit/Evaluation/VBox/Iteration/Slider as HSlider
+@onready var evaluation_program_complexity := $HSplit/Evaluation/VBox/Iteration/Complexity as Label
 @onready var evaluation_scroll := $HSplit/Evaluation/Scroll as ScrollContainer
 @onready var evaluation_train := $HSplit/Evaluation/Scroll/SamplesVBox/TrainSamples as SampleGrid
 @onready var evaluation_test := $HSplit/Evaluation/Scroll/SamplesVBox/TestSamples as SampleGrid
@@ -124,6 +125,12 @@ func reload_group_or_rule():
 	
 	update_iteration_slider()
 	update_button_availability()
+	update_complexity()
+
+
+func update_complexity():
+	if task.program != null and not is_equal_approx(task.program.complexity, 0.0):
+		evaluation_program_complexity.text = "Complexity: %d" % int(round(task.program.complexity))
 
 
 func update_iteration_slider():

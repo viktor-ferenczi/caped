@@ -1,127 +1,119 @@
 {
+  "application": "CAPED",
+  "complexity": 407.595527515292,
+  "format_version": "caped-0.1",
   "root": {
-    "title": "00dbd492",
-    "enable": true,
-    "repeat": false,
-    "type": "Group",
     "children": [
       {
-        "title": "Measure",
-        "enable": true,
-        "repeat": false,
-        "type": "Group",
         "children": [
           {
-            "title": "",
             "enable": true,
-            "repeat": false,
-            "type": "Rule",
             "invert": false,
-            "wrap": false,
-            "single": false,
-            "resize": 0,
+            "neighborhood": {
+              "cells": "02ff000002ff00000fff000002ff00000fff04000fff00000fff00000fff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
             "output_color": 15,
             "output_marker": 201,
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          },
+          {
+            "enable": true,
+            "invert": false,
             "neighborhood": {
+              "cells": "0fc900000fff00000fff00000fff000000ff04000fff00000fff00000fff00000fff0000",
               "size": {
                 "x": 3,
                 "y": 3
-              },
-              "cells": "02ff000002ff00000fff000002ff00000fff04000fff00000fff00000fff00000fff0000"
-            }
-          },
-          {
-            "title": "",
-            "enable": true,
-            "repeat": false,
-            "type": "Rule",
-            "invert": false,
-            "wrap": false,
-            "single": false,
-            "resize": 0,
+              }
+            },
             "output_color": 15,
             "output_marker": 102,
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          },
+          {
+            "enable": true,
+            "invert": false,
             "neighborhood": {
+              "cells": "0f6600000fff00000fff00000fff000000ff04000fff00000fff00000fff00000fff0000",
               "size": {
                 "x": 3,
                 "y": 3
-              },
-              "cells": "0fc900000fff00000fff00000fff000000ff04000fff00000fff00000fff00000fff0000"
-            }
-          },
-          {
-            "title": "",
-            "enable": true,
-            "repeat": false,
-            "type": "Rule",
-            "invert": false,
-            "wrap": false,
-            "single": false,
-            "resize": 0,
+              }
+            },
             "output_color": 15,
             "output_marker": 78,
-            "neighborhood": {
-              "size": {
-                "x": 3,
-                "y": 3
-              },
-              "cells": "0f6600000fff00000fff00000fff000000ff04000fff00000fff00000fff00000fff0000"
-            }
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
           }
         ],
-        "permutations": []
+        "enable": true,
+        "permutations": [],
+        "repeat": false,
+        "title": "Measure",
+        "type": "Group"
       },
       {
-        "title": "Fill",
-        "enable": true,
-        "repeat": false,
-        "type": "Group",
         "children": [
           {
-            "title": "",
             "enable": true,
-            "repeat": false,
-            "type": "Rule",
             "invert": false,
-            "wrap": false,
-            "single": false,
-            "resize": 0,
-            "output_color": 3,
-            "output_marker": 253,
             "neighborhood": {
+              "cells": "0fff00000fff00000fff00000fff00000f4e04000fff00000fff00000fff00000fff0000",
               "size": {
                 "x": 3,
                 "y": 3
-              },
-              "cells": "0fff00000fff00000fff00000fff00000f4e04000fff00000fff00000fff00000fff0000"
-            }
+              }
+            },
+            "output_color": 3,
+            "output_marker": 253,
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
           },
           {
-            "title": "",
-            "enable": true,
-            "repeat": true,
-            "type": "Group",
             "children": [
               {
-                "title": "",
                 "enable": true,
-                "repeat": false,
-                "type": "Rule",
                 "invert": false,
-                "wrap": false,
-                "single": false,
-                "resize": 0,
-                "output_color": 3,
-                "output_marker": 253,
                 "neighborhood": {
+                  "cells": "0fff00000fff00000fff000003ff000000ff04000fff00000fff00000fff00000fff0000",
                   "size": {
                     "x": 3,
                     "y": 3
-                  },
-                  "cells": "0fff00000fff00000fff000003ff000000ff04000fff00000fff00000fff00000fff0000"
-                }
+                  }
+                },
+                "output_color": 3,
+                "output_marker": 253,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
               }
             ],
+            "enable": true,
             "permutations": [
               {
                 "color1": 15,
@@ -151,9 +143,13 @@
                 "marker2": 255,
                 "orientation": 3
               }
-            ]
+            ],
+            "repeat": true,
+            "title": "",
+            "type": "Group"
           }
         ],
+        "enable": true,
         "permutations": [
           {
             "color1": 15,
@@ -176,13 +172,18 @@
             "marker2": 201,
             "orientation": 0
           }
-        ]
+        ],
+        "repeat": false,
+        "title": "Fill",
+        "type": "Group"
       }
     ],
-    "permutations": []
+    "enable": true,
+    "permutations": [],
+    "repeat": false,
+    "title": "00dbd492",
+    "type": "Group"
   },
   "solved": true,
-  "application": "CAPED",
-  "format_version": "caped-0.1",
   "type": "Program"
 }

@@ -2,7 +2,7 @@ extends VSplitContainer
 
 @onready var iteration_box := $VBox/Iteration
 @onready var iteration_slider := $VBox/Iteration/Slider
-@onready var iteration_label := $VBox/Iteration/Label
+@onready var iteration_value := $VBox/Iteration/Value
 
 const wheel_direction: int = 1
 var wheel_scroll_enabled: bool
@@ -31,7 +31,7 @@ func set_iteration(count: int, iteration: int):
 	
 	
 func update_iteration_label():
-	iteration_label.text = "%d / %d" % [1 + iteration_slider.value, 1 + iteration_slider.max_value]
+	iteration_value.text = "%d / %d" % [1 + iteration_slider.value, 1 + iteration_slider.max_value]
 
 
 func _on_slider_value_changed(_value: float) -> void:

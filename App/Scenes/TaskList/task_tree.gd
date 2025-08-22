@@ -8,33 +8,33 @@ var root_item: TreeItem
 var current_source: int = -1
 var tasks: Dictionary[String, Task] = {}
 
-const source_filenames: Array[String] = [
+const SOURCE_FILENAMES: Array[String] = [
 	"kaggle_training.caped.json",
 	"kaggle_evaluation.caped.json",
 	"github_training.caped.json",
 	"github_evaluation.caped.json",
 ]
 
+const COLUMNS = [
+	# Title, MinSize, Expand, Align
+	["Task ID", 40, false, HORIZONTAL_ALIGNMENT_LEFT],
+	["Train", 20, false, HORIZONTAL_ALIGNMENT_CENTER],
+	["Test", 20, false, HORIZONTAL_ALIGNMENT_CENTER],
+	["Size", 60, false, HORIZONTAL_ALIGNMENT_LEFT],
+	["Colors", 60, false, HORIZONTAL_ALIGNMENT_LEFT],
+	["Program", 60, false, HORIZONTAL_ALIGNMENT_LEFT],
+	["Complexity", 60, false, HORIZONTAL_ALIGNMENT_RIGHT],
+]
 
-func _ready():
-	set_columns(6)
-	set_column_title(0, "Task ID")
-	set_column_title(1, "#Train")
-	set_column_title(2, "#Test")
-	set_column_title(3, "Size")
-	set_column_title(4, "Colors")
-	set_column_title(5, "Program")
-	
-	for i in range(columns):
-		set_column_title_alignment(i, HORIZONTAL_ALIGNMENT_LEFT)
-		
-	set_column_custom_minimum_width(0, 100)
-	set_column_custom_minimum_width(1, 40)
-	set_column_custom_minimum_width(2, 40)
-	set_column_custom_minimum_width(3, 60)
-	set_column_custom_minimum_width(4, 60)
-	set_column_custom_minimum_width(5, 60)
-	
+
+func _ready() -> void:
+	columns = len(COLUMNS)
+	for c in range(columns):
+		set_column_title(c, COLUMNS[c][0])
+		set_column_custom_minimum_width(c, COLUMNS[c][1])
+		set_column_expand(c, COLUMNS[c][2])
+		set_column_title_alignment(c, COLUMNS[c][3])
+
 	
 func clear_tree():
 	clear()
@@ -56,6 +56,10 @@ func update_task_fields(row: TreeItem, task: Task) -> void:
 	row.set_text(3, Task.SizeKind.keys()[task.size_kind])
 	row.set_text(4, Task.ColorKind.keys()[task.color_kind])
 	row.set_text(5, Task.ProgramKind.keys()[task.program_kind])
+	row.set_text(6, str(int(round(task.program.complexity))) if task.program != null and not is_equal_approx(task.program.complexity, 0.0) else "")
+	
+	for c in range(columns):
+		row.set_text_alignment(c, get_column_title_alignment(c))
 
 
 func update_task(task: Task) -> void:
@@ -85,13 +89,13 @@ func load_taskset(filename: String):
 func refresh_tree(filter: TaskFilter):
 	if filter.source_index != current_source:
 		current_source = filter.source_index
-		load_taskset(source_filenames[current_source])
+		load_taskset(SOURCE_FILENAMES[current_source])
 	
 	clear_tree()
 	
 	var sorted_tasks: Array[Variant] = []
 	for task in tasks.values():
-		var sort_key: Variant = task.get_sort_tuple()[filter.sort_column - 1]
+		var sort_key: Variant = task.get_sort_tuple()[filter.sort_column]
 		sorted_tasks.append([sort_key, task.tid, task])
 		
 	sorted_tasks.sort()

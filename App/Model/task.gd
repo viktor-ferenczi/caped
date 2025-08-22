@@ -59,7 +59,8 @@ func get_program_kind_name() -> String:
 	return ProgramKind.keys()[program_kind-1]
 
 func get_sort_tuple() -> Array[Variant]:
-	return [tid, len(train_samples), len(test_samples), size_kind, color_kind, program_kind]
+	var complexity := program.complexity if program != null and not is_equal_approx(program.complexity, 0.0) else INF
+	return [tid, len(train_samples), len(test_samples), size_kind, color_kind, program_kind, complexity]
 
 
 func to_json() -> Variant:

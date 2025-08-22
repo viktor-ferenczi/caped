@@ -1,159 +1,155 @@
 {
+  "application": "CAPED",
+  "complexity": 533.051332326395,
+  "format_version": "caped-0.1",
   "root": {
-    "title": "009d5c81",
-    "enable": true,
-    "repeat": false,
-    "type": "Group",
     "children": [
       {
-        "title": "Mark each control pattern",
-        "enable": true,
-        "repeat": false,
-        "type": "Group",
         "children": [
           {
-            "title": "",
             "enable": true,
-            "repeat": false,
-            "type": "Rule",
             "invert": false,
-            "wrap": false,
-            "single": false,
-            "resize": 0,
-            "output_color": 15,
-            "output_marker": 195,
             "neighborhood": {
+              "cells": "01ff000001ff000001ff000001ff000000ff040001ff000000ff000001ff000000ff0000",
               "size": {
                 "x": 3,
                 "y": 3
-              },
-              "cells": "01ff000001ff000001ff000001ff000000ff040001ff000000ff000001ff000000ff0000"
-            }
+              }
+            },
+            "output_color": 15,
+            "output_marker": 195,
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
           },
           {
-            "title": "",
             "enable": true,
-            "repeat": false,
-            "type": "Rule",
             "invert": false,
-            "wrap": false,
-            "single": false,
-            "resize": 0,
+            "neighborhood": {
+              "cells": "01ff000000ff000001ff000000ff000001ff040000ff000001ff000001ff000001ff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
             "output_color": 15,
             "output_marker": 95,
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          },
+          {
+            "enable": true,
+            "invert": false,
             "neighborhood": {
+              "cells": "00ff000001ff000000ff000001ff000001ff040001ff000000ff000001ff000000ff0000",
               "size": {
                 "x": 3,
                 "y": 3
-              },
-              "cells": "01ff000000ff000001ff000000ff000001ff040000ff000001ff000001ff000001ff0000"
-            }
-          },
-          {
-            "title": "",
-            "enable": true,
-            "repeat": false,
-            "type": "Rule",
-            "invert": false,
-            "wrap": false,
-            "single": false,
-            "resize": 0,
+              }
+            },
             "output_color": 15,
             "output_marker": 70,
-            "neighborhood": {
-              "size": {
-                "x": 3,
-                "y": 3
-              },
-              "cells": "00ff000001ff000000ff000001ff000001ff040001ff000000ff000001ff000000ff0000"
-            }
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
           }
         ],
-        "permutations": []
+        "enable": true,
+        "permutations": [],
+        "repeat": false,
+        "title": "Mark each control pattern",
+        "type": "Group"
       },
       {
-        "title": "Fill with the marker's color",
-        "enable": true,
-        "repeat": false,
-        "type": "Group",
         "children": [
           {
-            "title": "",
             "enable": true,
-            "repeat": true,
-            "type": "Rule",
             "invert": false,
-            "wrap": true,
-            "single": false,
-            "resize": 0,
-            "output_color": 15,
-            "output_marker": 195,
             "neighborhood": {
+              "cells": "0fff00000fff00000fff00000fc300000fff04000fff00000fff00000fff00000fff0000",
               "size": {
                 "x": 3,
                 "y": 3
-              },
-              "cells": "0fff00000fff00000fff00000fc300000fff04000fff00000fff00000fff00000fff0000"
-            }
-          },
-          {
-            "title": "",
-            "enable": true,
-            "repeat": true,
-            "type": "Rule",
-            "invert": false,
-            "wrap": true,
-            "single": false,
-            "resize": 0,
+              }
+            },
             "output_color": 15,
             "output_marker": 195,
+            "repeat": true,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": true
+          },
+          {
+            "enable": true,
+            "invert": false,
             "neighborhood": {
+              "cells": "0fff00000fc300000fff00000fff00000fff04000fff00000fff00000fff00000fff0000",
               "size": {
                 "x": 3,
                 "y": 3
-              },
-              "cells": "0fff00000fc300000fff00000fff00000fff04000fff00000fff00000fff00000fff0000"
-            }
+              }
+            },
+            "output_color": 15,
+            "output_marker": 195,
+            "repeat": true,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": true
           },
           {
-            "title": "",
             "enable": true,
-            "repeat": false,
-            "type": "Rule",
             "invert": false,
-            "wrap": false,
-            "single": false,
-            "resize": 0,
+            "neighborhood": {
+              "cells": "0fff00000fff00000fff00000fff000008c304000fff00000fff00000fff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
             "output_color": 7,
             "output_marker": 255,
-            "neighborhood": {
-              "size": {
-                "x": 3,
-                "y": 3
-              },
-              "cells": "0fff00000fff00000fff00000fff000008c304000fff00000fff00000fff00000fff0000"
-            }
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
           },
           {
-            "title": "",
             "enable": true,
-            "repeat": false,
-            "type": "Rule",
             "invert": false,
-            "wrap": false,
-            "single": false,
-            "resize": 0,
-            "output_color": 15,
-            "output_marker": 253,
             "neighborhood": {
+              "cells": "0fff00000fff00000fff00000fff00000fc304000fff00000fff00000fff00000fff0000",
               "size": {
                 "x": 3,
                 "y": 3
-              },
-              "cells": "0fff00000fff00000fff00000fff00000fc304000fff00000fff00000fff00000fff0000"
-            }
+              }
+            },
+            "output_color": 15,
+            "output_marker": 253,
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
           }
         ],
+        "enable": true,
         "permutations": [
           {
             "color1": 15,
@@ -176,32 +172,37 @@
             "marker2": 255,
             "orientation": 0
           }
-        ]
+        ],
+        "repeat": false,
+        "title": "Fill with the marker's color",
+        "type": "Group"
       },
       {
-        "title": "Cleanup",
         "enable": true,
-        "repeat": false,
-        "type": "Rule",
         "invert": false,
-        "wrap": false,
-        "single": false,
-        "resize": 0,
-        "output_color": 0,
-        "output_marker": 255,
         "neighborhood": {
+          "cells": "0fff00000fff00000fff00000fff000001ff04000fff00000fff00000fff00000fff0000",
           "size": {
             "x": 3,
             "y": 3
-          },
-          "cells": "0fff00000fff00000fff00000fff000001ff04000fff00000fff00000fff00000fff0000"
-        }
+          }
+        },
+        "output_color": 0,
+        "output_marker": 255,
+        "repeat": false,
+        "resize": 0,
+        "single": false,
+        "title": "Cleanup",
+        "type": "Rule",
+        "wrap": false
       }
     ],
-    "permutations": []
+    "enable": true,
+    "permutations": [],
+    "repeat": false,
+    "title": "009d5c81",
+    "type": "Group"
   },
   "solved": true,
-  "application": "CAPED",
-  "format_version": "caped-0.1",
   "type": "Program"
 }

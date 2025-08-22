@@ -1,7 +1,6 @@
-[gd_scene load_steps=46 format=3 uid="uid://b2giwvooav5by"]
+[gd_scene load_steps=45 format=3 uid="uid://b2giwvooav5by"]
 
 [ext_resource type="Script" uid="uid://v7a0aprl1fl4" path="res://Scenes/InfoDialog/info_dialog.gd" id="1_84huv"]
-[ext_resource type="Script" uid="uid://d24itpuexiqiy" path="res://Scenes/InfoDialog/overview.gd" id="2_lbogw"]
 [ext_resource type="Script" uid="uid://dbap0gqox0ty1" path="res://addons/markdownlabel/markdownlabel.gd" id="3_wxqxd"]
 [ext_resource type="Script" uid="uid://dcx7crs23nf4" path="res://addons/markdownlabel/header_formats/h1_format.gd" id="4_av2h8"]
 [ext_resource type="Script" uid="uid://d0sin64i4v3op" path="res://addons/markdownlabel/header_formats/h2_format.gd" id="5_whc2l"]
@@ -389,7 +388,6 @@ current_tab = 0
 
 [node name="Overview" type="MarginContainer" parent="TabContainer"]
 layout_mode = 2
-script = ExtResource("2_lbogw")
 metadata/_tab_index = 0
 
 [node name="MarkdownLabel" type="RichTextLabel" parent="TabContainer/Overview"]
@@ -407,10 +405,30 @@ h5 = SubResource("Resource_iq3xj")
 h6 = SubResource("Resource_a0eus")
 metadata/_custom_type_script = "uid://dbap0gqox0ty1"
 
-[node name="About" type="MarginContainer" parent="TabContainer"]
+[node name="Complexity" type="MarginContainer" parent="TabContainer"]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
+
+[node name="MarkdownLabel" type="RichTextLabel" parent="TabContainer/Complexity"]
+layout_mode = 2
+focus_mode = 2
+bbcode_enabled = true
+context_menu_enabled = true
+selection_enabled = true
+script = ExtResource("3_wxqxd")
+h1 = SubResource("Resource_7x4w7")
+h2 = SubResource("Resource_rs8hq")
+h3 = SubResource("Resource_kqmbc")
+h4 = SubResource("Resource_3386t")
+h5 = SubResource("Resource_iq3xj")
+h6 = SubResource("Resource_a0eus")
+metadata/_custom_type_script = "uid://dbap0gqox0ty1"
+
+[node name="About" type="MarginContainer" parent="TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
 
 [node name="TabContainer" type="TabContainer" parent="TabContainer/About"]
 layout_mode = 2

@@ -147,11 +147,11 @@ size_flags_vertical = 3
 theme_override_constants/separation = 16
 
 [node name="TaskTree" type="Tree" parent="VBox/HBox"]
-custom_minimum_size = Vector2(560, 0)
+custom_minimum_size = Vector2(440, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
-columns = 6
+columns = 7
 column_titles_visible = true
 hide_folding = true
 hide_root = true

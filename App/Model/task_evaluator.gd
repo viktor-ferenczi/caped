@@ -12,6 +12,7 @@ var solved: bool
 func evaluate(task_: Task):
 	task = task_
 	program = task.program
+	program.calculate_complexity()
 	solved = true
 	train_evaluators = evaluate_samples(task.train_samples)
 	test_evaluators = evaluate_samples(task.test_samples)

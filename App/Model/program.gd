@@ -3,7 +3,8 @@ class_name Program
 
 var root: Group
 
-# Persisted only for easy loading of the task list UI
+# Persisted only for easy loading of the task list UI and later reference
+var complexity: float
 var solved: bool
 
 # Node selected in the program tree (not presisted)
@@ -39,6 +40,7 @@ func duplicate():
 func to_json() -> Variant:
 	return {
 		"root": root.to_json(),
+		"complexity": complexity,
 		"solved": solved,
 	}
 	
@@ -52,6 +54,7 @@ static func from_json(data: Variant) -> Program:
 	program.root = Group.from_json(data["root"])
 	program.root.is_root = true
 	program.root.collapsed = false
+	program.complexity = data.get("complexity", 0.0)
 	program.solved = data.get("solved", false)
 	program.selected_pnid = program.root.pnid
 	return program
@@ -59,3 +62,11 @@ static func from_json(data: Variant) -> Program:
 
 func get_selected_node() -> ProgNode:
 	return root.get_node(selected_pnid)
+
+
+func calculate_complexity() -> void:
+	var cc = ComplexityCalculation.new()
+	cc.count_colors_and_markers(root)
+	complexity = root.sum_complexity(cc)
+	if Application.DEBUG:
+		print("Complexity: %.3f" % complexity)

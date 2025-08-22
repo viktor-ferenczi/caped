@@ -8,7 +8,8 @@ var root: TreeItem
 @onready var solution_icon := preload("res://Resources/Icons/Generated/RuleEnabled.png")
 @onready var download_icon := preload("res://Resources/Icons/Generated/Download.png")
 
-var COLUMNS = [
+const COLUMNS = [
+	# Title, MinSize, Expand, Align
 	["LEADERBOARD", 250, true, HORIZONTAL_ALIGNMENT_LEFT],
 	["Complexity", 50, false, HORIZONTAL_ALIGNMENT_RIGHT],
 	["", 40, false, HORIZONTAL_ALIGNMENT_RIGHT],
@@ -38,13 +39,13 @@ func load_task(tid: String):
 				"solutions": [
 					{
 						"sha256": "35tg4g456g45g",
-						"complexity": 10.23,
+						"complexity": 1234.44,
 						"groups": 15,
 						"nodes": 30,
 					},
 					{
 						"sha256": "2456910y3f134",
-						"complexity": 15.33,
+						"complexity": 1935.66,
 						"groups": 20,
 						"nodes": 35,
 					}
@@ -70,7 +71,7 @@ func load_player(player: Variant):
 	row.set_icon(0, player_icon)
 	row.set_text_alignment(1, HORIZONTAL_ALIGNMENT_RIGHT)
 	row.set_text(0, player["name"])
-	row.set_text(1, "%.2f" % player["best_complexity"])
+	row.set_text(1, str(int(round(player["best_complexity"]))))
 	row.collapsed = true
 	
 	for solution in player["solutions"]:
@@ -81,7 +82,7 @@ func load_solution(row: TreeItem, solution: Variant):
 	var item := row.create_child()
 	item.set_icon(0, solution_icon)
 	item.set_text_alignment(1, HORIZONTAL_ALIGNMENT_RIGHT)
-	item.set_text(1, "%.2f" % solution["complexity"])
+	row.set_text(1, str(int(round(solution["complexity"]))))
 	item.add_button(2, download_icon, 1, false, "Download solution into a new group")
 
 

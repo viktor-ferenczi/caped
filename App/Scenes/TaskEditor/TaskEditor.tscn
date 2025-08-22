@@ -226,8 +226,11 @@ stretch_mode = 4
 
 [node name="Iteration" type="HBoxContainer" parent="HSplit/Evaluation/VBox"]
 layout_mode = 2
-size_flags_horizontal = 4
 size_flags_vertical = 0
+
+[node name="Spacer" type="Control" parent="HSplit/Evaluation/VBox/Iteration"]
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Slider" type="HSlider" parent="HSplit/Evaluation/VBox/Iteration"]
 custom_minimum_size = Vector2(400, 0)
@@ -238,11 +241,16 @@ max_value = 1.0
 page = 1.0
 rounded = true
 
-[node name="Label" type="Label" parent="HSplit/Evaluation/VBox/Iteration"]
+[node name="Value" type="Label" parent="HSplit/Evaluation/VBox/Iteration"]
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_font_sizes/font_size = 24
 text = "1 / 1"
+
+[node name="Complexity" type="Label" parent="HSplit/Evaluation/VBox/Iteration"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
 
 [node name="Scroll" type="ScrollContainer" parent="HSplit/Evaluation"]
 layout_mode = 2
