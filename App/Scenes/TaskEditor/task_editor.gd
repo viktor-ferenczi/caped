@@ -509,7 +509,7 @@ func copy(node: ProgNode):
 	var data = node.to_json()
 	var type = "Group" if node is Group else "Rule"
 	Application.add_data_version(data, type)
-	var json := JSON.stringify(data, "  ", false)
+	var json := JSON.stringify(data, "  ")
 	DisplayServer.clipboard_set(json)
 
 
@@ -580,7 +580,7 @@ func _on_file_dialog_file_selected(path: String) -> void:
 		FileDialogOperation.Save:
 			var group := task.program.get_selected_node() as Group
 			var data: Variant = group.to_json()
-			var json := JSON.stringify(data)
+			var json := JSON.stringify(data, "  ")
 			var file := FileAccess.open(path, FileAccess.WRITE)
 			file.store_string(json)
 			file.close()

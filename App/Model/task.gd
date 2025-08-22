@@ -188,7 +188,7 @@ func save_program() -> bool:
 
 	var program_data = program.to_json()
 	Application.add_data_version(program_data, "Program")
-	var program_json := JSON.stringify(program_data, "  ", false)
+	var program_json := JSON.stringify(program_data, "  ")
 	
 	if not DirAccess.dir_exists_absolute(Application.program_dir):
 		DirAccess.make_dir_recursive_absolute(Application.program_dir)
