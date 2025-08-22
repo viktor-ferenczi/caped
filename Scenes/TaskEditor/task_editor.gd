@@ -59,13 +59,19 @@ func load_task(_task: Task) -> void:
 	self.task = _task
 	
 	if task.try_load_program():
+		last_saved_program = task.program
 		if Application.DEBUG:
 			print("Program loaded for task %s" % task.tid)
-		last_saved_program = task.program
+	
+	if task.program == null:
+		if task.try_load_example():
+			last_saved_program = task.program
+			if Application.DEBUG:
+				print("Example loaded for task %s" % task.tid)
 		
 	if task.program == null:
 		task.program = Program.create(task.tid)
-	
+		
 	run_and_reload()
 	program_tree.select_node(task.program.root)
 	task.save_version()
@@ -253,14 +259,14 @@ func delete_prognode(node: ProgNode) -> void:
 	parent.children.remove_at(child_index)
 	
 	if root.children.is_empty():
-		root.children.append(Rule.create_default())
-		
-	if parent.children.is_empty():
-		task.program.selected_pnid = parent.pnid
-	elif child_index < len(parent.children):
-		task.program.selected_pnid = parent.children[child_index].pnid
+		task.program.selected_pnid = root.pnid
 	else:
-		task.program.selected_pnid = parent.children[child_index - 1].pnid
+		if parent.children.is_empty():
+			task.program.selected_pnid = parent.pnid
+		elif child_index < len(parent.children):
+			task.program.selected_pnid = parent.children[child_index].pnid
+		else:
+			task.program.selected_pnid = parent.children[child_index - 1].pnid
 		
 	run()
 
@@ -302,6 +308,7 @@ func save_program(cooldown_timer: CooldownTimer = null):
 		if Application.DEBUG:
 			print("Program saved for task %s" % task.tid)
 		last_saved_program = task.program
+		task_changed.emit(task)
 
 
 #endregion

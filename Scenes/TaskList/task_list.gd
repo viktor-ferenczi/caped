@@ -4,7 +4,7 @@ class_name TaskList
 signal task_activated(task: Task)
 
 @onready var filter := $VBox/TaskFilter
-@onready var task_tree := $VBox/HBox/TaskTree
+@onready var task_tree := $VBox/HBox/TaskTree as TaskTree
 @onready var preview_scroll := $VBox/HBox/Scroll as ScrollContainer
 @onready var train_box := $VBox/HBox/Scroll/Preview/Train
 @onready var train_preview := $VBox/HBox/Scroll/Preview/Train/Samples

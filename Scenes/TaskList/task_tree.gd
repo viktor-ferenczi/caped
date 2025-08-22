@@ -67,10 +67,12 @@ func update_task(task: Task) -> void:
 
 func load_taskset(filename: String):
 	tasks.clear()
-	var text := FileAccess.get_file_as_string("res://Resources/Data/" + filename)
+	var text := FileAccess.get_file_as_string("res://Resources/Data/TaskSets/" + filename)
 	var data: Dictionary = JSON.parse_string(text)
 	
 	for task_data in data["tasks"]:
+		
+		# FIXME: Finalize once the regular ARC AGI 2 JSON file is supported
 		#var error := Application.verify_data_version(task_data, "TaskSet")
 		#if error != "":
 		#	print('WARNING: Attempted to load unsupported data as a task. %s' % error)
@@ -105,6 +107,11 @@ func refresh_tree(filter: TaskFilter):
 			if task.try_load_program():
 				if Application.TRACE:
 					print("Task list: Loaded program for task %s" % task.tid)
+		
+		if task.program == null:
+			if task.try_load_example():
+				if Application.TRACE:
+					print("Task list: Loaded example for task %s" % task.tid)
 		
 		if filter.is_task_visible(task):
 			add_task_to_tree(task)

@@ -24,6 +24,7 @@ enum ProgramKind {
 	Missing,
 	Failed,
 	Solved,
+	Example,
 }
 
 var tid: String
@@ -43,19 +44,19 @@ var next_version: int
 
 
 func get_train_count() -> int:
-	return len(self.train_samples)
+	return len(train_samples)
 
 func get_test_count() -> int:
-	return len(self.test_samples)
+	return len(test_samples)
 
 func get_size_kind_name() -> String:
-	return SizeKind.keys()[self.size_kind-1]
+	return SizeKind.keys()[size_kind-1]
 
 func get_color_kind_name() -> String:
-	return ColorKind.keys()[self.color_kind-1]
+	return ColorKind.keys()[color_kind-1]
 
 func get_program_kind_name() -> String:
-	return ProgramKind.keys()[self.program_kind-1]
+	return ProgramKind.keys()[program_kind-1]
 
 func get_sort_tuple() -> Array[Variant]:
 	return [tid, len(train_samples), len(test_samples), size_kind, color_kind, program_kind]
@@ -151,6 +152,27 @@ func try_load_program() -> bool:
 	return true
 
 
+func try_load_example() -> bool:
+	var path := "res://Resources/Data/Examples/%s.program.caped.json" % tid
+	if not FileAccess.file_exists(path):
+		return false
+
+	var json := FileAccess.get_file_as_string(path)
+	var data = JSON.parse_string(json)
+	if data == null:
+		program_kind = ProgramKind.Missing
+		return false
+		
+	program = Program.from_json(data)
+	program_kind = ProgramKind.Example
+	return true
+
+
+func has_example() -> bool:
+	var path := "res://Resources/Data/Examples/%s.program.caped.json" % tid
+	return FileAccess.file_exists(path)
+
+
 func set_solved(solved: bool):
 	program.solved = solved
 	program_kind = ProgramKind.Solved if solved else ProgramKind.Failed
@@ -179,8 +201,14 @@ func save_program() -> bool:
 		file_bak.store_string(existing_json)
 		file_bak.close()
 
-	var file := FileAccess.open(path, FileAccess.WRITE)
-	file.store_string(program_json)
-	file.close()
+	if program.root.child_count() > 0:
+		var file := FileAccess.open(path, FileAccess.WRITE)
+		file.store_string(program_json)
+		file.close()
+	elif FileAccess.file_exists(path):
+		# FIXME: This is required to restore the example by deleting all nodes 
+		#        and reopening the task. Provide a better way via the UI.
+		DirAccess.remove_absolute(path)
+		program_kind = ProgramKind.Example if has_example() else ProgramKind.Missing
 	
 	return true

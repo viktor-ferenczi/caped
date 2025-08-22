@@ -105,7 +105,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 selected = 0
-item_count = 4
+item_count = 5
 popup/item_0/text = "Any"
 popup/item_0/id = 0
 popup/item_1/text = "Missing"
@@ -114,6 +114,8 @@ popup/item_2/text = "Failed"
 popup/item_2/id = 2
 popup/item_3/text = "Worked"
 popup/item_3/id = 3
+popup/item_4/text = "Example"
+popup/item_4/id = 4
 
 [node name="VSeparator4" type="VSeparator" parent="VBox/TaskFilter"]
 layout_mode = 2
