@@ -143,8 +143,8 @@ func reload_group_or_rule():
 
 
 func update_complexity():
-	if task.program != null and not is_equal_approx(task.program.complexity, 0.0):
-		evaluation_program_complexity.text = "Complexity: %d" % int(round(task.program.complexity))
+	if task.program != null and task.program.complexity != 0:
+		evaluation_program_complexity.text = "Complexity: %d" % task.program.complexity
 
 
 func update_iteration_slider():
@@ -633,7 +633,7 @@ func _on_submit_pressed() -> void:
 	}
 	
 	var qs := HTTPClient.new().query_string_from_dict(query)
-	var url := "%s/submit?%s" % [Application.api_base_url, qs]
+	var url := "%s/submit-program?%s" % [Application.api_base_url, qs]
 	
 	var data: Variant = task.program.to_json()
 	Application.add_data_version(data, "Program")
@@ -672,7 +672,7 @@ func check_existing_submission():
 	}
 	
 	var qs := HTTPClient.new().query_string_from_dict(query)
-	var url := "%s/check?%s" % [Application.api_base_url, qs]
+	var url := "%s/check-program?%s" % [Application.api_base_url, qs]
 	
 	http_request.cancel_request()
 	http_request.request(url)

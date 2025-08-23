@@ -57,7 +57,7 @@ func update_task_fields(row: TreeItem, task: Task) -> void:
 	row.set_text(3, Task.SizeKind.keys()[task.size_kind])
 	row.set_text(4, Task.ColorKind.keys()[task.color_kind])
 	row.set_text(5, Task.ProgramKind.keys()[task.program_kind])
-	row.set_text(6, str(int(round(task.program.complexity))) if task.program != null and not is_equal_approx(task.program.complexity, 0.0) else "")
+	row.set_text(6, str(task.program.complexity) if task.program != null and task.program.complexity != 0 else "")
 	
 	for c in range(columns):
 		row.set_text_alignment(c, get_column_title_alignment(c))

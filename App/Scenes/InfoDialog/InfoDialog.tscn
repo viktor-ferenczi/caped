@@ -972,6 +972,11 @@ https://github.com/daenvil/MarkdownLabel
 
 License: MIT
 
+[font_size=22]UUID v4[/font_size]
+
+https://github.com/binogure-studio/godot-uuid
+
+License: MIT
 "
 context_menu_enabled = true
 selection_enabled = true
@@ -982,6 +987,11 @@ https://github.com/daenvil/MarkdownLabel
 
 License: MIT
 
+### UUID v4
+
+https://github.com/binogure-studio/godot-uuid
+
+License: MIT
 "
 h1 = SubResource("Resource_etmjq")
 h2 = SubResource("Resource_ttvl2")

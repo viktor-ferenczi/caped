@@ -16,6 +16,6 @@ func count_colors_and_markers(root: Group) -> void:
 	root.count_colors_and_markers(self)
 	var different_colors_count := max(1, len(used_colors)) as int
 	var different_markers_count := max(1, len(used_markers)) as int
-	var color_complexity := log(different_colors_count) / log(2)
-	var marker_complexity := log(different_markers_count) / log(2)
+	color_complexity = log(different_colors_count) / log(2)
+	marker_complexity = log(different_markers_count) / log(2)
 	cell_complexity = color_complexity + marker_complexity

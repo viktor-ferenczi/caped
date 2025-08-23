@@ -12,15 +12,56 @@ const FORMAT_VERSION = "caped-0.1"
 @onready var task_editor_scene := preload("res://Scenes/TaskEditor/TaskEditor.tscn")
 @onready var close_tab_icon := preload("res://Resources/Icons/CloseTabSmall.png")
 
-static var ui_scale: float = 1.0
-static var program_dir: String = "user://Programs"
-static var autosave_period: int = 10 # s
+const uuid_util := preload('res://addons/uuid/uuid.gd')
+const config_path := "user://caped.cfg"
+
+static var config := ConfigFile.new()
+static var ui_scale_override: float
+static var autosave_period: int
+static var max_iteration_count: int
+static var max_undo_buffer_size: int
+static var player_hash: String
+static var player_name: String
+
+static var ui_scale: float
 static var clipboard_check_period: int = 1000 # ms
-static var max_iteration_count: int = 65536
+static var program_dir: String = "user://Programs"
 static var api_base_url: String = "http://127.0.0.1:5010/api" if DEBUG else "https://caped.ferenczi.eu/api"
 
-static var player_hash: String = "488afbcc1825b177b0a880bac703e40a379edb772e02fc284685d79c80c94ae5" # !!!
-static var player_name: String = "Viktor"
+
+func _init() -> void:
+	var cfg := Application.config
+	var first_run := not FileAccess.file_exists(config_path)
+	
+	if not first_run:
+		cfg.load(config_path)
+		
+	load_config_and_ensure_defaults(cfg)
+	
+	print(Application.player_hash)
+	
+	if first_run:
+		save_config()
+	
+
+func load_config_and_ensure_defaults(cfg: ConfigFile):
+	ui_scale = cfg.get_value("display", "ui_scale", 0.0)
+	autosave_period = cfg.get_value("storage", "autosave_period", 10)
+	max_iteration_count = cfg.get_value("evaluation", "max_iteration_count", 65536)
+	max_undo_buffer_size = cfg.get_value("editing", "max_undo_buffer_size", 100)
+	player_hash = cfg.get_value("submission", "player_hash", uuid_util.v4())
+	player_name = cfg.get_value("submission", "player_name", "")
+
+
+func save_config():
+	var cfg := Application.config
+	cfg.set_value("display", "ui_scale", Application.ui_scale)
+	cfg.set_value("storage", "autosave_period", Application.autosave_period)
+	cfg.set_value("evaluation", "max_iteration_count", Application.max_iteration_count)
+	cfg.set_value("editing", "max_undo_buffer_size", Application.max_undo_buffer_size)
+	cfg.set_value("submission", "player_hash", Application.player_hash)
+	cfg.set_value("submission", "player_name", Application.player_name)
+	cfg.save(config_path)
 
 
 static func add_data_version(data: Variant, type: String) -> void:
@@ -40,15 +81,17 @@ static func verify_data_version(data: Variant, type: String) -> String:
 
 
 func _ready():
-	# FIXME: Make the UI scale configurable
-	var screen := DisplayServer.window_get_current_screen()
-	var screen_size := get_viewport().get_visible_rect().size if OS.get_name() == "Web" else Vector2(DisplayServer.screen_get_size(screen))
-	ui_scale = round(min(screen_size.x / 1920.0, screen_size.y / 1080.0) * 8.0) / 8.0
+	if Application.ui_scale_override >= 0.01:
+		Application.ui_scale = Application.ui_scale_override
+	else:
+		var screen := DisplayServer.window_get_current_screen()
+		var screen_size := get_viewport().get_visible_rect().size if OS.get_name() == "Web" else Vector2(DisplayServer.screen_get_size(screen))
+		Application.ui_scale = round(min(screen_size.x / 1920.0, screen_size.y / 1080.0) * 8.0) / 8.0
+
+	var root := get_tree().root
+	root.content_scale_factor = Application.ui_scale
 	if Application.DEBUG:
 		print("UI scale: %.3f" % ui_scale)
-		
-	var root := get_tree().root
-	root.content_scale_factor = ui_scale
 	
 	$InfoDialog.hide()
 	$FileDialog.hide()

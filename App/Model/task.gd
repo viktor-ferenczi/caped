@@ -1,9 +1,6 @@
 extends Object
 class_name Task
 
-# FIXME: Make this configurable
-const MAX_VERSIONS = 100
-
 enum SizeKind {
 	Any=0,
 	Same,
@@ -59,7 +56,7 @@ func get_program_kind_name() -> String:
 	return ProgramKind.keys()[program_kind-1]
 
 func get_sort_tuple() -> Array[Variant]:
-	var complexity := program.complexity if program != null and not is_equal_approx(program.complexity, 0.0) else INF
+	var complexity := program.complexity if program != null and program.complexity != 0 else 999999999
 	return [tid, len(train_samples), len(test_samples), size_kind, color_kind, program_kind, complexity]
 
 
@@ -115,7 +112,7 @@ func save_version():
 	next_version += 1
 	
 	# Remove the oldest version if the buffer is full
-	while next_version > MAX_VERSIONS:
+	while next_version > Application.max_undo_buffer_size:
 		versions.pop_front()
 		next_version -= 1
 

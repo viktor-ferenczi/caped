@@ -19,5 +19,6 @@ if killall -9 dotnet >/dev/null 2>&1; then
     echo "Killed"
 else
     echo "Stopped"
+fi
 
 exit 0

@@ -1,20 +1,18 @@
-import asyncio
-import json
 import os
 import datetime
 from glob import iglob
-from typing import Dict, Optional, Tuple
+from typing import Optional, Tuple
 
 import aiofiles
 
-from cache import Cache
+from table import Table
 from constants import PROGRAMS_DIR
 
 
 K = Tuple[str, str]
 
 
-class ProgramCache(Cache[K, bytes]):
+class ProgramTable(Table[K, bytes]):
 
     async def get_program_json(self, task_id: str, program_hash: str) -> str:
         return await super().lookup((task_id, program_hash))
@@ -39,4 +37,4 @@ class ProgramCache(Cache[K, bytes]):
         self.store(key, program_json)
 
 
-program_cache = ProgramCache('Program', 1000)
+program_table = ProgramTable(max_in_memory=1000)

@@ -5,19 +5,10 @@ from typing import Optional, List, Dict, Tuple, Union
 import aiofiles
 
 from Server.utils import timer
-from cache import Cache
+from table import Table
 from constants import PROGRAMS_DIR
-from players import player_cache
+from players import player_table
 
-
-class LeaderboardCache(Cache[str, str]):
-
-    async def load_or_produce(self, key: str) -> Optional[str]:
-        with timer('Leaderboard', 'Format'):
-            return await format_leaderboard(key)
-
-
-leaderboard_cache = LeaderboardCache('Leaderboard', 1000)
 
 Value = Union[str, float, int, List['Value'], Dict[str, 'Value']]
 Entry = Tuple[str, ...]
@@ -41,7 +32,7 @@ async def format_leaderboard(task_id: str) -> Optional[str]:
     player_solutions: PlayerSolutions = {}
     for parts in entries:
         program_hash, player_hash, timestamp, extension = parts
-        player = await player_cache.lookup(player_hash)
+        player = await player_table.lookup(player_hash)
         if player is None:
             continue
 
@@ -81,7 +72,7 @@ async def format_leaderboard(task_id: str) -> Optional[str]:
 
 
 async def format_player(player_hash: str, solutions: Solutions) -> Dict:
-    player = await player_cache.lookup(player_hash)
+    player = await player_table.lookup(player_hash)
     assert player is not None
 
     return dict(
@@ -90,3 +81,13 @@ async def format_player(player_hash: str, solutions: Solutions) -> Dict:
         best_complexity=min(float(solution['complexity']) for solution in solutions),
         solutions=solutions,
     )
+
+
+class LeaderboardTable(Table[str, str]):
+
+    async def load_or_produce(self, key: str) -> Optional[str]:
+        with timer('Leaderboard', 'Format'):
+            return await format_leaderboard(key)
+
+
+leaderboard_table = LeaderboardTable(max_in_memory=1000)

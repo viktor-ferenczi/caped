@@ -4,7 +4,7 @@ class_name Program
 var root: Group
 
 # Persisted only for easy loading of the task list UI and later reference
-var complexity: float
+var complexity: int
 var solved: bool
 
 # Node selected in the program tree (not presisted)
@@ -54,7 +54,7 @@ static func from_json(data: Variant) -> Program:
 	program.root = Group.from_json(data["root"])
 	program.root.is_root = true
 	program.root.collapsed = false
-	program.complexity = data.get("complexity", 0.0)
+	program.complexity = data.get("complexity", 0)
 	program.solved = data.get("solved", false)
 	program.selected_pnid = program.root.pnid
 	return program
@@ -67,9 +67,9 @@ func get_selected_node() -> ProgNode:
 func calculate_complexity() -> void:
 	var cc = ComplexityCalculation.new()
 	cc.count_colors_and_markers(root)
-	complexity = root.sum_complexity(cc)
+	complexity = int(ceil(root.sum_complexity(cc)))
 	if Application.DEBUG:
-		print("Complexity: %.3f" % complexity)
+		print("Complexity: %d" % complexity)
 
 
 func checksum() -> String:

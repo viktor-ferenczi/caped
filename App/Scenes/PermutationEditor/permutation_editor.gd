@@ -89,13 +89,13 @@ func load_permutation(p: Permutation):
 		item.select(0)
 	
 	var disabled = not group.enable
-	add_color_button(item, 1, "First color to swap", p.color1, disabled)
+	add_marker_button(item, 1, "First marker to swap", p.marker1, disabled)
 	add_swap_arrow(item)
-	add_color_button(item, 2, "Second color to swap", p.color2, disabled)
+	add_marker_button(item, 2, "Second marker to swap", p.marker2, disabled)
 	add_separator(item)
-	add_marker_button(item, 3, "First marker to swap", p.marker1, disabled)
+	add_color_button(item, 3, "First color to swap", p.color1, disabled)
 	add_swap_arrow(item)
-	add_marker_button(item, 4, "Second marker to swap", p.marker2, disabled)
+	add_color_button(item, 4, "Second color to swap", p.color2, disabled)
 	add_separator(item)
 	add_orientation(item, 5, "Orientation", p.orientation, disabled)
 
@@ -150,16 +150,6 @@ func _on_permutations_button_clicked(item: TreeItem, _column: int, id: int, mous
 	match id:
 		1, 2:
 			if mouse_button_index == 1:
-				picker.prepare_picking_color(PickerTarget.new(index, id))
-				open_picker(item, id)
-			else:
-				if id == 1:
-					permutation.color1 = 0xf
-				else:
-					permutation.color2 = 0xf
-				changed.emit()
-		3, 4:
-			if mouse_button_index == 1:
 				picker.prepare_picking_marker(PickerTarget.new(index, id))
 				open_picker(item, id)
 			else:
@@ -167,6 +157,16 @@ func _on_permutations_button_clicked(item: TreeItem, _column: int, id: int, mous
 					permutation.marker1 = 0xff
 				else:
 					permutation.marker2 = 0xff
+				changed.emit()
+		3, 4:
+			if mouse_button_index == 1:
+				picker.prepare_picking_color(PickerTarget.new(index, id))
+				open_picker(item, id)
+			else:
+				if id == 1:
+					permutation.color1 = 0xf
+				else:
+					permutation.color2 = 0xf
 				changed.emit()
 		5:
 			if mouse_button_index == 1:
@@ -205,13 +205,13 @@ func _on_picker_completed(target: Variant, selected_color: int, selected_marker:
 	var permutation = group.permutations[index]
 	match button:
 		1:
-			permutation.color1 = selected_color
-		2:
-			permutation.color2 = selected_color
-		3:
 			permutation.marker1 = selected_marker
-		4:
+		2:
 			permutation.marker2 = selected_marker
+		3:
+			permutation.color1 = selected_color
+		4:
+			permutation.color2 = selected_color
 			
 	changed.emit()
 

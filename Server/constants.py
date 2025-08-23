@@ -12,4 +12,4 @@ PROGRAMS_DIR = os.path.join(DATA_DIR, 'programs')
 
 RX_TASK_ID = re.compile(r'^[a-f0-9]{8}$')
 RX_SHA256 = re.compile(r'^[a-f0-9]{64}$')
-RX_PROGRAM_JSON_FILENAME = re.compile(r'^[a-f0-9]{64}\.json$')
+RX_PLAYER_NAME = re.compile(r"^[a-z\-'_0-9\s]{2,64}$", re.I)

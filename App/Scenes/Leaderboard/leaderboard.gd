@@ -117,7 +117,7 @@ func _on_tree_button_clicked(item: TreeItem, _column: int, id: int, mouse_button
 	var program_hash := item.get_metadata(0) as String
 	downloaded_player_name = item.get_metadata(1) as String
 	
-	var url := "%s/download?task_id=%s&program_hash=%s" % [Application.api_base_url, task.tid, program_hash]
+	var url := "%s/download-program?task_id=%s&program_hash=%s" % [Application.api_base_url, task.tid, program_hash]
 	if Application.DEBUG:
 		print("HTTP request: GET %s" % url)
 	

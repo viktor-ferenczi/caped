@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-. $HOME/bin/env.sh
+. "$HOME/bin/env.sh"
 
 TODAY=$(date -I)
 

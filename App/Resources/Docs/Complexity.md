@@ -10,11 +10,12 @@ The number of bits which would be required to encode the length of the program a
 
 The complexity calculation does not depend on the evaluation of the program, only on its structure.
 
-Complexity is calculated in `double` precision by adding up log2 of the number of all possible configurations for every rule and group of the program.
+Complexity is calculated in `double` precision by adding up log2 of the number of all possible configurations for every rule and group of the program. The total complexity of the program is then rounded up to an integer. 
 
 Node titles are free, since it is not used for CA evaluation.
 
 Disabled nodes are free, since they are not evaluated.
+
 
 #### Groups
 

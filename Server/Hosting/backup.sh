@@ -5,7 +5,7 @@ echo "---"
 date -Is
 echo "---"
 
-. $HOME/bin/env.sh
+. "$HOME/bin/env.sh"
 
 # Produce today's archive
 cd "$CAPED_BACKUP_DIR"

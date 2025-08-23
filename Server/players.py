@@ -1,15 +1,15 @@
 import json
 import os
 import datetime
-from typing import Dict, Optional
+from typing import Dict, Optional, Iterable
 
 import aiofiles
 
-from cache import Cache
+from table import Table
 from constants import PLAYERS_DIR
 
 
-class PlayerCache(Cache[str, Dict]):
+class PlayerTable(Table[str, Dict]):
 
     async def load_or_produce(self, key: str) -> Optional[Dict]:
         path = os.path.join(PLAYERS_DIR, f'{key}.json')
@@ -18,12 +18,10 @@ class PlayerCache(Cache[str, Dict]):
 
         async with aiofiles.open(path, 'rt') as f:
             data = await f.read()
+
         return json.loads(data)
 
     async def save(self, player_hash: str, player_name: str):
-        if not player_name.strip():
-            player_name = 'Anonymous'
-
         timestamp = datetime.datetime.now(datetime.UTC).strftime('%Y-%m-%d %H:%M:%S')
         player = dict(
             hash=player_hash,
@@ -38,5 +36,13 @@ class PlayerCache(Cache[str, Dict]):
 
         self.store(player_hash, player)
 
+    def iter_all_keys(self) -> Iterable[str]:
+        for filename in os.listdir(PLAYERS_DIR):
+            if filename.endswith('.json'):
+                yield filename.split('.')[0]
 
-player_cache = PlayerCache('Player', 1000)
+    def is_player_name_available(self, name: str) -> bool:
+        return all(player["name"] != name for player in self.records.values())
+
+
+player_table = PlayerTable(keep_all_in_memory=True)

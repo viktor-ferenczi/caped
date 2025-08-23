@@ -21,6 +21,10 @@ boot_splash/use_filter=false
 boot_splash/image="uid://dylhfyyffx0tt"
 config/icon="uid://o5f877pp2tmn"
 
+[autoload]
+
+uuid="*res://addons/uuid/uuid.gd"
+
 [display]
 
 window/size/viewport_width=1920
@@ -29,7 +33,7 @@ window/size/mode=2
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/markdownlabel/plugin.cfg")
+enabled=PackedStringArray("res://addons/markdownlabel/plugin.cfg", "res://addons/uuid/plugin.cfg")
 
 [gui]
 
