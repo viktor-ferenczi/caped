@@ -220,11 +220,10 @@ func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 
 
 func count_colors_and_markers(cc: ComplexityCalculation):
+	# NOTE: color2 and marker 2 are intentionally not counted
 	for permutation in permutations:
 		cc.used_colors[permutation.color1] = true
-		# permutation.color2 is INTENTIONALLY not counted
 		cc.used_markers[permutation.marker1] = true
-		# permutation.marker2 is INTENTIONALLY not counted
 	
 	for child in children:
 		child.count_colors_and_markers(cc)
@@ -234,9 +233,19 @@ func sum_complexity(cc: ComplexityCalculation) -> float:
 	if not enable:
 		return 0.0
 		
-	var complexity := cc.group_repetition_complexity if repeat else 0.0
+	var complexity := 1.0 if repeat else 0.0
 	
-	complexity += len(permutations) * cc.permutation_complexity
+	for permutation in permutations:
+		complexity += 3.0
+		
+		if permutation.color1 != 0xf and permutation.color2 != 0xf:
+			complexity += cc.color_complexity
+		
+		if permutation.marker1 != 0xff and permutation.marker2 != 0xff:
+			complexity += cc.marker_complexity
+		
+		if permutation.orientation != 0:
+			complexity += 3.0
 	
 	for child in children:
 		complexity += child.sum_complexity(cc)

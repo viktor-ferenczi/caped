@@ -59,6 +59,9 @@ async def format_leaderboard(task_id: str) -> Optional[str]:
         solutions = player_solutions.setdefault(player_hash, [])
         solutions.append(solution)
 
+    for solutions in player_solutions.values():
+        solutions.sort(key=lambda s: s['complexity'])
+
     players = [
         await format_player(player_hash, solutions)
         for player_hash, solutions in player_solutions.items()

@@ -22,9 +22,13 @@ The goal is to allow for the free structuring of the program into groups for hum
 
 Enabling repetition costs 1 bit, while keeping it disabled is counted as a purely structural group, which is free.
 
-Having no permutations is free. For each permutation, the two colors to swap and the two markers are counted as one cell in total. The orientation is counted as `log2(8)`, which is 3.
+Having no permutations is free. For permutations used the base complexity is 3.0 for the 3 bits signifying whether the color, marker and orientation permutations are in use.
 
-Please note, that the permutation target colors and markers are not counted as different ones, because they don't directly present in rule neighborhood cells.
+Color and marker permutations are counted the same as inc ase of the rule neighborhood cells, based on the number of colors used in the rules.
+
+The orientation costs `log2(8) = 3.0`
+
+Please note, that the permutation target colors and markers are not counted as different ones, because they don't directly present in rule neighborhood or output cells.
 
 #### Rules
 
@@ -38,11 +42,13 @@ The number of possible values for each rule option:
 
 Product of the above: 48
 
-The complexity cost of each rule: `log2(48) ~= 5.584962500721156`
+The complexity cost of the options for each rule: `log2(48) ~= 5.584962500721156`
 
 #### Rule conditions (neighborhoods)
 
 It would be very complex to calculate it exactly, therefore we use a reasonable compression and approximation here. The goal is to prefer small neighborhoods, but large neighborhoods should also be usable if they are sparse. 
+
+There are 16 possible neighborhood sizes, which is counted as 4 bits per rule, constant.
 
 Each cell of the neighborhood is counted as one bit, constant. This is to account for the information whether they are used or not in the rule. This one bit is independent of the colors or markers used.
 

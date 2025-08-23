@@ -374,5 +374,21 @@ func sum_complexity(cc: ComplexityCalculation) -> float:
 	if not enable:
 		return 0.0
 	
+	# Rule options and neighborhood size
+	var complexity := cc.rule_base_complexity
+	
+	# Output cell (we expect it to be used all the time)
+	complexity += cc.cell_complexity
+	
+	# One bit per neighborhood cell to mark the "used" cells
 	var sz := neighborhood.size
-	return cc.rule_options_complexity + (sz.x * sz.y + 1) * (1 + cc.cell_complexity)
+	complexity += sz.x * sz.y
+	
+	# Cell complexity for the cells actually in use
+	for y in range(sz.y):
+		for x in range(sz.x):
+			var p := Vector2i(x, y)
+			if neighborhood.get_color(p) != 0xf or neighborhood.get_marker(p) != 0xff:
+				complexity += cc.cell_complexity
+	
+	return complexity
