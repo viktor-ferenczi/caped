@@ -223,7 +223,7 @@ def main():
     for name in ('DirectionPermutations', 'ColorPermutations', 'DigitPermutations'):
         make_icon(name, 'Add', lambda original: merge(original, outline(ADD, V)))
 
-    for name in ('Collapse', 'Duplicate', 'Expand', 'Redo', 'Undo', 'Copy', 'Cut', 'Paste', 'Load', 'Save', 'Info', 'Play', 'Pause', 'EditTitles', 'Download'):
+    for name in ('Collapse', 'Duplicate', 'Expand', 'Redo', 'Undo', 'Copy', 'Cut', 'Paste', 'Load', 'Save', 'Info', 'Play', 'Pause', 'Edit', 'Download'):
         make_icon(name, '', lambda original: multiply(original, ENABLED))
 
     make_icon('Node', '', lambda original: multiply(original, TREE_NODE))
