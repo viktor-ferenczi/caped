@@ -86,3 +86,7 @@ func _on_test_resized() -> void:
 
 func _on_info_pressed() -> void:
 	info_dialog.popup_centered()
+
+
+func _on_open_task_pressed() -> void:
+	task_tree._on_item_activated()

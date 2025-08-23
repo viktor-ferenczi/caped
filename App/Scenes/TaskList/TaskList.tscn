@@ -1,7 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://cklbmjhmiih0c"]
+[gd_scene load_steps=7 format=3 uid="uid://cklbmjhmiih0c"]
 
 [ext_resource type="Script" uid="uid://dut5aeowv4u2m" path="res://Scenes/TaskList/task_filter.gd" id="2_5byqf"]
 [ext_resource type="Script" uid="uid://dtxuwa6pqihp1" path="res://Scenes/TaskList/task_list.gd" id="2_ldygb"]
+[ext_resource type="Texture2D" uid="uid://daonk5xoy1ug2" path="res://Resources/Icons/Generated/Play.png" id="4_dnxxx"]
 [ext_resource type="Script" uid="uid://bhffkloeuglpj" path="res://Scenes/TaskList/task_tree.gd" id="4_qapiu"]
 [ext_resource type="PackedScene" uid="uid://d1p338f368pla" path="res://Scenes/Leaderboard/Leaderboard.tscn" id="5_nrmyy"]
 [ext_resource type="PackedScene" uid="uid://d240oyp0ix4ub" path="res://Scenes/SampleGrid/SampleGrid.tscn" id="6_ck8yc"]
@@ -176,6 +177,15 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 16
 
+[node name="OpenTask" type="Button" parent="VBox/HBox/Scroll/Preview/Train"]
+layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "Run and edit the program for this task
+
+(Same as double clicking the task in the list.)"
+text = "Run & Edit"
+icon = ExtResource("4_dnxxx")
+
 [node name="Label" type="Label" parent="VBox/HBox/Scroll/Preview/Train"]
 layout_mode = 2
 text = "TRAINING"
@@ -223,4 +233,5 @@ size_flags_vertical = 0
 [connection signal="task_activated" from="VBox/HBox/TaskTree" to="." method="_on_task_tree_task_activated"]
 [connection signal="resized" from="VBox/HBox/Scroll" to="." method="_on_scroll_resized"]
 [connection signal="resized" from="VBox/HBox/Scroll/Preview/Train" to="." method="_on_train_resized"]
+[connection signal="pressed" from="VBox/HBox/Scroll/Preview/Train/OpenTask" to="." method="_on_open_task_pressed"]
 [connection signal="resized" from="VBox/HBox/Scroll/Preview/Test" to="." method="_on_test_resized"]
