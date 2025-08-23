@@ -3,7 +3,7 @@ set -euo pipefail
 
 . env.sh
 
-CANARY_URI="${CAPED_BASE_URI}/Canary"
+CANARY_URI="${CAPED_BASE_URI}/canary"
 CANARY_REQUEST="--max-time ${CAPED_TIMEOUT} ${CANARY_URI}"
 
 if curl -s $CANARY_REQUEST >/dev/null; then

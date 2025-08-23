@@ -148,7 +148,7 @@ size_flags_vertical = 3
 theme_override_constants/separation = 16
 
 [node name="TaskTree" type="Tree" parent="VBox/HBox"]
-custom_minimum_size = Vector2(440, 0)
+custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 3
@@ -235,3 +235,4 @@ size_flags_vertical = 0
 [connection signal="resized" from="VBox/HBox/Scroll/Preview/Train" to="." method="_on_train_resized"]
 [connection signal="pressed" from="VBox/HBox/Scroll/Preview/Train/OpenTask" to="." method="_on_open_task_pressed"]
 [connection signal="resized" from="VBox/HBox/Scroll/Preview/Test" to="." method="_on_test_resized"]
+[connection signal="program_downloaded" from="VBox/HBox/Scroll/Preview/Test/Leaderboard" to="." method="_on_leaderboard_program_downloaded"]

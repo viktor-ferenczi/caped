@@ -1,7 +1,7 @@
 extends MarginContainer
 class_name TaskList
 
-signal task_activated(task: Task)
+signal task_activated(task: Task, downloaded_program: Program)
 
 @onready var filter := $VBox/TaskFilter
 @onready var task_tree := $VBox/HBox/TaskTree as TaskTree
@@ -22,12 +22,12 @@ func load_task(task: Task) -> void:
 	train_preview.load_samples(task.train_samples)
 	test_preview.load_samples(task.test_samples)
 	call_deferred("update_preview_sizes")
-	call_deferred("load_leaderboard", task.tid)
+	call_deferred("load_leaderboard", task)
 	
 	
-func load_leaderboard(tid: String):
+func load_leaderboard(task: Task):
 	test_vsplit.split_offset = -test_vsplit.size.y
-	leaderboard.load_task(tid)
+	leaderboard.load_task(task)
 
 
 func update_preview_sizes() -> void:
@@ -39,6 +39,11 @@ func update_preview_sizes() -> void:
 
 func update_task(task: Task) -> void:
 	task_tree.update_task(task)
+	leaderboard.load_task(task)
+
+
+func select_task(task: Task) -> void:
+	task_tree.select_task(task.tid)
 
 
 func refresh_tree():
@@ -64,7 +69,7 @@ func _on_task_tree_column_title_clicked(column: int, mouse_button_index: int) ->
 
 
 func _on_task_tree_task_activated(task: Task) -> void:
-	task_activated.emit(task)
+	task_activated.emit(task, null)
 
 
 func _on_task_tree_item_selected() -> void:
@@ -90,3 +95,7 @@ func _on_info_pressed() -> void:
 
 func _on_open_task_pressed() -> void:
 	task_tree._on_item_activated()
+
+
+func _on_leaderboard_program_downloaded(task: Task, program: Program) -> void:
+	task_activated.emit(task, program)

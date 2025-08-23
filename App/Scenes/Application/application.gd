@@ -17,6 +17,10 @@ static var program_dir: String = "user://Programs"
 static var autosave_period: int = 10 # s
 static var clipboard_check_period: int = 1000 # ms
 static var max_iteration_count: int = 65536
+static var api_base_url: String = "http://127.0.0.1:5010/api" if DEBUG else "https://caped.ferenczi.eu/api"
+
+static var player_hash: String = "488afbcc1825b177b0a880bac703e40a379edb772e02fc284685d79c80c94ae5" # !!!
+static var player_name: String = "Viktor"
 
 
 static func add_data_version(data: Variant, type: String) -> void:
@@ -64,7 +68,7 @@ func _on_tab_button_pressed(tab: int) -> void:
 		child.queue_free()
 
 
-func _on_task_list_task_activated(task: Task) -> void:
+func _on_task_list_task_activated(task: Task, downloaded_program: Program) -> void:
 	var tab_count := tab_container.get_tab_count()
 	for tab_index in range(tab_count):
 		var tid: Variant = tab_container.get_tab_metadata(tab_index)
@@ -76,6 +80,7 @@ func _on_task_list_task_activated(task: Task) -> void:
 	tab_container.add_child(new_tab)
 	
 	new_tab.connect("task_changed", _on_task_changed)
+	new_tab.connect("solution_submitted", _on_solution_submitted)
 	
 	tab_container.set_tab_button_icon(tab_count, close_tab_icon)
 	tab_container.set_tab_title(tab_count, task.tid)
@@ -83,11 +88,14 @@ func _on_task_list_task_activated(task: Task) -> void:
 	
 	if Application.DEBUG:
 		print("Loading task: " + task.tid)
-		
-	new_tab.load_task(task)
+
+	new_tab.load_task(task, downloaded_program)
 	tab_container.current_tab = tab_count
 
 
 func _on_task_changed(task: Task):
 	task_list.update_task(task)
 	
+
+func _on_solution_submitted(task: Task):
+	task_list.update_task(task)

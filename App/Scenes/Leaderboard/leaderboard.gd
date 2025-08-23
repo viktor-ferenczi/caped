@@ -1,8 +1,14 @@
 extends MarginContainer
 class_name Leaderboard
 
+signal program_downloaded(task: Task, program: Program)
+
 @onready var tree = $Tree as Tree
 var root: TreeItem
+var task: Task
+var downloaded_player_name: String = ""
+
+@onready var http_request := $HTTPRequest as HTTPRequest
 
 @onready var solution_icon := preload("res://Resources/Icons/Generated/RuleEnabled.png")
 @onready var download_icon := preload("res://Resources/Icons/Generated/Download.png")
@@ -16,7 +22,10 @@ const COLUMNS = [
 ]
 
 
+
 func _ready() -> void:
+	http_request.request_completed.connect(_on_request_completed)
+	
 	tree.columns = len(COLUMNS)
 	for c in range(tree.columns):
 		tree.set_column_title(c, COLUMNS[c][0])
@@ -25,48 +34,45 @@ func _ready() -> void:
 		tree.set_column_title_alignment(c, COLUMNS[c][3])
 
 
-func load_task(tid: String):
+func load_task(task_: Task):
+	task = task_
+	
 	tree.clear()
 	root = tree.create_item() as TreeItem
 	
-	var data := {
-		"tid": tid,
-		"players": [
-			{
-				"guid": "3803jh410xf13jt039j34",
-				"name": "Viktor",
-				"rank": 1,
-				"best_complexity": 10.23,
-				"solutions": [
-					{
-						"sha256": "35tg4g456g45g",
-						"complexity": 1234.44,
-						"groups": 15,
-						"nodes": 30,
-					},
-					{
-						"sha256": "2456910y3f134",
-						"complexity": 1935.66,
-						"groups": 20,
-						"nodes": 35,
-					}
-				]
-			}
-		]
-	}
+	var url := "%s/leaderboard?task_id=%s" % [Application.api_base_url, task.tid]
+	if Application.DEBUG:
+		print("HTTP request: GET %s" % url)
 	
-	for i in range(9):
-		var p = data["players"][0].duplicate()
-		p["rank"] = 2 + i
-		data["players"].append(p)
+	http_request.cancel_request()
+	http_request.request(url)
 
-	if data["players"].is_empty():
-		var row := tree.create_item() as TreeItem
-		root.add_child(row)
-		row.set_text(0, "Become the first one!")
-	else:
-		for player in data["players"]:
-			load_player(player)
+
+func _on_request_completed(result, response_code, _headers, body):
+	if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
+		if Application.DEBUG:
+			print("WARNING: Leaderboard HTTP request failed [%d]: %s" % [response_code, body.get_string_from_utf8()])
+		return
+		
+	var json := body.get_string_from_utf8() as String
+	var data: Variant = JSON.parse_string(json)
+	if data == null:
+		return
+		
+	if "players" in data:
+		var players: Variant = data["players"]
+		if players != null:
+			if players.is_empty():
+				var row := tree.create_item() as TreeItem
+				row.set_text(1, "Submit the first")
+				row.set_text(2, "solution!")
+			else:
+				for player in players:
+					load_player(player)
+	elif data.get("type") == "Program":
+		var program := Program.from_json(data)
+		program.root.title = "Author: %s" % downloaded_player_name
+		program_downloaded.emit(task, program)
 		
 		
 func load_player(player: Variant):
@@ -76,16 +82,20 @@ func load_player(player: Variant):
 	for c in range(tree.columns):
 		row.set_text_alignment(c, tree.get_column_title_alignment(c))
 	
+	var player_name := player["name"] as String
+	
 	row.set_text(0, "%d." % player["rank"])
-	row.set_text(1, player["name"])
+	row.set_text(1, player_name)
 	row.set_text(2, str(int(round(player["best_complexity"]))))
 
 	for solution in player["solutions"]:
-		load_solution(row, solution)
+		load_solution(row, solution, player_name)
 
 
-func load_solution(row: TreeItem, solution: Variant):
+func load_solution(row: TreeItem, solution: Variant, player_name: String):
 	var item := row.create_child()
+	item.set_metadata(0, solution["program_hash"])
+	item.set_metadata(1, player_name)
 	
 	for c in range(tree.columns):
 		item.set_text_alignment(c, tree.get_column_title_alignment(c))
@@ -98,3 +108,18 @@ func load_solution(row: TreeItem, solution: Variant):
 func _on_tree_item_activated() -> void:
 	var item := tree.get_selected()
 	item.collapsed = not item.collapsed
+
+
+func _on_tree_button_clicked(item: TreeItem, _column: int, id: int, mouse_button_index: int) -> void:
+	if mouse_button_index != 1 or id != 1:
+		return
+		
+	var program_hash := item.get_metadata(0) as String
+	downloaded_player_name = item.get_metadata(1) as String
+	
+	var url := "%s/download?task_id=%s&program_hash=%s" % [Application.api_base_url, task.tid, program_hash]
+	if Application.DEBUG:
+		print("HTTP request: GET %s" % url)
+	
+	http_request.cancel_request()
+	http_request.request(url)

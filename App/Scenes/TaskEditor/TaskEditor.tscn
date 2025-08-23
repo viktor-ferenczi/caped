@@ -23,7 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://bguocotq8s8je" path="res://Scenes/GridControl/GridControl.tscn" id="17_ihvb2"]
 [ext_resource type="Texture2D" uid="uid://b8pfy5gitxpxw" path="res://Resources/Icons/Generated/Arrow.png" id="18_6hmct"]
 [ext_resource type="Shader" uid="uid://dsnfybbfh1vbe" path="res://Scenes/GridControl/grid_control.gdshader" id="18_bfx0p"]
-[ext_resource type="Texture2D" uid="uid://0cypday0ypal" path="res://Resources/Icons/Solved.png" id="24_vlm85"]
+[ext_resource type="Texture2D" uid="uid://0cypday0ypal" path="res://Resources/Icons/Submit.png" id="23_5xmlk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5xmlk"]
 resource_local_to_scene = true
@@ -48,6 +48,8 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_c0cjm")
+
+[node name="HTTPRequest" type="HTTPRequest" parent="."]
 
 [node name="HSplit" type="HSplitContainer" parent="."]
 layout_mode = 2
@@ -182,6 +184,10 @@ size_flags_horizontal = 4
 size_flags_vertical = 3
 theme_override_constants/separation = 32
 
+[node name="Spacer" type="Control" parent="HSplit/Evaluation/VBox/Actual"]
+layout_mode = 2
+size_flags_horizontal = 3
+
 [node name="Rule" type="HBoxContainer" parent="HSplit/Evaluation/VBox/Actual"]
 layout_mode = 2
 size_flags_horizontal = 0
@@ -215,14 +221,17 @@ layout_mode = 2
 size_flags_horizontal = 4
 editable = false
 
-[node name="Solved" type="TextureRect" parent="HSplit/Evaluation/VBox/Actual"]
+[node name="Center" type="CenterContainer" parent="HSplit/Evaluation/VBox/Actual"]
+layout_mode = 2
+
+[node name="Submit" type="Button" parent="HSplit/Evaluation/VBox/Actual/Center"]
 custom_minimum_size = Vector2(128, 128)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-texture = ExtResource("24_vlm85")
-expand_mode = 3
-stretch_mode = 4
+theme_override_font_sizes/font_size = 24
+text = "Submit"
+icon = ExtResource("23_5xmlk")
 
 [node name="Iteration" type="HBoxContainer" parent="HSplit/Evaluation/VBox"]
 layout_mode = 2
@@ -313,6 +322,7 @@ shows_rule_input_output = true
 [connection signal="delete" from="HSplit/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_delete" flags=3]
 [connection signal="gui_input" from="HSplit/Evaluation" to="HSplit/Evaluation" method="_on_gui_input"]
 [connection signal="resized" from="HSplit/Evaluation" to="." method="_on_generation_resized"]
+[connection signal="pressed" from="HSplit/Evaluation/VBox/Actual/Center/Submit" to="." method="_on_submit_pressed"]
 [connection signal="gui_input" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_gui_input"]
 [connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="." method="_on_iteration_slider_value_changed"]
 [connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_value_changed"]

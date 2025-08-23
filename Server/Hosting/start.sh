@@ -6,4 +6,4 @@ set -euo pipefail
 TODAY=$(date -I)
 
 cd "$CAPED_SERVER_DIR"
-dotnet CapedServer.dll >>"${CAPED_LOG_DIR}/${TODAY}.jsonl" 2>&1 &
+python -OO -u caped_server.py >>"${CAPED_LOG_DIR}/${TODAY}.jsonl" 2>&1 &

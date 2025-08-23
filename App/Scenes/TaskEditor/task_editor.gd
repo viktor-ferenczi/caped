@@ -2,6 +2,7 @@ extends MarginContainer
 class_name TaskEditor
 
 signal task_changed(task: Task)
+signal solution_submitted(task: Task)
 
 @onready var program_tree := $HSplit/ProgramEditor/ProgramTree as ProgramTree
 @onready var group_editor := $HSplit/ProgramEditor/GroupEditor as GroupEditor
@@ -27,10 +28,12 @@ signal task_changed(task: Task)
 @onready var evaluation_scroll := $HSplit/Evaluation/Scroll as ScrollContainer
 @onready var evaluation_train := $HSplit/Evaluation/Scroll/SamplesVBox/TrainSamples as SampleGrid
 @onready var evaluation_test := $HSplit/Evaluation/Scroll/SamplesVBox/TestSamples as SampleGrid
-@onready var solved_icon := $HSplit/Evaluation/VBox/Actual/Solved
+@onready var submit_button := $HSplit/Evaluation/VBox/Actual/Center/Submit as Button
 
 @onready var info_dialog := get_tree().root.get_node("/root/Application/InfoDialog") as Window
 @onready var file_dialog := get_tree().root.get_node("/root/Application/FileDialog") as FileDialog
+
+@onready var http_request := $HTTPRequest as HTTPRequest
 
 var task: Task
 var task_evaluator: TaskEvaluator
@@ -54,9 +57,10 @@ const scrollbar_width := 32
 func _ready() -> void:
 	file_dialog.connect("file_selected", Callable(self, "_on_file_dialog_file_selected"))
 	file_dialog.connect("canceled", Callable(self, "_on_file_dialog_canceled"))
+	http_request.request_completed.connect(_on_request_completed)
 
 
-func load_task(_task: Task) -> void:
+func load_task(_task: Task, downloaded_program: Program) -> void:
 	self.task = _task
 	
 	if task.try_load_program():
@@ -73,9 +77,17 @@ func load_task(_task: Task) -> void:
 	if task.program == null:
 		task.program = Program.create(task.tid)
 		
+	if downloaded_program != null:
+		downloaded_program.root.is_root = false
+		downloaded_program.root.collapsed = true
+		downloaded_program.root.enable = false
+		task.program.root.children.insert(0, downloaded_program.root)
+		
 	run_and_reload()
 	program_tree.select_node(task.program.root)
 	task.save_version()
+	
+	check_existing_submission()
 
 
 func run() -> void:
@@ -100,7 +112,9 @@ func run_and_reload() -> void:
 			print("Solved %s" % task.tid)
 		task_changed.emit(task)
 
-	solved_icon.visible = task.program.solved
+	submit_button.text = "Submit"
+	submit_button.disabled = false
+	submit_button.visible = task.program.solved
 
 	program_tree.load_root_group(task.program.root)
 	restore_node_selection()
@@ -609,3 +623,57 @@ func _on_sample_cell_clicked(grid: Grid, cell_position: Vector2i, mouse_button: 
 	if mouse_button == 1:
 		rule_editor.copied_color = grid.get_color(cell_position)
 		rule_editor.copied_marker = grid.get_marker(cell_position)
+
+
+func _on_submit_pressed() -> void:
+	var query := {
+		"task_id": task.tid,
+		"player_hash": Application.player_hash,
+		"player_name": Application.player_name,
+	}
+	
+	var qs := HTTPClient.new().query_string_from_dict(query)
+	var url := "%s/submit?%s" % [Application.api_base_url, qs]
+	
+	var data: Variant = task.program.to_json()
+	Application.add_data_version(data, "Program")
+	var json := JSON.stringify(data, "  ")
+	
+	http_request.cancel_request()
+	http_request.request(url, PackedStringArray(), HTTPClient.METHOD_POST, json)
+
+
+func _on_request_completed(result, response_code, _headers, body):
+	var already_submitted := response_code as int == 409
+	if already_submitted:
+		submit_button.text = "Already\nsubmitted"
+		submit_button.disabled = true
+		return
+	
+	if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
+		if Application.DEBUG:
+			print("WARNING: Submission HTTP request failed [%d]: %s" % [response_code, body.get_string_from_utf8()])
+		return
+		
+	if body.get_string_from_utf8() == "Submitted":
+		submit_button.disabled = true
+		submit_button.text = "Submitted"
+	
+	solution_submitted.emit(task)
+
+
+func check_existing_submission():
+	if task.program == null or not task.program.solved:
+		return
+		
+	var query := {
+		"task_id": task.tid,
+		"program_hash": task.program.checksum(),
+	}
+	
+	var qs := HTTPClient.new().query_string_from_dict(query)
+	var url := "%s/check?%s" % [Application.api_base_url, qs]
+	
+	http_request.cancel_request()
+	http_request.request(url)
+	

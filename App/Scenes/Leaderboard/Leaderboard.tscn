@@ -20,6 +20,8 @@ theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
 script = ExtResource("1_fyh68")
 
+[node name="HTTPRequest" type="HTTPRequest" parent="."]
+
 [node name="Tree" type="Tree" parent="."]
 layout_mode = 2
 theme_override_constants/h_separation = 4
@@ -42,4 +44,5 @@ hide_root = true
 select_mode = 1
 scroll_horizontal_enabled = false
 
+[connection signal="button_clicked" from="Tree" to="." method="_on_tree_button_clicked"]
 [connection signal="item_activated" from="Tree" to="." method="_on_tree_item_activated"]

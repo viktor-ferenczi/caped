@@ -4,6 +4,7 @@ class_name TaskTree
 signal row_count_changed(row_count: int)
 signal task_activated(task: Task)
 
+var first_load = true
 var root_item: TreeItem
 var current_source: int = -1
 var tasks: Dictionary[String, Task] = {}
@@ -17,7 +18,7 @@ const SOURCE_FILENAMES: Array[String] = [
 
 const COLUMNS = [
 	# Title, MinSize, Expand, Align
-	["Task ID", 40, false, HORIZONTAL_ALIGNMENT_LEFT],
+	["Task ID", 100, false, HORIZONTAL_ALIGNMENT_LEFT],
 	["Train", 20, false, HORIZONTAL_ALIGNMENT_CENTER],
 	["Test", 20, false, HORIZONTAL_ALIGNMENT_CENTER],
 	["Size", 60, false, HORIZONTAL_ALIGNMENT_LEFT],
@@ -68,6 +69,12 @@ func update_task(task: Task) -> void:
 			update_task_fields(item, task)
 			break
 
+func select_task(tid: String) -> void:
+	for item in root_item.get_children():
+		if item.get_metadata(0) as String == tid:
+			set_selected(item, 0)
+			break
+
 
 func load_taskset(filename: String):
 	tasks.clear()
@@ -92,6 +99,8 @@ func refresh_tree(filter: TaskFilter):
 		load_taskset(SOURCE_FILENAMES[current_source])
 	
 	clear_tree()
+	if tasks.is_empty():
+		return
 	
 	var sorted_tasks: Array[Variant] = []
 	for task in tasks.values():
@@ -122,6 +131,10 @@ func refresh_tree(filter: TaskFilter):
 			count += 1
 		
 	row_count_changed.emit(count)
+	
+	if first_load:
+		select_task(sorted_tasks[0][2].tid)
+		first_load = false
 
 
 func _on_item_activated() -> void:

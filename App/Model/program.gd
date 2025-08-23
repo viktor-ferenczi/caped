@@ -70,3 +70,10 @@ func calculate_complexity() -> void:
 	complexity = root.sum_complexity(cc)
 	if Application.DEBUG:
 		print("Complexity: %.3f" % complexity)
+
+
+func checksum() -> String:
+	var data: Variant = to_json()
+	Application.add_data_version(data, "Program")
+	var json := JSON.stringify(data, "  ")
+	return Utils.checksum_text(json)

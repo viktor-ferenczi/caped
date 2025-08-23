@@ -39,3 +39,10 @@ static func checksum_image(img: Image, properties: Dictionary = {}) -> String:
 	if not properties.is_empty():
 		ctx.update(JSON.stringify(properties).to_ascii_buffer())
 	return ctx.finish().hex_encode()
+
+
+static func checksum_text(text: String) -> String:
+	var ctx := HashingContext.new()
+	ctx.start(HashingContext.HASH_SHA256)
+	ctx.update(text.to_utf8_buffer())
+	return ctx.finish().hex_encode()

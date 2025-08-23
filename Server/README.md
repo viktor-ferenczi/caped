@@ -18,19 +18,30 @@ on JSON serialization in GDScript code: `JSON.stringify(data, "  ")`
 ## Storage
 
 The server does not use a complex database backend. It stores all the
-programs as-is in JSON files. The subdirectory tree of the server's
-`data` folder is as follows:
+player information and programs as-is in JSON files. The subdirectory
+tree of the server's `data` folder is as follows:
 
-`programs/<task_id>/<player_id>/<program_id>.json`
+- `players/<player_hash>.json`
+- `programs/<task_id>/<program_hash>.<player_hash>.json`
 
 Where:
 
 - `task_id`: Task ID, same as Task.tid in the Godot App code
-- `player_id`: SHA256 hash of some user provided information
+- `player_hash`: SHA256 hash of some user provided information
 - `program_hash`: SHA256 of the program's JSON file (verifiable)
 
+It keeps in-memory indexes and caches as needed for efficient access.
+
 ## TODO
+
+### Verification
 
 TODO: Verify programs on upload and remove any malicious entry, e.g.
 the ones which don't solve the task or has the wrong complexity value.
 It will need the headless CA engine to run the program.
+
+### Flood protection
+
+Add reasonable submission frequency limits, so the server cannot easily
+and quickly be flooded with fake re-submissions. Automatically remove
+submissions of players seriously exceeding these frequency limits.
