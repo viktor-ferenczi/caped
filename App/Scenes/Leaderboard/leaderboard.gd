@@ -4,15 +4,15 @@ class_name Leaderboard
 @onready var tree = $Tree as Tree
 var root: TreeItem
 
-@onready var player_icon := preload("res://Resources/Icons/Generated/GroupEnabled.png")
 @onready var solution_icon := preload("res://Resources/Icons/Generated/RuleEnabled.png")
 @onready var download_icon := preload("res://Resources/Icons/Generated/Download.png")
 
 const COLUMNS = [
 	# Title, MinSize, Expand, Align
-	["LEADERBOARD", 250, true, HORIZONTAL_ALIGNMENT_LEFT],
+	["#", 65, false, HORIZONTAL_ALIGNMENT_RIGHT],
+	["LEADERBOARD", 150, true, HORIZONTAL_ALIGNMENT_LEFT],
 	["Complexity", 50, false, HORIZONTAL_ALIGNMENT_RIGHT],
-	["", 40, false, HORIZONTAL_ALIGNMENT_RIGHT],
+	["", 80, false, HORIZONTAL_ALIGNMENT_RIGHT],
 ]
 
 
@@ -35,6 +35,7 @@ func load_task(tid: String):
 			{
 				"guid": "3803jh410xf13jt039j34",
 				"name": "Viktor",
+				"rank": 1,
 				"best_complexity": 10.23,
 				"solutions": [
 					{
@@ -55,7 +56,9 @@ func load_task(tid: String):
 	}
 	
 	for i in range(9):
-		data["players"].append(data["players"][0])
+		var p = data["players"][0].duplicate()
+		p["rank"] = 2 + i
+		data["players"].append(p)
 
 	if data["players"].is_empty():
 		var row := tree.create_item() as TreeItem
@@ -68,22 +71,28 @@ func load_task(tid: String):
 		
 func load_player(player: Variant):
 	var row := tree.create_item()
-	row.set_icon(0, player_icon)
-	row.set_text_alignment(1, HORIZONTAL_ALIGNMENT_RIGHT)
-	row.set_text(0, player["name"])
-	row.set_text(1, str(int(round(player["best_complexity"]))))
 	row.collapsed = true
+
+	for c in range(tree.columns):
+		row.set_text_alignment(c, tree.get_column_title_alignment(c))
 	
+	row.set_text(0, "%d." % player["rank"])
+	row.set_text(1, player["name"])
+	row.set_text(2, str(int(round(player["best_complexity"]))))
+
 	for solution in player["solutions"]:
 		load_solution(row, solution)
 
 
 func load_solution(row: TreeItem, solution: Variant):
 	var item := row.create_child()
-	item.set_icon(0, solution_icon)
-	item.set_text_alignment(1, HORIZONTAL_ALIGNMENT_RIGHT)
-	row.set_text(1, str(int(round(solution["complexity"]))))
-	item.add_button(2, download_icon, 1, false, "Download solution into a new group")
+	
+	for c in range(tree.columns):
+		item.set_text_alignment(c, tree.get_column_title_alignment(c))
+	
+	item.set_icon(1, solution_icon)
+	item.set_text(2, str(int(round(solution["complexity"]))))
+	item.add_button(3, download_icon, 1, false, "Download solution into a new group")
 
 
 func _on_tree_item_activated() -> void:
