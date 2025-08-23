@@ -236,7 +236,7 @@ func sum_complexity(cc: ComplexityCalculation) -> float:
 		
 	var complexity := cc.group_repetition_complexity if repeat else 0.0
 	
-	complexity += len(permutations) * (2 * cc.cell_complexity + cc.orientation_complexity)
+	complexity += len(permutations) * cc.permutation_complexity
 	
 	for child in children:
 		complexity += child.sum_complexity(cc)

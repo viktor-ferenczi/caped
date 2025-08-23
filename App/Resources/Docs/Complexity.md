@@ -22,7 +22,7 @@ The goal is to allow for the free structuring of the program into groups for hum
 
 Enabling repetition costs 1 bit, while keeping it disabled is counted as a purely structural group, which is free.
 
-Having no permutations is free. If there are permutations, then there are at least two of them to be meaningful. For each permutation, the two colors to swap and the two markers are counted as two cells in total. The orientation is counted as `log2(8)`, which is 3.
+Having no permutations is free. For each permutation, the two colors to swap and the two markers are counted as one cell in total. The orientation is counted as `log2(8)`, which is 3.
 
 Please note, that the permutation target colors and markers are not counted as different ones, because they don't directly present in rule neighborhood cells.
 
