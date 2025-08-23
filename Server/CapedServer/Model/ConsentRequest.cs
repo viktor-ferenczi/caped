@@ -1,6 +1,6 @@
 // ReSharper disable UnusedAutoPropertyAccessor.Global
 
-namespace avaness.StatsServer.Model
+namespace CapedServer.Model
 {
     // Request data received from the Plugin Loader to store user consent or withdrawal,
     // this request is NOT sent if the user does not give consent in the first place

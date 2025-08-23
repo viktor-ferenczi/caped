@@ -1,6 +1,6 @@
 // ReSharper disable UnusedAutoPropertyAccessor.Global
 
-namespace avaness.StatsServer.Model
+namespace CapedServer.Model
 {
     // Request data received from the Plugin Loader each time a user changes his/her vote on a plugin
     public class VoteRequest

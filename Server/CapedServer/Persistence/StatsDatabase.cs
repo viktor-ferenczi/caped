@@ -4,10 +4,10 @@ using System.Diagnostics;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
-using avaness.StatsServer.Model;
+using CapedServer.Model;
 using Microsoft.AspNetCore.Http;
 
-namespace avaness.StatsServer.Persistence
+namespace CapedServer.Persistence
 {
     public class StatsDatabase : IStatsDatabase
     {

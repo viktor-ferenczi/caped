@@ -1,8 +1,8 @@
-using avaness.StatsServer.Model;
-using avaness.StatsServer.Persistence;
+using CapedServer.Model;
+using CapedServer.Persistence;
 using Microsoft.AspNetCore.Mvc;
 
-namespace avaness.StatsServer.Controllers
+namespace CapedServer.Controllers
 {
     [ApiController]
     [Route("[controller]")]

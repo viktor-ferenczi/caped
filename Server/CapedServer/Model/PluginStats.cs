@@ -3,7 +3,7 @@ using System.Collections.Generic;
 // ReSharper disable CollectionNeverQueried.Global
 // ReSharper disable UnusedAutoPropertyAccessor.Global
 
-namespace avaness.StatsServer.Model
+namespace CapedServer.Model
 {
     // Statistics for all plugins
     public class PluginStats

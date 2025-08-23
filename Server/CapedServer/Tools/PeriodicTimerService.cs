@@ -6,7 +6,7 @@ using Microsoft.Extensions.Logging;
 
 // ReSharper disable TemplateIsNotCompileTimeConstantProblem
 
-namespace avaness.StatsServer.Tools
+namespace CapedServer.Tools
 {
     // Based on https://docs.microsoft.com/en-us/aspnet/core/fundamentals/host/hosted-services?view=aspnetcore-5.0
     public abstract class PeriodicTimerService : IHostedService, IDisposable

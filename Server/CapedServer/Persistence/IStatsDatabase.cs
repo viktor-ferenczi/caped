@@ -1,8 +1,8 @@
 using System;
-using avaness.StatsServer.Model;
+using CapedServer.Model;
 using Microsoft.AspNetCore.Http;
 
-namespace avaness.StatsServer.Persistence;
+namespace CapedServer.Persistence;
 
 public interface IStatsDatabase : IDisposable
 {

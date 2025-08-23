@@ -7,7 +7,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace avaness.StatsServer.Tools
+namespace CapedServer.Tools
 {
     public static class Tools
     {

@@ -1,6 +1,6 @@
 using System;
 
-namespace avaness.StatsServer.Persistence;
+namespace CapedServer.Persistence;
 
 public class VotingToken
 {

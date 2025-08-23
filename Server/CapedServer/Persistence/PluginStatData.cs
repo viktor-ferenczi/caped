@@ -5,9 +5,9 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using avaness.StatsServer.Model;
+using CapedServer.Model;
 
-namespace avaness.StatsServer.Persistence
+namespace CapedServer.Persistence
 {
     public class PluginStatData
     {

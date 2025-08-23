@@ -1,12 +1,12 @@
 using System;
 using System.IO;
 using System.IO.Compression;
-using avaness.StatsServer.Tools;
+using CapedServer.Tools;
 using Microsoft.Extensions.Logging;
 
 // ReSharper disable TemplateIsNotCompileTimeConstantProblem
 
-namespace avaness.StatsServer.Persistence
+namespace CapedServer.Persistence
 {
     /// <summary>
     /// Background service to periodically saving the database to disk and

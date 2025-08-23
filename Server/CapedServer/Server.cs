@@ -1,11 +1,11 @@
 using System.Text.Json;
-using avaness.StatsServer.Persistence;
+using CapedServer.Persistence;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-namespace avaness.StatsServer
+namespace CapedServer
 {
     // ReSharper disable once ClassNeverInstantiated.Global
     public class Server

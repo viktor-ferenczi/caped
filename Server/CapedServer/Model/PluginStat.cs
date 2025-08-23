@@ -3,7 +3,7 @@
 // ReSharper disable MemberCanBePrivate.Global
 // ReSharper disable UnusedMember.Global
 
-namespace avaness.StatsServer.Model
+namespace CapedServer.Model
 {
     // Statistics for a single plugin
     public class PluginStat

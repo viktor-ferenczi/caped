@@ -1,6 +1,6 @@
 // ReSharper disable UnusedAutoPropertyAccessor.Global
 
-namespace avaness.StatsServer.Model
+namespace CapedServer.Model
 {
     // Request data received from the Plugin Loader each time the game is started
     public class TrackRequest
