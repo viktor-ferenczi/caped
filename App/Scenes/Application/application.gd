@@ -1,19 +1,12 @@
 extends MarginContainer
 class_name Application
 
-const DEBUG = true
-const TRACE = false
-
 const FORMAT_VERSION = "caped-0.1"
-
-@onready var tab_container := $TabContainer as TabContainer
-@onready var task_list := $TabContainer/Tasks as TaskList
-
-@onready var task_editor_scene := preload("res://Scenes/TaskEditor/TaskEditor.tscn")
-@onready var close_tab_icon := preload("res://Resources/Icons/CloseTabSmall.png")
-
 const config_path := "user://caped.cfg"
 const player_hash_salt := "$CAPED$"
+
+static var DEBUG = OS.is_debug_build()
+static var TRACE = DEBUG and false
 
 static var config := ConfigFile.new()
 static var ui_scale_override: float
@@ -28,6 +21,12 @@ static var player_hash: String = "INVALID"
 static var clipboard_check_period: int = 1000 # ms
 static var program_dir: String = "user://Programs"
 static var api_base_url: String = "http://127.0.0.1:5010/api" if DEBUG else "https://caped.ferenczi.eu/api"
+
+@onready var tab_container := $TabContainer as TabContainer
+@onready var task_list := $TabContainer/Tasks as TaskList
+
+@onready var task_editor_scene := preload("res://Scenes/TaskEditor/TaskEditor.tscn")
+@onready var close_tab_icon := preload("res://Resources/Icons/CloseTabSmall.png")
 
 
 func _init() -> void:

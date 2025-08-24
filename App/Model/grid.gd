@@ -84,11 +84,13 @@ static func from_grid_text(text: String) -> Grid:
 
 
 func is_valid_position(p: Vector2i) -> bool:
-	return p.x >= 0 and p.x < size.x and p.y >= 0 and p.y < size.y
+	var sz := size
+	return p.x >= 0 and p.x < sz.x and p.y >= 0 and p.y < sz.y
 
 
 func wrap_position(gp: Vector2i) -> Vector2i:
-	return Vector2i((gp.x + size.x) % size.x, (gp.y + size.y) % size.y)
+	var sz := size
+	return Vector2i((gp.x + sz.x) % sz.x, (gp.y + sz.y) % sz.y)
 
 
 func get_color(p: Vector2i) -> int:

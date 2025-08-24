@@ -113,6 +113,8 @@ func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 		var eval := evaluator.new_evaluation(pnid, grid.clone(), self)
 		if eval == null:
 			# Reached the maximum iteration count
+			if Application.DEBUG:
+				print("Reached maximum iteration limit in rule evaluation [1]: %d" % Application.max_iteration_count)
 			break
 
 		grid = apply(grid, eval.input)
@@ -129,6 +131,8 @@ func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 		eval.output = grid
 		if not repeat or is_same(grid, previous):
 			break
+			
+		assert(iteration < Application.max_iteration_count, "Reached maximum iteration limit in rule evaluation [2]: %d" % Application.max_iteration_count)
 
 	return grid
 

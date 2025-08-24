@@ -46,6 +46,9 @@ func load_group(parent: TreeItem, group: Group, enabled: bool):
 	item.set_text(0, group.title)
 	item.set_icon(0, group_icon[int(group.enable)])
 	
+	if Application.DEBUG:
+		item.set_tooltip_text(0, "[%d]" % group.pnid)
+	
 	if not group.is_root:
 		var disabled := not group.enable
 		var has_permutations := not group.permutations.is_empty()
@@ -72,6 +75,9 @@ func load_rule(parent: TreeItem, rule: Rule):
 	item.set_metadata(0, rule)	
 	item.set_text(0, rule.title)
 	item.set_icon(0, rule_icon[int(rule.enable)])
+	
+	if Application.DEBUG:
+		item.set_tooltip_text(0, "[%d]" % rule.pnid)
 	
 	var disabled := not rule.enable
 	item.add_button(0, GraphicsProvider.render_cell(32, rule.output_color, rule.output_marker).texture, 1, disabled, "Output color and marker to overwrite the target with")
