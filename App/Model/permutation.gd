@@ -48,6 +48,18 @@ static func from_json(data: Variant) -> Permutation:
 	return permutation
 
 
+func debug() -> String:
+	return "[%d=>%d %d=>%d @%d]" % [marker1, marker2, color1, color2, orientation]
+
+
+func is_identity() -> bool:
+	return (
+		(marker1 == 0xff or marker2 == 0xff) and
+		(color1 == 0xf or color2 == 0xf) and
+		orientation == 0
+	)
+
+
 func checksum() -> String:
 	var ctx := HashingContext.new()
 	ctx.start(HashingContext.HASH_SHA256)

@@ -64,6 +64,7 @@ func load_group(group_: Group):
 	permutations.deselect_all()
 	update_button_availability()
 
+
 func load_permutation_stack(permutation_stack: Array[Permutation]):
 	var tmp_group := Group.new()
 	tmp_group.permutations.append_array(permutation_stack)
