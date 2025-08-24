@@ -12,7 +12,7 @@ signal task_activated(task: Task, downloaded_program: Program)
 @onready var leaderboard := $VBox/HBox/Scroll/Preview/Test/Leaderboard as Leaderboard
 @onready var test_preview := $VBox/HBox/Scroll/Preview/Test/VBox/Samples as SampleGrid
 
-@onready var config_dialog := get_tree().root.get_node("/root/Application/ConfigDialog") as Window
+@onready var config_dialog := get_tree().root.get_node("/root/Application/ConfigDialog") as CapedConfigDialog
 @onready var info_dialog := get_tree().root.get_node("/root/Application/InfoDialog") as Window
 
 const separator_plus_scrollbar_width := 24 + 24

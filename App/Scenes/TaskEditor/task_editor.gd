@@ -30,7 +30,8 @@ signal solution_submitted(task: Task)
 @onready var evaluation_test := $HSplit/Evaluation/Scroll/SamplesVBox/TestSamples as SampleGrid
 @onready var submit_button := $HSplit/Evaluation/VBox/Actual/Center/Submit as Button
 
-@onready var config_dialog := get_tree().root.get_node("/root/Application/ConfigDialog") as Window
+@onready var error_dialog := get_tree().root.get_node("/root/Application/ErrorDialog") as AcceptDialog
+@onready var config_dialog := get_tree().root.get_node("/root/Application/ConfigDialog") as CapedConfigDialog
 @onready var info_dialog := get_tree().root.get_node("/root/Application/InfoDialog") as Window
 @onready var file_dialog := get_tree().root.get_node("/root/Application/FileDialog") as FileDialog
 
@@ -104,8 +105,11 @@ func run_and_reload() -> void:
 		eval_stopper.finish()
 		
 	if task_evaluator.reached_maximum_iteration:
-		print("WARNING: Reached the maximum iteration limit of %d" % Application.max_iteration_count)
-		# TODO: Implement user visible warning
+		var message := "Reached the maximum iteration limit of %d" % Application.max_iteration_count
+		if Application.DEBUG:
+			print("WARNING: %s" % message)
+		error_dialog.dialog_text = message + "\n\nThe evaluation results shown are incomplete. But they are useful to find the long loop you need to get rid of.\n\nIf you have a valid case for longer iteration, then please increase the maximum iteration limit in the configuration.\n\nIt may make working with the application very sluggish if your change affects the section of your program which has the long iteration, or anything beforehand."
+		error_dialog.popup_centered()
 		
 	if task.program.solved != task_evaluator.solved:
 		task.set_solved(task_evaluator.solved)

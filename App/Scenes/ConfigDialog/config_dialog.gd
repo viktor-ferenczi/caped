@@ -1,4 +1,5 @@
 extends Window
+class_name CapedConfigDialog
 
 
 func _on_close_requested() -> void:

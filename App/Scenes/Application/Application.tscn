@@ -28,6 +28,7 @@ visible = false
 
 [node name="ErrorDialog" type="AcceptDialog" parent="."]
 title = "Error"
+size = Vector2i(600, 400)
 dialog_autowrap = true
 
 [node name="FileDialog" type="FileDialog" parent="."]
