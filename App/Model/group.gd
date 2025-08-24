@@ -186,40 +186,40 @@ func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	if not enable:
 		return grid
 
+	for iteration in range(Application.max_iteration_count + 1):
+		var previous := grid
+		grid = evaluate_with_permutations(evaluator, grid)
+		if not repeat or is_same(grid, previous):
+			break
+		assert(iteration < Application.max_iteration_count, "Reached maximum iteration limit in group evaluation [2]: %d" % Application.max_iteration_count)
+
+	return grid
+
+
+func evaluate_with_permutations(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	if permutations.is_empty():
-		return evaluate_with_repeat(evaluator, grid)
+		return evaluate_children(evaluator, grid)
 		
 	for permutation in permutations:
 		evaluator.permutation_stack.push_back(permutation)
-		grid = evaluate_with_repeat(evaluator, grid)
+		grid = evaluate_children(evaluator, grid)
 		evaluator.permutation_stack.pop_back()
 
 	return grid
 
 
-func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
-	for iteration in range(Application.max_iteration_count + 1):
-		var previous := grid
+func evaluate_children(evaluator: SampleEvaluator, grid: Grid) -> Grid:
+	var eval := evaluator.new_evaluation(pnid, grid)
+	if eval == null:
+		# Reached the maximum iteration count
+		if Application.DEBUG:
+			print("Reached maximum iteration limit in group evaluation [1]: %d" % Application.max_iteration_count)
+		return grid
+
+	for child in children:
+		grid = child.evaluate(evaluator, grid)
 		
-		var eval := evaluator.new_evaluation(pnid, grid)
-		if eval == null:
-			# Reached the maximum iteration count
-			if Application.DEBUG:
-				print("Reached maximum iteration limit in group evaluation [1]: %d" % Application.max_iteration_count)
-			break
-	
-		for child in children:
-			grid = child.evaluate(evaluator, grid)
-			
-		if grid.has_same_content(previous):
-			grid = previous
-
-		eval.output = grid
-		if not repeat or is_same(grid, previous):
-			break
-
-		assert(iteration < Application.max_iteration_count, "Reached maximum iteration limit in group evaluation [2]: %d" % Application.max_iteration_count)
-
+	eval.output = grid
 	return grid
 
 
