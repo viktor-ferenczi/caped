@@ -343,6 +343,8 @@ func _on_item_edited() -> void:
 	var item = get_edited()
 	var node = item.get_metadata(0) as ProgNode
 	node.title = item.get_text(0).strip_edges()
+	if len(node.title) > 100:
+		node.title = node.title.left(100) + "..."
 	program_changed.emit()
 
 

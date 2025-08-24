@@ -217,13 +217,14 @@ def main():
     make_icon('Arrow', '', lambda original: multiply(original, LIGHT_GRAY))
     make_icon('SwapArrow', '', lambda original: multiply(original, LIGHT_GRAY))
 
-    for name in ('RotateColors', 'RotateDigits'):
+    for name in ('RotateColors', 'RotateDigits', 'PlayerNameAvailable', 'PlayerNameUnavailable'):
         make_icon(name, '', lambda original: original)
 
     for name in ('DirectionPermutations', 'ColorPermutations', 'DigitPermutations'):
         make_icon(name, 'Add', lambda original: merge(original, outline(ADD, V)))
 
-    for name in ('Collapse', 'Duplicate', 'Expand', 'Redo', 'Undo', 'Copy', 'Cut', 'Paste', 'Load', 'Save', 'Info', 'Play', 'Pause', 'Edit', 'Download'):
+    for name in ('Collapse', 'Duplicate', 'Expand', 'Redo', 'Undo', 'Copy', 'Cut', 'Paste',
+                 'Load', 'Save', 'Info', 'Play', 'Pause', 'Edit', 'Download', 'Gear'):
         make_icon(name, '', lambda original: multiply(original, ENABLED))
 
     make_icon('Node', '', lambda original: multiply(original, TREE_NODE))

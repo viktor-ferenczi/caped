@@ -2,7 +2,7 @@ import asyncio
 from random import Random
 from typing import Dict, Optional, TypeVar, Iterable
 
-from Server.utils import log
+from utils import log
 
 K = TypeVar
 V = TypeVar
@@ -26,7 +26,12 @@ class Table[K, V]:
         self.records[key] = value
 
     def invalidate(self, key: K):
+        assert not self.keep_all_in_memory
         self.records.pop(key, None)
+
+    def invalidate_all(self):
+        assert not self.keep_all_in_memory
+        self.records.clear()
 
     async def lookup(self, key: K) -> V:
         value: Optional[V] = self.records.get(key)
@@ -43,6 +48,12 @@ class Table[K, V]:
         for key in keys_to_drop:
             del self.records[key]
         log('table-memory-cache', 'Cleanup', name=self.__class__.__name__, before=before, after=len(self.records))
+
+    def drop(self, key: K) -> bool:
+        if key not in self.records:
+            return False
+        del self.records[key]
+        return True
 
     async def preload_all(self):
         for key in self.iter_all_keys():

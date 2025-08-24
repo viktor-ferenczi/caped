@@ -4,7 +4,7 @@ from typing import Optional, List, Dict, Tuple, Union
 
 import aiofiles
 
-from Server.utils import timer
+from utils import timer
 from table import Table
 from constants import PROGRAMS_DIR
 from players import player_table
@@ -25,6 +25,7 @@ async def format_leaderboard(task_id: str) -> Optional[str]:
     entries: List[Entry] = [
         tuple(filename.split('.'))
         for filename in os.listdir(task_dir)
+        if filename.endswith('.json') and filename.count('.') == 3
     ] if os.path.isdir(task_dir) else []
 
     entries.sort(key=lambda t: t[2])
@@ -49,6 +50,9 @@ async def format_leaderboard(task_id: str) -> Optional[str]:
 
         solutions = player_solutions.setdefault(player_hash, [])
         solutions.append(solution)
+
+    if not player_solutions:
+        return None
 
     for solutions in player_solutions.values():
         solutions.sort(key=lambda s: s['complexity'])
@@ -77,7 +81,7 @@ async def format_player(player_hash: str, solutions: Solutions) -> Dict:
 
     return dict(
         hash=player_hash,
-        name=player['name'],
+        name=player['name'] or 'Anonymous',
         best_complexity=min(float(solution['complexity']) for solution in solutions),
         solutions=solutions,
     )

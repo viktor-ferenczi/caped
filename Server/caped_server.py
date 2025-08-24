@@ -4,8 +4,8 @@ import os
 
 from quart import Quart, request
 
-from utils import log, async_timer
-from constants import CAPED_PORT, DATA_DIR, PLAYERS_DIR, PROGRAMS_DIR, RX_TASK_ID, RX_SHA256, MAX_PLAYER_NAME_LEN, RX_PLAYER_NAME
+from utils import log, async_timer, is_valid_player_name
+from constants import CAPED_PORT, DATA_DIR, PLAYERS_DIR, PROGRAMS_DIR, RX_TASK_ID, RX_SHA256
 from leaderboard import leaderboard_table
 from players import player_table
 from programs import program_table
@@ -23,15 +23,42 @@ async def canary():
 @app.get("/api/check-player-name")
 async def check_player_name():
     player_name = request.args.get("player_name")
-    if not player_name or not RX_PLAYER_NAME.match(player_name):
-        log('check-player-name', 'Missing or wrong player name', player_name=player_name)
+    player_hash = request.args.get("player_hash")
+    if player_name is None or not RX_SHA256.match(player_hash):
+        log('check-player-name', 'Missing or wrong player name', player_name=player_name, player_hash=player_hash)
         return 'Invalid parameters', 400
 
-    if not player_table.is_player_name_available(player_name):
-        log('check-player-name', 'Player name is not available', player_name=player_name)
+    if not is_valid_player_name(player_name) or not player_table.is_player_name_available(player_hash, player_name):
+        log('check-player-name', 'Player name is not available', player_name=player_name, player_hash=player_hash)
         return 'Unavailable', 409
 
     return 'Available', 200
+
+
+@app.post("/api/change-player-name")
+async def change_player_name():
+    player_hash = request.args.get("player_hash")
+    player_name = request.args.get("player_name")
+
+    if (
+            player_hash is None or
+            player_name is None or
+            not RX_SHA256.match(player_hash) or
+            not is_valid_player_name(player_name)
+    ):
+        log('change-player-name', 'Invalid parameters', player_hash=player_hash, player_name=player_name)
+        return 'Invalid parameters', 400
+
+    player = await player_table.lookup(player_hash)
+    if player is None:
+        log('change-player-name', 'No such player', player_hash=player_hash, player_name=player_name)
+        return 'No such player', 404
+
+    await player_table.save(player_hash, player_name)
+    leaderboard_table.invalidate_all()
+
+    log('change-player-name', 'Updated player name', player_hash=player_hash, player_name=player_name)
+    return 'We are sad to see you go', 200
 
 
 @app.get("/api/check-program")
@@ -40,8 +67,8 @@ async def check_program():
     program_hash = request.args.get("program_hash")
 
     if (
-            not task_id or
-            not program_hash or
+            task_id is None or
+            program_hash is None or
             not RX_TASK_ID.match(task_id) or
             not RX_SHA256.match(program_hash)
     ):
@@ -62,12 +89,12 @@ async def submit_program():
     player_name = request.args.get("player_name")
 
     if (
-            not task_id or
-            not player_hash or
-            not player_name or
+            task_id is None or
+            player_hash is None or
+            player_name is None or
             not RX_TASK_ID.match(task_id) or
             not RX_SHA256.match(player_hash) or
-            len(player_name) > MAX_PLAYER_NAME_LEN
+            not is_valid_player_name(player_name)
     ):
         log('submit-program', 'Invalid parameters', task_id=task_id, player_hash=player_hash, player_name=player_name)
         return 'Invalid parameters', 400
@@ -97,8 +124,8 @@ async def download_program():
     program_hash = request.args.get("program_hash")
 
     if (
-            not task_id or
-            not program_hash or
+            task_id is None or
+            program_hash is None or
             not RX_TASK_ID.match(task_id) or
             not RX_SHA256.match(program_hash)
     ):
@@ -117,8 +144,7 @@ async def download_program():
 @app.get("/api/leaderboard")
 async def leaderboard():
     task_id = request.args.get("task_id")
-
-    if not task_id or not RX_TASK_ID.match(task_id):
+    if task_id is None or not RX_TASK_ID.match(task_id):
         log('leaderboard', 'Invalid parameters', task_id=task_id)
         return 'Invalid parameters', 400
 
@@ -129,6 +155,37 @@ async def leaderboard():
 
     log('leaderboard', 'OK', task_id=task_id)
     return leaderboard_json, 200
+
+
+# GDPR
+@app.post("/api/delete-player-data")
+async def delete_player_data():
+    player_hash = request.args.get("player_hash")
+    player_name = request.args.get("player_name")
+
+    if (
+            player_hash is None or
+            player_name is None or
+            not RX_SHA256.match(player_hash) or
+            not is_valid_player_name(player_name)
+    ):
+        log('delete-player-data', 'Invalid parameters', player_hash=player_hash, player_name=player_name)
+        return 'Invalid parameters', 400
+
+    player = await player_table.lookup(player_hash)
+    if player is None:
+        log('delete-player-data', 'No such player', player_hash=player_hash, player_name=player_name)
+        return 'No such player', 404
+
+    if player.get("name", 'Anonymous') != player_name:
+        log('delete-player-data', 'Mismatching player name', player_hash=player_hash, player_name=player_name)
+        return 'Invalid parameters', 400
+
+    leaderboard_table.invalidate_all()
+
+    log('delete-player-data', 'Deleted all player data as requested', player_hash=player_hash, player_name=player_name)
+    player_table.drop(player_hash)
+    return 'We are sad to see you go', 200
 
 
 if __name__ == "__main__":

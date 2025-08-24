@@ -12,18 +12,19 @@ const FORMAT_VERSION = "caped-0.1"
 @onready var task_editor_scene := preload("res://Scenes/TaskEditor/TaskEditor.tscn")
 @onready var close_tab_icon := preload("res://Resources/Icons/CloseTabSmall.png")
 
-const uuid_util := preload('res://addons/uuid/uuid.gd')
 const config_path := "user://caped.cfg"
+const player_hash_salt := "$CAPED$"
 
 static var config := ConfigFile.new()
 static var ui_scale_override: float
 static var autosave_period: int
 static var max_iteration_count: int
 static var max_undo_buffer_size: int
-static var player_hash: String
 static var player_name: String
+static var player_id: String
 
-static var ui_scale: float
+static var ui_scale: float = -1.0
+static var player_hash: String = "INVALID"
 static var clipboard_check_period: int = 1000 # ms
 static var program_dir: String = "user://Programs"
 static var api_base_url: String = "http://127.0.0.1:5010/api" if DEBUG else "https://caped.ferenczi.eu/api"
@@ -36,31 +37,40 @@ func _init() -> void:
 	if not first_run:
 		cfg.load(config_path)
 		
-	load_config_and_ensure_defaults(cfg)
+	Application.load_config_and_ensure_defaults(cfg)
 	
 	print(Application.player_hash)
 	
 	if first_run:
-		save_config()
-	
+		Application.save_config()
 
-func load_config_and_ensure_defaults(cfg: ConfigFile):
-	ui_scale = cfg.get_value("display", "ui_scale", 0.0)
+
+static func is_new_player() -> bool:
+	return player_id == ""
+
+
+static func load_config_and_ensure_defaults(cfg: ConfigFile):
+	ui_scale_override = cfg.get_value("display", "ui_scale_override", 0.0)
 	autosave_period = cfg.get_value("storage", "autosave_period", 10)
 	max_iteration_count = cfg.get_value("evaluation", "max_iteration_count", 65536)
 	max_undo_buffer_size = cfg.get_value("editing", "max_undo_buffer_size", 100)
-	player_hash = cfg.get_value("submission", "player_hash", uuid_util.v4())
 	player_name = cfg.get_value("submission", "player_name", "")
+	set_player_id(cfg.get_value("submission", "player_id", ""))
+	
+	
+static func set_player_id(player_id_: String) -> void:
+	player_id = player_id_
+	player_hash = Utils.checksum_text(player_hash_salt + player_id)
 
 
-func save_config():
+static func save_config():
 	var cfg := Application.config
-	cfg.set_value("display", "ui_scale", Application.ui_scale)
+	cfg.set_value("display", "ui_scale_override", Application.ui_scale_override)
 	cfg.set_value("storage", "autosave_period", Application.autosave_period)
 	cfg.set_value("evaluation", "max_iteration_count", Application.max_iteration_count)
 	cfg.set_value("editing", "max_undo_buffer_size", Application.max_undo_buffer_size)
-	cfg.set_value("submission", "player_hash", Application.player_hash)
 	cfg.set_value("submission", "player_name", Application.player_name)
+	cfg.set_value("submission", "player_id", Application.player_id)
 	cfg.save(config_path)
 
 
@@ -81,7 +91,7 @@ static func verify_data_version(data: Variant, type: String) -> String:
 
 
 func _ready():
-	if Application.ui_scale_override >= 0.01:
+	if Application.ui_scale_override > 0.49:
 		Application.ui_scale = Application.ui_scale_override
 	else:
 		var screen := DisplayServer.window_get_current_screen()

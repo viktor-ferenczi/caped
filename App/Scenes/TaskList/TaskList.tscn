@@ -1,9 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://cklbmjhmiih0c"]
+[gd_scene load_steps=9 format=3 uid="uid://cklbmjhmiih0c"]
 
 [ext_resource type="Script" uid="uid://dut5aeowv4u2m" path="res://Scenes/TaskList/task_filter.gd" id="2_5byqf"]
 [ext_resource type="Script" uid="uid://dtxuwa6pqihp1" path="res://Scenes/TaskList/task_list.gd" id="2_ldygb"]
+[ext_resource type="Texture2D" uid="uid://cry4go0283v6s" path="res://Resources/Icons/Generated/Gear.png" id="3_a6qps"]
 [ext_resource type="Texture2D" uid="uid://daonk5xoy1ug2" path="res://Resources/Icons/Generated/Play.png" id="4_dnxxx"]
 [ext_resource type="Script" uid="uid://bhffkloeuglpj" path="res://Scenes/TaskList/task_tree.gd" id="4_qapiu"]
+[ext_resource type="Texture2D" uid="uid://c52jydx2ifrg3" path="res://Resources/Icons/Generated/Info.png" id="4_qgu7t"]
 [ext_resource type="PackedScene" uid="uid://d1p338f368pla" path="res://Scenes/Leaderboard/Leaderboard.tscn" id="5_nrmyy"]
 [ext_resource type="PackedScene" uid="uid://d240oyp0ix4ub" path="res://Scenes/SampleGrid/SampleGrid.tscn" id="6_ck8yc"]
 
@@ -17,7 +19,7 @@ script = ExtResource("2_ldygb")
 [node name="VBox" type="VBoxContainer" parent="."]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 16
+theme_override_constants/separation = 0
 
 [node name="TaskFilter" type="HBoxContainer" parent="VBox"]
 layout_mode = 2
@@ -31,7 +33,7 @@ text = "Source"
 [node name="SourceSelector" type="OptionButton" parent="VBox/TaskFilter"]
 layout_mode = 2
 size_flags_horizontal = 0
-size_flags_vertical = 0
+size_flags_vertical = 4
 selected = 0
 item_count = 4
 popup/item_0/text = "Kaggle Training"
@@ -43,9 +45,9 @@ popup/item_2/id = 2
 popup/item_3/text = "GitHub Evaluation"
 popup/item_3/id = 3
 
-[node name="VSeparator" type="VSeparator" parent="VBox/TaskFilter"]
+[node name="Spacer4" type="Control" parent="VBox/TaskFilter"]
+custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
-theme_override_constants/separation = 32
 
 [node name="Label2" type="Label" parent="VBox/TaskFilter"]
 layout_mode = 2
@@ -54,7 +56,7 @@ text = "Output size"
 [node name="SizeKindSelector" type="OptionButton" parent="VBox/TaskFilter"]
 layout_mode = 2
 size_flags_horizontal = 0
-size_flags_vertical = 0
+size_flags_vertical = 4
 selected = 0
 item_count = 4
 popup/item_0/text = "Any"
@@ -66,10 +68,9 @@ popup/item_2/id = 2
 popup/item_3/text = "Varying"
 popup/item_3/id = 3
 
-[node name="VSeparator2" type="VSeparator" parent="VBox/TaskFilter"]
-visible = false
+[node name="Spacer3" type="Control" parent="VBox/TaskFilter"]
+custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
-theme_override_constants/separation = 8
 
 [node name="Label3" type="Label" parent="VBox/TaskFilter"]
 layout_mode = 2
@@ -78,7 +79,7 @@ text = "Output colors"
 [node name="ColorKindSelector" type="OptionButton" parent="VBox/TaskFilter"]
 layout_mode = 2
 size_flags_horizontal = 0
-size_flags_vertical = 0
+size_flags_vertical = 4
 selected = 0
 item_count = 5
 popup/item_0/text = "Any"
@@ -92,10 +93,9 @@ popup/item_3/id = 3
 popup/item_4/text = "Varying"
 popup/item_4/id = 4
 
-[node name="VSeparator3" type="VSeparator" parent="VBox/TaskFilter"]
-visible = false
+[node name="Spacer2" type="Control" parent="VBox/TaskFilter"]
+custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
-theme_override_constants/separation = 8
 
 [node name="Label4" type="Label" parent="VBox/TaskFilter"]
 layout_mode = 2
@@ -104,7 +104,7 @@ text = "Program"
 [node name="ProgramKindSelector" type="OptionButton" parent="VBox/TaskFilter"]
 layout_mode = 2
 size_flags_horizontal = 0
-size_flags_vertical = 0
+size_flags_vertical = 4
 selected = 0
 item_count = 5
 popup/item_0/text = "Any"
@@ -118,9 +118,9 @@ popup/item_3/id = 3
 popup/item_4/text = "Example"
 popup/item_4/id = 4
 
-[node name="VSeparator4" type="VSeparator" parent="VBox/TaskFilter"]
+[node name="Spacer" type="Control" parent="VBox/TaskFilter"]
+custom_minimum_size = Vector2(16, 0)
 layout_mode = 2
-theme_override_constants/separation = 32
 
 [node name="RowCount" type="Label" parent="VBox/TaskFilter"]
 layout_mode = 2
@@ -130,17 +130,22 @@ text = "0"
 layout_mode = 2
 text = "tasks"
 
-[node name="VSeparator5" type="VSeparator" parent="VBox/TaskFilter"]
-layout_mode = 2
-theme_override_constants/separation = 32
-
-[node name="VSeparator6" type="Control" parent="VBox/TaskFilter"]
+[node name="Spacer5" type="Control" parent="VBox/TaskFilter"]
 layout_mode = 2
 size_flags_horizontal = 3
+size_flags_vertical = 4
+
+[node name="Config" type="Button" parent="VBox/TaskFilter"]
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Configuration"
+icon = ExtResource("3_a6qps")
 
 [node name="Info" type="Button" parent="VBox/TaskFilter"]
 layout_mode = 2
-text = "Help & About"
+size_flags_vertical = 4
+tooltip_text = "Help & About"
+icon = ExtResource("4_qgu7t")
 
 [node name="HBox" type="HBoxContainer" parent="VBox"]
 layout_mode = 2
@@ -225,6 +230,7 @@ size_flags_vertical = 0
 [connection signal="item_selected" from="VBox/TaskFilter/SizeKindSelector" to="VBox/TaskFilter" method="_on_size_kind_selector_item_selected"]
 [connection signal="item_selected" from="VBox/TaskFilter/ColorKindSelector" to="VBox/TaskFilter" method="_on_color_kind_selector_item_selected"]
 [connection signal="item_selected" from="VBox/TaskFilter/ProgramKindSelector" to="VBox/TaskFilter" method="_on_program_kind_selector_item_selected"]
+[connection signal="pressed" from="VBox/TaskFilter/Config" to="." method="_on_config_pressed"]
 [connection signal="pressed" from="VBox/TaskFilter/Info" to="." method="_on_info_pressed"]
 [connection signal="column_title_clicked" from="VBox/HBox/TaskTree" to="." method="_on_task_tree_column_title_clicked"]
 [connection signal="item_activated" from="VBox/HBox/TaskTree" to="VBox/HBox/TaskTree" method="_on_item_activated"]

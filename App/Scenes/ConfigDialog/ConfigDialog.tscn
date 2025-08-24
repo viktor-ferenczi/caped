@@ -1,12 +1,83 @@
-[gd_scene load_steps=3 format=3 uid="uid://jybvwuinnvsc"]
+[gd_scene load_steps=19 format=3 uid="uid://jybvwuinnvsc"]
 
-[ext_resource type="Script" uid="uid://i74muuhx3ola" path="res://Scenes/Leaderboard/leaderboard.gd" id="1_6x8e5"]
+[ext_resource type="Script" uid="uid://dmcr4gxg2ppno" path="res://Scenes/ConfigDialog/config_dialog.gd" id="1_h3h8t"]
 [ext_resource type="Script" uid="uid://dcrajquh0nfrl" path="res://Scenes/ConfigDialog/configuration.gd" id="1_iovr7"]
+[ext_resource type="Script" uid="uid://di7fyp024ojm2" path="res://Scenes/ConfigDialog/submission.gd" id="3_r73kj"]
+[ext_resource type="Script" uid="uid://dbap0gqox0ty1" path="res://addons/markdownlabel/markdownlabel.gd" id="3_x6gkh"]
+[ext_resource type="Texture2D" uid="uid://c86mbcyk0bbju" path="res://Resources/Icons/Generated/PlayerNameAvailable.png" id="4_igkm0"]
+[ext_resource type="Script" uid="uid://dcx7crs23nf4" path="res://addons/markdownlabel/header_formats/h1_format.gd" id="4_r73kj"]
+[ext_resource type="Texture2D" uid="uid://ck32a283h4sld" path="res://Resources/Icons/Generated/PlayerNameUnavailable.png" id="5_ccy2y"]
+[ext_resource type="Script" uid="uid://d0sin64i4v3op" path="res://addons/markdownlabel/header_formats/h2_format.gd" id="5_nrfdy"]
+[ext_resource type="Script" uid="uid://dlok0dv1tq2bf" path="res://addons/markdownlabel/header_formats/h3_format.gd" id="6_igkm0"]
+[ext_resource type="Script" uid="uid://bayuh2vafablg" path="res://addons/markdownlabel/header_formats/h4_format.gd" id="7_ccy2y"]
+[ext_resource type="Script" uid="uid://dfr1w7u3jgni3" path="res://addons/markdownlabel/header_formats/h5_format.gd" id="8_iulu0"]
+[ext_resource type="Script" uid="uid://bsi6dexoofpe6" path="res://addons/markdownlabel/header_formats/h6_format.gd" id="9_yq15x"]
+
+[sub_resource type="Resource" id="Resource_uw2u3"]
+resource_local_to_scene = true
+script = ExtResource("4_r73kj")
+font_size = 2.285
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_340vf"]
+resource_local_to_scene = true
+script = ExtResource("5_nrfdy")
+font_size = 1.714
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_dy0cu"]
+resource_local_to_scene = true
+script = ExtResource("6_igkm0")
+font_size = 1.428
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_r7b1r"]
+resource_local_to_scene = true
+script = ExtResource("7_ccy2y")
+font_size = 1.142
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_h0c5w"]
+resource_local_to_scene = true
+script = ExtResource("8_iulu0")
+font_size = 1.0
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_lpfud"]
+resource_local_to_scene = true
+script = ExtResource("9_yq15x")
+font_size = 0.857
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
 
 [node name="ConfigDialog" type="Window"]
 position = Vector2i(0, 36)
-size = Vector2i(720, 500)
+size = Vector2i(1280, 800)
 exclusive = true
+script = ExtResource("1_h3h8t")
 
 [node name="TabContainer" type="TabContainer" parent="."]
 anchors_preset = 15
@@ -23,11 +94,13 @@ metadata/_tab_index = 0
 
 [node name="Grid" type="GridContainer" parent="TabContainer/Configuration"]
 layout_mode = 2
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
 columns = 2
 
 [node name="Label" type="Label" parent="TabContainer/Configuration/Grid"]
 layout_mode = 2
-text = "Override UI Scale (if not zero)"
+text = "UI Scale"
 
 [node name="UIScale" type="HBoxContainer" parent="TabContainer/Configuration/Grid"]
 layout_mode = 2
@@ -36,7 +109,7 @@ size_flags_horizontal = 3
 [node name="Slider" type="HSlider" parent="TabContainer/Configuration/Grid/UIScale"]
 layout_mode = 2
 size_flags_horizontal = 3
-max_value = 8.0
+max_value = 4.0
 step = 0.125
 
 [node name="Value" type="Label" parent="TabContainer/Configuration/Grid/UIScale"]
@@ -46,8 +119,175 @@ text = "0.0"
 [node name="Submission" type="MarginContainer" parent="TabContainer"]
 visible = false
 layout_mode = 2
-script = ExtResource("1_6x8e5")
-metadata/_custom_type_script = "uid://i74muuhx3ola"
+script = ExtResource("3_r73kj")
 metadata/_tab_index = 1
 
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="TabContainer/Submission"]
+
+[node name="HTTPRequest" type="HTTPRequest" parent="TabContainer/Submission"]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Submission"]
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="TabContainer/Submission/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="TabContainer/Submission/VBoxContainer/Grid"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="PlayerNameLabel" type="Label" parent="TabContainer/Submission/VBoxContainer/Grid/MarginContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Player name"
+
+[node name="PlayerNameVBox" type="VBoxContainer" parent="TabContainer/Submission/VBoxContainer/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Submission/VBoxContainer/Grid/PlayerNameVBox"]
+layout_mode = 2
+
+[node name="PlayerNameEdit" type="TextEdit" parent="TabContainer/Submission/VBoxContainer/Grid/PlayerNameVBox/HBoxContainer"]
+custom_minimum_size = Vector2(200, 32)
+layout_mode = 2
+size_flags_horizontal = 0
+placeholder_text = "Anonymous"
+
+[node name="PlayerNameAvailable" type="TextureRect" parent="TabContainer/Submission/VBoxContainer/Grid/PlayerNameVBox/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("4_igkm0")
+
+[node name="PlayerNameUnavailable" type="TextureRect" parent="TabContainer/Submission/VBoxContainer/Grid/PlayerNameVBox/HBoxContainer"]
+visible = false
+layout_mode = 2
+texture = ExtResource("5_ccy2y")
+
+[node name="PlayerNameHelp" type="RichTextLabel" parent="TabContainer/Submission/VBoxContainer/Grid/PlayerNameVBox"]
+custom_minimum_size = Vector2(0, 160)
+layout_mode = 2
+size_flags_vertical = 3
+text = "This will be your publicly visible player name on the CAPED Leaderboard. Anyone using this application will be able to see this next to your submissions. Player names are unique on CAPED.
+
+If you don't set a name, then your submissions will be shown as \"Anonymous\". You are free to change your name to anything available, it will change for all of your previous submissions.
+
+Your name is good and available if there is a green tickmark after it. Most of the ASCII characters are allowed. At least 2, at most 20 characters. Long names may not always fit on the UI."
+
+[node name="MarginContainer2" type="MarginContainer" parent="TabContainer/Submission/VBoxContainer/Grid"]
+layout_mode = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+
+[node name="PlayerIdLabel" type="Label" parent="TabContainer/Submission/VBoxContainer/Grid/MarginContainer2"]
+layout_mode = 2
+size_flags_vertical = 0
+text = "Player ID"
+
+[node name="PlayerIdVBox" type="VBoxContainer" parent="TabContainer/Submission/VBoxContainer/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayerIdEdit" type="TextEdit" parent="TabContainer/Submission/VBoxContainer/Grid/PlayerIdVBox"]
+custom_minimum_size = Vector2(400, 32)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="PlayerIdHelp" type="RichTextLabel" parent="TabContainer/Submission/VBoxContainer/Grid/PlayerIdVBox"]
+custom_minimum_size = Vector2(0, 172)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Player ID is visible only to you. It serves as your \"password\" to publish programs to the CAPED Leaderboard with this same player name. You can copy this key into other instances of CAPED to access the same account. 
+
+If you lose this key, then you cannot publish programs anymore with that same player name, but you can still download them all.
+
+The player ID is sent to the server as a SHA256 hash with a salt, therefore we don't know this value. You can replace it with anything you like or just keep this nice random UUID v4 hex digest you get by default.
+
+Minimum of 12 characters."
+
+[node name="HSeparator" type="HSeparator" parent="TabContainer/Submission/VBoxContainer"]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TabContainer/Submission/VBoxContainer"]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]Legal:[/b] Hereby I accept that by submitting programs to the CAPED Leaderboard I place them under the [url=https://en.wikipedia.org/wiki/MIT_License]MIT License[/url]. Anyone using the CAPED application will be able to retrieve all the programs I submit. CAPED is NOT affiliated in any way with Kaggle, Google or the ARC Prize Foundation. In conformance to the GDPR, my player information can be deleted by pressing the \"Revoke consent\" button in this dialog anytime. It will delete my player information, all of my programs and standings. It will not delete any programs already copied for research or other purposes, but it will block downloading them via the CAPED application. The operator of the CAPED Leaderboard reserves the right to remove any submission with no reason. They also reserve the right to recalculate the complexity scores, which may change the standings. Any player attempting to misuse the system or put NSFW content into any of the nodes of any published programs will be blocked and deleted without notice. The current operator is Viktor Ferenczi (viktor@ferenczi.eu). All data is stored and processed within the European Union."
+horizontal_alignment = 3
+script = ExtResource("3_x6gkh")
+markdown_text = "**Legal:** Hereby I accept that by submitting programs to the CAPED Leaderboard I place them under the [MIT License](https://en.wikipedia.org/wiki/MIT_License). Anyone using the CAPED application will be able to retrieve all the programs I submit. CAPED is NOT affiliated in any way with Kaggle, Google or the ARC Prize Foundation. In conformance to the GDPR, my player information can be deleted by pressing the \"Revoke consent\" button in this dialog anytime. It will delete my player information, all of my programs and standings. It will not delete any programs already copied for research or other purposes, but it will block downloading them via the CAPED application. The operator of the CAPED Leaderboard reserves the right to remove any submission with no reason. They also reserve the right to recalculate the complexity scores, which may change the standings. Any player attempting to misuse the system or put NSFW content into any of the nodes of any published programs will be blocked and deleted without notice. The current operator is Viktor Ferenczi (viktor@ferenczi.eu). All data is stored and processed within the European Union."
+h1 = SubResource("Resource_uw2u3")
+h2 = SubResource("Resource_340vf")
+h3 = SubResource("Resource_dy0cu")
+h4 = SubResource("Resource_r7b1r")
+h5 = SubResource("Resource_h0c5w")
+h6 = SubResource("Resource_lpfud")
+metadata/_custom_type_script = "uid://dbap0gqox0ty1"
+
+[node name="DeclineAcceptBox" type="HBoxContainer" parent="TabContainer/Submission/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control3" type="Control" parent="TabContainer/Submission/VBoxContainer/DeclineAcceptBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Decline" type="Button" parent="TabContainer/Submission/VBoxContainer/DeclineAcceptBox"]
+layout_mode = 2
+text = "DECLINE"
+
+[node name="Control2" type="Control" parent="TabContainer/Submission/VBoxContainer/DeclineAcceptBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Accept" type="Button" parent="TabContainer/Submission/VBoxContainer/DeclineAcceptBox"]
+layout_mode = 2
+text = "ACCEPT"
+
+[node name="Control" type="Control" parent="TabContainer/Submission/VBoxContainer/DeclineAcceptBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RevokeBox" type="HBoxContainer" parent="TabContainer/Submission/VBoxContainer"]
+layout_mode = 2
+
+[node name="Control3" type="Control" parent="TabContainer/Submission/VBoxContainer/RevokeBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RevokeConsent" type="Button" parent="TabContainer/Submission/VBoxContainer/RevokeBox"]
+layout_mode = 2
+text = "Revoke and delete all my data"
+
+[node name="Control2" type="Control" parent="TabContainer/Submission/VBoxContainer/RevokeBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ChangeName" type="Button" parent="TabContainer/Submission/VBoxContainer/RevokeBox"]
+layout_mode = 2
+text = "Change my name"
+
+[node name="Control4" type="Control" parent="TabContainer/Submission/VBoxContainer/RevokeBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="about_to_popup" from="." to="." method="_on_about_to_popup"]
+[connection signal="close_requested" from="." to="." method="_on_close_requested"]
 [connection signal="value_changed" from="TabContainer/Configuration/Grid/UIScale/Slider" to="TabContainer/Configuration" method="_on_slider_value_changed"]
+[connection signal="consent_revoked" from="TabContainer/Submission" to="." method="_on_submission_consent_revoked"]
+[connection signal="hidden" from="TabContainer/Submission" to="TabContainer/Submission" method="_on_hidden" flags=3]
+[connection signal="license_accepted" from="TabContainer/Submission" to="." method="_on_submission_license_accepted"]
+[connection signal="license_declined" from="TabContainer/Submission" to="." method="_on_submission_license_declined"]
+[connection signal="text_changed" from="TabContainer/Submission/VBoxContainer/Grid/PlayerNameVBox/HBoxContainer/PlayerNameEdit" to="TabContainer/Submission" method="_on_player_name_edit_text_changed"]
+[connection signal="text_changed" from="TabContainer/Submission/VBoxContainer/Grid/PlayerIdVBox/PlayerIdEdit" to="TabContainer/Submission" method="_on_player_id_edit_text_changed"]
+[connection signal="pressed" from="TabContainer/Submission/VBoxContainer/DeclineAcceptBox/Decline" to="TabContainer/Submission" method="_on_decline_pressed"]
+[connection signal="pressed" from="TabContainer/Submission/VBoxContainer/DeclineAcceptBox/Accept" to="TabContainer/Submission" method="_on_accept_pressed"]
+[connection signal="pressed" from="TabContainer/Submission/VBoxContainer/RevokeBox/RevokeConsent" to="TabContainer/Submission" method="_on_revoke_consent_pressed"]
+[connection signal="pressed" from="TabContainer/Submission/VBoxContainer/RevokeBox/ChangeName" to="TabContainer/Submission" method="_on_change_name_pressed"]

@@ -20,7 +20,7 @@ class ProgramTable(Table[K, bytes]):
     async def load_or_produce(self, key: K) -> Optional[bytes]:
         task_id, program_hash = key
         task_dir = os.path.join(PROGRAMS_DIR, task_id)
-        for filename in iglob(os.path.join(task_dir, f'{program_hash}.*')):
+        for filename in iglob(os.path.join(task_dir, f'{program_hash}.*.json')):
             path = os.path.join(task_dir, filename)
             async with aiofiles.open(path, 'rb') as f:
                 return await f.read()

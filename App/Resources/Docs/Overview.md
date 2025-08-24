@@ -132,6 +132,10 @@ Specifies how to change the marker of the target cell on a rule match.
 
 ### Rule options
 
+#### Title
+
+Free text field for human explanation of the node. Maximum 100 characters. (If you enter more it will be cropped.)
+
 #### Enable
 
 Allows for toggling a single rule. It allows for experimenting with different approaches in the same tree without having to remove anything.

@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://4wo8r5ytwhl8"]
+[gd_scene load_steps=6 format=3 uid="uid://4wo8r5ytwhl8"]
 
 [ext_resource type="Script" uid="uid://ds1opi7qgjm2x" path="res://Scenes/Application/application.gd" id="1_bpx1g"]
+[ext_resource type="PackedScene" uid="uid://jybvwuinnvsc" path="res://Scenes/ConfigDialog/ConfigDialog.tscn" id="2_jdc5k"]
 [ext_resource type="PackedScene" uid="uid://b2giwvooav5by" path="res://Scenes/InfoDialog/InfoDialog.tscn" id="2_nk4vf"]
 [ext_resource type="PackedScene" uid="uid://cklbmjhmiih0c" path="res://Scenes/TaskList/TaskList.tscn" id="2_q3nw3"]
 [ext_resource type="PackedScene" uid="uid://bach1nqvaiixw" path="res://Scenes/Picker/Picker.tscn" id="3_pi3eu"]
@@ -18,6 +19,9 @@ theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
 script = ExtResource("1_bpx1g")
+
+[node name="ConfigDialog" parent="." instance=ExtResource("2_jdc5k")]
+visible = false
 
 [node name="InfoDialog" parent="." instance=ExtResource("2_nk4vf")]
 visible = false

@@ -30,6 +30,7 @@ signal solution_submitted(task: Task)
 @onready var evaluation_test := $HSplit/Evaluation/Scroll/SamplesVBox/TestSamples as SampleGrid
 @onready var submit_button := $HSplit/Evaluation/VBox/Actual/Center/Submit as Button
 
+@onready var config_dialog := get_tree().root.get_node("/root/Application/ConfigDialog") as Window
 @onready var info_dialog := get_tree().root.get_node("/root/Application/InfoDialog") as Window
 @onready var file_dialog := get_tree().root.get_node("/root/Application/FileDialog") as FileDialog
 
@@ -626,6 +627,13 @@ func _on_sample_cell_clicked(grid: Grid, cell_position: Vector2i, mouse_button: 
 
 
 func _on_submit_pressed() -> void:
+	if Application.is_new_player():
+		config_dialog.open_for_consent(submit_program)
+		return
+	submit_program()
+	
+	
+func submit_program():
 	var query := {
 		"task_id": task.tid,
 		"player_hash": Application.player_hash,
