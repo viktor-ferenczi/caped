@@ -1,6 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 
+cd ~/
+source .venv/bin/activate
+
 . "$HOME/bin/env.sh"
 
 TODAY=$(date -I)
