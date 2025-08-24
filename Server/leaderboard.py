@@ -72,7 +72,7 @@ async def format_leaderboard(task_id: str) -> Optional[str]:
         players=players,
     )
 
-    return json.dumps(data, indent='  ', sort_keys=True)
+    return json.dumps(data)
 
 
 async def format_player(player_hash: str, solutions: Solutions) -> Dict:

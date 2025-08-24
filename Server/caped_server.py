@@ -1,6 +1,7 @@
 import asyncio
 import datetime
 import hashlib
+import json
 import os
 
 import quart
@@ -160,6 +161,12 @@ async def leaderboard():
 
     log('leaderboard', 'OK', task_id=task_id)
     return leaderboard_json, 200
+
+
+@app.get("/best-program-complexities")
+async def program_complexities():
+    best_complexities_json = program_table.get_cached_best_complexities_as_json()
+    return best_complexities_json, 200
 
 
 ### GDPR
