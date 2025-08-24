@@ -23,6 +23,7 @@ static var player_hash: String = "INVALID"
 static var clipboard_check_period: int = 1000 # ms
 static var program_dir: String = "user://Programs"
 static var api_base_url: String = "https://caped.ferenczi.eu/api" if CONNECT_TO_ONLINE_SERVER_IN_DEBUG or not DEBUG else "http://127.0.0.1:5010"
+static var max_rule_application_cache_size: int = (32 if OS.get_name() == "Web" else 256) * 0x100000
 
 @onready var tab_container := $TabContainer as TabContainer
 @onready var task_list := $TabContainer/Tasks as TaskList

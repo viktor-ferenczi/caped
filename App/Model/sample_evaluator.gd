@@ -14,7 +14,7 @@ func evaluate(program: Program, sample_: Sample):
 	solved = output.has_same_colors(sample.output)
 
 
-func new_evaluation(pnid: int, input: Grid, actual_rule: Rule = null) -> Evaluation:
+func record_evaluation(pnid: int, input: Grid, output: Grid, actual_rule: Rule = null):
 	var evals: Variant = node_evals.get(pnid)
 	if evals == null:
 		evals = [] as Array[Evaluation]
@@ -28,10 +28,10 @@ func new_evaluation(pnid: int, input: Grid, actual_rule: Rule = null) -> Evaluat
 	evals.append(eval)
 
 	eval.input = input
+	eval.output = output
+	
 	eval.actual_permutation_stack.append_array(permutation_stack)
 	eval.actual_rule = actual_rule
-	
-	return eval
 
 
 func get_evaluation_count(pnid: int) -> int:
@@ -41,27 +41,7 @@ func get_evaluation_count(pnid: int) -> int:
 
 
 func get_evaluation(pnid: int, iteration: int) -> Evaluation:
-	return node_evals[pnid][iteration]
-
-
-func get_the_most_intuitive_iteration_to_show(pnid: int) -> int:
-	if pnid not in node_evals:
-		# FIXME: It should not happen
-		return 0
-	
-	var evals := node_evals[pnid]
-	if len(evals) < 2:
-		return 0
-		
-	var iteration := 0
-	var first_permutation_stack := ""	
-	for i in range(len(evals)):
-		var eval := evals[i] as Evaluation
-		var psdj := JSON.stringify(eval.get_actual_permutation_stack_data())
-		if i == 0:
-			first_permutation_stack = psdj
-		elif psdj != first_permutation_stack:
-			break
-		iteration = i
-	
-	return iteration
+	var evals = node_evals.get(pnid)
+	if evals == null:
+		return null
+	return evals[iteration] if iteration >= 0 and iteration < len(evals) else null

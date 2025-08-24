@@ -81,34 +81,24 @@ func rotate_digits():
 			marker2 = mc * c + (m + 1) % 10
 
 
-func apply(rule: Rule) -> Rule:
+func apply(rule: Rule):
 	assert(marker1 >= 0 and marker2 >= 0)
 	assert(color1 >= 0 and color2 >= 0)
 	assert(orientation >= 0 and orientation < 8)
 
-	var swaps_markers = marker1 != 0xff and marker2 != 0xff and marker1 != marker2
-	var swaps_colors = color1 != 0xf and color2 != 0xf and color1 != color2
-	var reorients = orientation != 0
-	
-	if not (swaps_markers or swaps_colors or reorients):
-		return rule
-		
-	rule = rule.clone()
 	var nb := rule.neighborhood
 
-	if swaps_markers:
+	if marker1 != 0xff and marker2 != 0xff and marker1 != marker2:
 		rule.output_marker = Grid.swap_value(rule.output_marker, marker1, marker2)
 		nb.swap_markers(marker1, marker2)
 		
-	if swaps_colors:
+	if color1 != 0xf and color2 != 0xf and color1 != color2:
 		rule.output_color = Grid.swap_value(rule.output_color, color1, color2)
 		rule.output_marker = Grid.swap_marker_color(rule.output_marker, color1, color2)
 		nb.swap_colors(color1, color2)
 		nb.swap_marker_colors(color1, color2)
 
-	if reorients:
+	if orientation != 0:
 		nb.reorient(orientation)
 		nb.reorient_markers(orientation)
 		rule.output_marker = Grid.reorient_marker(rule.output_marker, orientation)
-	
-	return rule

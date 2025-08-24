@@ -204,22 +204,26 @@ func evaluate_with_permutations(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 		evaluator.permutation_stack.push_back(permutation)
 		grid = evaluate_children(evaluator, grid)
 		evaluator.permutation_stack.pop_back()
+		if evaluator.reached_maximum_iteration:
+			break
+
+	# Record at least one iteration for each group, even if there are no changes at all.
+	# This is to have something to show on the UI for this node.
+	if evaluator.get_evaluation_count(pnid) == 0:
+			evaluator.record_evaluation(pnid, grid, grid)
 
 	return grid
 
 
 func evaluate_children(evaluator: SampleEvaluator, grid: Grid) -> Grid:
-	var eval := evaluator.new_evaluation(pnid, grid)
-	if eval == null:
-		# Reached the maximum iteration count
-		if Application.DEBUG:
-			print("Reached maximum iteration limit in group evaluation [1]: %d" % Application.max_iteration_count)
-		return grid
+	var previous = grid
 
 	for child in children:
 		grid = child.evaluate(evaluator, grid)
 		
-	eval.output = grid
+	if not is_same(grid, previous):
+		evaluator.record_evaluation(pnid, previous, grid)
+		
 	return grid
 
 

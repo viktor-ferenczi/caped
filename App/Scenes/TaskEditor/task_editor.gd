@@ -155,8 +155,7 @@ func update_complexity():
 func update_iteration_slider():
 	var selected_node = task.program.get_selected_node()
 	var evaluation_count := task_evaluator.get_max_evaluation_count(selected_node.pnid)
-	var iteration = task_evaluator.get_the_most_intuitive_iteration_to_show(selected_node.pnid)
-	evaluation_box.set_iteration(evaluation_count, iteration)	
+	evaluation_box.set_iteration(evaluation_count, 0)	
 	show_iteration()
 	
 

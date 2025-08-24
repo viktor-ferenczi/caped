@@ -14,10 +14,11 @@ signal cell_clicked(grid: Grid, cell_position: Vector2i, mouse_button: int)
 
 @onready var grid_control_scene = preload("res://Scenes/GridControl/GridControl.tscn")
 
+const grid_horizontal_spacing := 24
+
 var updating_sizes: bool
 var max_sample_widths: Array[int] = [0, 0]
-
-const grid_horizontal_spacing := 24
+var dummy_grid := Grid.new(Vector2i.ONE)
 
 
 func clear(for_rule: bool = false):
@@ -45,8 +46,12 @@ func load_evaluations(evaluations: Array[SampleEvaluator], pnid: int, iteration:
 		var eval_count := sample_evaluation.get_evaluation_count(pnid)
 		var eval := sample_evaluation.get_evaluation(pnid, min(iteration, eval_count - 1))
 		add_grid(sample.input, false)
-		add_grid(eval.input, true)
-		add_grid(eval.output, true)
+		if eval == null:
+			add_grid(dummy_grid, true)
+			add_grid(dummy_grid, true)
+		else:
+			add_grid(eval.input, true)
+			add_grid(eval.output, true)
 		add_grid(sample.output, false)
 
 

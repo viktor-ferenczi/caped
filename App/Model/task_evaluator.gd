@@ -36,11 +36,3 @@ func get_max_evaluation_count(pnid: int) -> int:
 	for sample_evaluator in train_evaluators:
 		max_count = max(max_count, sample_evaluator.get_evaluation_count(pnid)) as int
 	return max_count
-
-
-func get_the_most_intuitive_iteration_to_show(pnid: int) -> int:
-	if train_evaluators.is_empty():
-		return 0
-	# FIXME: Which evaluator to use here really would depend on the scroll position of the
-	#        sample grid, because the user is likely looking at the topmost visible sample.
-	return train_evaluators[0].get_the_most_intuitive_iteration_to_show(pnid)

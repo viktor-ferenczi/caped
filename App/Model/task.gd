@@ -59,9 +59,16 @@ func get_program_kind_name() -> String:
 	return ProgramKind.keys()[program_kind-1]
 
 func get_sort_tuple() -> Array[Variant]:
-	var best_complexity := best_complexity if best_complexity >= 0 else 999999999
-	var complexity := program.complexity if program != null and program.complexity != 0 else 999999999
-	return [tid, len(train_samples), len(test_samples), size_kind, color_kind, program_kind, complexity, best_complexity]
+	return [
+		tid, 
+		len(train_samples), 
+		len(test_samples), 
+		size_kind, 
+		color_kind, 
+		program_kind,
+		program.complexity if program != null and program.complexity != 0 else 999999999,
+		best_complexity if best_complexity >= 0 else 999999999,
+	]
 
 
 func to_json() -> Variant:

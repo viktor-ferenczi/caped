@@ -94,63 +94,68 @@ func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	if not enabled:
 		return grid
 
-	# Permutation application clones the rule every time
-	# FIXME: Optimize this
-	var rule := self
+	# Permutations are applied in-place, hence the cloning
+	var rule := self.clone()
 	for permutation in evaluator.permutation_stack:
-		rule = permutation.apply(rule)
+		permutation.apply(rule)
 
 	return rule.evaluate_with_repeat(evaluator, grid)
 	
 	
 func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
+	# Optimization: Collecting the constrained rule cells only once
+	var constraints := get_constraints()
+	
 	for iteration in range(Application.max_iteration_count + 1):
 		var previous := grid
+		var result = apply_with_cache(grid, constraints)
 		
-		# Having to clone due to the Match flags
-		# FIXME: The second argument is the match_flags, it may need
-		#        to be handled more optimally than cloning all the time
-		var eval := evaluator.new_evaluation(pnid, grid.clone(), self)
-		if eval == null:
-			# Reached the maximum iteration count
-			if Application.DEBUG:
-				print("Reached maximum iteration limit in rule evaluation [1]: %d" % Application.max_iteration_count)
-			break
+		if result.modified:
+			grid = result.output
 
-		grid = apply(grid, eval.input)
-		
-		match resize:
-			1:
-				grid = pad(grid)
-			2:
-				grid = crop(grid)
-		
-		if grid.has_same_content(previous):
-			grid = previous
+		if result.modified or result.matched:
+			evaluator.record_evaluation(pnid, previous, grid, self)
+			if evaluator.reached_maximum_iteration:
+				break
 
-		eval.output = grid
 		if not repeat or is_same(grid, previous):
 			break
 			
 		assert(iteration < Application.max_iteration_count, "Reached maximum iteration limit in rule evaluation [2]: %d" % Application.max_iteration_count)
 
+	# Record at least one iteration even if there are no matches of this rule at all.
+	# This is to have something to show on the UI for this node.
+	if evaluator.get_evaluation_count(pnid) == 0:
+			evaluator.record_evaluation(pnid, grid, grid, self)
+
 	return grid
 
 
-func apply(input: Grid, match_flags: Grid) -> Grid:
+# Optimization: Caching rule applications
+func apply_with_cache(input: Grid, constraints: Array[Vector4i]) -> ApplyResult:
+	var result: ApplyResult
+	
+	# The constraints depend only on the rule, therefore not considered in the cache key
 	var cache_key := cache.format_key(self, input)
-	var cached_application := cache.lookup(cache_key)
+	var cached := cache.lookup(cache_key)
+	if cached != null:
+		result = ApplyResult.new()
+		result.modified = cached.modified
+		result.output = cached.output if cached.modified else input
+		result.matched = cached.matched
+		result.match_flags = cached.match_flags if cached.matched else input
+		return result
+		
+	result = apply(input, constraints)
+	# NOTE: Results are not supposed to be mutated after this point
 	
-	if cached_application != null:
-		match_flags.cells = cached_application.match_flags.cells
-		if not cached_application.modified:
-			return input
-		return cached_application.output
-	
-	# Optimization: Collecting the constrained rule cells only once
-	var constraints := get_constraints()
-	
+	cache.store(cache_key, result)
+	return result
+
+
+func apply(input: Grid, constraints: Array[Vector4i]) -> ApplyResult:
 	var output = input.clone()
+	var match_flags = input.clone()
 	
 	var matched := false
 	var modified := false
@@ -177,17 +182,24 @@ func apply(input: Grid, match_flags: Grid) -> Grid:
 				if single:
 					break
 	
-	cached_application = CachedApplication.new()
-	cached_application.modified = modified
-	cached_application.match_flags = match_flags
-	if modified:
-		cached_application.output = output	
-	cache.store(cache_key, cached_application)
+	match resize:
+		1:
+			var pad_output := pad(output)
+			if not is_same(pad_output, output):
+				output = pad_output
+				modified = true
+		2:
+			var crop_output := crop(output)
+			if not is_same(crop_output, output):
+				output = crop_output
+				modified = true
 	
-	if not modified:
-		return input
-		
-	return output
+	var result := ApplyResult.new()
+	result.modified = modified
+	result.output = output if modified else input
+	result.matched = matched
+	result.match_flags = match_flags if matched else input
+	return result
 
 
 func get_constraints() -> Array[Vector4i]:
@@ -298,29 +310,29 @@ func crop(grid: Grid) -> Grid:
 
 #region Optimization: Caching rule applications
 
-class CachedApplication:
+
+# The in-memory size of a typical instance is at most 7.4kB
+class ApplyResult:
 	var modified: bool
-	var match_flags: Grid
-	var output: Grid
-	var size: int
+	var output: Grid  # Set only if modified
+	var matched: bool
+	var match_flags: Grid  # Set only if matched
+	var size: int  # In-memory size in bytes, set on storing into the cache
 
 
 class ApplicationCache:
-	# FIXME: Make this configurable
-	# A typical item is at most 7.4kB
-	var max_cache_size: int = (32 if OS.get_name() == "Web" else 256) * 0x100000
-	var cache: Dictionary[String, CachedApplication] = {}
+	var cache: Dictionary[String, ApplyResult] = {}
 	var cache_size: int
 	var rng = RandomNumberGenerator.new()
 	
 	func format_key(rule: Rule, input: Grid) -> String:
 		return rule.evaluation_checksum() + input.checksum()
 	
-	func lookup(key: String) -> CachedApplication:
+	func lookup(key: String) -> ApplyResult:
 		return cache.get(key)
 		
-	func store(key: String, cached_application: CachedApplication):
-		if cache_size > max_cache_size:
+	func store(key: String, cached_application: ApplyResult):
+		if cache_size > Application.max_rule_application_cache_size:
 			clean()
 		
 		var size := 256 + cached_application.match_flags.get_memory_size()
