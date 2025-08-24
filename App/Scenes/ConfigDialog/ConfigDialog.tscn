@@ -85,9 +85,10 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-current_tab = 0
+current_tab = 1
 
 [node name="Configuration" type="MarginContainer" parent="TabContainer"]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_top = 32
 script = ExtResource("1_iovr7")
@@ -118,7 +119,6 @@ layout_mode = 2
 text = "0.0"
 
 [node name="Submission" type="MarginContainer" parent="TabContainer"]
-visible = false
 layout_mode = 2
 script = ExtResource("3_r73kj")
 metadata/_tab_index = 1
@@ -172,7 +172,7 @@ layout_mode = 2
 texture = ExtResource("5_ccy2y")
 
 [node name="PlayerNameHelp" type="RichTextLabel" parent="TabContainer/Submission/VBoxContainer/Grid/PlayerNameVBox"]
-custom_minimum_size = Vector2(0, 160)
+custom_minimum_size = Vector2(0, 172)
 layout_mode = 2
 size_flags_vertical = 3
 text = "This will be your publicly visible player name on the CAPED Leaderboard. Anyone using this application will be able to see this next to your submissions. Player names are unique on CAPED.
@@ -203,7 +203,7 @@ layout_mode = 2
 size_flags_horizontal = 0
 
 [node name="PlayerIdHelp" type="RichTextLabel" parent="TabContainer/Submission/VBoxContainer/Grid/PlayerIdVBox"]
-custom_minimum_size = Vector2(0, 172)
+custom_minimum_size = Vector2(0, 182)
 layout_mode = 2
 size_flags_vertical = 3
 text = "Player ID is visible only to you. It serves as your \"password\" to publish programs to the CAPED Leaderboard with this same player name. You can copy this key into other instances of CAPED to access the same account. 
