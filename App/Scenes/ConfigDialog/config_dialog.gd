@@ -2,6 +2,10 @@ extends Window
 class_name CapedConfigDialog
 
 
+func _ready() -> void:
+	$TabContainer/Configuration.show()
+
+
 func _on_close_requested() -> void:
 	hide()
 
