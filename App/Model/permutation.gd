@@ -90,9 +90,10 @@ func apply(rule: Rule) -> Rule:
 	var swaps_colors = color1 != 0xf and color2 != 0xf and color1 != color2
 	var reorients = orientation != 0
 	
-	if swaps_markers or swaps_colors or reorients:
-		rule = rule.clone()
-
+	if not (swaps_markers or swaps_colors or reorients):
+		return rule
+		
+	rule = rule.clone()
 	var nb := rule.neighborhood
 
 	if swaps_markers:
