@@ -1,8 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://cklbmjhmiih0c"]
+[gd_scene load_steps=10 format=3 uid="uid://cklbmjhmiih0c"]
 
 [ext_resource type="Script" uid="uid://dut5aeowv4u2m" path="res://Scenes/TaskList/task_filter.gd" id="2_5byqf"]
 [ext_resource type="Script" uid="uid://dtxuwa6pqihp1" path="res://Scenes/TaskList/task_list.gd" id="2_ldygb"]
 [ext_resource type="Texture2D" uid="uid://cry4go0283v6s" path="res://Resources/Icons/Generated/Gear.png" id="3_a6qps"]
+[ext_resource type="Texture2D" uid="uid://b5g2s2fwvnf6y" path="res://Resources/Icons/Generated/Download.png" id="3_qgu7t"]
 [ext_resource type="Texture2D" uid="uid://daonk5xoy1ug2" path="res://Resources/Icons/Generated/Play.png" id="4_dnxxx"]
 [ext_resource type="Script" uid="uid://bhffkloeuglpj" path="res://Scenes/TaskList/task_tree.gd" id="4_qapiu"]
 [ext_resource type="Texture2D" uid="uid://c52jydx2ifrg3" path="res://Resources/Icons/Generated/Info.png" id="4_qgu7t"]
@@ -19,7 +20,7 @@ script = ExtResource("2_ldygb")
 [node name="VBox" type="VBoxContainer" parent="."]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_constants/separation = 0
+theme_override_constants/separation = 8
 
 [node name="TaskFilter" type="HBoxContainer" parent="VBox"]
 layout_mode = 2
@@ -131,6 +132,14 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 
+[node name="Download" type="Button" parent="VBox/TaskFilter"]
+layout_mode = 2
+size_flags_vertical = 4
+tooltip_text = "Download a desktop app
+
+(Later, you may need to update it manually.)"
+icon = ExtResource("3_qgu7t")
+
 [node name="Config" type="Button" parent="VBox/TaskFilter"]
 layout_mode = 2
 size_flags_vertical = 4
@@ -226,6 +235,7 @@ size_flags_vertical = 0
 [connection signal="item_selected" from="VBox/TaskFilter/SizeKindSelector" to="VBox/TaskFilter" method="_on_size_kind_selector_item_selected"]
 [connection signal="item_selected" from="VBox/TaskFilter/ColorKindSelector" to="VBox/TaskFilter" method="_on_color_kind_selector_item_selected"]
 [connection signal="item_selected" from="VBox/TaskFilter/ProgramKindSelector" to="VBox/TaskFilter" method="_on_program_kind_selector_item_selected"]
+[connection signal="pressed" from="VBox/TaskFilter/Download" to="." method="_on_download_pressed"]
 [connection signal="pressed" from="VBox/TaskFilter/Config" to="." method="_on_config_pressed"]
 [connection signal="pressed" from="VBox/TaskFilter/Info" to="." method="_on_info_pressed"]
 [connection signal="column_title_clicked" from="VBox/HBox/TaskTree" to="." method="_on_task_tree_column_title_clicked"]

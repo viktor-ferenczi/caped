@@ -4,6 +4,7 @@ class_name Application
 const FORMAT_VERSION = "caped-0.1"
 const config_path := "user://caped.cfg"
 const player_hash_salt := "$CAPED$"
+const desktop_app_download_url: String = "https://caped.ferenczi.eu/download/"
 
 static var DEBUG = OS.is_debug_build()
 static var TRACE = DEBUG and false

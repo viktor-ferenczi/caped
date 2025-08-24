@@ -104,3 +104,7 @@ func _on_open_task_pressed() -> void:
 
 func _on_leaderboard_program_downloaded(task: Task, program: Program) -> void:
 	task_activated.emit(task, program)
+
+
+func _on_download_pressed() -> void:
+	OS.shell_open(Application.desktop_app_download_url)
