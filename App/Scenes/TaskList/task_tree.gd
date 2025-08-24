@@ -12,8 +12,8 @@ var tasks: Dictionary[String, Task] = {}
 const SOURCE_FILENAMES: Array[String] = [
 	"kaggle_training.caped.json",
 	"kaggle_evaluation.caped.json",
-	"github_training.caped.json",
-	"github_evaluation.caped.json",
+	#"github_training.caped.json",
+	#"github_evaluation.caped.json",
 ]
 
 const COLUMNS = [

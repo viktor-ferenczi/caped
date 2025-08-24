@@ -35,15 +35,11 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 selected = 0
-item_count = 4
+item_count = 2
 popup/item_0/text = "Kaggle Training"
 popup/item_0/id = 0
 popup/item_1/text = "Kaggle Evaluation"
 popup/item_1/id = 1
-popup/item_2/text = "GitHub Training"
-popup/item_2/id = 2
-popup/item_3/text = "GitHub Evaluation"
-popup/item_3/id = 3
 
 [node name="Spacer4" type="Control" parent="VBox/TaskFilter"]
 custom_minimum_size = Vector2(16, 0)
