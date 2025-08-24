@@ -186,6 +186,8 @@ func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	if not enabled:
 		return grid
 
+	evaluator.register_node_evaluation(pnid)
+
 	for iteration in range(Application.max_iteration_count + 1):
 		var previous := grid
 		grid = evaluate_with_permutations(evaluator, grid)
@@ -207,11 +209,6 @@ func evaluate_with_permutations(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 		if evaluator.reached_maximum_iteration:
 			break
 
-	# Record at least one iteration for each group, even if there are no changes at all.
-	# This is to have something to show on the UI for this node.
-	if evaluator.get_evaluation_count(pnid) == 0:
-			evaluator.record_evaluation(pnid, grid, grid)
-
 	return grid
 
 
@@ -222,7 +219,7 @@ func evaluate_children(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 		grid = child.evaluate(evaluator, grid)
 		
 	if not is_same(grid, previous):
-		evaluator.record_evaluation(pnid, previous, grid)
+		evaluator.record_evaluation_details(pnid, previous, grid)
 		
 	return grid
 

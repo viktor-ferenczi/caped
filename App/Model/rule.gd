@@ -94,6 +94,8 @@ func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	if not enabled:
 		return grid
 
+	evaluator.register_node_evaluation(pnid)
+
 	# Permutations are applied in-place, hence the cloning
 	var rule := self.clone()
 	for permutation in evaluator.permutation_stack:
@@ -114,7 +116,7 @@ func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 			grid = result.output
 
 		if result.modified or result.matched:
-			evaluator.record_evaluation(pnid, previous, grid, self)
+			evaluator.record_evaluation_details(pnid, previous, grid, self)
 			if evaluator.reached_maximum_iteration:
 				break
 
@@ -122,11 +124,6 @@ func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 			break
 			
 		assert(iteration < Application.max_iteration_count, "Reached maximum iteration limit in rule evaluation [2]: %d" % Application.max_iteration_count)
-
-	# Record at least one iteration even if there are no matches of this rule at all.
-	# This is to have something to show on the UI for this node.
-	if evaluator.get_evaluation_count(pnid) == 0:
-			evaluator.record_evaluation(pnid, grid, grid, self)
 
 	return grid
 
@@ -196,9 +193,11 @@ func apply(input: Grid, constraints: Array[Vector4i]) -> ApplyResult:
 	
 	var result := ApplyResult.new()
 	result.modified = modified
-	result.output = output if modified else input
+	if modified:
+		result.output = output
 	result.matched = matched
-	result.match_flags = match_flags if matched else input
+	if matched:
+		result.match_flags = match_flags
 	return result
 
 
@@ -331,19 +330,19 @@ class ApplicationCache:
 	func lookup(key: String) -> ApplyResult:
 		return cache.get(key)
 		
-	func store(key: String, cached_application: ApplyResult):
+	func store(key: String, result: ApplyResult):
 		if cache_size > Application.max_rule_application_cache_size:
 			clean()
 		
-		var size := 256 + cached_application.match_flags.get_memory_size()
-		if cached_application.output != null:
-			size += cached_application.output.get_memory_size()
-		cached_application.size = size
+		var size := 256
+		if result.matched:
+			size += result.match_flags.get_memory_size()
+		if result.modified:
+			size += result.output.get_memory_size()
+		result.size = size
 		
-		cache[key] = cached_application
+		cache[key] = result
 		cache_size += size
-		
-		key = ""
 		
 		if Application.TRACE:
 			@warning_ignore("integer_division")

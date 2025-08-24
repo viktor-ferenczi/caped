@@ -43,15 +43,15 @@ func load_evaluations(evaluations: Array[SampleEvaluator], pnid: int, iteration:
 	clear(true)
 	for sample_evaluation in evaluations:
 		var sample := sample_evaluation.sample
-		var eval_count := sample_evaluation.get_evaluation_count(pnid)
-		var eval := sample_evaluation.get_evaluation(pnid, min(iteration, eval_count - 1))
 		add_grid(sample.input, false)
-		if eval == null:
-			add_grid(dummy_grid, true)
-			add_grid(dummy_grid, true)
-		else:
+		var eval_count := sample_evaluation.get_evaluation_count(pnid)
+		if eval_count > 0:
+			var eval := sample_evaluation.get_evaluation(pnid, min(iteration, eval_count - 1))
 			add_grid(eval.input, true)
 			add_grid(eval.output, true)
+		else:
+			add_grid(dummy_grid, true)
+			add_grid(dummy_grid, true)			
 		add_grid(sample.output, false)
 
 

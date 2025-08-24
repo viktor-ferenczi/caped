@@ -32,7 +32,7 @@ func evaluate_samples(samples: Array[Sample]) -> Array[SampleEvaluator]:
 
 
 func get_max_evaluation_count(pnid: int) -> int:
-	var max_count := 0
+	var max_count := -1
 	for sample_evaluator in train_evaluators:
 		max_count = max(max_count, sample_evaluator.get_evaluation_count(pnid)) as int
 	return max_count

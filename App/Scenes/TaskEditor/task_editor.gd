@@ -17,7 +17,8 @@ signal solution_submitted(task: Task)
 @onready var expand_button := $HSplit/ProgramEditor/Buttons/Expand
 @onready var save_button := $HSplit/ProgramEditor/Buttons/Save
 @onready var load_button := $HSplit/ProgramEditor/Buttons/Load
-@onready var evaluation_disabled := $HSplit/EvaluationDisabled
+@onready var node_disabled_indication := $HSplit/Evaluation/Scroll/SamplesVBox/NoMatchIndication
+@onready var no_match_indication := $HSplit/Evaluation/Scroll/SamplesVBox/NoMatchIndication
 @onready var evaluation_box := $HSplit/Evaluation as Control
 @onready var actual_permutation_stack := $HSplit/Evaluation/VBox/Actual/PermutationStack
 @onready var actual_rule_box := $HSplit/Evaluation/VBox/Actual/Rule
@@ -172,43 +173,57 @@ func update_sizes() -> void:
 
 
 func reload_generation():
+	evaluation_train.clear()
+	evaluation_test.clear()
+	actual_permutation_stack.unload()
+	
 	var selected_pnid := task.program.selected_pnid
-	var iteration = int(evaluation_iteration_slider.value)
-	var evaluation_count = task_evaluator.get_max_evaluation_count(selected_pnid)
-	var evaluated = evaluation_count > 0
+	var max_evaluation_count = task_evaluator.get_max_evaluation_count(selected_pnid)
 	
-	evaluation_box.visible = evaluated
-	evaluation_disabled.visible = not evaluated
+	node_disabled_indication.visible = max_evaluation_count < 0
+	no_match_indication.visible = max_evaluation_count == 0
+	if max_evaluation_count < 1:
+		return
 	
-	if evaluated:
-		var evaluator := task_evaluator.train_evaluators[0]
-		var eval_count := evaluator.get_evaluation_count(selected_pnid)
-		if eval_count > 0:
-			var evaluation := evaluator.get_evaluation(selected_pnid, min(iteration, eval_count - 1))
-			actual_permutation_stack.load_permutation_stack(evaluation.actual_permutation_stack)
-			
-			var actual_rule := evaluation.actual_rule
-			if actual_rule == null:
-				actual_rule_box.modulate.a = 0.0
-			else:
-				var output_grid := Grid.new(Vector2i.ONE)
-				output_grid.fill(actual_rule.output_color, actual_rule.output_marker)
-				actual_rule_output.load_grid(output_grid)
-				
-				var nb = actual_rule.neighborhood
-				actual_rule_neighborhood.zoom = max(6, int(round(24 - max(0, nb.size.x - 5) / 2.4)))
-				actual_rule_neighborhood.load_grid(nb)			
-				actual_rule_box.modulate.a = 1.0
-		else:
-			# FIXME: Missing cleanup code in this case
-			print('WARNING: Garbage code, garbage output')
-			actual_permutation_stack.unload()
+	# Find the sample which has the maximum number of iterations
+	# FIXME: Eliminate this by letting the player explicitly select the sample to work on.
+	var iteration = max(0, int(round(evaluation_iteration_slider.value)))
+	var evaluator: SampleEvaluator
+	var eval_count: int
+	for e in task_evaluator.train_evaluators:
+		eval_count = e.get_evaluation_count(selected_pnid)
+		if eval_count == max_evaluation_count:
+			evaluator = e
+			break
+	if eval_count == 0:
+		for e in task_evaluator.test_evaluators:
+			eval_count = e.get_evaluation_count(selected_pnid)
+			if eval_count == max_evaluation_count:
+				evaluator = e
+				break
+	if eval_count == 0:
+		if Application.DEBUG:
+			print('WARNING: This should not happen')
+		return
 		
-		evaluation_train.load_evaluations(task_evaluator.train_evaluators, selected_pnid, iteration)
-		evaluation_test.load_evaluations(task_evaluator.test_evaluators, selected_pnid, iteration)
+	var eval := evaluator.get_evaluation(selected_pnid, iteration)
+	actual_permutation_stack.load_permutation_stack(eval.actual_permutation_stack)
+	
+	var actual_rule := eval.actual_rule
+	if actual_rule == null:
+		actual_rule_box.modulate.a = 0.0
 	else:
-		evaluation_train.clear()
-		evaluation_test.clear()
+		var output_grid := Grid.new(Vector2i.ONE)
+		output_grid.fill(actual_rule.output_color, actual_rule.output_marker)
+		actual_rule_output.load_grid(output_grid)
+		
+		var nb = actual_rule.neighborhood
+		actual_rule_neighborhood.zoom = max(6, int(round(24 - max(0, nb.size.x - 5) / 2.4)))
+		actual_rule_neighborhood.load_grid(nb)
+		actual_rule_box.modulate.a = 1.0
+	
+	evaluation_train.load_evaluations(task_evaluator.train_evaluators, selected_pnid, iteration)
+	evaluation_test.load_evaluations(task_evaluator.test_evaluators, selected_pnid, iteration)
 
 
 func _on_scroll_resized() -> void:
