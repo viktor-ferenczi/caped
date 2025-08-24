@@ -9,6 +9,7 @@ var task: Task
 var downloaded_player_name: String = ""
 
 @onready var http_request := $HTTPRequest as HTTPRequest
+@onready var error_dialog := get_tree().root.get_node("/root/Application/ErrorDialog") as AcceptDialog
 
 @onready var solution_icon := preload("res://Resources/Icons/Generated/RuleEnabled.png")
 @onready var download_icon := preload("res://Resources/Icons/Generated/Download.png")
@@ -51,7 +52,7 @@ func load_task(task_: Task):
 func _on_request_completed(result, response_code, _headers, body):
 	if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
 		if response_code == 404:
-			prepare_empty_leaderboard()
+			prepare_empty_leaderboard("1" if Application.DEBUG else "")
 		if Application.DEBUG:
 			print("WARNING: Leaderboard HTTP request failed [%d]: %s" % [response_code, body.get_string_from_utf8()])
 		return
@@ -59,13 +60,16 @@ func _on_request_completed(result, response_code, _headers, body):
 	var json := body.get_string_from_utf8() as String
 	var data: Variant = JSON.parse_string(json)
 	if data == null:
+		if Application.DEBUG:
+			error_dialog.dialog_text = "Failed to parse leaderboard JSON:\n\n" + json
+			error_dialog.popup_centered()
 		return
 		
 	if "players" in data:
 		var players: Variant = data["players"]
 		if players != null:
 			if players.is_empty():
-				prepare_empty_leaderboard()
+				prepare_empty_leaderboard("2" if Application.DEBUG else "")
 			else:
 				for player in players:
 					load_player(player)
@@ -75,10 +79,11 @@ func _on_request_completed(result, response_code, _headers, body):
 		program_downloaded.emit(task, program)
 		
 
-func prepare_empty_leaderboard():
+func prepare_empty_leaderboard(debug_location: String):
 	var row := tree.create_item() as TreeItem
 	row.set_text(1, "Submit the first")
 	row.set_text(2, "solution!")
+	row.set_text(3, debug_location)
 
 		
 func load_player(player: Variant):

@@ -47,9 +47,9 @@ class PlayerTable(Table[str, Dict]):
         if name == 'anonymous':
             return False
         return all(
-            (player["hash"] == player_hash or
-             player["name"].lower() != name)
+            player["name"].lower() != name
             for player in self.records.values()
+            if player["hash"] != player_hash
         )
 
     def drop(self, key: str) -> bool:
