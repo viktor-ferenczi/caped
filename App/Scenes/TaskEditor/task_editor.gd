@@ -81,7 +81,7 @@ func load_task(_task: Task, downloaded_program: Program) -> void:
 	if downloaded_program != null:
 		downloaded_program.root.is_root = false
 		downloaded_program.root.collapsed = true
-		downloaded_program.root.enable = false
+		downloaded_program.root.enabled = false
 		task.program.root.children.insert(0, downloaded_program.root)
 		
 	run_and_reload()
@@ -127,13 +127,13 @@ func reload_group_or_rule():
 	
 	if node is Group:
 		rule_editor.unload()	
-		if node.is_root or not node.enable:
+		if node.is_root or not node.enabled:
 			group_editor.unload()
 		else:
 			group_editor.load_group(node)
 	else:
 		group_editor.unload()
-		if node.enable:
+		if node.enabled:
 			rule_editor.load_rule(node)
 		else:
 			rule_editor.unload()

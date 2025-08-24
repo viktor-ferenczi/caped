@@ -88,7 +88,7 @@ func load_permutation(p: Permutation):
 	if p.selected:
 		item.select(0)
 	
-	var disabled = not group.enable
+	var disabled = not group.enabled
 	add_marker_button(item, 1, "First marker to swap", p.marker1, disabled)
 	add_swap_arrow(item)
 	add_marker_button(item, 2, "Second marker to swap", p.marker2, disabled)

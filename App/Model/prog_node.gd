@@ -11,7 +11,7 @@ var pnid: int = -1
 var title: String
 
 # Flags
-var enable: bool = true
+var enabled: bool = true
 var repeat: bool
 
 # Numbering, unique only during the runtime of the application (not persisted)
@@ -25,19 +25,19 @@ func init_pnid():
 
 func clone_prog_node_fields_from(node: ProgNode):
 	title = node.title
-	enable = node.enable
+	enabled = node.enabled
 	repeat = node.repeat
 
 
 func dump_json() -> Variant:
 	return {
 		"title": title,
-		"enable": enable,
+		"enabled": enabled,
 		"repeat": repeat,
 	}
 
 
 func load_json(data: Variant) -> void:
 	title = data["title"]
-	enable = data["enable"]
+	enabled = data["enabled"] if "enabled" in data else data["enable"]  # FIXME: Remove later
 	repeat = data["repeat"]

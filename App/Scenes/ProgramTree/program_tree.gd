@@ -44,25 +44,25 @@ func load_group(parent: TreeItem, group: Group, enabled: bool):
 	item.collapsed = group.collapsed
 	item.set_metadata(0, group)
 	item.set_text(0, group.title)
-	item.set_icon(0, group_icon[int(group.enable)])
+	item.set_icon(0, group_icon[int(group.enabled)])
 	
 	if Application.DEBUG:
 		item.set_tooltip_text(0, "[%d]" % group.pnid)
 	
 	if not group.is_root:
-		var disabled := not group.enable
+		var disabled := not group.enabled
 		var has_permutations := not group.permutations.is_empty()
 		item.add_button(0, empty_icon, -1, true)
-		item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_ENABLE + int(group.enable), not group.enable, group.enable), 2, false, "Enable this group")
-		item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_PERMUTATION, true, group.enable) if has_permutations else empty_icon, 3, disabled, "This group has permutations (edit them below)" if has_permutations else "This group has no permutations (add them below)")
+		item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_ENABLE + int(group.enabled), not group.enabled, group.enabled), 2, false, "Enable this group")
+		item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_PERMUTATION, true, group.enabled) if has_permutations else empty_icon, 3, disabled, "This group has permutations (edit them below)" if has_permutations else "This group has no permutations (add them below)")
 		item.add_button(0, empty_icon, -1, true)
 		item.add_button(0, empty_icon, -1, true)
 		item.add_button(0, empty_icon, -1, true)
-		item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_REPEAT, group.repeat, group.enable), 7, disabled, "Repeat until there is no change")
+		item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_REPEAT, group.repeat, group.enabled), 7, disabled, "Repeat until there is no change")
 
 	for child in group.children:
 		if child is Group:
-			load_group(item, child, enabled and group.enable)
+			load_group(item, child, enabled and group.enabled)
 		else:
 			load_rule(item, child)
 	
@@ -74,19 +74,19 @@ func load_rule(parent: TreeItem, rule: Rule):
 	
 	item.set_metadata(0, rule)	
 	item.set_text(0, rule.title)
-	item.set_icon(0, rule_icon[int(rule.enable)])
+	item.set_icon(0, rule_icon[int(rule.enabled)])
 	
 	if Application.DEBUG:
 		item.set_tooltip_text(0, "[%d]" % rule.pnid)
 	
-	var disabled := not rule.enable
+	var disabled := not rule.enabled
 	item.add_button(0, GraphicsProvider.render_cell(32, rule.output_color, rule.output_marker).texture, 1, disabled, "Output color and marker to overwrite the target with")
-	item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_ENABLE + int(rule.enable), not rule.enable, rule.enable), 2, false, "Enable this rule")
-	item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_INVERT, rule.invert, rule.enable), 3, disabled, "Invert the match")
-	item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_SINGLE, rule.single, rule.enable), 4, disabled, "Single match")
-	item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_WRAP, rule.wrap_, rule.enable), 5, disabled, "Wrap around the edges")
-	item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_RESIZE + rule.resize, rule.resize != 0, rule.enable), 6, disabled, "Keep the same size, crop or pad the grid")
-	item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_REPEAT, rule.repeat, rule.enable), 7, disabled, "Repeat until there is no change")
+	item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_ENABLE + int(rule.enabled), not rule.enabled, rule.enabled), 2, false, "Enable this rule")
+	item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_INVERT, rule.invert, rule.enabled), 3, disabled, "Invert the match")
+	item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_SINGLE, rule.single, rule.enabled), 4, disabled, "Single match")
+	item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_WRAP, rule.wrap_, rule.enabled), 5, disabled, "Wrap around the edges")
+	item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_RESIZE + rule.resize, rule.resize != 0, rule.enabled), 6, disabled, "Keep the same size, crop or pad the grid")
+	item.add_button(0, IconProvider.get_rule_option_icon(IconProvider.ICON_REPEAT, rule.repeat, rule.enabled), 7, disabled, "Repeat until there is no change")
 
 
 ### Selection
@@ -310,8 +310,8 @@ func _on_picker_completed(target: Variant, selected_color: int, selected_marker:
 	
 
 func on_enabled_clicked(node: ProgNode):
-	node.enable = not node.enable
-	if node is Group and not node.enable:
+	node.enabled = not node.enabled
+	if node is Group and not node.enabled:
 		node.collapsed = true
 	program_changed.emit()
 	

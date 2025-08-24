@@ -183,7 +183,7 @@ func has_all_group_in_collapsed_state(collapsed_: bool, ignore_this_group: bool 
 
 
 func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:
-	if not enable:
+	if not enabled:
 		return grid
 
 	for iteration in range(Application.max_iteration_count + 1):
@@ -234,7 +234,7 @@ func count_colors_and_markers(cc: ComplexityCalculation):
 	
 	
 func sum_complexity(cc: ComplexityCalculation) -> float:
-	if not enable:
+	if not enabled:
 		return 0.0
 		
 	var complexity := 1.0 if repeat else 0.0

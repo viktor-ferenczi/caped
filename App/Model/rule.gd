@@ -91,7 +91,7 @@ func resize_neighborhood(size: Vector2i):
 
 
 func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:
-	if not enable:
+	if not enabled:
 		return grid
 
 	# Permutation application clones the rule every time
@@ -240,7 +240,7 @@ func has_same_content(other: Rule) -> bool:
 		neighborhood.has_same_content(other.neighborhood) and
 		output_color == other.output_color and
 		output_marker == other.output_marker and
-		enable == other.enable and
+		enabled == other.enabled and
 		repeat == other.repeat and 
 		invert == other.invert and
 		wrap_ == other.wrap_ and 
@@ -375,7 +375,7 @@ func count_colors_and_markers(cc: ComplexityCalculation):
 	
 	
 func sum_complexity(cc: ComplexityCalculation) -> float:
-	if not enable:
+	if not enabled:
 		return 0.0
 	
 	# Rule options and neighborhood size
