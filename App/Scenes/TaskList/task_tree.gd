@@ -8,6 +8,10 @@ var first_load = true
 var root_item: TreeItem
 var current_source: int = -1
 var tasks: Dictionary[String, Task] = {}
+var items: Dictionary[String, TreeItem] = {}
+var best_program_complexities: Dictionary[String, int] = {}
+
+@onready var http_request := $HTTPRequest as HTTPRequest
 
 const SOURCE_FILENAMES: Array[String] = [
 	"kaggle_training.caped.json",
@@ -24,11 +28,14 @@ const COLUMNS = [
 	["Size", 60, false, HORIZONTAL_ALIGNMENT_LEFT],
 	["Colors", 60, false, HORIZONTAL_ALIGNMENT_LEFT],
 	["Program", 60, false, HORIZONTAL_ALIGNMENT_LEFT],
-	["Complexity", 60, false, HORIZONTAL_ALIGNMENT_RIGHT],
+	["Cplx", 60, false, HORIZONTAL_ALIGNMENT_RIGHT],
+	["Best", 60, false, HORIZONTAL_ALIGNMENT_RIGHT],
 ]
 
 
 func _ready() -> void:
+	http_request.request_completed.connect(_on_request_completed)
+	
 	columns = len(COLUMNS)
 	for c in range(columns):
 		set_column_title(c, COLUMNS[c][0])
@@ -48,6 +55,7 @@ func add_task_to_tree(task: Task):
 	assert(row != null)
 	row.set_metadata(0, task.tid)
 	update_task_fields(row, task)
+	items[task.tid] = row
 	
 
 func update_task_fields(row: TreeItem, task: Task) -> void:
@@ -78,6 +86,7 @@ func select_task(tid: String) -> void:
 
 func load_taskset(filename: String):
 	tasks.clear()
+	
 	var text := FileAccess.get_file_as_string("res://Resources/Data/TaskSets/" + filename)
 	var data: Dictionary = JSON.parse_string(text)
 	
@@ -93,12 +102,35 @@ func load_taskset(filename: String):
 		tasks[task.tid] = task
 
 
+func _on_request_completed(result, response_code, _headers, body):
+	if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
+		return
+		
+	var json := body.get_string_from_utf8() as String
+	var data: Variant = JSON.parse_string(json)
+	if data == null:
+		if Application.DEBUG:
+			print("Failed to parse best program complexity JSON:\n\n" + json)
+		return
+
+	for k in data:
+		best_program_complexities[k as String] = data[k] as int
+		
+	show_best_complexities()
+	
+
 func refresh_tree(filter: TaskFilter):
 	if filter.source_index != current_source:
 		current_source = filter.source_index
 		load_taskset(SOURCE_FILENAMES[current_source])
 	
 	clear_tree()
+	items.clear()
+	best_program_complexities.clear()
+	
+	http_request.cancel_request()
+	http_request.request("%s/best-program-complexities" % Application.api_base_url)
+	
 	if tasks.is_empty():
 		return
 	
@@ -135,6 +167,21 @@ func refresh_tree(filter: TaskFilter):
 	if first_load:
 		select_task(sorted_tasks[0][2].tid)
 		first_load = false
+		
+	call_deferred("show_best_complexities")
+
+
+func show_best_complexities():
+	for task_id in best_program_complexities:
+		var best_complexity = best_program_complexities[task_id]
+		
+		var task := tasks.get(task_id) as Task
+		if task != null:
+			task.best_complexity = best_complexity
+		
+		var item := items.get(task_id) as TreeItem
+		if item != null:
+			item.set_text(7, str(best_complexity))
 
 
 func _on_item_activated() -> void:
