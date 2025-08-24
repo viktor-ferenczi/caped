@@ -37,9 +37,7 @@ func _init() -> void:
 		cfg.load(config_path)
 		
 	Application.load_config_and_ensure_defaults(cfg)
-	
-	print(Application.player_hash)
-	
+
 	if first_run:
 		Application.save_config()
 
