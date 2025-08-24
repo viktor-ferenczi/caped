@@ -12,6 +12,7 @@ signal consent_revoked
 @onready var player_name_available := $VBoxContainer/Grid/PlayerNameVBox/HBoxContainer/PlayerNameAvailable as TextureRect
 @onready var player_name_unavailable := $VBoxContainer/Grid/PlayerNameVBox/HBoxContainer/PlayerNameUnavailable as TextureRect
 @onready var change_name_button := $VBoxContainer/RevokeBox/ChangeName
+@onready var download_data_dump_button := $VBoxContainer/RevokeBox/DownloadDataDump
 
 @onready var http_request := $HTTPRequest as HTTPRequest
 @onready var confirmation_dialog := $ConfirmationDialog as ConfirmationDialog
@@ -46,6 +47,8 @@ func prepare() -> void:
 		change_name_button.disabled = true
 		player_name_available.visible = true
 		player_name_unavailable.visible = false
+		download_data_dump_button.uri = "%s/download-player-data?player_hash=%s" % [Application.api_base_url, Application.player_hash]
+		print(download_data_dump_button.uri)
 		
 	decline_accept_box.visible = new_player
 	revoke_box.visible = not new_player

@@ -32,7 +32,7 @@ async def format_leaderboard(task_id: str) -> Optional[str]:
 
     player_solutions: PlayerSolutions = {}
     for parts in entries:
-        program_hash, player_hash, timestamp, extension = parts
+        program_hash, player_hash, submitted, extension = parts
         player = await player_table.lookup(player_hash)
         if player is None:
             continue

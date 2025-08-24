@@ -1,9 +1,11 @@
 import asyncio
+import datetime
 import hashlib
 import os
 
 import quart
 import quart_cors
+from flask import Response
 from quart import request
 
 from utils import log, async_timer, is_valid_player_name
@@ -11,6 +13,7 @@ from constants import CAPED_PORT, DATA_DIR, PLAYERS_DIR, PROGRAMS_DIR, RX_TASK_I
 from leaderboard import leaderboard_table
 from players import player_table
 from programs import program_table
+from data_dump import zip_all_data_of_player
 
 app = quart_cors.cors(quart.Quart(__name__), allow_origin="https://caped.ferenczi.eu")
 
@@ -159,7 +162,33 @@ async def leaderboard():
     return leaderboard_json, 200
 
 
-# GDPR
+### GDPR
+
+@app.get("/download-player-data")
+async def download_player_data():
+    player_hash = request.args.get("player_hash")
+    if player_hash is None or not RX_SHA256.match(player_hash):
+        log('download-player-data', 'Invalid parameters', player_hash=player_hash)
+        return 'Invalid parameters', 400
+
+    player = await player_table.lookup(player_hash)
+    if player is None:
+        log('download-player-data', 'No such player', player_hash=player_hash)
+        return 'No such player', 404
+
+    zip_data = await zip_all_data_of_player(player)
+    today = datetime.datetime.now(datetime.UTC).strftime('%Y-%m-%d')
+    zip_filename = f'caped-player-data.{today}.zip'
+
+    log('download-player-data', 'Downloaded all player data', player_hash=player_hash)
+    headers = {
+        'Content-Type': 'application/zip',
+        'Content-Disposition': f'attachment; filename="{zip_filename}"',
+        'Content-Length': f'{len(zip_data)}',
+    }
+    return Response(zip_data, 200, headers)
+
+
 @app.post("/delete-player-data")
 async def delete_player_data():
     player_hash = request.args.get("player_hash")
@@ -183,10 +212,10 @@ async def delete_player_data():
         log('delete-player-data', 'Mismatching player name', player_hash=player_hash, player_name=player_name)
         return 'Invalid parameters', 400
 
+    player_table.drop(player_hash)
     leaderboard_table.invalidate_all()
 
     log('delete-player-data', 'Deleted all player data as requested', player_hash=player_hash, player_name=player_name)
-    player_table.drop(player_hash)
     return 'We are sad to see you go', 200
 
 

@@ -90,7 +90,10 @@ current_tab = 1
 [node name="Configuration" type="MarginContainer" parent="TabContainer"]
 visible = false
 layout_mode = 2
+theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
 script = ExtResource("1_iovr7")
 metadata/_tab_index = 0
 
@@ -268,6 +271,14 @@ layout_mode = 2
 text = "Revoke and delete all my data"
 
 [node name="Control2" type="Control" parent="TabContainer/Submission/VBoxContainer/RevokeBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="DownloadDataDump" type="LinkButton" parent="TabContainer/Submission/VBoxContainer/RevokeBox"]
+layout_mode = 2
+text = "Download all my data"
+
+[node name="Control5" type="Control" parent="TabContainer/Submission/VBoxContainer/RevokeBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 
