@@ -45,7 +45,7 @@ async def format_leaderboard(task_id: str) -> Optional[str]:
 
         solution = dict(
             program_hash=program_hash,
-            complexity=float(program['complexity']),
+            complexity=program['complexity'],
         )
 
         solutions = player_solutions.setdefault(player_hash, [])
@@ -82,7 +82,7 @@ async def format_player(player_hash: str, solutions: Solutions) -> Dict:
     return dict(
         hash=player_hash,
         name=player['name'] or 'Anonymous',
-        best_complexity=min(float(solution['complexity']) for solution in solutions),
+        best_complexity=min(solution['complexity'] for solution in solutions),
         solutions=solutions,
     )
 
