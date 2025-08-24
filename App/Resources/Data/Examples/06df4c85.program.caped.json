@@ -9,7 +9,7 @@
           {
             "children": [
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff000001ff00000fff00000fff000001ff04000fff00000fff000001ff00000fff0000",
@@ -30,7 +30,7 @@
               {
                 "children": [
                   {
-                    "enable": true,
+                    "enabled": true,
                     "invert": false,
                     "neighborhood": {
                       "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000eff00000fff00000fff00000fff000001ff04000eff00000fff00000fff00000fff00000fff00000eff00000fff00000fff00000fff00000fff00000fff00000fff0000",
@@ -49,7 +49,7 @@
                     "wrap": false
                   }
                 ],
-                "enable": true,
+                "enabled": true,
                 "permutations": [
                   {
                     "color1": 15,
@@ -73,7 +73,7 @@
               {
                 "children": [
                   {
-                    "enable": true,
+                    "enabled": true,
                     "invert": false,
                     "neighborhood": {
                       "cells": "0fff00000eff00000fff00000fff000001ff04000fff00000fff00000eff00000fff0000",
@@ -92,7 +92,7 @@
                     "wrap": false
                   }
                 ],
-                "enable": true,
+                "enabled": true,
                 "permutations": [
                   {
                     "color1": 15,
@@ -114,7 +114,7 @@
                 "type": "Group"
               }
             ],
-            "enable": true,
+            "enabled": true,
             "permutations": [],
             "repeat": false,
             "title": "Conv. grid to empty",
@@ -127,7 +127,7 @@
                   {
                     "children": [
                       {
-                        "enable": true,
+                        "enabled": true,
                         "invert": false,
                         "neighborhood": {
                           "cells": "0fff000002ff00000fff00000fff00000eff04000fff00000fff00000fff00000fff0000",
@@ -148,7 +148,7 @@
                       {
                         "children": [
                           {
-                            "enable": true,
+                            "enabled": true,
                             "invert": false,
                             "neighborhood": {
                               "cells": "0fff00000f3f00000fff00000fff000000ff04000fff00000fff00000fff00000fff0000",
@@ -167,7 +167,7 @@
                             "wrap": false
                           },
                           {
-                            "enable": true,
+                            "enabled": true,
                             "invert": false,
                             "neighborhood": {
                               "cells": "0fff00000f3f00000fff00000fff00000eff04000fff00000fff00000fff00000fff0000",
@@ -186,14 +186,14 @@
                             "wrap": false
                           }
                         ],
-                        "enable": true,
+                        "enabled": true,
                         "permutations": [],
                         "repeat": true,
                         "title": "",
                         "type": "Group"
                       }
                     ],
-                    "enable": true,
+                    "enabled": true,
                     "permutations": [],
                     "repeat": false,
                     "title": "Reach out from cell to the edge",
@@ -202,7 +202,7 @@
                   {
                     "children": [
                       {
-                        "enable": true,
+                        "enabled": true,
                         "invert": false,
                         "neighborhood": {
                           "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000f3f04000fff00000fff00000fff00000fff00000eff00000fff00000fff00000fff00000fff00000eff00000fff00000fff0000",
@@ -221,7 +221,7 @@
                         "wrap": false
                       },
                       {
-                        "enable": true,
+                        "enabled": true,
                         "invert": false,
                         "neighborhood": {
                           "cells": "0fff00000fff00000fff00000fff00000f3f04000fff00000fff00000f4900000fff0000",
@@ -240,7 +240,7 @@
                         "wrap": false
                       },
                       {
-                        "enable": true,
+                        "enabled": true,
                         "invert": false,
                         "neighborhood": {
                           "cells": "0f490400",
@@ -259,7 +259,7 @@
                         "wrap": false
                       }
                     ],
-                    "enable": true,
+                    "enabled": true,
                     "permutations": [],
                     "repeat": false,
                     "title": "Remove the other side",
@@ -268,7 +268,7 @@
                   {
                     "children": [
                       {
-                        "enable": true,
+                        "enabled": true,
                         "invert": false,
                         "neighborhood": {
                           "cells": "0fff00000fff00000fff00000fff00000f3f04000fff00000fff000002ff00000fff0000",
@@ -287,7 +287,7 @@
                         "wrap": false
                       },
                       {
-                        "enable": true,
+                        "enabled": true,
                         "invert": false,
                         "neighborhood": {
                           "cells": "0fff00000fff00000fff00000fff00000f3f04000fff00000fff00000f3e00000fff0000",
@@ -306,7 +306,7 @@
                         "wrap": false
                       },
                       {
-                        "enable": true,
+                        "enabled": true,
                         "invert": false,
                         "neighborhood": {
                           "cells": "0f3f0400",
@@ -325,14 +325,14 @@
                         "wrap": false
                       }
                     ],
-                    "enable": true,
+                    "enabled": true,
                     "permutations": [],
                     "repeat": false,
                     "title": "Erase lines from single cells",
                     "type": "Group"
                   },
                   {
-                    "enable": true,
+                    "enabled": true,
                     "invert": false,
                     "neighborhood": {
                       "cells": "003e0400",
@@ -351,7 +351,7 @@
                     "wrap": false
                   },
                   {
-                    "enable": true,
+                    "enabled": true,
                     "invert": false,
                     "neighborhood": {
                       "cells": "0f3e0400",
@@ -370,7 +370,7 @@
                     "wrap": false
                   }
                 ],
-                "enable": true,
+                "enabled": true,
                 "permutations": [
                   {
                     "color1": 15,
@@ -392,7 +392,7 @@
                 "type": "Group"
               }
             ],
-            "enable": true,
+            "enabled": true,
             "permutations": [
               {
                 "color1": 15,
@@ -456,7 +456,7 @@
             "type": "Group"
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0fff00000fff00000fff00000fff00000eff04000fff00000fff00000fff00000fff0000",
@@ -475,7 +475,7 @@
             "wrap": false
           }
         ],
-        "enable": true,
+        "enabled": true,
         "permutations": [
           {
             "color1": 15,
@@ -539,7 +539,7 @@
         "type": "Group"
       }
     ],
-    "enable": true,
+    "enabled": true,
     "permutations": [],
     "repeat": false,
     "title": "06df4c85",

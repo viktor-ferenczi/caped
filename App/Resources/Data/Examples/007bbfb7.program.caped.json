@@ -7,7 +7,7 @@
       {
         "children": [
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0fff00000eff00000fff00000eff00000fff00000eff00000fff00000fff00000fff00000eff00000fff00000fff00000fff04000fff00000fff00000eff00000fff00000fff00000fff00000eff00000fff00000eff00000fff00000eff00000fff0000",
@@ -26,7 +26,7 @@
             "wrap": false
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff0000",
@@ -45,7 +45,7 @@
             "wrap": false
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0fff00000fff00000fff00000fff00000eff04000fff00000fff00000fff00000fff0000",
@@ -64,7 +64,7 @@
             "wrap": false
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0fff00000fff00000fff00000fff00000eff04000fff00000fff00000fff00000fff0000",
@@ -83,7 +83,7 @@
             "wrap": false
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0f170400",
@@ -102,7 +102,7 @@
             "wrap": false
           }
         ],
-        "enable": true,
+        "enabled": true,
         "permutations": [],
         "repeat": false,
         "title": "",
@@ -111,7 +111,7 @@
       {
         "children": [
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "06fe0400",
@@ -132,7 +132,7 @@
           {
             "children": [
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0eff00000eff00000fff00000eff00000fae04000fff00000fff00000fff00000fff0000",
@@ -151,7 +151,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa400000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff0000",
@@ -170,7 +170,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa400000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff0000",
@@ -189,7 +189,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa400000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff0000",
@@ -208,7 +208,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa400000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff0000",
@@ -227,7 +227,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa400000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff0000",
@@ -246,7 +246,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa400000fff00000fff00000fff00000fff00000fff00000fff000006ff0000",
@@ -265,7 +265,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa400000fff000006ff0000",
@@ -284,7 +284,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa4000006ff0000",
@@ -303,7 +303,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006a40000",
@@ -322,7 +322,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fa404000fff00000fff00000fff00000fff0000",
@@ -341,7 +341,7 @@
                 "wrap": false
               }
             ],
-            "enable": true,
+            "enabled": true,
             "permutations": [
               {
                 "color1": 15,
@@ -379,7 +379,7 @@
           {
             "children": [
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000eff00000fff00000fff00000fae04000fff00000fff00000fff00000fff0000",
@@ -398,7 +398,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fa200000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff00000fff00000fff00000fff0000",
@@ -417,7 +417,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fa200000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff00000fff00000fff00000fff0000",
@@ -436,7 +436,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa200000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff00000fff00000fff00000fff0000",
@@ -455,7 +455,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa200000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff00000fff00000fff00000fff0000",
@@ -474,7 +474,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa200000fff00000fff00000fff00000fff00000fff00000fff000006ff00000fff00000fff00000fff0000",
@@ -493,7 +493,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa200000fff00000fff00000fff00000fff00000fff000006ff00000fff00000fff00000fff0000",
@@ -512,7 +512,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fa2000006ff00000fff00000fff00000fff0000",
@@ -531,7 +531,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006a200000fff00000fff00000fff0000",
@@ -550,7 +550,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000006ff00000fa200000fff00000fff0000",
@@ -569,7 +569,7 @@
                 "wrap": false
               },
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fa20400",
@@ -588,7 +588,7 @@
                 "wrap": false
               }
             ],
-            "enable": true,
+            "enabled": true,
             "permutations": [
               {
                 "color1": 15,
@@ -624,7 +624,7 @@
             "type": "Group"
           }
         ],
-        "enable": true,
+        "enabled": true,
         "permutations": [
           {
             "color1": 15,
@@ -690,7 +690,7 @@
       {
         "children": [
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "004900000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff0000",
@@ -709,7 +709,7 @@
             "wrap": false
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0fff0000004900000fff00000fff00000fff04000fff00000fff00000fff00000fff0000",
@@ -728,7 +728,7 @@
             "wrap": false
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0fff00000fff0000004900000fff00000fff04000fff00000fff00000fff00000fff0000",
@@ -747,7 +747,7 @@
             "wrap": false
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0fff00000fff00000fff0000004900000fff04000fff00000fff00000fff00000fff0000",
@@ -766,7 +766,7 @@
             "wrap": false
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0fff00000fff00000fff00000fff00000fff0400004900000fff00000fff00000fff0000",
@@ -785,7 +785,7 @@
             "wrap": false
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0fff00000fff00000fff00000fff00000fff04000fff0000004900000fff00000fff0000",
@@ -804,7 +804,7 @@
             "wrap": false
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0fff00000fff00000fff00000fff00000fff04000fff00000fff0000004900000fff0000",
@@ -823,7 +823,7 @@
             "wrap": false
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff000000490000",
@@ -842,7 +842,7 @@
             "wrap": false
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0f490400",
@@ -861,14 +861,14 @@
             "wrap": false
           }
         ],
-        "enable": true,
+        "enabled": true,
         "permutations": [],
         "repeat": false,
         "title": "Remove center pattern if needed",
         "type": "Group"
       },
       {
-        "enable": true,
+        "enabled": true,
         "invert": false,
         "neighborhood": {
           "cells": "0eff0400",
@@ -887,7 +887,7 @@
         "wrap": false
       }
     ],
-    "enable": true,
+    "enabled": true,
     "permutations": [],
     "repeat": false,
     "title": "007bbfb7",

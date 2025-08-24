@@ -20,7 +20,7 @@ static var ui_scale: float = -1.0
 static var player_hash: String = "INVALID"
 static var clipboard_check_period: int = 1000 # ms
 static var program_dir: String = "user://Programs"
-static var api_base_url: String = "http://127.0.0.1:5010/api" if DEBUG else "https://caped.ferenczi.eu/api"
+static var api_base_url: String = "http://127.0.0.1:5010" if DEBUG else "https://caped.ferenczi.eu/api"
 
 @onready var tab_container := $TabContainer as TabContainer
 @onready var task_list := $TabContainer/Tasks as TaskList

@@ -7,7 +7,7 @@
       {
         "children": [
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "02ff000002ff00000fff000002ff00000fff04000fff00000fff00000fff00000fff0000",
@@ -26,7 +26,7 @@
             "wrap": false
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0fc900000fff00000fff00000fff000000ff04000fff00000fff00000fff00000fff0000",
@@ -45,7 +45,7 @@
             "wrap": false
           },
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0f6600000fff00000fff00000fff000000ff04000fff00000fff00000fff00000fff0000",
@@ -64,7 +64,7 @@
             "wrap": false
           }
         ],
-        "enable": true,
+        "enabled": true,
         "permutations": [],
         "repeat": false,
         "title": "Measure",
@@ -73,7 +73,7 @@
       {
         "children": [
           {
-            "enable": true,
+            "enabled": true,
             "invert": false,
             "neighborhood": {
               "cells": "0fff00000fff00000fff00000fff00000f4e04000fff00000fff00000fff00000fff0000",
@@ -94,7 +94,7 @@
           {
             "children": [
               {
-                "enable": true,
+                "enabled": true,
                 "invert": false,
                 "neighborhood": {
                   "cells": "0fff00000fff00000fff000003ff000000ff04000fff00000fff00000fff00000fff0000",
@@ -113,7 +113,7 @@
                 "wrap": false
               }
             ],
-            "enable": true,
+            "enabled": true,
             "permutations": [
               {
                 "color1": 15,
@@ -149,7 +149,7 @@
             "type": "Group"
           }
         ],
-        "enable": true,
+        "enabled": true,
         "permutations": [
           {
             "color1": 15,
@@ -178,7 +178,7 @@
         "type": "Group"
       }
     ],
-    "enable": true,
+    "enabled": true,
     "permutations": [],
     "repeat": false,
     "title": "00dbd492",

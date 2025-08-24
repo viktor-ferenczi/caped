@@ -13,14 +13,14 @@ from programs import program_table
 app = Quart(__name__)
 
 
-@app.get("/api/canary")
+@app.get("/canary")
 async def canary():
     async with async_timer('Canary', 'OK'):
         await asyncio.sleep(0)
     return 'OK', 200
 
 
-@app.get("/api/check-player-name")
+@app.get("/check-player-name")
 async def check_player_name():
     player_name = request.args.get("player_name")
     player_hash = request.args.get("player_hash")
@@ -35,7 +35,7 @@ async def check_player_name():
     return 'Available', 200
 
 
-@app.post("/api/change-player-name")
+@app.post("/change-player-name")
 async def change_player_name():
     player_hash = request.args.get("player_hash")
     player_name = request.args.get("player_name")
@@ -61,7 +61,7 @@ async def change_player_name():
     return 'We are sad to see you go', 200
 
 
-@app.get("/api/check-program")
+@app.get("/check-program")
 async def check_program():
     task_id = request.args.get("task_id")
     program_hash = request.args.get("program_hash")
@@ -82,7 +82,7 @@ async def check_program():
     return 'Free for the grabs', 200
 
 
-@app.post("/api/submit-program")
+@app.post("/submit-program")
 async def submit_program():
     task_id = request.args.get("task_id")
     player_hash = request.args.get("player_hash")
@@ -118,7 +118,7 @@ async def submit_program():
     return 'Submitted', 200
 
 
-@app.get("/api/download-program")
+@app.get("/download-program")
 async def download_program():
     task_id = request.args.get("task_id")
     program_hash = request.args.get("program_hash")
@@ -141,7 +141,7 @@ async def download_program():
     return program_json, 200
 
 
-@app.get("/api/leaderboard")
+@app.get("/leaderboard")
 async def leaderboard():
     task_id = request.args.get("task_id")
     if task_id is None or not RX_TASK_ID.match(task_id):
@@ -158,7 +158,7 @@ async def leaderboard():
 
 
 # GDPR
-@app.post("/api/delete-player-data")
+@app.post("/delete-player-data")
 async def delete_player_data():
     player_hash = request.args.get("player_hash")
     player_name = request.args.get("player_name")
