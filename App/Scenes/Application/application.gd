@@ -7,6 +7,7 @@ const player_hash_salt := "$CAPED$"
 
 static var DEBUG = OS.is_debug_build()
 static var TRACE = DEBUG and false
+static var CONNECT_TO_ONLINE_SERVER_IN_DEBUG = true
 
 static var config := ConfigFile.new()
 static var ui_scale_override: float
@@ -20,7 +21,7 @@ static var ui_scale: float = -1.0
 static var player_hash: String = "INVALID"
 static var clipboard_check_period: int = 1000 # ms
 static var program_dir: String = "user://Programs"
-static var api_base_url: String = "http://127.0.0.1:5010" if DEBUG else "https://caped.ferenczi.eu/api"
+static var api_base_url: String = "https://caped.ferenczi.eu/api" if CONNECT_TO_ONLINE_SERVER_IN_DEBUG or not DEBUG else "http://127.0.0.1:5010"
 
 @onready var tab_container := $TabContainer as TabContainer
 @onready var task_list := $TabContainer/Tasks as TaskList
