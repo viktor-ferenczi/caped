@@ -52,7 +52,7 @@ func load_task(task_: Task):
 func _on_request_completed(result, response_code, _headers, body):
 	if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
 		if response_code == 404:
-			prepare_empty_leaderboard("1" if Application.DEBUG else "")
+			prepare_empty_leaderboard()
 		if Application.DEBUG:
 			print("WARNING: Leaderboard HTTP request failed [%d]: %s" % [response_code, body.get_string_from_utf8()])
 		return
@@ -69,7 +69,7 @@ func _on_request_completed(result, response_code, _headers, body):
 		var players: Variant = data["players"]
 		if players != null:
 			if players.is_empty():
-				prepare_empty_leaderboard("2" if Application.DEBUG else "")
+				prepare_empty_leaderboard()
 			else:
 				for player in players:
 					load_player(player)
@@ -79,11 +79,10 @@ func _on_request_completed(result, response_code, _headers, body):
 		program_downloaded.emit(task, program)
 		
 
-func prepare_empty_leaderboard(debug_location: String):
+func prepare_empty_leaderboard():
 	var row := tree.create_item() as TreeItem
 	row.set_text(1, "Submit the first")
 	row.set_text(2, "solution!")
-	row.set_text(3, debug_location)
 
 		
 func load_player(player: Variant):
