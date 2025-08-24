@@ -2,7 +2,9 @@ import asyncio
 import hashlib
 import os
 
-from quart import Quart, request
+import quart
+import quart_cors
+from quart import request
 
 from utils import log, async_timer, is_valid_player_name
 from constants import CAPED_PORT, DATA_DIR, PLAYERS_DIR, PROGRAMS_DIR, RX_TASK_ID, RX_SHA256
@@ -10,7 +12,7 @@ from leaderboard import leaderboard_table
 from players import player_table
 from programs import program_table
 
-app = Quart(__name__)
+app = quart_cors.cors(quart.Quart(__name__), allow_origin="https://caped.ferenczi.eu")
 
 
 @app.get("/canary")
