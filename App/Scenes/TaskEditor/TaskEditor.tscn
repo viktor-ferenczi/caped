@@ -268,7 +268,16 @@ theme_override_constants/separation = 8
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 6
+columns = 4
 shows_rule_input_output = true
+
+[node name="NoMatches" type="Label" parent="HSplit/Evaluation/VBox2"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+text = "This rule hasn't matched anywhere."
+vertical_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="HSplit/Evaluation/VBox2"]
 layout_mode = 2

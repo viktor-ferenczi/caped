@@ -27,6 +27,7 @@ signal solution_submitted(task: Task)
 @onready var sample_states := $HSplit/Evaluation/VBox2/SampleStates as SampleGrid
 @onready var submit_button := $HSplit/Evaluation/VBox/Actual/Center/Submit as Button
 @onready var sample_selector := $HSplit/Evaluation/VBox2/SampleSelector as SampleSelector
+@onready var no_matches := $HSplit/Evaluation/VBox2/NoMatches as Label
 
 @onready var error_dialog := get_tree().root.get_node("/root/Application/ErrorDialog") as AcceptDialog
 @onready var config_dialog := get_tree().root.get_node("/root/Application/ConfigDialog") as CapedConfigDialog
@@ -148,6 +149,8 @@ func reload_group_or_rule():
 	update_iteration_slider()
 	update_button_availability()
 	update_complexity()
+	
+	_on_sample_selector_sample_selected(sample_selector.selected_sample)
 
 
 func update_complexity():
@@ -171,6 +174,8 @@ func reload_generation():
 	sample_states.clear()
 	actual_permutation_stack.unload()
 	actual_rule_box.modulate.a = 0.0
+	no_matches.visible = true
+	sample_states.visible = false
 
 	var sample := sample_selector.selected_sample
 	if sample == null:
@@ -202,7 +207,10 @@ func reload_generation():
 		actual_rule_neighborhood.load_grid(nb)
 		
 		actual_rule_box.modulate.a = 1.0
-		
+
+	no_matches.visible = false
+	sample_states.visible = true
+
 	sample_states.update_sizes(evaluation_box.size.x - 16)
 
 
@@ -681,8 +689,10 @@ func _on_sample_selector_sample_selected(sample: Sample) -> void:
 		
 	var selected_pnid := task.program.selected_pnid
 	var evals = sample_evaluator.node_evals[selected_pnid]
+	var max_iteration = max(0, len(evals) - 1)
 	
-	evaluation_iteration_slider.max_value = max(0, len(evals) - 1)
-	evaluation_iteration_slider.set_value_no_signal(0)
+	evaluation_iteration_slider.max_value = max_iteration
+	evaluation_iteration_slider.set_value_no_signal(max_iteration)
+	evaluation_box.set_iteration(len(evals), max_iteration)
 	
 	reload_generation()
