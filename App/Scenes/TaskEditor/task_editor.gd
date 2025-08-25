@@ -5,8 +5,8 @@ signal task_changed(task: Task)
 signal solution_submitted(task: Task)
 
 @onready var program_tree := $HSplit/ProgramEditor/ProgramTree as ProgramTree
-@onready var group_editor := $HSplit/ProgramEditor/GroupEditor as GroupEditor
-@onready var rule_editor := $HSplit/ProgramEditor/RuleEditor as RuleEditor
+@onready var group_editor := $HSplit/ProgramEditor/HBox/GroupEditor as GroupEditor
+@onready var rule_editor := $HSplit/ProgramEditor/HBox/RuleEditor as RuleEditor
 @onready var duplicate_button := $HSplit/ProgramEditor/Buttons/Duplicate
 @onready var copy_button := $HSplit/ProgramEditor/Buttons/Copy
 @onready var cut_button := $HSplit/ProgramEditor/Buttons/Cut

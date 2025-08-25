@@ -3,6 +3,7 @@ extends VSplitContainer
 @onready var iteration_box := $VBox/Iteration
 @onready var iteration_slider := $VBox/Iteration/Slider
 @onready var iteration_value := $VBox/Iteration/Value
+@onready var sample_state := $VBox2/SampleStates
 
 const wheel_direction: int = 1
 var wheel_scroll_enabled: bool
@@ -63,3 +64,7 @@ func _on_slider_value_changed(_value: float) -> void:
 
 func _on_slider_gui_input(event: InputEvent) -> void:
 	control_iteration_slider_with_wheel(event)
+
+
+func _on_v_box_2_resized() -> void:
+	sample_state.update_sizes(size.x - 16)

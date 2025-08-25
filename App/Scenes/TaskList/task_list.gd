@@ -80,16 +80,6 @@ func _on_task_tree_item_selected() -> void:
 	load_task(task)
 
 
-func _on_train_resized() -> void:
-	if is_node_ready():
-		train_preview.update_sizes(train_box.size.x - separator_plus_scrollbar_width)
-
-
-func _on_test_resized() -> void:
-	if is_node_ready():
-		test_preview.update_sizes(test_vsplit.size.x - separator_plus_scrollbar_width)
-
-
 func _on_config_pressed() -> void:
 	config_dialog.popup_centered()
 	

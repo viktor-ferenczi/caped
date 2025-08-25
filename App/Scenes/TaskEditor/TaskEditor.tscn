@@ -152,15 +152,22 @@ icon = ExtResource("14_vlm85")
 [node name="ProgramTree" parent="HSplit/ProgramEditor" instance=ExtResource("3_02icr")]
 layout_mode = 2
 
-[node name="GroupEditor" parent="HSplit/ProgramEditor" instance=ExtResource("4_1dtdn")]
-custom_minimum_size = Vector2(0, 272)
+[node name="HBox" type="HBoxContainer" parent="HSplit/ProgramEditor"]
 layout_mode = 2
-size_flags_horizontal = 1
+theme_override_constants/separation = 16
 
-[node name="RuleEditor" parent="HSplit/ProgramEditor" instance=ExtResource("4_02icr")]
+[node name="GroupEditor" parent="HSplit/ProgramEditor/HBox" instance=ExtResource("4_1dtdn")]
 custom_minimum_size = Vector2(0, 272)
 layout_mode = 2
-size_flags_horizontal = 1
+
+[node name="RuleEditor" parent="HSplit/ProgramEditor/HBox" instance=ExtResource("4_02icr")]
+visible = false
+custom_minimum_size = Vector2(0, 272)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VSeparator" type="VSeparator" parent="HSplit/ProgramEditor/HBox"]
+layout_mode = 2
 
 [node name="Evaluation" type="VSplitContainer" parent="HSplit"]
 layout_mode = 2
@@ -284,7 +291,6 @@ layout_mode = 2
 
 [node name="SampleSelector" parent="HSplit/Evaluation/VBox2" instance=ExtResource("25_vlm85")]
 layout_mode = 2
-size_flags_vertical = 8
 
 [connection signal="focus_exited" from="." to="." method="_on_focus_exited"]
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
@@ -305,14 +311,14 @@ size_flags_vertical = 8
 [connection signal="program_changed" from="HSplit/ProgramEditor/ProgramTree" to="." method="_on_program_tree_program_changed" flags=3]
 [connection signal="rule_selected" from="HSplit/ProgramEditor/ProgramTree" to="." method="_on_program_tree_rule_selected"]
 [connection signal="unhandled_key_input" from="HSplit/ProgramEditor/ProgramTree" to="." method="_on_program_tree_unhandled_key_input"]
-[connection signal="changed" from="HSplit/ProgramEditor/GroupEditor" to="." method="_on_group_editor_changed" flags=3]
-[connection signal="delete" from="HSplit/ProgramEditor/GroupEditor" to="." method="_on_group_editor_delete" flags=3]
-[connection signal="changed" from="HSplit/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_changed" flags=3]
-[connection signal="delete" from="HSplit/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_delete" flags=3]
-[connection signal="resized" from="HSplit/Evaluation" to="." method="_on_generation_resized"]
+[connection signal="changed" from="HSplit/ProgramEditor/HBox/GroupEditor" to="." method="_on_group_editor_changed" flags=3]
+[connection signal="delete" from="HSplit/ProgramEditor/HBox/GroupEditor" to="." method="_on_group_editor_delete" flags=3]
+[connection signal="changed" from="HSplit/ProgramEditor/HBox/RuleEditor" to="." method="_on_rule_editor_changed" flags=3]
+[connection signal="delete" from="HSplit/ProgramEditor/HBox/RuleEditor" to="." method="_on_rule_editor_delete" flags=3]
 [connection signal="pressed" from="HSplit/Evaluation/VBox/Actual/Center/Submit" to="." method="_on_submit_pressed"]
 [connection signal="gui_input" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_gui_input"]
 [connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="." method="_on_iteration_slider_value_changed"]
 [connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_value_changed"]
+[connection signal="resized" from="HSplit/Evaluation/VBox2" to="HSplit/Evaluation" method="_on_v_box_2_resized" flags=3]
 [connection signal="cell_clicked" from="HSplit/Evaluation/VBox2/SampleStates" to="." method="_on_sample_cell_clicked"]
 [connection signal="sample_selected" from="HSplit/Evaluation/VBox2/SampleSelector" to="." method="_on_sample_selector_sample_selected"]

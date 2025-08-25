@@ -1,9 +1,9 @@
-extends ScrollContainer
+extends PanelContainer
 class_name  SampleSelector
 
 signal sample_selected(sample: Sample)
 
-@onready var samples_box := $Samples as HBoxContainer
+@onready var samples_box := $Scroll/Samples as HBoxContainer
 @onready var grid_button_scene := preload("res://Scenes/Grid/GridButton.tscn")
 @onready var button_group := ButtonGroup.new()
 
