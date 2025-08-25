@@ -24,6 +24,7 @@ const ATLAS_TILE_RECT := Rect2i(0, 0, ATLAS_TILE_SIZE.x, ATLAS_TILE_SIZE.y)
 const CACHE_MAX_LEN := 4000
 static var tiles: Array[Image] = []
 static var cache: Dictionary[int, CachedGraphics] = {}
+static var atlas_texture: Texture2DArray
 
 
 class CachedGraphics:
@@ -112,3 +113,13 @@ static func render_button_internal(size: int, button: int, icon: int) -> Image:
 	
 	button_image.blend_rect(marker_image, ATLAS_TILE_RECT, Vector2i.ZERO)
 	return button_image
+
+
+static func get_atlas_texture() -> Texture2DArray:
+	if atlas_texture != null:
+		return atlas_texture
+		
+	atlas_texture = Texture2DArray.new()
+	var tiles := GraphicsProvider.get_tiles()
+	atlas_texture.create_from_images(tiles)
+	return atlas_texture

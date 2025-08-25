@@ -24,18 +24,6 @@ var pressed_position = INVALID_POSITION
 @onready var color_rect := $ColorRect as ColorRect
 
 
-static var atlas_texture: Texture2DArray
-
-static func get_atlas_texture() -> Texture2DArray:
-	if atlas_texture != null:
-		return atlas_texture
-		
-	atlas_texture = Texture2DArray.new()
-	var tiles := GraphicsProvider.get_tiles()
-	atlas_texture.create_from_images(tiles)
-	return atlas_texture
-
-
 func refresh():
 	load_textures()
 	update_size()
@@ -57,7 +45,7 @@ func load_textures():
 	var m := color_rect.material
 	m.set_shader_parameter("size", grid.size)
 	m.set_shader_parameter("grid", ImageTexture.create_from_image(grid.cells))
-	m.set_shader_parameter("atlas", GridControl.get_atlas_texture())
+	m.set_shader_parameter("atlas", GraphicsProvider.get_atlas_texture())
 	m.set_shader_parameter("showing_rule", showing_rule)
 
 
