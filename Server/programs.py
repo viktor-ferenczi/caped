@@ -28,6 +28,11 @@ class ProgramTable(Table[K, bytes]):
             program_json = await self.lookup(key)
             self.register_program_complexity(key, program_json)
 
+    async def refresh_best_complexities(self):
+        self.best_complexities_json = ''
+        self.best_complexities.clear()
+        await self.cache_best_complexities()
+
     def register_program_complexity(self, key: K, program_json: bytes):
         task_id, program_hash = key
         program = json.loads(program_json.decode('utf8'))
@@ -35,6 +40,7 @@ class ProgramTable(Table[K, bytes]):
         best = self.best_complexities.get(task_id, 1 << 63)
         if complexity < best:
             self.best_complexities[task_id] = complexity
+            self.best_complexities_json = ''
 
     def store(self, key: K, program_json: bytes):
         super().store(key, program_json)
@@ -52,6 +58,7 @@ class ProgramTable(Table[K, bytes]):
             for filename in os.listdir(task_dir):
                 if not filename.endswith('.json') or filename.count('.') != 3:
                     continue
+                print(filename)
                 program_hash, player_hash, _, _ = filename.split('.')
                 yield task_id, program_hash
 

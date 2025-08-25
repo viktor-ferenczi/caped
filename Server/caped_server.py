@@ -221,6 +221,7 @@ async def delete_player_data():
 
     player_table.drop(player_hash)
     leaderboard_table.invalidate_all()
+    program_table.refresh_best_complexities()
 
     log('delete-player-data', 'Deleted all player data as requested', player_hash=player_hash, player_name=player_name)
     return 'We are sad to see you go', 200
