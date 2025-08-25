@@ -18,6 +18,7 @@ if not os.path.exists('build.sh'):
     sys.exit(1)
 
 RAW_GFX_GRID_DIR = os.path.abspath(os.path.join('..', 'RawGfx', 'Grid'))
+TEMP_DIR = os.path.abspath(os.path.join('..', 'Temp'))
 GRID_ATLAS_DIR = os.path.abspath(os.path.join('..', 'App', 'Resources', 'Grid'))
 
 assert os.path.isdir(RAW_GFX_GRID_DIR)
@@ -305,6 +306,8 @@ def draw_grayscale_button(color: np.ndarray, pressed: bool, azimuth: float = BUT
     phong = np.clip(shape, 0, 1) * np.full((1, 1, 4), 255, np.float32)
 
     img = diffuse + phong
+    img = np.clip(img, 0, 255)
+    img[:, :, 3] = 255
 
     return np.round(img).astype(np.uint8)
 
@@ -502,11 +505,11 @@ def main():
         mask = atlas[:, :, 3] == 0
         atlas[mask] = grid[mask]
 
-    cv2.imwrite(os.path.join(RAW_GFX_GRID_DIR, 'Atlas.png'), atlas)
+    cv2.imwrite(os.path.join(GRID_ATLAS_DIR, 'Atlas.png'), atlas)
 
     marker_rotations = generate_marker_rotations()
     mrv = render_marker_rotations(atlas, marker_rotations)
-    cv2.imwrite(os.path.join(RAW_GFX_GRID_DIR, 'MarkerRotationVerification.png'), mrv)
+    cv2.imwrite(os.path.join(TEMP_DIR, 'MarkerRotationVerification.png'), mrv)
     print_marker_rotations(marker_rotations)
 
 
