@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://bguocotq8s8je"]
 
-[ext_resource type="Material" uid="uid://dbdgx20hnunft" path="res://Scenes/GridControl/grid_control.tres" id="1_4ymuy"]
-[ext_resource type="Script" uid="uid://vnrlb3f1lr6b" path="res://Scenes/GridControl/grid_control.gd" id="2_gt780"]
+[ext_resource type="Material" uid="uid://dbdgx20hnunft" path="res://Scenes/Grid/grid_control.tres" id="1_4ymuy"]
+[ext_resource type="Script" uid="uid://vnrlb3f1lr6b" path="res://Scenes/Grid/grid_control.gd" id="2_gt780"]
 
 [node name="GridControl" type="CenterContainer"]
 custom_minimum_size = Vector2(4, 4)

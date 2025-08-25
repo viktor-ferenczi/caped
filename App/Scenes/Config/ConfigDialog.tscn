@@ -1,8 +1,8 @@
 [gd_scene load_steps=19 format=3 uid="uid://jybvwuinnvsc"]
 
-[ext_resource type="Script" uid="uid://dmcr4gxg2ppno" path="res://Scenes/ConfigDialog/config_dialog.gd" id="1_h3h8t"]
-[ext_resource type="Script" uid="uid://dcrajquh0nfrl" path="res://Scenes/ConfigDialog/configuration.gd" id="1_iovr7"]
-[ext_resource type="Script" uid="uid://di7fyp024ojm2" path="res://Scenes/ConfigDialog/submission.gd" id="3_r73kj"]
+[ext_resource type="Script" uid="uid://dmcr4gxg2ppno" path="res://Scenes/Config/config_dialog.gd" id="1_h3h8t"]
+[ext_resource type="Script" uid="uid://dcrajquh0nfrl" path="res://Scenes/Config/configuration.gd" id="1_iovr7"]
+[ext_resource type="Script" uid="uid://di7fyp024ojm2" path="res://Scenes/Config/submission.gd" id="3_r73kj"]
 [ext_resource type="Script" uid="uid://dbap0gqox0ty1" path="res://addons/markdownlabel/markdownlabel.gd" id="3_x6gkh"]
 [ext_resource type="Texture2D" uid="uid://c86mbcyk0bbju" path="res://Resources/Icons/Generated/PlayerNameAvailable.png" id="4_igkm0"]
 [ext_resource type="Script" uid="uid://dcx7crs23nf4" path="res://addons/markdownlabel/header_formats/h1_format.gd" id="4_r73kj"]

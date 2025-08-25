@@ -8,7 +8,7 @@
 [ext_resource type="Script" uid="uid://bhffkloeuglpj" path="res://Scenes/TaskList/task_tree.gd" id="4_qapiu"]
 [ext_resource type="Texture2D" uid="uid://c52jydx2ifrg3" path="res://Resources/Icons/Generated/Info.png" id="4_qgu7t"]
 [ext_resource type="PackedScene" uid="uid://d1p338f368pla" path="res://Scenes/Leaderboard/Leaderboard.tscn" id="5_nrmyy"]
-[ext_resource type="PackedScene" uid="uid://d240oyp0ix4ub" path="res://Scenes/SampleGrid/SampleGrid.tscn" id="6_ck8yc"]
+[ext_resource type="PackedScene" uid="uid://d240oyp0ix4ub" path="res://Scenes/Grid/SampleGrid.tscn" id="6_ck8yc"]
 
 [node name="TaskList" type="MarginContainer"]
 offset_right = 1228.0

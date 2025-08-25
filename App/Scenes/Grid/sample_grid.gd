@@ -12,7 +12,7 @@ signal cell_clicked(grid: Grid, cell_position: Vector2i, mouse_button: int)
 @onready var label_after := $LabelAfter
 @onready var label_output := $LabelExpected
 
-@onready var grid_control_scene = preload("res://Scenes/GridControl/GridControl.tscn")
+@onready var grid_control_scene = preload("res://Scenes/Grid/GridControl.tscn")
 
 const grid_horizontal_spacing := 24
 

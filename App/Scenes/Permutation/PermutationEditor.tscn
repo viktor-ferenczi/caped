@@ -1,7 +1,7 @@
 [gd_scene load_steps=11 format=3 uid="uid://blbr14yyhke52"]
 
-[ext_resource type="Script" uid="uid://dygw8f8mmxvxx" path="res://Scenes/PermutationEditor/permutation_editor.gd" id="1_ljfp3"]
-[ext_resource type="Script" uid="uid://cbvhyw1renotx" path="res://Scenes/PermutationEditor/permutation_tree.gd" id="2_wb1ov"]
+[ext_resource type="Script" uid="uid://dygw8f8mmxvxx" path="res://Scenes/Permutation/permutation_editor.gd" id="1_ljfp3"]
+[ext_resource type="Script" uid="uid://cbvhyw1renotx" path="res://Scenes/Permutation/permutation_tree.gd" id="2_wb1ov"]
 [ext_resource type="Texture2D" uid="uid://7wjcy70t14jp" path="res://Resources/Icons/Generated/PermutationAdd.png" id="3_3m8n3"]
 [ext_resource type="Texture2D" uid="uid://dutmscnjhprwg" path="res://Resources/Icons/Generated/PermutationDel.png" id="4_5otcx"]
 [ext_resource type="Texture2D" uid="uid://dj1nj3p58mo57" path="res://Resources/Icons/Generated/RotateColors.png" id="4_ulhba"]

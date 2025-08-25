@@ -1,6 +1,6 @@
 [gd_scene load_steps=45 format=3 uid="uid://b2giwvooav5by"]
 
-[ext_resource type="Script" uid="uid://v7a0aprl1fl4" path="res://Scenes/InfoDialog/info_dialog.gd" id="1_84huv"]
+[ext_resource type="Script" uid="uid://v7a0aprl1fl4" path="res://Scenes/Info/info_dialog.gd" id="1_84huv"]
 [ext_resource type="Script" uid="uid://dbap0gqox0ty1" path="res://addons/markdownlabel/markdownlabel.gd" id="3_wxqxd"]
 [ext_resource type="Script" uid="uid://dcx7crs23nf4" path="res://addons/markdownlabel/header_formats/h1_format.gd" id="4_av2h8"]
 [ext_resource type="Script" uid="uid://d0sin64i4v3op" path="res://addons/markdownlabel/header_formats/h2_format.gd" id="5_whc2l"]

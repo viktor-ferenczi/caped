@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://cx0tfoyhcyl5c"]
 
-[ext_resource type="Script" uid="uid://7ne1fg8jrw76" path="res://Scenes/GroupEditor/group_editor.gd" id="1_hpxwe"]
-[ext_resource type="PackedScene" uid="uid://blbr14yyhke52" path="res://Scenes/PermutationEditor/PermutationEditor.tscn" id="4_2um5h"]
+[ext_resource type="Script" uid="uid://7ne1fg8jrw76" path="res://Scenes/Group/group_editor.gd" id="1_hpxwe"]
+[ext_resource type="PackedScene" uid="uid://blbr14yyhke52" path="res://Scenes/Permutation/PermutationEditor.tscn" id="4_2um5h"]
 [ext_resource type="Texture2D" uid="uid://byliw3n6m1ib7" path="res://Resources/Icons/Generated/GroupDel.png" id="5_sq424"]
 
 [node name="GroupEditor" type="HBoxContainer"]

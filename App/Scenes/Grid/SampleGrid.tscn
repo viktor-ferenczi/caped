@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://d240oyp0ix4ub"]
 
-[ext_resource type="Script" uid="uid://bqh2efn1cu18j" path="res://Scenes/SampleGrid/sample_grid.gd" id="1_bxtip"]
+[ext_resource type="Script" uid="uid://bqh2efn1cu18j" path="res://Scenes/Grid/sample_grid.gd" id="1_bxtip"]
 
 [node name="SampleGrid" type="GridContainer"]
 anchors_preset = 15

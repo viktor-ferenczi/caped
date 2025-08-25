@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3 uid="uid://5yvulomo75pb"]
 
-[ext_resource type="Script" uid="uid://kgbfx1hd8vrv" path="res://Scenes/RuleEditor/rule_editor.gd" id="1_v1stt"]
-[ext_resource type="PackedScene" uid="uid://bguocotq8s8je" path="res://Scenes/GridControl/GridControl.tscn" id="2_a204j"]
-[ext_resource type="Shader" uid="uid://dsnfybbfh1vbe" path="res://Scenes/GridControl/grid_control.gdshader" id="3_uwlyr"]
+[ext_resource type="Script" uid="uid://kgbfx1hd8vrv" path="res://Scenes/Rule/rule_editor.gd" id="1_v1stt"]
+[ext_resource type="PackedScene" uid="uid://bguocotq8s8je" path="res://Scenes/Grid/GridControl.tscn" id="2_a204j"]
+[ext_resource type="Shader" uid="uid://dsnfybbfh1vbe" path="res://Scenes/Grid/grid_control.gdshader" id="3_uwlyr"]
 [ext_resource type="Texture2D" uid="uid://i8vkfq72gq6w" path="res://Resources/Icons/Generated/RuleDel.png" id="4_2f0vt"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_igy58"]
