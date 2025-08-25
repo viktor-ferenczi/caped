@@ -98,3 +98,8 @@ func _on_leaderboard_program_downloaded(task: Task, program: Program) -> void:
 
 func _on_download_pressed() -> void:
 	OS.shell_open(Application.desktop_app_download_url)
+
+
+func refresh_best_complexities() -> void:
+	task_tree.download_best_complexities()
+	

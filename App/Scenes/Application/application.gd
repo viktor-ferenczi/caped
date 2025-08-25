@@ -154,3 +154,4 @@ func _on_task_changed(task: Task):
 
 func _on_solution_submitted(task: Task):
 	task_list.update_task(task)
+	task_list.refresh_best_complexities()

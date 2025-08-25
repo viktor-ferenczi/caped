@@ -318,6 +318,6 @@ layout_mode = 2
 [connection signal="gui_input" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_gui_input"]
 [connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="." method="_on_iteration_slider_value_changed"]
 [connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_value_changed"]
-[connection signal="resized" from="HSplit/Evaluation/VBox2" to="HSplit/Evaluation" method="_on_v_box_2_resized" flags=3]
+[connection signal="resized" from="HSplit/Evaluation/VBox2" to="HSplit/Evaluation" method="_on_v_box_2_resized"]
 [connection signal="cell_clicked" from="HSplit/Evaluation/VBox2/SampleStates" to="." method="_on_sample_cell_clicked"]
 [connection signal="sample_selected" from="HSplit/Evaluation/VBox2/SampleSelector" to="." method="_on_sample_selector_sample_selected"]
