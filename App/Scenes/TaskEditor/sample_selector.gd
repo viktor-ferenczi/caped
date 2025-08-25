@@ -51,6 +51,7 @@ func set_selected_sample_no_signal(sample: Sample):
 	for child in samples_box.get_children():
 		var button := child as GridButton
 		if button.visible and is_same(button.get_meta("sample") as Sample, sample):
+			selected_sample = sample
 			button.set_pressed_no_signal(true)
 
 

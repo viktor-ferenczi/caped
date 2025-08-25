@@ -43,20 +43,22 @@ func _on_slider_value_changed(_value: float) -> void:
 	update_iteration_label()
 
 
-func _on_scroll_gui_input(_event: InputEvent) -> void:
-	if Input.is_key_pressed(KEY_CTRL):
-		wheel_scroll_enabled = true
-		$Scroll.mouse_filter = MouseFilter.MOUSE_FILTER_IGNORE
-		accept_event()
+# FIXME:
+#func _on_scroll_gui_input(_event: InputEvent) -> void:
+	#if Input.is_key_pressed(KEY_CTRL):
+		#wheel_scroll_enabled = true
+		#$Scroll.mouse_filter = MouseFilter.MOUSE_FILTER_IGNORE
+		#accept_event()
 
 
-func _on_gui_input(event: InputEvent) -> void:
-	if not Input.is_key_pressed(KEY_CTRL):
-		wheel_scroll_enabled = false
-		$VBox2/Scroll.mouse_filter = MouseFilter.MOUSE_FILTER_PASS
-	
-	if wheel_scroll_enabled:
-		control_iteration_slider_with_wheel(event)
+# FIXME:
+#func _on_gui_input(event: InputEvent) -> void:
+	#if not Input.is_key_pressed(KEY_CTRL):
+		#wheel_scroll_enabled = false
+		#$VBox2/Scroll.mouse_filter = MouseFilter.MOUSE_FILTER_PASS
+	#
+	#if wheel_scroll_enabled:
+		#control_iteration_slider_with_wheel(event)
 
 
 func _on_slider_gui_input(event: InputEvent) -> void:

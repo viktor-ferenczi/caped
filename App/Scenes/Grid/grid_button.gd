@@ -17,6 +17,7 @@ var grid: Grid:
 		return grid_view.grid
 	set(value):
 		grid_view.grid = value
+		_on_resized()
 
 
 func _on_resized() -> void:

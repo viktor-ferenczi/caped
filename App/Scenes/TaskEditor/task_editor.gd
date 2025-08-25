@@ -17,8 +17,6 @@ signal solution_submitted(task: Task)
 @onready var expand_button := $HSplit/ProgramEditor/Buttons/Expand
 @onready var save_button := $HSplit/ProgramEditor/Buttons/Save
 @onready var load_button := $HSplit/ProgramEditor/Buttons/Load
-@onready var node_disabled_indication := $HSplit/Evaluation/VBox2/Scroll/SamplesVBox/NoMatchIndication
-@onready var no_match_indication := $HSplit/Evaluation/VBox2/Scroll/SamplesVBox/NoMatchIndication
 @onready var evaluation_box := $HSplit/Evaluation as Control
 @onready var actual_permutation_stack := $HSplit/Evaluation/VBox/Actual/PermutationStack
 @onready var actual_rule_box := $HSplit/Evaluation/VBox/Actual/Rule
@@ -26,9 +24,7 @@ signal solution_submitted(task: Task)
 @onready var actual_rule_output := $HSplit/Evaluation/VBox/Actual/Rule/Output as GridControl
 @onready var evaluation_iteration_slider := $HSplit/Evaluation/VBox/Iteration/Slider as HSlider
 @onready var evaluation_program_complexity := $HSplit/Evaluation/VBox/Iteration/Complexity as Label
-@onready var evaluation_scroll := $HSplit/Evaluation/VBox2/Scroll as ScrollContainer
-@onready var evaluation_train := $HSplit/Evaluation/VBox2/Scroll/SamplesVBox/TrainSamples as SampleGrid
-@onready var evaluation_test := $HSplit/Evaluation/VBox2/Scroll/SamplesVBox/TestSamples as SampleGrid
+@onready var sample_states := $HSplit/Evaluation/VBox2/SampleStates as SampleGrid
 @onready var submit_button := $HSplit/Evaluation/VBox/Actual/Center/Submit as Button
 @onready var sample_selector := $HSplit/Evaluation/VBox2/SampleSelector as SampleSelector
 
@@ -87,6 +83,7 @@ func load_task(_task: Task, downloaded_program: Program) -> void:
 		downloaded_program.root.enabled = false
 		task.program.root.children.insert(0, downloaded_program.root)
 		
+	sample_selector.clear()
 	sample_selector.append_samples(task.train_samples)
 	sample_selector.append_samples(task.test_samples)
 	sample_selector.set_selected_sample_no_signal(task.train_samples[0])
@@ -167,57 +164,35 @@ func update_iteration_slider():
 
 func show_iteration():
 	reload_generation()
-	update_sizes()
 	update_button_availability()
 
 
-func update_sizes() -> void:
-	var width := evaluation_box.size.x - scrollbar_width
-	evaluation_train.update_sizes(width)
-	evaluation_test.update_sizes(width)
-
-
 func reload_generation():
-	evaluation_train.clear()
-	evaluation_test.clear()
+	sample_states.clear()
 	actual_permutation_stack.unload()
+	actual_rule_box.modulate.a = 0.0
+
+	var sample := sample_selector.selected_sample
+	if sample == null:
+		return
 	
 	var selected_pnid := task.program.selected_pnid
-	var max_evaluation_count = task_evaluator.get_max_evaluation_count(selected_pnid)
-	
-	node_disabled_indication.visible = max_evaluation_count < 0
-	no_match_indication.visible = max_evaluation_count == 0
-	if max_evaluation_count < 1:
-		return
-	
-	# Find the sample which has the maximum number of iterations
-	# FIXME: Eliminate this by letting the player explicitly select the sample to work on.
-	var iteration = max(0, int(round(evaluation_iteration_slider.value)))
-	var evaluator: SampleEvaluator
-	var eval_count: int
-	for e in task_evaluator.train_evaluators:
-		eval_count = e.get_evaluation_count(selected_pnid)
-		if eval_count == max_evaluation_count:
-			evaluator = e
-			break
-	if eval_count == 0:
-		for e in task_evaluator.test_evaluators:
-			eval_count = e.get_evaluation_count(selected_pnid)
-			if eval_count == max_evaluation_count:
-				evaluator = e
-				break
-	if eval_count == 0:
-		if Application.DEBUG:
-			print('WARNING: This should not happen')
+	var sample_evaluator := task_evaluator.find_sample_evaluator_by_sample(sample)
+	if sample_evaluator == null:
 		return
 		
-	var eval := evaluator.get_evaluation(selected_pnid, iteration)
+	var eval_count = sample_evaluator.get_evaluation_count(selected_pnid)
+	if eval_count < 1:
+		return
+		
+	var iteration = max(0, min(eval_count - 1, int(round(evaluation_iteration_slider.value))))
+	var eval = sample_evaluator.get_evaluation(selected_pnid, iteration)
 	actual_permutation_stack.load_permutation_stack(eval.actual_permutation_stack)
 	
-	var actual_rule := eval.actual_rule
-	if actual_rule == null:
-		actual_rule_box.modulate.a = 0.0
-	else:
+	sample_states.load_node_eval(sample, eval)
+	
+	var actual_rule = eval.actual_rule
+	if actual_rule != null:
 		var output_grid := Grid.new(Vector2i.ONE)
 		output_grid.fill(actual_rule.output_color, actual_rule.output_marker)
 		actual_rule_output.load_grid(output_grid)
@@ -225,15 +200,10 @@ func reload_generation():
 		var nb = actual_rule.neighborhood
 		actual_rule_neighborhood.zoom = max(6, int(round(24 - max(0, nb.size.x - 5) / 2.4)))
 		actual_rule_neighborhood.load_grid(nb)
+		
 		actual_rule_box.modulate.a = 1.0
-	
-	evaluation_train.load_evaluations(task_evaluator.train_evaluators, selected_pnid, iteration)
-	evaluation_test.load_evaluations(task_evaluator.test_evaluators, selected_pnid, iteration)
-
-
-func _on_scroll_resized() -> void:
-	if is_node_ready():
-		update_sizes()
+		
+	sample_states.update_sizes(evaluation_box.size.x - 16)
 
 
 func update_button_availability():
@@ -394,12 +364,6 @@ func _on_group_editor_changed(group: Group) -> void:
 @warning_ignore("unused_parameter")
 func _on_rule_editor_changed(rule: Rule) -> void:
 	run()
-
-
-func _on_generation_resized() -> void:
-	if task == null:
-		return
-	update_sizes()
 
 
 func _on_new_group_pressed() -> void:
@@ -708,3 +672,17 @@ func check_existing_submission():
 	http_request.cancel_request()
 	http_request.request(url)
 	
+
+
+func _on_sample_selector_sample_selected(sample: Sample) -> void:
+	var sample_evaluator = task_evaluator.find_sample_evaluator_by_sample(sample)
+	if sample_evaluator == null:
+		return
+		
+	var selected_pnid := task.program.selected_pnid
+	var evals = sample_evaluator.node_evals[selected_pnid]
+	
+	evaluation_iteration_slider.max_value = max(0, len(evals) - 1)
+	evaluation_iteration_slider.set_value_no_signal(0)
+	
+	reload_generation()

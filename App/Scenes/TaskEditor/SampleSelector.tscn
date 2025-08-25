@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://byfatfi55p1im" path="res://Scenes/Grid/GridButton.tscn" id="2_tg8ky"]
 
 [node name="SampleSelector" type="ScrollContainer"]
+custom_minimum_size = Vector2(0, 96)
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0

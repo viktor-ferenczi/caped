@@ -116,7 +116,8 @@ func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 			grid = result.output
 
 		if result.modified or result.matched:
-			evaluator.record_evaluation_details(pnid, previous, grid, self)
+			var input_with_match_flags = result.match_flags if result.matched else previous
+			evaluator.record_evaluation_details(pnid, input_with_match_flags, grid, self)
 			if evaluator.reached_maximum_iteration:
 				break
 

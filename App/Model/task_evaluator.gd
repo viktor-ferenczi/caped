@@ -36,3 +36,15 @@ func get_max_evaluation_count(pnid: int) -> int:
 	for sample_evaluator in train_evaluators:
 		max_count = max(max_count, sample_evaluator.get_evaluation_count(pnid)) as int
 	return max_count
+
+
+func find_sample_evaluator_by_sample(sample: Sample) -> SampleEvaluator:
+	for evaluator in train_evaluators:
+		if is_same(evaluator.sample, sample):
+			return evaluator
+			
+	for evaluator in test_evaluators:
+		if is_same(evaluator.sample, sample):
+			return evaluator
+			
+	return null

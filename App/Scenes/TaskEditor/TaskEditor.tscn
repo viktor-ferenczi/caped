@@ -264,64 +264,18 @@ horizontal_alignment = 2
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="Scroll" type="ScrollContainer" parent="HSplit/Evaluation/VBox2"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="SamplesVBox" type="VBoxContainer" parent="HSplit/Evaluation/VBox2/Scroll"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/separation = 16
-
-[node name="NodeDisabledIndication" type="Label" parent="HSplit/Evaluation/VBox2/Scroll/SamplesVBox"]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 24
-text = "This node is disabled directly or transitively, therefore has  not been evaluated."
-
-[node name="NoMatchIndication" type="Label" parent="HSplit/Evaluation/VBox2/Scroll/SamplesVBox"]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
-theme_override_font_sizes/font_size = 24
-text = "This node never matches."
-
-[node name="TrainLabel" type="Label" parent="HSplit/Evaluation/VBox2/Scroll/SamplesVBox"]
-layout_mode = 2
-size_flags_vertical = 1
-text = "TRAINING"
-horizontal_alignment = 1
-
-[node name="TrainSamples" parent="HSplit/Evaluation/VBox2/Scroll/SamplesVBox" instance=ExtResource("5_02icr")]
+[node name="SampleStates" parent="HSplit/Evaluation/VBox2" instance=ExtResource("5_02icr")]
 layout_mode = 2
 size_flags_horizontal = 6
-size_flags_vertical = 0
+size_flags_vertical = 6
 shows_rule_input_output = true
 
-[node name="HSeparator" type="HSeparator" parent="HSplit/Evaluation/VBox2/Scroll/SamplesVBox"]
+[node name="HSeparator" type="HSeparator" parent="HSplit/Evaluation/VBox2"]
 layout_mode = 2
-
-[node name="TestLabel" type="Label" parent="HSplit/Evaluation/VBox2/Scroll/SamplesVBox"]
-layout_mode = 2
-text = "TEST"
-horizontal_alignment = 1
-
-[node name="TestSamples" parent="HSplit/Evaluation/VBox2/Scroll/SamplesVBox" instance=ExtResource("5_02icr")]
-layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 0
-shows_rule_input_output = true
 
 [node name="SampleSelector" parent="HSplit/Evaluation/VBox2" instance=ExtResource("25_vlm85")]
 layout_mode = 2
 size_flags_vertical = 8
-
-[node name="HSeparator" type="HSeparator" parent="HSplit/Evaluation/VBox2"]
-layout_mode = 2
 
 [connection signal="focus_exited" from="." to="." method="_on_focus_exited"]
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
@@ -346,13 +300,10 @@ layout_mode = 2
 [connection signal="delete" from="HSplit/ProgramEditor/GroupEditor" to="." method="_on_group_editor_delete" flags=3]
 [connection signal="changed" from="HSplit/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_changed" flags=3]
 [connection signal="delete" from="HSplit/ProgramEditor/RuleEditor" to="." method="_on_rule_editor_delete" flags=3]
-[connection signal="gui_input" from="HSplit/Evaluation" to="HSplit/Evaluation" method="_on_gui_input"]
 [connection signal="resized" from="HSplit/Evaluation" to="." method="_on_generation_resized"]
 [connection signal="pressed" from="HSplit/Evaluation/VBox/Actual/Center/Submit" to="." method="_on_submit_pressed"]
 [connection signal="gui_input" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_gui_input"]
 [connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="." method="_on_iteration_slider_value_changed"]
 [connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_value_changed"]
-[connection signal="gui_input" from="HSplit/Evaluation/VBox2/Scroll" to="HSplit/Evaluation" method="_on_scroll_gui_input"]
-[connection signal="resized" from="HSplit/Evaluation/VBox2/Scroll" to="." method="_on_scroll_resized" flags=3]
-[connection signal="cell_clicked" from="HSplit/Evaluation/VBox2/Scroll/SamplesVBox/TrainSamples" to="." method="_on_sample_cell_clicked"]
-[connection signal="cell_clicked" from="HSplit/Evaluation/VBox2/Scroll/SamplesVBox/TestSamples" to="." method="_on_sample_cell_clicked"]
+[connection signal="cell_clicked" from="HSplit/Evaluation/VBox2/SampleStates" to="." method="_on_sample_cell_clicked"]
+[connection signal="sample_selected" from="HSplit/Evaluation/VBox2/SampleSelector" to="." method="_on_sample_selector_sample_selected"]
