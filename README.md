@@ -17,6 +17,7 @@ Contact: [viktor@ferenczi.eu](mailto:viktor@ferenczi.eu)
 
 Thank you for playing or doing your research work! Enjoy!
 
+Game engine version: Godot 4.4.1 
 
 
 ## Task

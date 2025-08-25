@@ -2,6 +2,11 @@
 
 Hosts CA programs which successfully solved the ARC AGI 2 challenge tasks.
 
+## Dependencies
+
+- Python 3.12
+- Python packages listed in `requirements.txt`
+
 ## Players
 
 Players are identified by SHA256 hash of some information they provided

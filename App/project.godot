@@ -19,7 +19,8 @@ config/features=PackedStringArray("4.4", "GL Compatibility")
 boot_splash/fullsize=false
 boot_splash/use_filter=false
 boot_splash/image="uid://dylhfyyffx0tt"
-config/icon="uid://o5f877pp2tmn"
+config/icon="uid://bqf00j2m7qpmj"
+config/windows_native_icon="res://Resources/Icons/CAPED.ico"
 
 [autoload]
 
