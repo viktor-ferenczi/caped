@@ -396,15 +396,8 @@ func sum_complexity(cc: ComplexityCalculation) -> float:
 	# Output cell (we expect it to be used all the time)
 	complexity += cc.cell_complexity
 	
-	# One bit per neighborhood cell to mark the "used" cells
+	# Cell complexity
 	var sz := neighborhood.size
-	complexity += sz.x * sz.y
-	
-	# Cell complexity for the cells actually in use
-	for y in range(sz.y):
-		for x in range(sz.x):
-			var p := Vector2i(x, y)
-			if neighborhood.get_color(p) != 0xf or neighborhood.get_marker(p) != 0xff:
-				complexity += cc.cell_complexity
+	complexity += sz.x * sz.y * cc.cell_complexity
 	
 	return complexity

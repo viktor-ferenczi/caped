@@ -4,7 +4,7 @@ class_name Program
 var root: Group
 
 # Persisted only for easy loading of the task list UI and later reference
-var complexity: int
+var complexity: int = -1
 var solved: bool
 
 # Node selected in the program tree (not presisted)
@@ -15,9 +15,10 @@ static func create(title: String = "") -> Program:
 	var program := Program.new()
 	program.root = Group.create()
 	program.root.title = title
-	program.root.children.append(Rule.create_default())
 	program.root.is_root = true
-	program.selected_pnid = program.root.pnid
+	var first_node := Rule.create_default()
+	program.root.children.append(first_node)
+	program.selected_pnid = first_node.pnid
 	return program
 
 
@@ -26,6 +27,8 @@ func clone():
 	program.root = root.clone()
 	program.solved = solved
 	program.selected_pnid = selected_pnid
+	program.complexity = complexity
+	program.solved = solved
 	return program
 
 
@@ -54,7 +57,7 @@ static func from_json(data: Variant) -> Program:
 	program.root = Group.from_json(data["root"])
 	program.root.is_root = true
 	program.root.collapsed = false
-	program.complexity = data.get("complexity", 0)
+	program.complexity = data.get("complexity", -1)
 	program.solved = data.get("solved", false)
 	program.selected_pnid = program.root.pnid
 	return program

@@ -292,8 +292,7 @@ layout_mode = 2
 [node name="SampleSelector" parent="HSplit/Evaluation/VBox2" instance=ExtResource("25_vlm85")]
 layout_mode = 2
 
-[connection signal="focus_exited" from="." to="." method="_on_focus_exited"]
-[connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
+[connection signal="hidden" from="." to="." method="_on_hidden"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/AddGroup" to="." method="_on_new_group_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/AddRule" to="." method="_on_new_rule_pressed"]
 [connection signal="pressed" from="HSplit/ProgramEditor/Buttons/Undo" to="." method="_on_undo_pressed"]

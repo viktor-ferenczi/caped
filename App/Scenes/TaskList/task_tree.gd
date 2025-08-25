@@ -65,7 +65,7 @@ func update_task_fields(row: TreeItem, task: Task) -> void:
 	row.set_text(3, Task.SizeKind.keys()[task.size_kind])
 	row.set_text(4, Task.ColorKind.keys()[task.color_kind])
 	row.set_text(5, Task.ProgramKind.keys()[task.program_kind])
-	row.set_text(6, str(task.program.complexity) if task.program != null and task.program.complexity != 0 else "")
+	row.set_text(6, str(task.program.complexity) if task.program != null and task.program.complexity >= 0 else "")
 	
 	for c in range(columns):
 		row.set_text_alignment(c, get_column_title_alignment(c))
@@ -148,10 +148,11 @@ func refresh_tree(filter: TaskFilter):
 	for t in sorted_tasks:
 		var task: Task = t[2]
 		
-		if task.program == null:
-			if task.try_load_program():
-				if Application.TRACE:
-					print("Task list: Loaded program for task %s" % task.tid)
+		task.program = null
+		
+		if task.try_load_program():
+			if Application.TRACE:
+				print("Task list: Loaded program for task %s" % task.tid)
 		
 		if task.program == null:
 			if task.try_load_example():

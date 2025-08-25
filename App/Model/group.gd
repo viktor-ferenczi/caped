@@ -240,20 +240,10 @@ func sum_complexity(cc: ComplexityCalculation) -> float:
 		
 	var complexity := 1.0 if repeat else 0.0
 	
-	for permutation in permutations:
-		complexity += 3.0
-		
-		if permutation.color1 != 0xf and permutation.color2 != 0xf:
-			complexity += cc.color_complexity
-		
-		if permutation.marker1 != 0xff and permutation.marker2 != 0xff:
-			complexity += cc.marker_complexity
-		
-		if permutation.orientation != 0:
-			complexity += 3.0
+	if not permutations.is_empty():
+		complexity += len(permutations) * cc.permutation_complexity
 	
 	for child in children:
 		complexity += child.sum_complexity(cc)
 		
 	return complexity
-	

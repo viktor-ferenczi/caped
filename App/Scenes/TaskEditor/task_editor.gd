@@ -64,6 +64,8 @@ func _ready() -> void:
 func load_task(_task: Task, downloaded_program: Program) -> void:
 	self.task = _task
 	
+	task.program = null
+	
 	if task.try_load_program():
 		last_saved_program = task.program
 		if Application.DEBUG:
@@ -76,6 +78,8 @@ func load_task(_task: Task, downloaded_program: Program) -> void:
 				print("Example loaded for task %s" % task.tid)
 		
 	if task.program == null:
+		if Application.DEBUG:
+			print("New program created for task %s" % task.tid)
 		task.program = Program.create(task.tid)
 		
 	if downloaded_program != null:
@@ -90,7 +94,6 @@ func load_task(_task: Task, downloaded_program: Program) -> void:
 	sample_selector.set_selected_sample_no_signal(task.train_samples[0])
 		
 	run_and_reload()
-	program_tree.select_node(task.program.root)
 	task.save_version()
 	
 	check_existing_submission()
@@ -125,9 +128,10 @@ func run_and_reload() -> void:
 	submit_button.disabled = false
 	submit_button.visible = task.program.solved
 
+	var selected_node := task.program.root.get_node(task.program.selected_pnid)
 	program_tree.load_root_group(task.program.root)
-	restore_node_selection()
 	reload_group_or_rule()
+	program_tree.select_node(selected_node)
 
 
 func reload_group_or_rule():
@@ -154,8 +158,7 @@ func reload_group_or_rule():
 
 
 func update_complexity():
-	if task.program != null and task.program.complexity != 0:
-		evaluation_program_complexity.text = "Complexity: %d" % task.program.complexity
+	evaluation_program_complexity.text = "Complexity: %d" % task.program.complexity if task.program != null and task.program.complexity >= 0 else ""
 
 
 func update_iteration_slider():
@@ -231,10 +234,6 @@ func update_button_availability():
 	expand_button.disabled = root.has_all_group_in_collapsed_state(false)
 
 	save_button.disabled = not is_group_selected
-
-func restore_node_selection():
-	var node := task.program.root.get_node(task.program.selected_pnid)
-	program_tree.select_node(node)
 
 #endregion
 
@@ -477,11 +476,8 @@ func _on_iteration_slider_value_changed(_value: float) -> void:
 	show_iteration()
 
 
-func _on_tree_exiting() -> void:
-	save_program()
-
-
-func _on_focus_exited() -> void:
+func _on_hidden() -> void:
+	task_changed.emit(task)
 	save_program()
 
 
@@ -596,11 +592,11 @@ func _on_file_dialog_file_selected(path: String) -> void:
 			var json := FileAccess.get_file_as_string(path)
 			var data: Variant = JSON.parse_string(json)
 			var group := Group.from_json(data)
+			group.enabled = false
 			task.program.root.children.insert(0, group)
 			run()
 		FileDialogOperation.Save:
-			var group := task.program.get_selected_node() as Group
-			var data: Variant = group.to_json()
+			var data: Variant = task.program.root.to_json()
 			var json := JSON.stringify(data, "  ")
 			var file := FileAccess.open(path, FileAccess.WRITE)
 			file.store_string(json)
@@ -688,6 +684,9 @@ func _on_sample_selector_sample_selected(sample: Sample) -> void:
 		return
 		
 	var selected_pnid := task.program.selected_pnid
+	if selected_pnid not in sample_evaluator.node_evals:
+		return
+		
 	var evals = sample_evaluator.node_evals[selected_pnid]
 	var max_iteration = max(0, len(evals) - 1)
 	

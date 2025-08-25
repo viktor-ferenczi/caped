@@ -116,7 +116,9 @@ func _on_tab_selected(tab: int) -> void:
 func _on_tab_button_pressed(tab: int) -> void:
 	var child = tab_container.get_child(tab)
 	if child is TaskEditor:
+		child.hide()
 		child.save_program()
+		task_list.update_task(child.task)
 		tab_container.remove_child(child)
 		child.queue_free()
 

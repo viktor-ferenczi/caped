@@ -66,7 +66,7 @@ func get_sort_tuple() -> Array[Variant]:
 		size_kind, 
 		color_kind, 
 		program_kind,
-		program.complexity if program != null and program.complexity != 0 else 999999999,
+		program.complexity if program != null and program.complexity >= 0 else 999999999,
 		best_complexity if best_complexity >= 0 else 999999999,
 	]
 
@@ -157,7 +157,16 @@ func try_load_program() -> bool:
 		return false
 		
 	program = Program.from_json(data)
-	set_solved(program.solved)
+	if program.root.child_count() == 0:
+		program = null
+		program_kind = ProgramKind.Missing
+		return false
+	
+	if program.root.children.is_empty():
+		set_missing()
+	else:
+		set_solved(program.solved)
+		
 	return true
 
 
@@ -187,8 +196,15 @@ func set_solved(solved: bool):
 	program_kind = ProgramKind.Solved if solved else ProgramKind.Failed
 
 
+func set_missing():
+	program.solved = false
+	program.program_kind = Task.ProgramKind.Missing
+
+
 func save_program() -> bool:
 	if program == null:
+		if Application.DEBUG:
+			print("No program to save for task %s" % tid)
 		return false
 	
 	var filename := "%s.program.caped.json" % tid
@@ -205,19 +221,18 @@ func save_program() -> bool:
 	if FileAccess.file_exists(path):
 		var existing_json := FileAccess.get_file_as_string(path)
 		if existing_json == program_json:
+			if Application.DEBUG:
+				print("Program already saved for task %s" % tid)
 			return false
 		var file_bak := FileAccess.open(path_bak, FileAccess.WRITE)
 		file_bak.store_string(existing_json)
 		file_bak.close()
 
-	if program.root.child_count() > 0:
-		var file := FileAccess.open(path, FileAccess.WRITE)
-		file.store_string(program_json)
-		file.close()
-	elif FileAccess.file_exists(path):
-		# FIXME: This is required to restore the example by deleting all nodes 
-		#        and reopening the task. Provide a better way via the UI.
-		DirAccess.remove_absolute(path)
-		program_kind = ProgramKind.Example if has_example() else ProgramKind.Missing
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	file.store_string(program_json)
+	file.close()	
 	
+	if Application.DEBUG:
+		print("Program saved for task %s" % tid)
+		
 	return true
