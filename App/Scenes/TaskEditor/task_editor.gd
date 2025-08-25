@@ -17,8 +17,8 @@ signal solution_submitted(task: Task)
 @onready var expand_button := $HSplit/ProgramEditor/Buttons/Expand
 @onready var save_button := $HSplit/ProgramEditor/Buttons/Save
 @onready var load_button := $HSplit/ProgramEditor/Buttons/Load
-@onready var node_disabled_indication := $HSplit/Evaluation/Scroll/SamplesVBox/NoMatchIndication
-@onready var no_match_indication := $HSplit/Evaluation/Scroll/SamplesVBox/NoMatchIndication
+@onready var node_disabled_indication := $HSplit/Evaluation/VBox2/Scroll/SamplesVBox/NoMatchIndication
+@onready var no_match_indication := $HSplit/Evaluation/VBox2/Scroll/SamplesVBox/NoMatchIndication
 @onready var evaluation_box := $HSplit/Evaluation as Control
 @onready var actual_permutation_stack := $HSplit/Evaluation/VBox/Actual/PermutationStack
 @onready var actual_rule_box := $HSplit/Evaluation/VBox/Actual/Rule
@@ -26,10 +26,11 @@ signal solution_submitted(task: Task)
 @onready var actual_rule_output := $HSplit/Evaluation/VBox/Actual/Rule/Output as GridControl
 @onready var evaluation_iteration_slider := $HSplit/Evaluation/VBox/Iteration/Slider as HSlider
 @onready var evaluation_program_complexity := $HSplit/Evaluation/VBox/Iteration/Complexity as Label
-@onready var evaluation_scroll := $HSplit/Evaluation/Scroll as ScrollContainer
-@onready var evaluation_train := $HSplit/Evaluation/Scroll/SamplesVBox/TrainSamples as SampleGrid
-@onready var evaluation_test := $HSplit/Evaluation/Scroll/SamplesVBox/TestSamples as SampleGrid
+@onready var evaluation_scroll := $HSplit/Evaluation/VBox2/Scroll as ScrollContainer
+@onready var evaluation_train := $HSplit/Evaluation/VBox2/Scroll/SamplesVBox/TrainSamples as SampleGrid
+@onready var evaluation_test := $HSplit/Evaluation/VBox2/Scroll/SamplesVBox/TestSamples as SampleGrid
 @onready var submit_button := $HSplit/Evaluation/VBox/Actual/Center/Submit as Button
+@onready var sample_selector := $HSplit/Evaluation/VBox2/SampleSelector as SampleSelector
 
 @onready var error_dialog := get_tree().root.get_node("/root/Application/ErrorDialog") as AcceptDialog
 @onready var config_dialog := get_tree().root.get_node("/root/Application/ConfigDialog") as CapedConfigDialog
@@ -85,6 +86,10 @@ func load_task(_task: Task, downloaded_program: Program) -> void:
 		downloaded_program.root.collapsed = true
 		downloaded_program.root.enabled = false
 		task.program.root.children.insert(0, downloaded_program.root)
+		
+	sample_selector.append_samples(task.train_samples)
+	sample_selector.append_samples(task.test_samples)
+	sample_selector.set_selected_sample_no_signal(task.train_samples[0])
 		
 	run_and_reload()
 	program_tree.select_node(task.program.root)

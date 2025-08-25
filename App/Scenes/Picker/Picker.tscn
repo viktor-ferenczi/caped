@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dljnlkkpcc1ko" path="res://Scenes/Picker/picker.gd" id="1_7nhir"]
 [ext_resource type="PackedScene" uid="uid://bguocotq8s8je" path="res://Scenes/Grid/GridControl.tscn" id="1_fdodl"]
-[ext_resource type="Shader" uid="uid://dsnfybbfh1vbe" path="res://Scenes/Grid/grid_control.gdshader" id="2_7nhir"]
+[ext_resource type="Shader" uid="uid://dsnfybbfh1vbe" path="res://Scenes/Grid/grid_view.gdshader" id="2_7nhir"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s27me"]
 bg_color = Color(0, 0, 0, 0.933333)

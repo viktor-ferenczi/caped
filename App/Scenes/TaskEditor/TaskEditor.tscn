@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://b6aoe8avmydjn"]
+[gd_scene load_steps=28 format=3 uid="uid://b6aoe8avmydjn"]
 
 [ext_resource type="Script" uid="uid://upuk6j65athd" path="res://Scenes/TaskEditor/task_editor.gd" id="1_c0cjm"]
 [ext_resource type="Texture2D" uid="uid://b14yxk4fh2c4u" path="res://Resources/Icons/Generated/GroupAdd.png" id="2_fm5jl"]
@@ -22,17 +22,18 @@
 [ext_resource type="PackedScene" uid="uid://blbr14yyhke52" path="res://Scenes/Permutation/PermutationEditor.tscn" id="16_8lrcg"]
 [ext_resource type="PackedScene" uid="uid://bguocotq8s8je" path="res://Scenes/Grid/GridControl.tscn" id="17_ihvb2"]
 [ext_resource type="Texture2D" uid="uid://b8pfy5gitxpxw" path="res://Resources/Icons/Generated/Arrow.png" id="18_6hmct"]
-[ext_resource type="Shader" uid="uid://dsnfybbfh1vbe" path="res://Scenes/Grid/grid_control.gdshader" id="18_bfx0p"]
+[ext_resource type="Shader" uid="uid://dsnfybbfh1vbe" path="res://Scenes/Grid/grid_view.gdshader" id="18_bfx0p"]
 [ext_resource type="Texture2D" uid="uid://0cypday0ypal" path="res://Resources/Icons/Submit.png" id="23_5xmlk"]
+[ext_resource type="PackedScene" uid="uid://bxei8aj8ysi4l" path="res://Scenes/TaskEditor/SampleSelector.tscn" id="25_vlm85"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5xmlk"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vlm85"]
 resource_local_to_scene = true
 shader = ExtResource("18_bfx0p")
 shader_parameter/time = 0.0
 shader_parameter/size = Vector2i(0, 0)
 shader_parameter/showing_rule = false
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_vlm85"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_118mp"]
 resource_local_to_scene = true
 shader = ExtResource("18_bfx0p")
 shader_parameter/time = 0.0
@@ -188,7 +189,7 @@ size_flags_vertical = 4
 size_flags_stretch_ratio = 0.5
 
 [node name="Neighborhood" parent="HSplit/Evaluation/VBox/Actual/Rule" instance=ExtResource("17_ihvb2")]
-material = SubResource("ShaderMaterial_5xmlk")
+material = SubResource("ShaderMaterial_vlm85")
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_horizontal = 0
@@ -202,7 +203,7 @@ size_flags_vertical = 4
 texture = ExtResource("18_6hmct")
 
 [node name="Output" parent="HSplit/Evaluation/VBox/Actual/Rule" instance=ExtResource("17_ihvb2")]
-material = SubResource("ShaderMaterial_vlm85")
+material = SubResource("ShaderMaterial_118mp")
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -259,17 +260,21 @@ layout_mode = 2
 size_flags_horizontal = 3
 horizontal_alignment = 2
 
-[node name="Scroll" type="ScrollContainer" parent="HSplit/Evaluation"]
+[node name="VBox2" type="VBoxContainer" parent="HSplit/Evaluation"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Scroll" type="ScrollContainer" parent="HSplit/Evaluation/VBox2"]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="SamplesVBox" type="VBoxContainer" parent="HSplit/Evaluation/Scroll"]
+[node name="SamplesVBox" type="VBoxContainer" parent="HSplit/Evaluation/VBox2/Scroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 16
 
-[node name="NodeDisabledIndication" type="Label" parent="HSplit/Evaluation/Scroll/SamplesVBox"]
+[node name="NodeDisabledIndication" type="Label" parent="HSplit/Evaluation/VBox2/Scroll/SamplesVBox"]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
@@ -277,7 +282,7 @@ size_flags_vertical = 0
 theme_override_font_sizes/font_size = 24
 text = "This node is disabled directly or transitively, therefore has  not been evaluated."
 
-[node name="NoMatchIndication" type="Label" parent="HSplit/Evaluation/Scroll/SamplesVBox"]
+[node name="NoMatchIndication" type="Label" parent="HSplit/Evaluation/VBox2/Scroll/SamplesVBox"]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
@@ -285,31 +290,38 @@ size_flags_vertical = 0
 theme_override_font_sizes/font_size = 24
 text = "This node never matches."
 
-[node name="TrainLabel" type="Label" parent="HSplit/Evaluation/Scroll/SamplesVBox"]
+[node name="TrainLabel" type="Label" parent="HSplit/Evaluation/VBox2/Scroll/SamplesVBox"]
 layout_mode = 2
 size_flags_vertical = 1
 text = "TRAINING"
 horizontal_alignment = 1
 
-[node name="TrainSamples" parent="HSplit/Evaluation/Scroll/SamplesVBox" instance=ExtResource("5_02icr")]
+[node name="TrainSamples" parent="HSplit/Evaluation/VBox2/Scroll/SamplesVBox" instance=ExtResource("5_02icr")]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 shows_rule_input_output = true
 
-[node name="HSeparator" type="HSeparator" parent="HSplit/Evaluation/Scroll/SamplesVBox"]
+[node name="HSeparator" type="HSeparator" parent="HSplit/Evaluation/VBox2/Scroll/SamplesVBox"]
 layout_mode = 2
 
-[node name="TestLabel" type="Label" parent="HSplit/Evaluation/Scroll/SamplesVBox"]
+[node name="TestLabel" type="Label" parent="HSplit/Evaluation/VBox2/Scroll/SamplesVBox"]
 layout_mode = 2
 text = "TEST"
 horizontal_alignment = 1
 
-[node name="TestSamples" parent="HSplit/Evaluation/Scroll/SamplesVBox" instance=ExtResource("5_02icr")]
+[node name="TestSamples" parent="HSplit/Evaluation/VBox2/Scroll/SamplesVBox" instance=ExtResource("5_02icr")]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 shows_rule_input_output = true
+
+[node name="SampleSelector" parent="HSplit/Evaluation/VBox2" instance=ExtResource("25_vlm85")]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="HSeparator" type="HSeparator" parent="HSplit/Evaluation/VBox2"]
+layout_mode = 2
 
 [connection signal="focus_exited" from="." to="." method="_on_focus_exited"]
 [connection signal="tree_exiting" from="." to="." method="_on_tree_exiting"]
@@ -340,7 +352,7 @@ shows_rule_input_output = true
 [connection signal="gui_input" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_gui_input"]
 [connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="." method="_on_iteration_slider_value_changed"]
 [connection signal="value_changed" from="HSplit/Evaluation/VBox/Iteration/Slider" to="HSplit/Evaluation" method="_on_slider_value_changed"]
-[connection signal="gui_input" from="HSplit/Evaluation/Scroll" to="HSplit/Evaluation" method="_on_scroll_gui_input"]
-[connection signal="resized" from="HSplit/Evaluation/Scroll" to="." method="_on_scroll_resized" flags=3]
-[connection signal="cell_clicked" from="HSplit/Evaluation/Scroll/SamplesVBox/TrainSamples" to="." method="_on_sample_cell_clicked"]
-[connection signal="cell_clicked" from="HSplit/Evaluation/Scroll/SamplesVBox/TestSamples" to="." method="_on_sample_cell_clicked"]
+[connection signal="gui_input" from="HSplit/Evaluation/VBox2/Scroll" to="HSplit/Evaluation" method="_on_scroll_gui_input"]
+[connection signal="resized" from="HSplit/Evaluation/VBox2/Scroll" to="." method="_on_scroll_resized" flags=3]
+[connection signal="cell_clicked" from="HSplit/Evaluation/VBox2/Scroll/SamplesVBox/TrainSamples" to="." method="_on_sample_cell_clicked"]
+[connection signal="cell_clicked" from="HSplit/Evaluation/VBox2/Scroll/SamplesVBox/TestSamples" to="." method="_on_sample_cell_clicked"]

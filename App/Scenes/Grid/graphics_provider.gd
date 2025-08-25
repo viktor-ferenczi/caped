@@ -120,6 +120,6 @@ static func get_atlas_texture() -> Texture2DArray:
 		return atlas_texture
 		
 	atlas_texture = Texture2DArray.new()
-	var tiles := GraphicsProvider.get_tiles()
-	atlas_texture.create_from_images(tiles)
+	var atlas_tiles := GraphicsProvider.get_tiles()
+	atlas_texture.create_from_images(atlas_tiles)
 	return atlas_texture

@@ -53,7 +53,7 @@ func _on_scroll_gui_input(_event: InputEvent) -> void:
 func _on_gui_input(event: InputEvent) -> void:
 	if not Input.is_key_pressed(KEY_CTRL):
 		wheel_scroll_enabled = false
-		$Scroll.mouse_filter = MouseFilter.MOUSE_FILTER_PASS
+		$VBox2/Scroll.mouse_filter = MouseFilter.MOUSE_FILTER_PASS
 	
 	if wheel_scroll_enabled:
 		control_iteration_slider_with_wheel(event)

@@ -51,7 +51,7 @@ func load_evaluations(evaluations: Array[SampleEvaluator], pnid: int, iteration:
 			add_grid(eval.output, true)
 		else:
 			add_grid(dummy_grid, true)
-			add_grid(dummy_grid, true)			
+			add_grid(dummy_grid, true)
 		add_grid(sample.output, false)
 
 
