@@ -38,9 +38,8 @@ signal solution_submitted(task: Task)
 
 var task: Task
 var task_evaluator: TaskEvaluator
-var last_saved_program: Program
 var autosave_cooldown_timer := CooldownTimer.create(Application.autosave_period * 1000)
-var clipboard_check_timer := CooldownTimer.create(Application.clipboard_check_period)
+var clipboard_check_timer := CooldownTimer.create(Application.clipboard_check_period * 1000)
 var file_operation := FileDialogOperation.None
 
 enum FileDialogOperation {
@@ -67,13 +66,11 @@ func load_task(_task: Task, downloaded_program: Program) -> void:
 	task.program = null
 	
 	if task.try_load_program():
-		last_saved_program = task.program
 		if Application.DEBUG:
 			print("Program loaded for task %s" % task.tid)
 	
 	if task.program == null:
 		if task.try_load_example():
-			last_saved_program = task.program
 			if Application.DEBUG:
 				print("Example loaded for task %s" % task.tid)
 		
@@ -326,14 +323,12 @@ func save_program(cooldown_timer: CooldownTimer = null):
 		return
 	
 	if cooldown_timer != null:
+		cooldown_timer.duration = Application.autosave_period * 1000
 		if not cooldown_timer.check():
 			return
 		cooldown_timer.reset()
 
 	if task.save_program():
-		if Application.DEBUG:
-			print("Program saved for task %s" % task.tid)
-		last_saved_program = task.program
 		task_changed.emit(task)
 
 
@@ -478,7 +473,6 @@ func _on_iteration_slider_value_changed(_value: float) -> void:
 
 func _on_hidden() -> void:
 	task_changed.emit(task)
-	save_program()
 
 
 #endregion
@@ -512,6 +506,7 @@ func detect_clipboard_content():
 		# It causes issues on Firefox
 		return
 		
+	clipboard_check_timer.duration = Application.clipboard_check_period * 1000
 	if not clipboard_check_timer.check():
 		return
 	clipboard_check_timer.reset()

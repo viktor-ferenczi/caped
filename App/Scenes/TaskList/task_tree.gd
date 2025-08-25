@@ -10,6 +10,7 @@ var current_source: int = -1
 var tasks: Dictionary[String, Task] = {}
 var items: Dictionary[String, TreeItem] = {}
 var best_program_complexities: Dictionary[String, int] = {}
+var best_complexity_refresh_cooldown := CooldownTimer.create(900 * 1000)
 
 @onready var http_request := $HTTPRequest as HTTPRequest
 
@@ -34,8 +35,6 @@ const COLUMNS = [
 
 
 func _ready() -> void:
-	http_request.request_completed.connect(_on_request_completed)
-	
 	columns = len(COLUMNS)
 	for c in range(columns):
 		set_column_title(c, COLUMNS[c][0])
@@ -43,7 +42,16 @@ func _ready() -> void:
 		set_column_expand(c, COLUMNS[c][2])
 		set_column_title_alignment(c, COLUMNS[c][3])
 
-	
+	http_request.request_completed.connect(_on_request_completed)
+	download_best_complexities()
+
+
+func _process(_delta: float) -> void:
+	if best_complexity_refresh_cooldown.check():
+		best_complexity_refresh_cooldown.reset()
+		download_best_complexities()
+		
+
 func clear_tree():
 	clear()
 	root_item = create_item()
@@ -102,6 +110,11 @@ func load_taskset(filename: String):
 		tasks[task.tid] = task
 
 
+func download_best_complexities():
+	http_request.cancel_request()
+	http_request.request("%s/best-program-complexities" % Application.api_base_url)
+
+
 func _on_request_completed(result, response_code, _headers, body):
 	if result != HTTPRequest.RESULT_SUCCESS or response_code != 200:
 		return
@@ -113,10 +126,25 @@ func _on_request_completed(result, response_code, _headers, body):
 			print("Failed to parse best program complexity JSON:\n\n" + json)
 		return
 
+	best_program_complexities.clear()
+	
 	for k in data:
 		best_program_complexities[k as String] = data[k] as int
 		
 	show_best_complexities()
+
+
+func show_best_complexities():
+	for task_id in best_program_complexities:
+		var best_complexity = best_program_complexities[task_id]
+		
+		var task := tasks.get(task_id) as Task
+		if task != null:
+			task.best_complexity = best_complexity
+		
+		var item := items.get(task_id) as TreeItem
+		if item != null:
+			item.set_text(7, str(best_complexity))
 	
 
 func refresh_tree(filter: TaskFilter):
@@ -126,10 +154,6 @@ func refresh_tree(filter: TaskFilter):
 	
 	clear_tree()
 	items.clear()
-	best_program_complexities.clear()
-	
-	http_request.cancel_request()
-	http_request.request("%s/best-program-complexities" % Application.api_base_url)
 	
 	if tasks.is_empty():
 		return
@@ -169,20 +193,8 @@ func refresh_tree(filter: TaskFilter):
 		select_task(sorted_tasks[0][2].tid)
 		first_load = false
 		
-	call_deferred("show_best_complexities")
-
-
-func show_best_complexities():
-	for task_id in best_program_complexities:
-		var best_complexity = best_program_complexities[task_id]
-		
-		var task := tasks.get(task_id) as Task
-		if task != null:
-			task.best_complexity = best_complexity
-		
-		var item := items.get(task_id) as TreeItem
-		if item != null:
-			item.set_text(7, str(best_complexity))
+	show_best_complexities()
+	best_complexity_refresh_cooldown.reset()
 
 
 func _on_item_activated() -> void:

@@ -20,7 +20,7 @@ static var player_id: String
 
 static var ui_scale: float = -1.0
 static var player_hash: String = "INVALID"
-static var clipboard_check_period: int = 1000 # ms
+static var clipboard_check_period: int = 2 # s
 static var program_dir: String = "user://Programs"
 static var api_base_url: String = "https://caped.ferenczi.eu/api" if CONNECT_TO_ONLINE_SERVER_IN_DEBUG or not DEBUG else "http://127.0.0.1:5010"
 static var max_rule_application_cache_size: int = (32 if OS.get_name() == "Web" else 256) * 0x100000
@@ -116,9 +116,9 @@ func _on_tab_selected(tab: int) -> void:
 func _on_tab_button_pressed(tab: int) -> void:
 	var child = tab_container.get_child(tab)
 	if child is TaskEditor:
-		child.hide()
-		child.save_program()
+		child.save_program()		
 		task_list.update_task(child.task)
+		child.hide()
 		tab_container.remove_child(child)
 		child.queue_free()
 

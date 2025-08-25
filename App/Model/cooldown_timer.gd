@@ -1,7 +1,7 @@
 extends Object
 class_name CooldownTimer
 
-var cooldown_until: int # ms
+var last_time: int # ms
 var duration: int = 100 # ms
 
 
@@ -12,8 +12,8 @@ static func create(duration_: int) -> CooldownTimer:
 
 
 func reset(duration_: int = -1):
-	cooldown_until = Time.get_ticks_msec() + (duration if duration_ < 0 else duration_)
+	last_time = Time.get_ticks_msec()
 
 
 func check() -> bool:
-	return Time.get_ticks_msec() >= cooldown_until
+	return Time.get_ticks_msec() >= last_time + duration

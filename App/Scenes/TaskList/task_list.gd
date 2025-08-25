@@ -51,7 +51,7 @@ func refresh_tree():
 	task_tree.refresh_tree(filter)
 
 
-func _ready():
+func _ready() -> void:
 	preview_scroll.hide()
 	refresh_tree()
 
