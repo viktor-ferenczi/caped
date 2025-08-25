@@ -4,6 +4,7 @@ This is a **research tool** and a **fun puzzle game** for the manual design and 
 
 This application allows for the development of CA programs to solve ARC tasks.
 
+- [Tutorial Video](https://www.youtube.com/watch?v=OvytgbT2PYg&list=PL9gL_LOqYFFococNtgs4-LCLQHqR_fNom)
 - [ARC Prize](https://arcprize.org/) Home
 - [ARC AGI 2](https://www.kaggle.com/competitions/arc-prize-2025) Kaggle competition
 
