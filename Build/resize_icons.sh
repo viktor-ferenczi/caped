@@ -8,7 +8,7 @@ fi
 
 RAW_GFX_DIR="../RawGfx"
 ICONS_DIR="../App/Resources/Icons"
-RAW_ICON="$RAW_GFX_DIR/CAPED-1024x1024.png"
+RAW_ICON="$RAW_GFX_DIR/CAPED-768x768.png"
 
 # Standard sizes
 magick "$RAW_ICON" -define icon:auto-resize=256,128,64,48,32,16 "$ICONS_DIR/CAPED.ico"
