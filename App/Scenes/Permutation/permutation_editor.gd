@@ -43,10 +43,6 @@ class PickerTarget:
 		button = button_
 
 
-class DigitColorPickerTarget:
-	pass
-
-
 func _ready() -> void:
 	picker.connect("completed", _on_picker_completed)
 	buttons_box1.visible = editable
@@ -154,8 +150,9 @@ func add_color_button(item: TreeItem, id: int, tooltip: String, color: int, disa
 
 
 func add_marker_button(item: TreeItem, id: int, tooltip: String, marker: int, disabled: bool = false):
+	var mc := GraphicsProvider.ATLAS_MARKER_COUNT
 	button_index_by_id[id] = item.get_button_count(0)
-	item.add_button(0, GraphicsProvider.render_cell(32, 0xb, marker).texture, id, disabled, tooltip)
+	item.add_button(0, GraphicsProvider.render_cell(32, 0xb, mc * 5 + marker if marker < mc else 0xff).texture, id, disabled, tooltip)
 
 
 func add_orientation(item: TreeItem, id: int, tooltip: String, orientation: int, disabled: bool = false):
@@ -173,10 +170,10 @@ func _on_permutations_button_clicked(item: TreeItem, _column: int, id: int, mous
 	match id:
 		1, 2:
 			if mouse_button_index == 1:
-				picker.prepare_picking_marker(PickerTarget.new(index, id))
+				picker.prepare_picking_marker_shape(PickerTarget.new(index, id))
 				open_picker(item, id)
 			else:
-				if id == 3:
+				if id == 1:
 					permutation.marker1 = 0xff
 				else:
 					permutation.marker2 = 0xff
@@ -186,7 +183,7 @@ func _on_permutations_button_clicked(item: TreeItem, _column: int, id: int, mous
 				picker.prepare_picking_color(PickerTarget.new(index, id))
 				open_picker(item, id)
 			else:
-				if id == 1:
+				if id == 3:
 					permutation.color1 = 0xf
 				else:
 					permutation.color2 = 0xf
@@ -220,10 +217,6 @@ func _on_picker_completed(target: Variant, selected_color: int, selected_marker:
 	if not group:
 		return
 		
-	if target is DigitColorPickerTarget:
-		add_digit_permutations(selected_color)
-		return
-		
 	var index: int
 	var button: int
 	if target is PickerTarget:
@@ -231,7 +224,10 @@ func _on_picker_completed(target: Variant, selected_color: int, selected_marker:
 		button = target.button
 	else:
 		return
-		
+
+	var mc := GraphicsProvider.ATLAS_MARKER_COUNT
+	selected_marker = selected_marker % mc if selected_marker < 10 * mc else selected_marker
+	
 	var permutation = group.permutations[index]
 	match button:
 		1:
@@ -322,16 +318,10 @@ func _on_add_color_permutations_pressed() -> void:
 
 
 func _on_add_digit_permutations_pressed() -> void:
-	picker.prepare_picking_color(DigitColorPickerTarget.new(), [0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
-	picker.open_popup(add_digit_permutations_button)
-	
-	
-func add_digit_permutations(color: int):
-	var m = GraphicsProvider.ATLAS_MARKER_COUNT * color
 	for d in range(10):
 		var permutation = Permutation.new()
-		permutation.marker1 = m
-		permutation.marker2 = m + d
+		permutation.marker1 = 0
+		permutation.marker2 = d
 		group.permutations.append(permutation)
 	changed.emit()
 

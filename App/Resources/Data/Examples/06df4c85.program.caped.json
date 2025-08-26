@@ -1,6 +1,6 @@
 {
   "application": "CAPED",
-  "complexity": 597,
+  "complexity": 1010,
   "format_version": "caped-0.1",
   "root": {
     "children": [
