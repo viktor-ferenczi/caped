@@ -191,9 +191,11 @@ func evaluate(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	for iteration in range(Application.max_iteration_count + 1):
 		var previous := grid
 		grid = evaluate_with_permutations(evaluator, grid)
-		if not repeat or is_same(grid, previous):
+		if not repeat or grid.has_same_content(previous):
 			break
-		assert(iteration < Application.max_iteration_count, "Reached maximum iteration limit in group evaluation [2]: %d" % Application.max_iteration_count)
+		if iteration >= Application.max_iteration_count:
+			evaluator.reached_maximum_iteration = true
+			break
 
 	return grid
 
