@@ -220,7 +220,7 @@ func evaluate_children(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	for child in children:
 		grid = child.evaluate(evaluator, grid)
 		
-	if not is_same(grid, previous):
+	if is_root or not is_same(grid, previous):
 		evaluator.record_evaluation_details(pnid, previous, grid)
 		
 	return grid
