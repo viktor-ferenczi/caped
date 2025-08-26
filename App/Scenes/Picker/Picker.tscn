@@ -39,7 +39,7 @@ material = SubResource("ShaderMaterial_s27me")
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-zoom = 48
+zoom = 32
 showing_rule = true
 
 [connection signal="popup_hide" from="." to="." method="_on_popup_hide"]

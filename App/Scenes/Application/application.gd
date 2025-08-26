@@ -54,7 +54,7 @@ static func load_config_and_ensure_defaults(cfg: ConfigFile):
 	show_welcome_dialog = cfg.get_value("general", "show_welcome_dialog", true)
 	ui_scale_override = cfg.get_value("display", "ui_scale_override", 0.0)
 	autosave_period = cfg.get_value("storage", "autosave_period", 10)
-	max_iteration_count = cfg.get_value("evaluation", "max_iteration_count", 65536)
+	max_iteration_count = cfg.get_value("evaluation", "max_iteration_count", 1024)
 	max_undo_buffer_size = cfg.get_value("editing", "max_undo_buffer_size", 100)
 	player_name = cfg.get_value("submission", "player_name", "")
 	set_player_id(cfg.get_value("submission", "player_id", ""))

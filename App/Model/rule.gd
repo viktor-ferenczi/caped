@@ -115,13 +115,13 @@ func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 		if result.modified:
 			grid = result.output
 
-		if result.modified or result.matched:
+		if result.modified:
 			var input_with_match_flags = result.match_flags if result.matched else previous
 			evaluator.record_evaluation_details(pnid, input_with_match_flags, grid, self)
 			if evaluator.reached_maximum_iteration:
 				break
 
-		if not repeat or is_same(grid, previous):
+		if not repeat or grid.has_same_content(previous):
 			break
 			
 		assert(iteration < Application.max_iteration_count, "Reached maximum iteration limit in rule evaluation [2]: %d" % Application.max_iteration_count)
