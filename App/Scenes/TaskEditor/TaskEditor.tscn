@@ -278,11 +278,11 @@ size_flags_vertical = 6
 columns = 4
 shows_rule_input_output = true
 
-[node name="NoMatches" type="Label" parent="HSplit/Evaluation/VBox2"]
+[node name="NoChanges" type="Label" parent="HSplit/Evaluation/VBox2"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 1
-text = "This rule has not matched anywhere."
+text = "This rule has not modified any cell."
 vertical_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="HSplit/Evaluation/VBox2"]

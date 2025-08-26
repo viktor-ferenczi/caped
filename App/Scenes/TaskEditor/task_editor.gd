@@ -27,7 +27,7 @@ signal solution_submitted(task: Task)
 @onready var sample_states := $HSplit/Evaluation/VBox2/SampleStates as SampleGrid
 @onready var submit_button := $HSplit/Evaluation/VBox/Actual/Center/Submit as Button
 @onready var sample_selector := $HSplit/Evaluation/VBox2/SampleSelector as SampleSelector
-@onready var no_matches := $HSplit/Evaluation/VBox2/NoMatches as Label
+@onready var no_changes_label := $HSplit/Evaluation/VBox2/NoChanges as Label
 
 @onready var error_dialog := get_tree().root.get_node("/root/Application/ErrorDialog") as AcceptDialog
 @onready var config_dialog := get_tree().root.get_node("/root/Application/ConfigDialog") as CapedConfigDialog
@@ -174,7 +174,6 @@ func reload_generation():
 	sample_states.clear()
 	actual_permutation_stack.unload()
 	actual_rule_box.modulate.a = 0.0
-	no_matches.visible = true
 
 	var sample := sample_selector.selected_sample
 	if sample == null:
@@ -188,7 +187,7 @@ func reload_generation():
 	var eval_count = sample_evaluator.get_evaluation_count(selected_pnid)
 	
 	var fallback: bool = eval_count < 1
-	no_matches.visible = fallback
+	no_changes_label.modulate = Color.WHITE if fallback else Color.TRANSPARENT
 	
 	while eval_count < 1:
 		selected_pnid = task.program.root.find_previous_node(selected_pnid)
@@ -200,7 +199,7 @@ func reload_generation():
 	var eval = sample_evaluator.get_evaluation(selected_pnid, iteration)
 	actual_permutation_stack.load_permutation_stack(eval.actual_permutation_stack)
 	
-	sample_states.load_node_eval(sample, eval)
+	sample_states.load_node_eval(sample, eval, fallback)
 
 	var actual_rule = eval.actual_rule
 	if actual_rule != null:

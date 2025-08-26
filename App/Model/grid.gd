@@ -141,6 +141,16 @@ func clear_flag(p: Vector2i, f: int):
 	cells.set_pixelv(p, c)
 	
 
+func clear_all_flags() -> void:
+	var sz := cells.get_size()
+	for y in range(sz.y):
+		for x in range(sz.x):
+			var p := cells.get_pixel(x, y)
+			if p.b8 != 0:
+				p.b8 = 0
+				cells.set_pixel(x, y, p)
+	
+
 func fill(c: int, m: int, f: int = 0, a: int = 0) -> void:
 	cells.fill(Color.from_rgba8(c, m, f, a))
 

@@ -39,10 +39,16 @@ func load_samples(samples: Array[Sample]) -> void:
 		add_grid(sample.output, false)
 
 
-func load_node_eval(sample: Sample, eval: Evaluation) -> void:
+func load_node_eval(sample: Sample, eval: Evaluation, clear_all_flags: bool = false) -> void:
 	clear(true)
+
+	var input := eval.input
+	if clear_all_flags:
+		input = input.clone()
+		input.clear_all_flags()
+
 	add_grid(sample.input, false)
-	add_grid(eval.input, true)
+	add_grid(input, true)
 	add_grid(eval.output, true)
 	add_grid(sample.output, false)
 
