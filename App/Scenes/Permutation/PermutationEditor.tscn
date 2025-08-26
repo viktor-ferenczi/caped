@@ -1,0 +1,105 @@
+[gd_scene load_steps=11 format=3 uid="uid://blbr14yyhke52"]
+
+[ext_resource type="Script" uid="uid://dygw8f8mmxvxx" path="res://Scenes/Permutation/permutation_editor.gd" id="1_ljfp3"]
+[ext_resource type="Script" uid="uid://cbvhyw1renotx" path="res://Scenes/Permutation/permutation_tree.gd" id="2_wb1ov"]
+[ext_resource type="Texture2D" uid="uid://7wjcy70t14jp" path="res://Resources/Icons/Generated/PermutationAdd.png" id="3_3m8n3"]
+[ext_resource type="Texture2D" uid="uid://dutmscnjhprwg" path="res://Resources/Icons/Generated/PermutationDel.png" id="4_5otcx"]
+[ext_resource type="Texture2D" uid="uid://dj1nj3p58mo57" path="res://Resources/Icons/Generated/RotateColors.png" id="4_ulhba"]
+[ext_resource type="Texture2D" uid="uid://b7t0jsk5g6p3" path="res://Resources/Icons/Generated/DirectionPermutationsAdd.png" id="5_wb1ov"]
+[ext_resource type="Texture2D" uid="uid://ch38tahmwwn7f" path="res://Resources/Icons/Generated/ColorPermutationsAdd.png" id="6_jgj4h"]
+[ext_resource type="Texture2D" uid="uid://44h04p3cml3n" path="res://Resources/Icons/Generated/DigitPermutationsAdd.png" id="6_tvth6"]
+[ext_resource type="Texture2D" uid="uid://drs5bs5smhtyf" path="res://Resources/Icons/Generated/RotateDigits.png" id="9_tvth6"]
+[ext_resource type="Texture2D" uid="uid://dd72jxpgw0bwy" path="res://Resources/Icons/Generated/PermutationDelAll.png" id="10_oxttu"]
+
+[node name="PermutationEditor" type="HBoxContainer"]
+custom_minimum_size = Vector2(440, 52)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ljfp3")
+
+[node name="Permutations" type="Tree" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/v_separation = 6
+theme_override_constants/button_margin = 0
+theme_override_constants/draw_guides = 0
+hide_folding = true
+hide_root = true
+select_mode = 2
+scroll_horizontal_enabled = false
+auto_tooltip = false
+script = ExtResource("2_wb1ov")
+
+[node name="Buttons1" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 2
+
+[node name="AddColorPermutations" type="Button" parent="Buttons1"]
+layout_mode = 2
+tooltip_text = "Add color permutations (then you can rotate them as needed)"
+icon = ExtResource("6_jgj4h")
+
+[node name="AddDigitPermutations" type="Button" parent="Buttons1"]
+layout_mode = 2
+tooltip_text = "Add digit marker permutations (then you can rotate them as needed)"
+icon = ExtResource("6_tvth6")
+
+[node name="AddDirectionPermutations" type="Button" parent="Buttons1"]
+layout_mode = 2
+tooltip_text = "Add four direction permutations (without mirroring)"
+icon = ExtResource("5_wb1ov")
+
+[node name="AddPermutation" type="Button" parent="Buttons1"]
+layout_mode = 2
+tooltip_text = "Add a new rule permutation"
+icon = ExtResource("3_3m8n3")
+
+[node name="Spacer" type="Control" parent="Buttons1"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DelPermutation" type="Button" parent="Buttons1"]
+layout_mode = 2
+tooltip_text = "Delete the selected rule permutation(s)"
+icon = ExtResource("4_5otcx")
+
+[node name="Buttons2" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_constants/separation = 2
+
+[node name="RotateColors" type="Button" parent="Buttons2"]
+layout_mode = 2
+tooltip_text = "Rotate the colors in the selected rule permutation(s)"
+icon = ExtResource("4_ulhba")
+
+[node name="RotateDigits" type="Button" parent="Buttons2"]
+layout_mode = 2
+tooltip_text = "Rotate the colors in the selected rule permutation(s)"
+icon = ExtResource("9_tvth6")
+
+[node name="Spacer" type="Control" parent="Buttons2"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DelAllPermutations" type="Button" parent="Buttons2"]
+layout_mode = 2
+tooltip_text = "Delete all rule permutations"
+icon = ExtResource("10_oxttu")
+
+[connection signal="button_clicked" from="Permutations" to="." method="_on_permutations_button_clicked"]
+[connection signal="multi_selected" from="Permutations" to="." method="_on_permutations_multi_selected"]
+[connection signal="unhandled_key_input" from="Permutations" to="." method="_on_permutations_unhandled_key_input"]
+[connection signal="pressed" from="Buttons1/AddColorPermutations" to="." method="_on_add_color_permutations_pressed"]
+[connection signal="pressed" from="Buttons1/AddDigitPermutations" to="." method="_on_add_digit_permutations_pressed"]
+[connection signal="pressed" from="Buttons1/AddDirectionPermutations" to="." method="_on_add_direction_permutations_pressed"]
+[connection signal="pressed" from="Buttons1/AddPermutation" to="." method="_on_add_permutation_pressed"]
+[connection signal="pressed" from="Buttons1/DelPermutation" to="." method="_on_del_permutation_pressed"]
+[connection signal="pressed" from="Buttons2/RotateColors" to="." method="_on_rotate_colors_pressed"]
+[connection signal="pressed" from="Buttons2/RotateDigits" to="." method="_on_rotate_digits_pressed"]
+[connection signal="pressed" from="Buttons2/DelAllPermutations" to="." method="_on_del_all_permutations_pressed"]

@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3 uid="uid://4wo8r5ytwhl8"]
+
+[ext_resource type="Script" uid="uid://ds1opi7qgjm2x" path="res://Scenes/Application/application.gd" id="1_bpx1g"]
+[ext_resource type="PackedScene" uid="uid://jybvwuinnvsc" path="res://Scenes/Config/ConfigDialog.tscn" id="2_jdc5k"]
+[ext_resource type="PackedScene" uid="uid://b2giwvooav5by" path="res://Scenes/Info/InfoDialog.tscn" id="2_nk4vf"]
+[ext_resource type="PackedScene" uid="uid://cklbmjhmiih0c" path="res://Scenes/TaskList/TaskList.tscn" id="2_q3nw3"]
+[ext_resource type="PackedScene" uid="uid://d18p80xtm83em" path="res://Scenes/Application/WelcomeDialog.tscn" id="2_xnhp7"]
+[ext_resource type="PackedScene" uid="uid://bach1nqvaiixw" path="res://Scenes/Picker/Picker.tscn" id="3_pi3eu"]
+
+[node name="Application" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
+script = ExtResource("1_bpx1g")
+
+[node name="WelcomeDialog" parent="." instance=ExtResource("2_xnhp7")]
+visible = false
+
+[node name="ConfigDialog" parent="." instance=ExtResource("2_jdc5k")]
+visible = false
+
+[node name="InfoDialog" parent="." instance=ExtResource("2_nk4vf")]
+visible = false
+
+[node name="ErrorDialog" type="AcceptDialog" parent="."]
+title = "Error"
+size = Vector2i(600, 400)
+dialog_autowrap = true
+
+[node name="FileDialog" type="FileDialog" parent="."]
+title = "Open a File"
+ok_button_text = "Open"
+file_mode = 0
+use_native_dialog = true
+
+[node name="Picker" parent="." instance=ExtResource("3_pi3eu")]
+visible = false
+
+[node name="TabContainer" type="TabContainer" parent="."]
+layout_mode = 2
+current_tab = 0
+
+[node name="Tasks" parent="TabContainer" instance=ExtResource("2_q3nw3")]
+layout_mode = 2
+metadata/_tab_index = 0
+
+[connection signal="tab_button_pressed" from="TabContainer" to="." method="_on_tab_button_pressed"]
+[connection signal="tab_selected" from="TabContainer" to="." method="_on_tab_selected"]
+[connection signal="task_activated" from="TabContainer/Tasks" to="." method="_on_task_list_task_activated"]

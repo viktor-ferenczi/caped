@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxei8aj8ysi4l"]
+
+[ext_resource type="Script" uid="uid://brqtt16mverxi" path="res://Scenes/TaskEditor/sample_selector.gd" id="1_mgq3i"]
+[ext_resource type="PackedScene" uid="uid://byfatfi55p1im" path="res://Scenes/Grid/GridButton.tscn" id="2_tg8ky"]
+
+[node name="SampleSelector" type="PanelContainer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -96.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 3
+size_flags_vertical = 8
+script = ExtResource("1_mgq3i")
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+size_flags_vertical = 3
+vertical_scroll_mode = 0
+
+[node name="Samples" type="HBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="GridButton2" parent="Scroll/Samples" instance=ExtResource("2_tg8ky")]
+visible = false
+layout_mode = 2
+
+[node name="GridButton3" parent="Scroll/Samples" instance=ExtResource("2_tg8ky")]
+visible = false
+layout_mode = 2
+
+[node name="GridButton4" parent="Scroll/Samples" instance=ExtResource("2_tg8ky")]
+visible = false
+layout_mode = 2

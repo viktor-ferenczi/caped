@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="16"
+   height="16"
+   version="1.1"
+   id="svg4"
+   sodipodi:docname="Collapse.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs8" />
+  <sodipodi:namedview
+     id="namedview6"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="26.1875"
+     inkscape:cx="-7.3317422"
+     inkscape:cy="9.9665871"
+     inkscape:window-width="1920"
+     inkscape:window-height="1008"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg4" />
+  <path
+     d="M 1,7 H 15 V 9 H 1 Z"
+     id="path172"
+     style="fill:#e0e0e0;fill-opacity:1" />
+  <path
+     d="M 8,5 4.5,2.5 H 7 V 0 h 2 v 2.5 h 2.5 z"
+     id="path170"
+     style="fill:#e0e0e0;fill-opacity:1" />
+  <path
+     d="M 8,11 4.5,13.5 H 7 V 16 h 2 v -2.5 h 2.5 z"
+     id="path2"
+     style="fill:#e0e0e0;fill-opacity:1" />
+</svg>
