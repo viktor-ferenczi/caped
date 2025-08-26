@@ -1,6 +1,6 @@
 {
   "application": "CAPED",
-  "complexity": 198,
+  "complexity": 332,
   "format_version": "caped-0.1",
   "root": {
     "children": [
@@ -161,15 +161,15 @@
           {
             "color1": 3,
             "color2": 4,
-            "marker1": 78,
-            "marker2": 77,
+            "marker1": 3,
+            "marker2": 2,
             "orientation": 0
           },
           {
             "color1": 3,
             "color2": 8,
-            "marker1": 78,
-            "marker2": 76,
+            "marker1": 3,
+            "marker2": 1,
             "orientation": 0
           }
         ],

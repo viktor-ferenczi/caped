@@ -208,16 +208,18 @@ func swap_colors(c1: int, c2: int):
 	for y in range(sz.y):
 		for x in range(sz.x):
 			var p := cells.get_pixel(x, y)
-			p.r8 = Grid.swap_value(p.r8, c1, c2)
+			p.r8 = Grid.swap_color(p.r8, c1, c2)
 			cells.set_pixel(x, y, p)	
 
-func swap_markers(m1: int, m2: int):
+
+func swap_marker_shapes(m1: int, m2: int):
 	var sz := cells.get_size()
 	for y in range(sz.y):
 		for x in range(sz.x):
 			var p := cells.get_pixel(x, y)
-			p.g8 = Grid.swap_value(p.g8, m1, m2)
+			p.g8 = Grid.swap_marker_shape(p.g8, m1, m2)
 			cells.set_pixel(x, y, p)	
+
 
 func swap_marker_colors(c1: int, c2: int):
 	var sz := cells.get_size()
@@ -228,7 +230,7 @@ func swap_marker_colors(c1: int, c2: int):
 			cells.set_pixel(x, y, p)	
 
 
-static func swap_value(v: int, v1: int, v2: int) -> int:
+static func swap_color(v: int, v1: int, v2: int) -> int:
 	if v == v1:
 		return v2
 	if v == v2:
@@ -236,21 +238,33 @@ static func swap_value(v: int, v1: int, v2: int) -> int:
 	return v
 
 
+static func swap_marker_shape(m: int, s1: int, s2: int) -> int:
+	var mc := GraphicsProvider.ATLAS_MARKER_COUNT
+	if m >= 10 * mc:
+		return m
+	
+	var s := m % mc
+	if s == s1:
+		return m - s + s2
+	if s == s2:
+		return m - s + s1
+		
+	return m
+
+
 static func swap_marker_color(marker: int, c1: int, c2: int) -> int:
-	var count := GraphicsProvider.ATLAS_MARKER_COUNT
-	if marker >= 10 * count:
+	var mc := GraphicsProvider.ATLAS_MARKER_COUNT
+	if marker >= 10 * mc:
 		return marker
 		
-	@warning_ignore("unused_variable")
-	var shape = marker % count
-	
 	@warning_ignore("integer_division")
-	var color = marker / count
+	var color = marker / mc
+	var shape = marker % mc
 	
 	if color == c1:
-		return c2 * count + shape
+		return c2 * mc + shape
 	if color == c2:
-		return c1 * count + shape
+		return c1 * mc + shape
 	return marker
 
 

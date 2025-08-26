@@ -67,4 +67,5 @@ func _on_slider_gui_input(event: InputEvent) -> void:
 
 
 func _on_v_box_2_resized() -> void:
-	sample_state.update_sizes(size.x - 16)
+	if sample_state != null:
+		sample_state.update_sizes(size.x - 16)

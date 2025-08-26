@@ -401,3 +401,7 @@ func sum_complexity(cc: ComplexityCalculation) -> float:
 	complexity += sz.x * sz.y * cc.cell_complexity
 	
 	return complexity
+
+
+func find_previous_node(search_pnid: int, previous_pnid: int = -1) -> int:
+	return previous_pnid if pnid == search_pnid else -1

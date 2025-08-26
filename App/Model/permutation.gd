@@ -45,6 +45,14 @@ static func from_json(data: Variant) -> Permutation:
 	permutation.color1 = data["color1"]
 	permutation.color2 = data["color2"]
 	permutation.orientation = data["orientation"]
+	
+	# FIXME: Remove this later
+	var mc := GraphicsProvider.ATLAS_MARKER_COUNT
+	if permutation.marker1 != 0xff:
+		permutation.marker1 = permutation.marker1 % mc
+	if permutation.marker2 != 0xff:
+		permutation.marker2 = permutation.marker2 % mc
+	
 	return permutation
 
 
@@ -99,13 +107,14 @@ func apply(rule: Rule):
 	assert(orientation >= 0 and orientation < 8)
 
 	var nb := rule.neighborhood
-
-	if marker1 != 0xff and marker2 != 0xff and marker1 != marker2:
-		rule.output_marker = Grid.swap_value(rule.output_marker, marker1, marker2)
-		nb.swap_markers(marker1, marker2)
+	var mc := GraphicsProvider.ATLAS_MARKER_COUNT
+	
+	if marker1 < mc and marker2 < mc and marker1 != marker2:
+		rule.output_marker = Grid.swap_marker_shape(rule.output_marker, marker1, marker2)
+		nb.swap_marker_shapes(marker1, marker2)
 		
-	if color1 != 0xf and color2 != 0xf and color1 != color2:
-		rule.output_color = Grid.swap_value(rule.output_color, color1, color2)
+	if color1 < 10 and color2 < 10 and color1 != color2:
+		rule.output_color = Grid.swap_color(rule.output_color, color1, color2)
 		rule.output_marker = Grid.swap_marker_color(rule.output_marker, color1, color2)
 		nb.swap_colors(color1, color2)
 		nb.swap_marker_colors(color1, color2)

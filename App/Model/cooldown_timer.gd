@@ -11,7 +11,7 @@ static func create(duration_: int) -> CooldownTimer:
 	return ct
 
 
-func reset(duration_: int = -1):
+func reset(_duration: int = -1):
 	last_time = Time.get_ticks_msec()
 
 

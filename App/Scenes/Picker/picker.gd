@@ -9,6 +9,12 @@ const INVALID_POSITION = Vector2i(-1, -1)
 # Keep in sync with COLUMNS in draw_grid_cells.py
 const COLUMNS: int = 25
 
+const MARKER_SHAPE_COLUMN_SPACING: Array[int] = [
+	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
+	0, 0, 0, 0, 0, 0, 0, 0,
+	2, 2, 2, 2, 2, 2, 2
+]
+
 const MARKER_COLUMN_SPACING: Array[int] = [
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
 	1, 1, 1, 1,
@@ -52,6 +58,26 @@ func prepare_picking_color(target_: Variant, available: Array[int] = [0, 1, 2, 3
 	reset_size()
 
 
+func prepare_picking_marker_shape(target_: Variant) -> void:
+	self.target = target_
+	
+	grid_control.grid = Grid.new(Vector2i(10, 3))
+	grid_control.grid.fill(0xc, 0xff)
+	
+	for marker_shape in range(ATLAS_MARKER_COUNT):
+		var i := marker_shape + MARKER_SHAPE_COLUMN_SPACING[marker_shape]
+		@warning_ignore("integer_division")
+		var p := Vector2i(i % 10, i / 10)
+		grid_control.grid.set_color(p, 0xb)
+		grid_control.grid.set_marker(p, ATLAS_MARKER_COUNT * 5 + marker_shape)
+	
+	grid_control.grid.set_color(Vector2i(9, 2), 0xb)
+	grid_control.grid.set_marker(Vector2i(9, 2), 0xff)
+	
+	grid_control.refresh()
+	reset_size()
+
+
 func prepare_picking_marker(target_: Variant) -> void:
 	self.target = target_
 	
@@ -61,7 +87,7 @@ func prepare_picking_marker(target_: Variant) -> void:
 	
 	for color in range(10):
 		for marker_shape in range(ATLAS_MARKER_COUNT):
-			var p :=  Vector2i(marker_shape + MARKER_COLUMN_SPACING[marker_shape], color)
+			var p := Vector2i(marker_shape + MARKER_COLUMN_SPACING[marker_shape], color)
 			grid_control.grid.set_color(p, 0xb)
 			grid_control.grid.set_marker(p, ATLAS_MARKER_COUNT * color + marker_shape)
 	
@@ -88,7 +114,7 @@ func prepare_picking_cell(target_: Variant, output_cell: bool, limit_to_grid: Gr
 			grid_control.grid.set_color(p, color)
 		
 		for marker_shape in range(ATLAS_MARKER_COUNT):
-			var p :=  Vector2i(marker_shape + MARKER_COLUMN_SPACING[marker_shape], color)
+			var p := Vector2i(marker_shape + MARKER_COLUMN_SPACING[marker_shape], color)
 			grid_control.grid.set_color(p, 0xb)
 			grid_control.grid.set_marker(p, ATLAS_MARKER_COUNT * color + marker_shape)
 	
