@@ -39,26 +39,19 @@ func load_samples(samples: Array[Sample]) -> void:
 		add_grid(sample.output, false)
 
 
-func load_sample_eval(sample_evaluation: SampleEvaluator, pnid: int, iteration: int) -> void:
-	clear(true)
-	var sample := sample_evaluation.sample
-	add_grid(sample.input, false)
-	var eval_count := sample_evaluation.get_evaluation_count(pnid)
-	if eval_count > 0:
-		var eval := sample_evaluation.get_evaluation(pnid, min(iteration, eval_count - 1))
-		add_grid(eval.input, true)
-		add_grid(eval.output, true)
-	else:
-		add_grid(dummy_grid, true)
-		add_grid(dummy_grid, true)
-	add_grid(sample.output, false)
-
-
 func load_node_eval(sample: Sample, eval: Evaluation) -> void:
 	clear(true)
 	add_grid(sample.input, false)
 	add_grid(eval.input, true)
 	add_grid(eval.output, true)
+	add_grid(sample.output, false)
+
+
+func load_no_eval(sample: Sample) -> void:
+	clear(true)
+	add_grid(sample.input, false)
+	add_grid(dummy_grid, true)
+	add_grid(dummy_grid, true)
 	add_grid(sample.output, false)
 
 

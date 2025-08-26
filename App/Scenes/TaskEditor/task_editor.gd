@@ -175,7 +175,6 @@ func reload_generation():
 	actual_permutation_stack.unload()
 	actual_rule_box.modulate.a = 0.0
 	no_matches.visible = true
-	sample_states.visible = false
 
 	var sample := sample_selector.selected_sample
 	if sample == null:
@@ -187,29 +186,28 @@ func reload_generation():
 		return
 		
 	var eval_count = sample_evaluator.get_evaluation_count(selected_pnid)
-	if eval_count < 1:
-		return
+	if eval_count > 0:
+		no_matches.visible = false
 		
-	var iteration = max(0, min(eval_count - 1, int(round(evaluation_iteration_slider.value))))
-	var eval = sample_evaluator.get_evaluation(selected_pnid, iteration)
-	actual_permutation_stack.load_permutation_stack(eval.actual_permutation_stack)
+		var iteration = max(0, min(eval_count - 1, int(round(evaluation_iteration_slider.value))))
+		var eval = sample_evaluator.get_evaluation(selected_pnid, iteration)
+		actual_permutation_stack.load_permutation_stack(eval.actual_permutation_stack)
+		
+		sample_states.load_node_eval(sample, eval)
 	
-	sample_states.load_node_eval(sample, eval)
-	
-	var actual_rule = eval.actual_rule
-	if actual_rule != null:
-		var output_grid := Grid.new(Vector2i.ONE)
-		output_grid.fill(actual_rule.output_color, actual_rule.output_marker)
-		actual_rule_output.load_grid(output_grid)
-		
-		var nb = actual_rule.neighborhood
-		actual_rule_neighborhood.zoom = max(6, int(round(24 - max(0, nb.size.x - 5) / 2.4)))
-		actual_rule_neighborhood.load_grid(nb)
-		
-		actual_rule_box.modulate.a = 1.0
-
-	no_matches.visible = false
-	sample_states.visible = true
+		var actual_rule = eval.actual_rule
+		if actual_rule != null:
+			var output_grid := Grid.new(Vector2i.ONE)
+			output_grid.fill(actual_rule.output_color, actual_rule.output_marker)
+			actual_rule_output.load_grid(output_grid)
+			
+			var nb = actual_rule.neighborhood
+			actual_rule_neighborhood.zoom = max(6, int(round(24 - max(0, nb.size.x - 5) / 2.4)))
+			actual_rule_neighborhood.load_grid(nb)
+			
+			actual_rule_box.modulate.a = 1.0
+	else:
+		sample_states.load_no_eval(sample)
 
 	sample_states.update_sizes(evaluation_box.size.x - 16)
 
