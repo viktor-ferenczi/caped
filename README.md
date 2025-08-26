@@ -3,8 +3,8 @@
 **CAPED** is a **fun puzzle game** and a **research tool** for the manual design and debugging of [Cellular Automata](https://en.wikipedia.org/wiki/Cellular_automaton) (CA) programs solving the tasks defined by the ARC AGI 2 challenge.
 
 - [Tutorial Video](https://www.youtube.com/watch?v=OvytgbT2PYg&list=PL9gL_LOqYFFococNtgs4-LCLQHqR_fNom)
-- [ARC Prize](https://arcprize.org/) Home
-- [ARC AGI 2](https://www.kaggle.com/competitions/arc-prize-2025) Kaggle competition
+- [ARC Prize](https://arcprize.org/)
+- [ARC AGI 2](https://www.kaggle.com/competitions/arc-prize-2025) competition on Kaggle 
 - [Bug reports](https://github.com/viktor-ferenczi/caped/issues)
 
 If you like my work, please consider [supporting me](https://www.paypal.com/paypalme/vferenczi/).
