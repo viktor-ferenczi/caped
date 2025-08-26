@@ -18,6 +18,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 8
 script = ExtResource("1_ljfp3")
 
 [node name="Permutations" type="Tree" parent="."]
@@ -93,6 +94,9 @@ tooltip_text = "Delete all rule permutations"
 icon = ExtResource("10_oxttu")
 
 [connection signal="button_clicked" from="Permutations" to="." method="_on_permutations_button_clicked"]
+[connection signal="cell_selected" from="Permutations" to="." method="_on_permutations_cell_selected"]
+[connection signal="empty_clicked" from="Permutations" to="." method="_on_permutations_empty_clicked"]
+[connection signal="item_selected" from="Permutations" to="." method="_on_permutations_item_selected"]
 [connection signal="multi_selected" from="Permutations" to="." method="_on_permutations_multi_selected"]
 [connection signal="unhandled_key_input" from="Permutations" to="." method="_on_permutations_unhandled_key_input"]
 [connection signal="pressed" from="Buttons1/AddColorPermutations" to="." method="_on_add_color_permutations_pressed"]

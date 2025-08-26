@@ -53,6 +53,12 @@ func _ready() -> void:
 	buttons_box2.visible = editable
 
 
+func load_permutation_stack(permutation_stack: Array[Permutation]):
+	var tmp_group := Group.new()
+	tmp_group.permutations.append_array(permutation_stack)
+	load_group(tmp_group)
+
+
 func load_group(group_: Group):
 	self.group = group_
 	permutations.clear()
@@ -63,12 +69,28 @@ func load_group(group_: Group):
 		load_permutation(permutation)
 	permutations.deselect_all()
 	update_button_availability()
+	call_deferred("select_items")
+	
+	
+func select_items():
+	for item in root.get_children():
+		var index := item.get_metadata(0) as int
+		if index < 0 or index >= len(group.permutations):
+			continue
+		var permutation := group.permutations[index]
+		if permutation.selected:
+			item.select(0)
 
 
-func load_permutation_stack(permutation_stack: Array[Permutation]):
-	var tmp_group := Group.new()
-	tmp_group.permutations.append_array(permutation_stack)
-	load_group(tmp_group)
+func deselect_all_items():
+	for item in root.get_children():
+		var index := item.get_metadata(0) as int
+		if index < 0 or index >= len(group.permutations):
+			continue
+		var permutation := group.permutations[index]
+		permutation.selected = false
+		if item.is_selected(0):
+			item.deselect(0)
 
 
 func unload():
@@ -85,9 +107,6 @@ func load_permutation(p: Permutation):
 	
 	item.set_metadata(0, index)
 	item.set_text(0, str(1 + index))
-	
-	if p.selected:
-		item.select(0)
 	
 	var disabled = not group.enabled
 	add_marker_button(item, 1, "First marker to swap", p.marker1, disabled)
@@ -119,11 +138,11 @@ func update_button_availability():
 
 
 func add_swap_arrow(item: TreeItem):
-	item.add_button(0, swap_arrow_icon, -1, true)
+	item.add_button(0, swap_arrow_icon, 6, false)
 
 
 func add_separator(item: TreeItem):
-	item.add_button(0, empty_icon, -1, true)
+	item.add_button(0, empty_icon, 6, false)
 
 
 func add_color_button(item: TreeItem, id: int, tooltip: String, color: int, disabled: bool = false):
@@ -176,6 +195,13 @@ func _on_permutations_button_clicked(item: TreeItem, _column: int, id: int, mous
 			else:
 				permutation.orientation = 0
 			changed.emit()
+		6:
+			if item.is_selected(0):
+				permutation.selected = false
+				item.deselect(0)
+			else:
+				permutation.selected = true
+				item.select(0)
 
 
 func open_picker(item: TreeItem, id: int):
@@ -337,6 +363,10 @@ func on_permutations_tree_keypress(event: InputEventKey) -> void:
 	match event.keycode:
 		KEY_DELETE:
 			_on_del_permutation_pressed()
+
+
+func _on_permutations_empty_clicked(_click_position: Vector2, _mouse_button_index: int) -> void:
+	deselect_all_items()
 
 
 #func _get_drag_data(at_position: Vector2) -> Variant:
