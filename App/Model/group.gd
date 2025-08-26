@@ -247,3 +247,17 @@ func sum_complexity(cc: ComplexityCalculation) -> float:
 		complexity += child.sum_complexity(cc)
 		
 	return complexity
+
+
+func find_previous_node(search_pnid: int, previous_pnid: int = -1) -> int:
+	if pnid == search_pnid:
+		return previous_pnid
+		
+	previous_pnid = pnid
+	for child in children:
+		var pp := child.find_previous_node(search_pnid, previous_pnid) as int
+		if pp >= 0:
+			return pp
+		previous_pnid = child.pnid
+
+	return -1

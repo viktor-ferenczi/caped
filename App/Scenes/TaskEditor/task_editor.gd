@@ -186,28 +186,33 @@ func reload_generation():
 		return
 		
 	var eval_count = sample_evaluator.get_evaluation_count(selected_pnid)
-	if eval_count > 0:
-		no_matches.visible = false
-		
-		var iteration = max(0, min(eval_count - 1, int(round(evaluation_iteration_slider.value))))
-		var eval = sample_evaluator.get_evaluation(selected_pnid, iteration)
-		actual_permutation_stack.load_permutation_stack(eval.actual_permutation_stack)
-		
-		sample_states.load_node_eval(sample, eval)
 	
-		var actual_rule = eval.actual_rule
-		if actual_rule != null:
-			var output_grid := Grid.new(Vector2i.ONE)
-			output_grid.fill(actual_rule.output_color, actual_rule.output_marker)
-			actual_rule_output.load_grid(output_grid)
-			
-			var nb = actual_rule.neighborhood
-			actual_rule_neighborhood.zoom = max(6, int(round(24 - max(0, nb.size.x - 5) / 2.4)))
-			actual_rule_neighborhood.load_grid(nb)
-			
-			actual_rule_box.modulate.a = 1.0
-	else:
-		sample_states.load_no_eval(sample)
+	var fallback: bool = eval_count < 1
+	no_matches.visible = fallback
+	
+	while eval_count < 1:
+		selected_pnid = task.program.root.find_previous_node(selected_pnid)
+		if selected_pnid < 0:
+			return
+		eval_count = sample_evaluator.get_evaluation_count(selected_pnid)
+		
+	var iteration = max(0, min(eval_count - 1, 999999999 if fallback else int(round(evaluation_iteration_slider.value))))
+	var eval = sample_evaluator.get_evaluation(selected_pnid, iteration)
+	actual_permutation_stack.load_permutation_stack(eval.actual_permutation_stack)
+	
+	sample_states.load_node_eval(sample, eval)
+
+	var actual_rule = eval.actual_rule
+	if actual_rule != null:
+		var output_grid := Grid.new(Vector2i.ONE)
+		output_grid.fill(actual_rule.output_color, actual_rule.output_marker)
+		actual_rule_output.load_grid(output_grid)
+		
+		var nb = actual_rule.neighborhood
+		actual_rule_neighborhood.zoom = max(6, int(round(24 - max(0, nb.size.x - 5) / 2.4)))
+		actual_rule_neighborhood.load_grid(nb)
+		
+		actual_rule_box.modulate.a = 1.0
 
 	sample_states.update_sizes(evaluation_box.size.x - 16)
 

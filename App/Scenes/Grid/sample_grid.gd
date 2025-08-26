@@ -47,14 +47,6 @@ func load_node_eval(sample: Sample, eval: Evaluation) -> void:
 	add_grid(sample.output, false)
 
 
-func load_no_eval(sample: Sample) -> void:
-	clear(true)
-	add_grid(sample.input, false)
-	add_grid(dummy_grid, true)
-	add_grid(dummy_grid, true)
-	add_grid(sample.output, false)
-
-
 func add_grid(grid: Grid, is_rule: bool) -> void:
 	var grid_control: GridControl = grid_control_scene.instantiate()
 	grid_control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
