@@ -73,6 +73,9 @@ func load_group(group_: Group):
 	
 	
 func select_items():
+	if root == null:
+		return
+		
 	for item in root.get_children():
 		var index := item.get_metadata(0) as int
 		if index < 0 or index >= len(group.permutations):
