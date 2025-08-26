@@ -3,7 +3,7 @@ class_name CapedConfigDialog
 
 
 func _ready() -> void:
-	$TabContainer/Configuration.show()
+	$TabContainer/Application.show()
 
 
 func _on_close_requested() -> void:

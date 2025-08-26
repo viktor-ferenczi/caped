@@ -18,6 +18,7 @@ static var max_undo_buffer_size: int
 static var player_name: String
 static var player_id: String
 
+static var show_welcome_dialog: bool = true
 static var ui_scale: float = -1.0
 static var player_hash: String = "INVALID"
 static var clipboard_check_period: int = 2 # s
@@ -50,6 +51,7 @@ static func is_new_player() -> bool:
 
 
 static func load_config_and_ensure_defaults(cfg: ConfigFile):
+	show_welcome_dialog = cfg.get_value("general", "show_welcome_dialog", true)
 	ui_scale_override = cfg.get_value("display", "ui_scale_override", 0.0)
 	autosave_period = cfg.get_value("storage", "autosave_period", 10)
 	max_iteration_count = cfg.get_value("evaluation", "max_iteration_count", 65536)
@@ -65,6 +67,7 @@ static func set_player_id(player_id_: String) -> void:
 
 static func save_config():
 	var cfg := Application.config
+	cfg.set_value("general", "show_welcome_dialog", Application.show_welcome_dialog)
 	cfg.set_value("display", "ui_scale_override", Application.ui_scale_override)
 	cfg.set_value("storage", "autosave_period", Application.autosave_period)
 	cfg.set_value("evaluation", "max_iteration_count", Application.max_iteration_count)
@@ -103,10 +106,19 @@ func _ready():
 	if Application.DEBUG:
 		print("UI scale: %.3f" % ui_scale)
 	
+	$WelcomeDialog.hide()
+	$ConfigDialog.hide()
 	$InfoDialog.hide()
 	$FileDialog.hide()
 	$Picker.hide()
-
+	
+	call_deferred("welcome")
+	
+	
+func welcome():
+	if Application.show_welcome_dialog:
+		$WelcomeDialog.popup_centered()
+		
 
 func _on_tab_selected(tab: int) -> void:
 	if tab == 0 and task_list != null:

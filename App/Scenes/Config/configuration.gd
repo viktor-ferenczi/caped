@@ -3,11 +3,13 @@ extends MarginContainer
 
 @onready var ui_scale_slider = $Grid/UIScale/Slider as HSlider
 @onready var ui_scale_value = $Grid/UIScale/Value as Label
+@onready var show_welcome_dialog = $Grid/ShowWelcomeDialog
 
 
 func _ready() -> void:
 	ui_scale_slider.value = Application.ui_scale_override
 	update_ui_scale_label()
+	show_welcome_dialog.set_pressed_no_signal(Application.show_welcome_dialog)
 
 
 func _on_slider_value_changed(value: float) -> void:
@@ -25,3 +27,8 @@ func update_ui_scale_label():
 	else:
 		text = "%.3f" % value
 	ui_scale_value.text = text
+
+
+func _on_show_welcome_dialog_pressed() -> void:
+	Application.show_welcome_dialog = show_welcome_dialog.button_pressed
+	Application.save_config()

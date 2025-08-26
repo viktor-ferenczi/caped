@@ -566,6 +566,7 @@ func paste(parent: Group, index: int = -1):
 
 
 func _on_load_pressed() -> void:
+	file_dialog.title = "Load program"
 	file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	file_dialog.access = FileDialog.ACCESS_FILESYSTEM
 	file_dialog.filters = ["*.json"]
@@ -574,6 +575,7 @@ func _on_load_pressed() -> void:
 
 
 func _on_save_pressed() -> void:
+	file_dialog.title = "Save program"
 	file_dialog.file_mode = FileDialog.FILE_MODE_SAVE_FILE
 	file_dialog.access = FileDialog.ACCESS_FILESYSTEM
 	file_dialog.filters = ["*.json"]

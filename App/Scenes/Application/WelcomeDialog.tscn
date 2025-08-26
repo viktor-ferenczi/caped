@@ -1,0 +1,152 @@
+[gd_scene load_steps=15 format=3 uid="uid://d18p80xtm83em"]
+
+[ext_resource type="Script" uid="uid://tks1xjunegcl" path="res://Scenes/Application/welcome_dialog.gd" id="1_ggggh"]
+[ext_resource type="Script" uid="uid://dbap0gqox0ty1" path="res://addons/markdownlabel/markdownlabel.gd" id="2_47urc"]
+[ext_resource type="Script" uid="uid://dcx7crs23nf4" path="res://addons/markdownlabel/header_formats/h1_format.gd" id="3_4da3w"]
+[ext_resource type="Script" uid="uid://d0sin64i4v3op" path="res://addons/markdownlabel/header_formats/h2_format.gd" id="4_t5hfr"]
+[ext_resource type="Script" uid="uid://dlok0dv1tq2bf" path="res://addons/markdownlabel/header_formats/h3_format.gd" id="5_c0djm"]
+[ext_resource type="Script" uid="uid://bayuh2vafablg" path="res://addons/markdownlabel/header_formats/h4_format.gd" id="6_hst7q"]
+[ext_resource type="Script" uid="uid://dfr1w7u3jgni3" path="res://addons/markdownlabel/header_formats/h5_format.gd" id="7_6qcnc"]
+[ext_resource type="Script" uid="uid://bsi6dexoofpe6" path="res://addons/markdownlabel/header_formats/h6_format.gd" id="8_htftb"]
+
+[sub_resource type="Resource" id="Resource_v0urf"]
+resource_local_to_scene = true
+script = ExtResource("3_4da3w")
+font_size = 2.285
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = true
+font_color = Color(1, 0.521569, 0.105882, 1)
+
+[sub_resource type="Resource" id="Resource_ql7ye"]
+resource_local_to_scene = true
+script = ExtResource("4_t5hfr")
+font_size = 1.714
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_ma6h7"]
+resource_local_to_scene = true
+script = ExtResource("5_c0djm")
+font_size = 1.428
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_c1nkb"]
+resource_local_to_scene = true
+script = ExtResource("6_hst7q")
+font_size = 1.142
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_yv6ry"]
+resource_local_to_scene = true
+script = ExtResource("7_6qcnc")
+font_size = 1.0
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_hut20"]
+resource_local_to_scene = true
+script = ExtResource("8_htftb")
+font_size = 0.857
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[node name="WelcomeDialog" type="Window"]
+auto_translate_mode = 1
+size = Vector2i(600, 480)
+exclusive = true
+script = ExtResource("1_ggggh")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MarkdownLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[color=#ff851bff][font_size=36]Welcome to CAPED![/font_size][/color]
+
+[b]CAPED[/b] is a [b]fun puzzle game[/b] and a [b]research tool[/b] for the manual design and debugging of [url=https://en.wikipedia.org/wiki/Cellular_automaton]Cellular Automata[/url] (CA) programs solving the tasks defined by the ARC AGI 2 challenge.
+
+[ul][url=https://www.youtube.com/watch?v=OvytgbT2PYg&list=PL9gL_LOqYFFococNtgs4-LCLQHqR_fNom]Tutorial Video[/url]
+[url=https://arcprize.org/]ARC Prize[/url] Home
+[url=https://www.kaggle.com/competitions/arc-prize-2025]ARC AGI 2[/url] Kaggle competition
+[url=https://github.com/viktor-ferenczi/caped/issues]Bug reports[/url]
+[/ul]
+
+If you need to change display scaling, it can be done in the configuration (gear icon). (Needs restart/reload to apply.)
+
+If you would prefer to use a desktop application, then click the download icon in the top-right corner. There builds for Linux and Windows.
+
+For more information please open the Info dialog with the questionmark icon."
+script = ExtResource("2_47urc")
+markdown_text = "# Welcome to CAPED!
+
+**CAPED** is a **fun puzzle game** and a **research tool** for the manual design and debugging of [Cellular Automata](https://en.wikipedia.org/wiki/Cellular_automaton) (CA) programs solving the tasks defined by the ARC AGI 2 challenge.
+
+- [Tutorial Video](https://www.youtube.com/watch?v=OvytgbT2PYg&list=PL9gL_LOqYFFococNtgs4-LCLQHqR_fNom)
+- [ARC Prize](https://arcprize.org/) Home
+- [ARC AGI 2](https://www.kaggle.com/competitions/arc-prize-2025) Kaggle competition
+- [Bug reports](https://github.com/viktor-ferenczi/caped/issues)
+
+If you need to change display scaling, it can be done in the configuration (gear icon). (Needs restart/reload to apply.)
+
+If you would prefer to use a desktop application, then click the download icon in the top-right corner. There builds for Linux and Windows.
+
+For more information please open the Info dialog with the questionmark icon."
+h1 = SubResource("Resource_v0urf")
+h2 = SubResource("Resource_ql7ye")
+h3 = SubResource("Resource_ma6h7")
+h4 = SubResource("Resource_c1nkb")
+h5 = SubResource("Resource_yv6ry")
+h6 = SubResource("Resource_hut20")
+metadata/_custom_type_script = "uid://dbap0gqox0ty1"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="Show" type="CheckBox" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Show the Welcome dialog"
+
+[node name="Spacer" type="Control" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StartButton" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 24
+text = "Let's play!"
+
+[connection signal="close_requested" from="." to="." method="_on_close_requested"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/Show" to="." method="_on_show_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/StartButton" to="." method="_on_start_button_pressed"]

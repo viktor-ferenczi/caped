@@ -1,12 +1,11 @@
 # Cellular Automata Program Editor $VERSION
 
-This is a **research tool** and a **fun puzzle game** for the manual design and debugging of [Cellular Automata](https://en.wikipedia.org/wiki/Cellular_automaton) (CA) programs solving tasks from the ARC AGI 2 challenge:
-
-This application allows for the development of CA programs to solve ARC tasks.
+**CAPED** is a **fun puzzle game** and a **research tool** for the manual design and debugging of [Cellular Automata](https://en.wikipedia.org/wiki/Cellular_automaton) (CA) programs solving the tasks defined by the ARC AGI 2 challenge.
 
 - [Tutorial Video](https://www.youtube.com/watch?v=OvytgbT2PYg&list=PL9gL_LOqYFFococNtgs4-LCLQHqR_fNom)
 - [ARC Prize](https://arcprize.org/) Home
 - [ARC AGI 2](https://www.kaggle.com/competitions/arc-prize-2025) Kaggle competition
+- [Bug reports](https://github.com/viktor-ferenczi/caped/issues)
 
 If you like my work, please consider [supporting me](https://www.paypal.com/paypalme/vferenczi/).
 
