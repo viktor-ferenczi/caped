@@ -95,7 +95,7 @@ size_flags_vertical = 3
 bbcode_enabled = true
 text = "[color=#ff851bff][font_size=36]Welcome to CAPED![/font_size][/color]
 
-[b]CAPED[/b] is a [b]fun puzzle game[/b] and a [b]research tool[/b] for the manual design and debugging of [url=https://en.wikipedia.org/wiki/Cellular_automaton]Cellular Automata[/url] (CA) programs solving the tasks from the ARC AGI 2 challenge.
+[b]CAPED[/b] is a [b]puzzle game[/b] and a [b]research tool[/b] for the manual design and debugging of [url=https://en.wikipedia.org/wiki/Cellular_automaton]Cellular Automata[/url] (CA) programs solving the tasks from the ARC AGI 2 challenge.
 
 [ul][url=https://www.youtube.com/watch?v=OvytgbT2PYg&list=PL9gL_LOqYFFococNtgs4-LCLQHqR_fNom]Tutorial Video[/url]
 [url=https://arcprize.org/]ARC Prize[/url]
@@ -111,7 +111,7 @@ For more information please open the Info dialog with the questionmark icon."
 script = ExtResource("2_47urc")
 markdown_text = "# Welcome to CAPED!
 
-**CAPED** is a **fun puzzle game** and a **research tool** for the manual design and debugging of [Cellular Automata](https://en.wikipedia.org/wiki/Cellular_automaton) (CA) programs solving the tasks from the ARC AGI 2 challenge.
+**CAPED** is a **puzzle game** and a **research tool** for the manual design and debugging of [Cellular Automata](https://en.wikipedia.org/wiki/Cellular_automaton) (CA) programs solving the tasks from the ARC AGI 2 challenge.
 
 - [Tutorial Video](https://www.youtube.com/watch?v=OvytgbT2PYg&list=PL9gL_LOqYFFococNtgs4-LCLQHqR_fNom)
 - [ARC Prize](https://arcprize.org/)

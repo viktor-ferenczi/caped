@@ -1,6 +1,6 @@
 # Cellular Automata Program Editor $VERSION
 
-**CAPED** is a **fun puzzle game** and a **research tool** for the manual design and debugging of [Cellular Automata](https://en.wikipedia.org/wiki/Cellular_automaton) (CA) programs solving the tasks from the ARC AGI 2 challenge.
+**CAPED** is a **puzzle game** and a **research tool** for the manual design and debugging of [Cellular Automata](https://en.wikipedia.org/wiki/Cellular_automaton) (CA) programs solving the tasks from the ARC AGI 2 challenge.
 
 - [Tutorial Video](https://www.youtube.com/watch?v=OvytgbT2PYg&list=PL9gL_LOqYFFococNtgs4-LCLQHqR_fNom)
 - [ARC Prize](https://arcprize.org/)
