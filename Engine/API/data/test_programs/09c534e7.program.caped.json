@@ -1,0 +1,308 @@
+{
+  "application": "CAPED",
+  "complexity": 633,
+  "format_version": "caped-0.1",
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff000001ff000001ff000003ff000001ff040001ff00000fff000001ff000001ff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 3,
+                    "output_marker": 255,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  }
+                ],
+                "enabled": true,
+                "permutations": [
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 1
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 2
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 3
+                  }
+                ],
+                "repeat": true,
+                "title": "Fill interior",
+                "type": "Group"
+              },
+              {
+                "children": [
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff000003ff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000000ff000001ff040000ff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 5,
+                        "y": 5
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 19,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "Mark bridge",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff000003ff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000000ff000001ff040000ff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 5,
+                        "y": 5
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 19,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "Mark bridge",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff000003ff00000fff00000fff00000fff00000fff00000fff00000fff00000fff000000ff000001ff040000ff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 5,
+                        "y": 5
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 19,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "Mark bridge",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000f1300000fff000000ff000001ff040000ff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 19,
+                    "repeat": true,
+                    "resize": 0,
+                    "single": false,
+                    "title": "Extend bridge",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff000000ff00000f13000000ff00000fff00000fff000001ff000001ff000001ff00000fff00000fff000001ff000001ff040001ff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 5,
+                        "y": 5
+                      }
+                    },
+                    "output_color": 3,
+                    "output_marker": 255,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "Enter box",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0f130400",
+                      "size": {
+                        "x": 1,
+                        "y": 1
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 253,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "Clear bridge",
+                    "type": "Rule",
+                    "wrap": false
+                  }
+                ],
+                "enabled": true,
+                "permutations": [
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 1
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 2
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 3
+                  }
+                ],
+                "repeat": false,
+                "title": "Propagate",
+                "type": "Group"
+              }
+            ],
+            "enabled": true,
+            "permutations": [
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 1
+              },
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 2
+              },
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 3
+              }
+            ],
+            "repeat": true,
+            "title": "Box hopping",
+            "type": "Group"
+          }
+        ],
+        "enabled": true,
+        "permutations": [
+          {
+            "color1": 3,
+            "color2": 3,
+            "marker1": 255,
+            "marker2": 255,
+            "orientation": 0
+          },
+          {
+            "color1": 3,
+            "color2": 4,
+            "marker1": 255,
+            "marker2": 255,
+            "orientation": 0
+          },
+          {
+            "color1": 3,
+            "color2": 2,
+            "marker1": 255,
+            "marker2": 255,
+            "orientation": 0
+          },
+          {
+            "color1": 3,
+            "color2": 6,
+            "marker1": 255,
+            "marker2": 255,
+            "orientation": 0
+          },
+          {
+            "color1": 3,
+            "color2": 8,
+            "marker1": 255,
+            "marker2": 255,
+            "orientation": 0
+          }
+        ],
+        "repeat": false,
+        "title": "For each color",
+        "type": "Group"
+      }
+    ],
+    "enabled": true,
+    "permutations": [],
+    "repeat": false,
+    "title": "09c534e7",
+    "type": "Group"
+  },
+  "solved": true,
+  "type": "Program"
+}

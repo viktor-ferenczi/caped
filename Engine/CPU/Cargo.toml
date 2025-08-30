@@ -1,0 +1,18 @@
+[package]
+name = "cap-engine"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "cap_engine"
+crate-type = ["cdylib"]
+
+[dependencies]
+# IMPORTANT: Old versions for Kaggle container compatiblity
+pyo3 = { version = "0.21", features = ["extension-module"] }
+numpy = "0.21"
+bytemuck = "1.23.2"
+
+[features]
+debug-print = []
+trace-print = []

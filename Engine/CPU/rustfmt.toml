@@ -1,0 +1,3 @@
+max_width = 160
+error_on_line_overflow = false
+wrap_comments = true
