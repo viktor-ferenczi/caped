@@ -1,0 +1,2528 @@
+{
+  "application": "CAPED",
+  "complexity": 5946,
+  "format_version": "caped-0.1",
+  "root": {
+    "children": [
+      {
+        "children": [
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0fff00000fff00000fff00000eff00000fff04000fff00000fff00000eff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 15,
+            "output_marker": 1,
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          },
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0fff00000fff00000fff000000ff00000ffe04000fff00000fff00000eff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 15,
+            "output_marker": 2,
+            "repeat": false,
+            "resize": 0,
+            "single": true,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          },
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0fff00000fff00000fff000000ff00000ffe04000fff00000fff00000eff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 15,
+            "output_marker": 3,
+            "repeat": false,
+            "resize": 0,
+            "single": true,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          },
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0fff00000fff00000fff000000ff00000ffe04000fff00000fff00000eff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 15,
+            "output_marker": 4,
+            "repeat": false,
+            "resize": 0,
+            "single": true,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "enabled": true,
+                        "invert": false,
+                        "neighborhood": {
+                          "cells": "0fff00000f0100000fff00000fff000001ff04000fff00000fff00000fff00000fff0000",
+                          "size": {
+                            "x": 3,
+                            "y": 3
+                          }
+                        },
+                        "output_color": 15,
+                        "output_marker": 1,
+                        "repeat": false,
+                        "resize": 0,
+                        "single": false,
+                        "title": "",
+                        "type": "Rule",
+                        "wrap": false
+                      }
+                    ],
+                    "enabled": true,
+                    "permutations": [
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 0
+                      },
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 1
+                      },
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 2
+                      },
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 3
+                      }
+                    ],
+                    "repeat": true,
+                    "title": "",
+                    "type": "Group"
+                  }
+                ],
+                "enabled": true,
+                "permutations": [
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 1,
+                    "marker2": 1,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 1,
+                    "marker2": 2,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 1,
+                    "marker2": 3,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 1,
+                    "marker2": 4,
+                    "orientation": 0
+                  }
+                ],
+                "repeat": false,
+                "title": "",
+                "type": "Group"
+              }
+            ],
+            "enabled": true,
+            "permutations": [
+              {
+                "color1": 1,
+                "color2": 1,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 2,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 3,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 4,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 5,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 6,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 7,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 8,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 9,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              }
+            ],
+            "repeat": false,
+            "title": "",
+            "type": "Group"
+          }
+        ],
+        "enabled": true,
+        "permutations": [],
+        "repeat": false,
+        "title": "Number the boxes",
+        "type": "Group"
+      },
+      {
+        "children": [
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0fff00000fff00000fff00000fff00000fff04000fff00000fff00000fff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 15,
+            "output_marker": 255,
+            "repeat": false,
+            "resize": 1,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff0000010100000fff00000fff00000eff04000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 1,
+                    "output_marker": 255,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  }
+                ],
+                "enabled": true,
+                "permutations": [
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 1,
+                    "marker2": 1,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 1,
+                    "marker2": 2,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 1,
+                    "marker2": 3,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 1,
+                    "marker2": 4,
+                    "orientation": 0
+                  }
+                ],
+                "repeat": false,
+                "title": "",
+                "type": "Group"
+              }
+            ],
+            "enabled": true,
+            "permutations": [
+              {
+                "color1": 1,
+                "color2": 1,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 2,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 3,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 4,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 5,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 6,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 7,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 8,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 9,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              }
+            ],
+            "repeat": false,
+            "title": "",
+            "type": "Group"
+          }
+        ],
+        "enabled": true,
+        "permutations": [],
+        "repeat": false,
+        "title": "Record the colors",
+        "type": "Group"
+      },
+      {
+        "children": [
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0fff00000fff00000fff00000fff00000f0104000fff00000fff00000fff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 0,
+            "output_marker": 255,
+            "repeat": false,
+            "resize": 2,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          }
+        ],
+        "enabled": true,
+        "permutations": [
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 1,
+            "marker2": 1,
+            "orientation": 0
+          },
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 1,
+            "marker2": 2,
+            "orientation": 0
+          },
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 1,
+            "marker2": 3,
+            "orientation": 0
+          },
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 1,
+            "marker2": 4,
+            "orientation": 0
+          }
+        ],
+        "repeat": false,
+        "title": "Remove color",
+        "type": "Group"
+      },
+      {
+        "children": [
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0fff00000fff00000fff00000fff000000fe04000fff00000fff00000f0100000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 15,
+            "output_marker": 112,
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          },
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0fff00000f7000000fff00000fff00000f0104000fff00000fff00000fff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 0,
+            "output_marker": 253,
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          },
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0fff00000fff00000fff00000fff00000f7004000fff00000fff00000fff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 15,
+            "output_marker": 1,
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          }
+        ],
+        "enabled": true,
+        "permutations": [],
+        "repeat": true,
+        "title": "Move 1 up",
+        "type": "Group"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000fff00000fff00000fff00000f0104000ffe00000fff00000ffe00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 20,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000fff00000fff00000f1400000fff04000fff00000fff00000fff00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 18,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000fff00000fff00000f1200000fff04000fff00000fff00000fff00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 18,
+                "repeat": true,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000f1400000fff00000fff00000fff04000fff00000fff00000fff00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 19,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000f1300000fff00000fff00000fff04000fff00000fff00000fff00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 19,
+                "repeat": true,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000fff00000fff00000fff00000f1204000fff00000fff00000fff00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 20,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000fff00000fff00000fff00000f1304000fff00000fff00000fff00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 20,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              }
+            ],
+            "enabled": true,
+            "permutations": [],
+            "repeat": false,
+            "title": "Corner guides of 1",
+            "type": "Group"
+          },
+          {
+            "children": [
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000fff00000fff00000fff000000fe04000fff00000fff00000f0200000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 112,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000f7000000fff00000fff00000f0204000fff00000fff00000fff00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 0,
+                "output_marker": 253,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000fff00000fff00000fff00000f7004000fff00000fff00000fff00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 2,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              }
+            ],
+            "enabled": true,
+            "permutations": [
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 3
+              }
+            ],
+            "repeat": true,
+            "title": "Move 2 up-left",
+            "type": "Group"
+          },
+          {
+            "children": [
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000fff00000fff00000fff0000001204000fff00000fff00000f0200000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 112,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "Move up by 1",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000fff00000fff00000fff0000001404000fff00000fff00000f0200000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 112,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000f7000000fff00000fff00000f0204000fff00000fff00000fff00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 0,
+                "output_marker": 253,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000fff00000fff00000fff00000f7004000fff00000fff00000fff00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 23,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "children": [
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff000000fe04000fff00000fff00000f0200000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 112,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000f7000000fff00000fff00000f0204000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 0,
+                    "output_marker": 253,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff00000f7004000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 2,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  }
+                ],
+                "enabled": true,
+                "permutations": [],
+                "repeat": true,
+                "title": "Move left by 1",
+                "type": "Group"
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000fff00000fff00000fff00000f1704000fff00000fff00000fff00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 2,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              }
+            ],
+            "enabled": true,
+            "permutations": [
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 3
+              }
+            ],
+            "repeat": false,
+            "title": "Move 2 up-left by 1",
+            "type": "Group"
+          },
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0fff00000fff00000fff00000fff00000f1404000fff00000fff00000fff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 15,
+            "output_marker": 253,
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "Remove guides",
+            "type": "Rule",
+            "wrap": false
+          }
+        ],
+        "enabled": true,
+        "permutations": [],
+        "repeat": false,
+        "title": "Move 2 to 1",
+        "type": "Group"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff00000f0104000ffe00000fff00000ffe00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 20,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000f1400000fff04000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 18,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000f1200000fff04000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 18,
+                    "repeat": true,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000f1400000fff00000fff00000fff04000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 19,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000f1300000fff00000fff00000fff04000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 19,
+                    "repeat": true,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff00000f1204000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 20,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff00000f1304000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 20,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  }
+                ],
+                "enabled": true,
+                "permutations": [],
+                "repeat": false,
+                "title": "Corner guides of 1",
+                "type": "Group"
+              },
+              {
+                "children": [
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff000000fe04000fff00000fff00000f0200000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 112,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000f7000000fff00000fff00000f0204000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 0,
+                    "output_marker": 253,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff00000f7004000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 2,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  }
+                ],
+                "enabled": true,
+                "permutations": [
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 3
+                  }
+                ],
+                "repeat": true,
+                "title": "Move 2 up-left",
+                "type": "Group"
+              },
+              {
+                "children": [
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff0000001204000fff00000fff00000f0200000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 112,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "Move up by 1",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff0000001404000fff00000fff00000f0200000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 112,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000f7000000fff00000fff00000f0204000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 0,
+                    "output_marker": 253,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff00000f7004000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 23,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "children": [
+                      {
+                        "enabled": true,
+                        "invert": false,
+                        "neighborhood": {
+                          "cells": "0fff00000fff00000fff00000fff000000fe04000fff00000fff00000f0200000fff0000",
+                          "size": {
+                            "x": 3,
+                            "y": 3
+                          }
+                        },
+                        "output_color": 15,
+                        "output_marker": 112,
+                        "repeat": false,
+                        "resize": 0,
+                        "single": false,
+                        "title": "",
+                        "type": "Rule",
+                        "wrap": false
+                      },
+                      {
+                        "enabled": true,
+                        "invert": false,
+                        "neighborhood": {
+                          "cells": "0fff00000f7000000fff00000fff00000f0204000fff00000fff00000fff00000fff0000",
+                          "size": {
+                            "x": 3,
+                            "y": 3
+                          }
+                        },
+                        "output_color": 0,
+                        "output_marker": 253,
+                        "repeat": false,
+                        "resize": 0,
+                        "single": false,
+                        "title": "",
+                        "type": "Rule",
+                        "wrap": false
+                      },
+                      {
+                        "enabled": true,
+                        "invert": false,
+                        "neighborhood": {
+                          "cells": "0fff00000fff00000fff00000fff00000f7004000fff00000fff00000fff00000fff0000",
+                          "size": {
+                            "x": 3,
+                            "y": 3
+                          }
+                        },
+                        "output_color": 15,
+                        "output_marker": 2,
+                        "repeat": false,
+                        "resize": 0,
+                        "single": false,
+                        "title": "",
+                        "type": "Rule",
+                        "wrap": false
+                      }
+                    ],
+                    "enabled": true,
+                    "permutations": [],
+                    "repeat": true,
+                    "title": "Move left by 1",
+                    "type": "Group"
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff00000f1704000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 2,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  }
+                ],
+                "enabled": true,
+                "permutations": [
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 3
+                  }
+                ],
+                "repeat": false,
+                "title": "Move 2 up-left by 1",
+                "type": "Group"
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000fff00000fff00000fff00000f1404000fff00000fff00000fff00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 253,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "Remove guides",
+                "type": "Rule",
+                "wrap": false
+              }
+            ],
+            "enabled": true,
+            "permutations": [
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 1,
+                "marker2": 2,
+                "orientation": 0
+              }
+            ],
+            "repeat": false,
+            "title": "",
+            "type": "Group"
+          }
+        ],
+        "enabled": true,
+        "permutations": [
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 2,
+            "marker2": 3,
+            "orientation": 0
+          }
+        ],
+        "repeat": false,
+        "title": "Move 3 to 2",
+        "type": "Group"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff00000f0104000ffe00000fff00000ffe00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 20,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000f1400000fff04000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 18,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000f1200000fff04000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 18,
+                    "repeat": true,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000f1400000fff00000fff00000fff04000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 19,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000f1300000fff00000fff00000fff04000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 19,
+                    "repeat": true,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff00000f1204000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 20,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff00000f1304000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 20,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  }
+                ],
+                "enabled": true,
+                "permutations": [],
+                "repeat": false,
+                "title": "Corner guides of 1",
+                "type": "Group"
+              },
+              {
+                "children": [
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff000000fe04000fff00000fff00000f0200000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 112,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000f7000000fff00000fff00000f0204000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 0,
+                    "output_marker": 253,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff00000f7004000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 2,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  }
+                ],
+                "enabled": true,
+                "permutations": [
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 3
+                  }
+                ],
+                "repeat": true,
+                "title": "Move 2 up-left",
+                "type": "Group"
+              },
+              {
+                "children": [
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff0000001204000fff00000fff00000f0200000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 112,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "Move up by 1",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff0000001404000fff00000fff00000f0200000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 112,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000f7000000fff00000fff00000f0204000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 0,
+                    "output_marker": 253,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff00000f7004000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 23,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  },
+                  {
+                    "children": [
+                      {
+                        "enabled": true,
+                        "invert": false,
+                        "neighborhood": {
+                          "cells": "0fff00000fff00000fff00000fff000000fe04000fff00000fff00000f0200000fff0000",
+                          "size": {
+                            "x": 3,
+                            "y": 3
+                          }
+                        },
+                        "output_color": 15,
+                        "output_marker": 112,
+                        "repeat": false,
+                        "resize": 0,
+                        "single": false,
+                        "title": "",
+                        "type": "Rule",
+                        "wrap": false
+                      },
+                      {
+                        "enabled": true,
+                        "invert": false,
+                        "neighborhood": {
+                          "cells": "0fff00000f7000000fff00000fff00000f0204000fff00000fff00000fff00000fff0000",
+                          "size": {
+                            "x": 3,
+                            "y": 3
+                          }
+                        },
+                        "output_color": 0,
+                        "output_marker": 253,
+                        "repeat": false,
+                        "resize": 0,
+                        "single": false,
+                        "title": "",
+                        "type": "Rule",
+                        "wrap": false
+                      },
+                      {
+                        "enabled": true,
+                        "invert": false,
+                        "neighborhood": {
+                          "cells": "0fff00000fff00000fff00000fff00000f7004000fff00000fff00000fff00000fff0000",
+                          "size": {
+                            "x": 3,
+                            "y": 3
+                          }
+                        },
+                        "output_color": 15,
+                        "output_marker": 2,
+                        "repeat": false,
+                        "resize": 0,
+                        "single": false,
+                        "title": "",
+                        "type": "Rule",
+                        "wrap": false
+                      }
+                    ],
+                    "enabled": true,
+                    "permutations": [],
+                    "repeat": true,
+                    "title": "Move left by 1",
+                    "type": "Group"
+                  },
+                  {
+                    "enabled": true,
+                    "invert": false,
+                    "neighborhood": {
+                      "cells": "0fff00000fff00000fff00000fff00000f1704000fff00000fff00000fff00000fff0000",
+                      "size": {
+                        "x": 3,
+                        "y": 3
+                      }
+                    },
+                    "output_color": 15,
+                    "output_marker": 2,
+                    "repeat": false,
+                    "resize": 0,
+                    "single": false,
+                    "title": "",
+                    "type": "Rule",
+                    "wrap": false
+                  }
+                ],
+                "enabled": true,
+                "permutations": [
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 255,
+                    "marker2": 255,
+                    "orientation": 3
+                  }
+                ],
+                "repeat": false,
+                "title": "Move 2 up-left by 1",
+                "type": "Group"
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000fff00000fff00000fff00000f1404000fff00000fff00000fff00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 253,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "Remove guides",
+                "type": "Rule",
+                "wrap": false
+              }
+            ],
+            "enabled": true,
+            "permutations": [
+              {
+                "color1": 15,
+                "color2": 15,
+                "marker1": 1,
+                "marker2": 3,
+                "orientation": 0
+              }
+            ],
+            "repeat": false,
+            "title": "",
+            "type": "Group"
+          }
+        ],
+        "enabled": true,
+        "permutations": [
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 2,
+            "marker2": 4,
+            "orientation": 0
+          }
+        ],
+        "repeat": false,
+        "title": "Move 4 to 3",
+        "type": "Group"
+      },
+      {
+        "children": [
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0f0100000f0100000fff00000f0100000ffe04000fff00000fff00000fff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 15,
+            "output_marker": 1,
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          }
+        ],
+        "enabled": true,
+        "permutations": [
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 1,
+            "marker2": 1,
+            "orientation": 0
+          },
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 1,
+            "marker2": 2,
+            "orientation": 0
+          },
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 1,
+            "marker2": 3,
+            "orientation": 0
+          },
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 1,
+            "marker2": 4,
+            "orientation": 0
+          }
+        ],
+        "repeat": false,
+        "title": "Fix missing corner",
+        "type": "Group"
+      },
+      {
+        "children": [
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0eff00000fff00000fff00000eff00000fff04000fff00000fff00000eff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 15,
+            "output_marker": 1,
+            "repeat": false,
+            "resize": 0,
+            "single": false,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          },
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0fff00000fff00000fff00000eff00000ffe04000fff00000fff00000eff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 15,
+            "output_marker": 2,
+            "repeat": false,
+            "resize": 0,
+            "single": true,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          },
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0fff00000fff00000fff00000eff00000ffe04000fff00000fff00000eff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 15,
+            "output_marker": 3,
+            "repeat": false,
+            "resize": 0,
+            "single": true,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          },
+          {
+            "enabled": true,
+            "invert": false,
+            "neighborhood": {
+              "cells": "0fff00000fff00000fff00000eff00000ffe04000fff00000fff00000eff00000fff0000",
+              "size": {
+                "x": 3,
+                "y": 3
+              }
+            },
+            "output_color": 15,
+            "output_marker": 4,
+            "repeat": false,
+            "resize": 0,
+            "single": true,
+            "title": "",
+            "type": "Rule",
+            "wrap": false
+          },
+          {
+            "children": [
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "enabled": true,
+                        "invert": false,
+                        "neighborhood": {
+                          "cells": "0fff00000f0100000fff00000fff000001ff04000fff00000fff00000fff00000fff0000",
+                          "size": {
+                            "x": 3,
+                            "y": 3
+                          }
+                        },
+                        "output_color": 15,
+                        "output_marker": 1,
+                        "repeat": false,
+                        "resize": 0,
+                        "single": false,
+                        "title": "",
+                        "type": "Rule",
+                        "wrap": false
+                      }
+                    ],
+                    "enabled": true,
+                    "permutations": [
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 0
+                      },
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 1
+                      },
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 2
+                      },
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 3
+                      }
+                    ],
+                    "repeat": true,
+                    "title": "",
+                    "type": "Group"
+                  }
+                ],
+                "enabled": true,
+                "permutations": [
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 1,
+                    "marker2": 1,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 1,
+                    "marker2": 2,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 1,
+                    "marker2": 3,
+                    "orientation": 0
+                  },
+                  {
+                    "color1": 15,
+                    "color2": 15,
+                    "marker1": 1,
+                    "marker2": 4,
+                    "orientation": 0
+                  }
+                ],
+                "repeat": false,
+                "title": "",
+                "type": "Group"
+              }
+            ],
+            "enabled": true,
+            "permutations": [
+              {
+                "color1": 1,
+                "color2": 1,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 2,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 3,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 4,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 5,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 6,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 7,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 8,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 9,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              }
+            ],
+            "repeat": false,
+            "title": "",
+            "type": "Group"
+          }
+        ],
+        "enabled": true,
+        "permutations": [],
+        "repeat": false,
+        "title": "Number the boxes",
+        "type": "Group"
+      },
+      {
+        "children": [
+          {
+            "children": [
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000fff00000fff00000fff000000ff04000fff00000fff0000010100000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 49,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0fff00000f3100000fff00000fff00000f0104000fff00000fff00000fff00000fff0000",
+                  "size": {
+                    "x": 3,
+                    "y": 3
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 23,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "children": [
+                  {
+                    "children": [
+                      {
+                        "enabled": true,
+                        "invert": false,
+                        "neighborhood": {
+                          "cells": "0fff00000f3100000fff00000fff000000fe04000fff00000fff00000fff00000fff0000",
+                          "size": {
+                            "x": 3,
+                            "y": 3
+                          }
+                        },
+                        "output_color": 15,
+                        "output_marker": 49,
+                        "repeat": false,
+                        "resize": 0,
+                        "single": false,
+                        "title": "",
+                        "type": "Rule",
+                        "wrap": false
+                      }
+                    ],
+                    "enabled": true,
+                    "permutations": [
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 0
+                      },
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 1
+                      },
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 2
+                      },
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 3
+                      }
+                    ],
+                    "repeat": false,
+                    "title": "",
+                    "type": "Group"
+                  },
+                  {
+                    "children": [
+                      {
+                        "enabled": true,
+                        "invert": false,
+                        "neighborhood": {
+                          "cells": "0fff00000f3100000fff00000fff00000f0104000fff00000fff00000fff00000fff0000",
+                          "size": {
+                            "x": 3,
+                            "y": 3
+                          }
+                        },
+                        "output_color": 1,
+                        "output_marker": 49,
+                        "repeat": false,
+                        "resize": 0,
+                        "single": false,
+                        "title": "",
+                        "type": "Rule",
+                        "wrap": false
+                      }
+                    ],
+                    "enabled": true,
+                    "permutations": [
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 0
+                      },
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 1
+                      },
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 2
+                      },
+                      {
+                        "color1": 15,
+                        "color2": 15,
+                        "marker1": 255,
+                        "marker2": 255,
+                        "orientation": 3
+                      }
+                    ],
+                    "repeat": false,
+                    "title": "",
+                    "type": "Group"
+                  }
+                ],
+                "enabled": true,
+                "permutations": [],
+                "repeat": true,
+                "title": "",
+                "type": "Group"
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0f310400",
+                  "size": {
+                    "x": 1,
+                    "y": 1
+                  }
+                },
+                "output_color": 15,
+                "output_marker": 253,
+                "repeat": false,
+                "resize": 0,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              },
+              {
+                "enabled": true,
+                "invert": false,
+                "neighborhood": {
+                  "cells": "0f170400",
+                  "size": {
+                    "x": 1,
+                    "y": 1
+                  }
+                },
+                "output_color": 14,
+                "output_marker": 253,
+                "repeat": false,
+                "resize": 2,
+                "single": false,
+                "title": "",
+                "type": "Rule",
+                "wrap": false
+              }
+            ],
+            "enabled": true,
+            "permutations": [
+              {
+                "color1": 1,
+                "color2": 1,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 2,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 3,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 4,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 5,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 6,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 7,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 8,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              },
+              {
+                "color1": 1,
+                "color2": 9,
+                "marker1": 255,
+                "marker2": 255,
+                "orientation": 0
+              }
+            ],
+            "repeat": false,
+            "title": "",
+            "type": "Group"
+          }
+        ],
+        "enabled": true,
+        "permutations": [
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 1,
+            "marker2": 1,
+            "orientation": 0
+          },
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 1,
+            "marker2": 2,
+            "orientation": 0
+          },
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 1,
+            "marker2": 3,
+            "orientation": 0
+          },
+          {
+            "color1": 15,
+            "color2": 15,
+            "marker1": 1,
+            "marker2": 4,
+            "orientation": 0
+          }
+        ],
+        "repeat": false,
+        "title": "Restore the colors",
+        "type": "Group"
+      }
+    ],
+    "enabled": true,
+    "permutations": [],
+    "repeat": false,
+    "title": "03560426",
+    "type": "Group"
+  },
+  "solved": true,
+  "type": "Program"
+}

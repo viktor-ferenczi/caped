@@ -216,9 +216,10 @@ The program execution is fully deterministic by design.
 Practicality prefers small, explainable programs.
 
 Technical upper limits established by the CA execution engine and UI usability:
-- 4095 groups and rules in total in one program (too much to be explainable)
-- Maximum group depth of 255 (should not ever be needed)
-- Maximum iteration count per node of 1024 (runtime limit and memory limit for debugging)
+- 1024 groups and rules in total in one program (too much to be explainable)
+- Maximum group depth of 15
+- Maximum 255 children per group
+- Maximum 1024 evaluation steps per node (runtime and memory limit)
 
 ### Saving/loading programs
 
