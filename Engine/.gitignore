@@ -1,0 +1,10 @@
+# Python
+.venv/
+__pycache__
+*.py[cod]
+
+# Project
+cpu/target/
+cpu/test_data/
+api/data/images/
+api/data/output/

@@ -5,7 +5,7 @@ from typing import Dict, List
 
 import numpy as np
 
-from src.caped.engine import Program, Engine, Result, Grid, Step, Options
+from src.engine.api import Program, Engine, Result, Grid, Step, Options
 from src.common.constants import C
 from src.model.data import TaskSet, Sample
 from src.graphics.renderer import Renderer

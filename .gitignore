@@ -30,8 +30,3 @@ __pycache__
 /Temp/
 /App/Export/
 /App/Resource/Icons/Generated/
-/App/Engine/CPU/target
-/Engine/CPU/target/
-/Engine/CPU/test_data/
-/Engine/API/data/images/
-/Engine/API/data/output/

@@ -32,7 +32,7 @@ class C:
     KAGGLE_TEST_SUBMISSION_PATH = 'submission.json' if IS_RUNNING_ON_KAGGLE_NOTEBOOK else os.path.join(OUTPUT_DIR, 'submission.json')
 
     TEST_PROGRAMS_DIR = os.path.join(DATA_DIR, 'test_programs')
-    RUST_TEST_DATA_DIR = os.path.abspath(os.path.join(BASE_DIR, '..', 'CPU', 'test_data'))
+    RUST_TEST_DATA_DIR = os.path.abspath(os.path.join(BASE_DIR, '..', 'cpu', 'test_data'))
     DUMP_TEST_DATA_FOR_RUST = True
 
     GRID_ATLAS_PATH = os.path.join(DATA_DIR, 'graphics', 'Atlas.png')
