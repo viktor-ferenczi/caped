@@ -1,13 +1,13 @@
 use crate::cap::cell::{Cell, Color, Marker};
 use crate::cap::evaluation::EvaluationResult::{MaxDepthExceeded, MaxIterationsReached, MaxStepsReached};
 use crate::cap::flag::Flag;
-use crate::cap::grid::{Grid, Sparse};
+use crate::cap::grid::Grid;
 use crate::cap::group::Group;
 use crate::cap::matches::Matches;
 use crate::cap::node::Node;
 use crate::cap::permutation::Permutation;
 use crate::cap::program::Program;
-use crate::cap::rule::Rule;
+use crate::cap::rule::{Condition, Rule};
 use crate::cap::step::Step;
 use crate::cap::vec2::Vec2;
 use std::cmp::min;
@@ -50,7 +50,7 @@ impl EvaluationResult {
         }
     }
 
-    pub(crate) fn has_halted(&self) -> bool {
+    pub fn has_halted(&self) -> bool {
         match self {
             Self::Halted => true,
             _ => false,
@@ -163,25 +163,20 @@ impl Program {
         }
     }
 
-    // Optimization: Below this density the neighborhood is considered to be sparse
-    const NEIGHBORHOOD_DENSITY_THRESHOLD: f32 = 0.5;
-
     fn apply_rule(&self, rule: &Rule, state: &mut EvaluationState, node_index: u16) {
-        let rule = if state.permutation_stack.is_empty() {
-            rule
-        } else {
-            &rule.apply_permutation_stack(&state.permutation_stack)
-        };
-
-        // Optimization: Store sparse neighborhoods in a more efficient layout
-        // This happens AFTER the permutations are applied, because orientation can change it.
-        // FIXME: Optimize further by caching the sparse information for the grid by orientation.
-        let sparse_neighborhood = rule.neighborhood.sparse(Cell::UNCONSTRAINED, Self::NEIGHBORHOOD_DENSITY_THRESHOLD);
-
         // Rule repetition
         let repeat = rule.has_flag(Flag::Repeat);
         for _ in 0..state.options.max_repetitions {
-            if !rule.apply(state, node_index, &sparse_neighborhood) {
+            // Apply the rule, while also considering the current stack of rule permutations
+            let changed = if state.permutation_stack.is_empty() {
+                rule.apply(state, node_index)
+            } else {
+                let mut permuted_rule = rule.clone();
+                permuted_rule.apply_permutations(&state.permutation_stack);
+                permuted_rule.apply(state, node_index)
+            };
+
+            if !changed {
                 // Rule halted if there has been no change to the grid
                 return;
             }
@@ -201,15 +196,7 @@ impl Program {
 }
 
 impl Rule {
-    pub fn apply_permutation_stack(&self, permutation_stack: &Vec<Permutation>) -> Rule {
-        let mut effective_rule = self.clone();
-        for permutation in permutation_stack.iter() {
-            permutation.apply(&mut effective_rule);
-        }
-        effective_rule
-    }
-
-    pub fn apply(&self, state: &mut EvaluationState, node_index: u16, sparse_neighborhood: &Option<Sparse>) -> bool {
+    pub fn apply(&self, state: &mut EvaluationState, node_index: u16) -> bool {
         state.iteration_count += 1;
         if state.iteration_count >= state.options.max_iterations {
             state.result = MaxIterationsReached;
@@ -235,22 +222,16 @@ impl Rule {
         let mut changed = false;
 
         // Loop over the target cells
-        let ts = input.size();
-        for ty in 0..ts.y {
-            for tx in 0..ts.x {
-                let tp = Vec2::new(tx, ty);
-
-                let matching = if let Some(sparse) = sparse_neighborhood {
-                    self.is_matching_sparse(&self.neighborhood, sparse, input, tp)
-                } else {
-                    self.is_matching(&self.neighborhood, input, tp)
-                };
-
-                if matching != invert {
+        let target_size = input.size();
+        for ty in 0..target_size.y {
+            for tx in 0..target_size.x {
+                let target_position = Vec2::new(tx, ty);
+                let found = self.is_matching(input, target_position);
+                if found != invert {
                     matched = true;
-                    changed = self.apply_to_target_cell(&mut output, tp) || changed;
+                    changed = self.apply_to_target_cell(&mut output, target_position) || changed;
                     if record {
-                        state.matches.mark(tp);
+                        state.matches.mark(target_position);
                     }
                     if single {
                         break;
@@ -311,37 +292,11 @@ impl Rule {
     }
 
     #[inline(always)]
-    fn is_matching(&self, nb: &Grid, input: &Grid, tp: Vec2) -> bool {
-        // Loop over the rule cells (naive approach, will be optimized)
-        let is = input.size();
-        let ns = nb.size();
-        let op = tp.sub(ns.shr(1));
-        for ny in 0..ns.y {
-            for nx in 0..ns.x {
-                // Neighborhood cell
-                let np = Vec2::new(nx, ny);
-                let n = nb.get_cell(np);
-                if n == Cell::UNCONSTRAINED {
-                    continue;
-                }
-                if !self.is_matching_cell(input, is, op, np, n) {
-                    return false;
-                }
-            }
-        }
-        true
-    }
-
-    #[inline(always)]
-    fn is_matching_sparse(&self, nb: &Grid, sparse: &Sparse, input: &Grid, tp: Vec2) -> bool {
-        // Loop over the rule cells (naive approach, will be optimized)
-        let is = input.size();
-        let ns = nb.size();
-        let op = tp.sub(ns.shr(1));
-        for sc in sparse.occupied_cells.iter() {
+    fn is_matching(&self, input: &Grid, target_position: Vec2) -> bool {
+        // Loop over the rule conditions (only the constrained positions are processed here)
+        for condition in self.conditions.iter() {
             // Neighborhood cell
-            let np = sc.position;
-            if !self.is_matching_cell(input, is, op, np, sc.cell) {
+            if !self.is_matching_condition(input, target_position, *condition) {
                 return false;
             }
         }
@@ -349,95 +304,59 @@ impl Rule {
     }
 
     #[inline(always)]
-    fn is_matching_cell(&self, input: &Grid, is: Vec2, op: Vec2, np: Vec2, n: Cell) -> bool {
+    fn is_matching_condition(&self, input: &Grid, target_position: Vec2, condition: Condition) -> bool {
+        let cc = condition.cell;
+
         // Input position
-        let mut ip = op.add(np);
+        let mut input_position = target_position.add(condition.position);
         if self.has_flag(Flag::Wrap) {
-            ip = ip.modulo(is);
-        } else if !input.is_valid_position(ip) {
+            input_position = input_position.modulo(input.size());
+        } else if !input.is_valid_position(input_position) {
             // Cells outside the input grid are considered as empty
-            return n == Cell::EMPTY;
+            return cc == Cell::EMPTY;
         }
 
         // Match with the input cell
-        let i = input.get_cell(ip);
+        let i = input.get_cell(input_position);
         (
             // Check color
-            match n.color {
+            match cc.color {
                 Color::NONE => true,
-                _ => i.color == n.color,
+                _ => i.color == cc.color,
             }
         ) && (
             // Check marker
-            match n.marker {
+            match cc.marker {
                 Marker::NONE => true,
                 Marker::MISSING => !i.marker.is_present(),
-                _ => i.marker == n.marker,
+                _ => i.marker == cc.marker,
             }
         )
     }
 
     #[inline(always)]
-    fn apply_to_target_cell(&self, output: &mut Grid, tp: Vec2) -> bool {
-        let o = self.output;
+    fn apply_to_target_cell(&self, output: &mut Grid, target_position: Vec2) -> bool {
+        let rule_output = self.output;
 
-        let mut t = output.get_cell(tp);
-        let original = t.clone();
+        let mut target = output.get_cell(target_position);
+        let original = target.clone();
 
-        if o.color != Color::NONE {
-            t.color = o.color;
+        if rule_output.color != Color::NONE {
+            target.color = rule_output.color;
         }
 
-        if o.marker == Marker::DELETE {
-            t.marker = Marker::NONE;
-        } else if o.marker != Marker::NONE {
-            t.marker = o.marker;
+        if rule_output.marker == Marker::DELETE {
+            target.marker = Marker::NONE;
+        } else if rule_output.marker != Marker::NONE {
+            target.marker = rule_output.marker;
         }
 
-        if t == original {
+        if target == original {
             // No change
             return false;
         }
 
-        output.set_cell(tp, t);
+        output.set_cell(target_position, target);
         true
-    }
-}
-
-impl Permutation {
-    #[inline(always)]
-    pub fn apply(&self, rule: &mut Rule) {
-        let (m1, m2) = (self.from.marker, self.to.marker);
-        let (c1, c2) = (self.from.color, self.to.color);
-        let o = self.orientation;
-
-        let affects_marker = m1.is_present() && m2.is_present() && m1 != m2;
-        let affects_color = c1.is_present() && c2.is_present() && c1 != c2;
-
-        if !affects_marker && !affects_color && o.is_identity() {
-            return;
-        }
-
-        rule.neighborhood = rule.neighborhood.clone();
-
-        if affects_marker {
-            let s1 = m1.shape().unwrap();
-            let s2 = m2.shape().unwrap();
-            rule.output.marker = Grid::swap_marker_shape(rule.output.marker, s1, s2);
-            rule.neighborhood.swap_marker_shapes(s1, s2);
-        }
-
-        if affects_color {
-            rule.output.color = Grid::swap_color(rule.output.color, c1, c2);
-            rule.output.marker = Grid::swap_marker_color(rule.output.marker, c1, c2);
-            rule.neighborhood.swap_colors(c1, c2);
-            rule.neighborhood.swap_marker_colors(c1, c2);
-        }
-
-        if !o.is_identity() {
-            rule.neighborhood.reorient(o);
-            rule.neighborhood.reorient_markers(o);
-            rule.output.marker = Grid::reorient_marker(rule.output.marker, o).unwrap_or(rule.output.marker);
-        }
     }
 }

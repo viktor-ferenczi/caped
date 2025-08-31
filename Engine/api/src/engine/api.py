@@ -13,6 +13,7 @@ MAX_ITERATIONS = 1000000000
 RECORD_STEPS = False
 
 Grid = np.ndarray
+Conditions = np.ndarray
 Matches = np.ndarray
 Shape = Tuple[int, int]
 Orientation = int
@@ -28,8 +29,13 @@ MARKER_DELETE = 0xfd
 MARKER_MISSING = 0xfe
 MARKER_NONE = 0xff
 
-MARKER_SHAPES = r'0123456789←→↑↓↖↗↙↘-|+/\XO'
+COLORS = r"0123456789abcde•" # 0..0xf
+MARKER_SHAPES = r"0123456789←→↑↓↖↗↙↘-|+/\XO" # 0..24
+MARKER_SPECIALS = r"ABCDM•" # 250..255
+
+assert len(COLORS) == 16
 assert len(MARKER_SHAPES) == 25
+assert len(MARKER_SPECIALS) == 6
 
 
 def is_valid_color(color: Color) -> bool:
@@ -116,7 +122,7 @@ class Node:
             return Group.from_json(d)
         raise ValueError(f"Unknown object type: {type_}")
 
-    def serialize(self, buffer: 'Buffer') -> np.uint64:
+    def to_engine(self, buffer: 'Buffer') -> np.uint64:
         raise NotImplementedError()
 
     def has_flag(self, flag: Flag) -> bool:
@@ -133,6 +139,7 @@ class Node:
 class Rule(Node):
     output: Cell = lambda: Cell.unconstrained_rule_cell()
     neighborhood: Grid = None
+    conditions: Conditions = None
 
     @classmethod
     def default(cls):
@@ -164,15 +171,16 @@ class Rule(Node):
         )
 
     @classmethod
-    def from_engine(cls, node_index: int, flags: int, output_color: int, output_marker: int, neighborhood: Grid):
+    def from_engine(cls, node_index: int, flags: int, output_color: int, output_marker: int, neighborhood: Grid, conditions: Conditions):
         return cls(
             node_index=node_index,
             flags=flags,
             output=Cell(output_color, output_marker),
             neighborhood=neighborhood,
+            conditions=conditions,
         )
 
-    def serialize(self, buffer: 'Buffer') -> np.uint64:
+    def to_engine(self, buffer: 'Buffer') -> np.uint64:
         assert (self.flags & Flag.RuleType.value)
         assert not (self.flags & Flag.GroupType.value)
         grid_index = buffer.append_grid(self.neighborhood)
@@ -193,12 +201,16 @@ def grid_from_caped_hex_format(d) -> np.ndarray:
 
 @dataclass
 class Permutation:
-    from_: Cell
-    to: Cell
+    a: Cell
+    b: Cell
     orientation: Orientation
 
     def has_no_effect(self) -> bool:
-        return self.from_.has_no_effect_as_rule_output() and self.to.has_no_effect_as_rule_output() and not self.orientation
+        return (
+                (self.a.color == COLOR_NONE or self.b.color == COLOR_NONE or self.a.color == self.b.color) and
+                (self.a.marker == MARKER_NONE or self.b.marker == MARKER_NONE or self.a.marker == self.b.marker) and
+                not self.orientation
+        )
 
     @classmethod
     def from_json(cls, d) -> 'Permutation':
@@ -211,14 +223,14 @@ class Permutation:
     @classmethod
     def from_engine(cls, color1: int, marker1: int, color2: int, marker2: int, orientation: int):
         return cls(
-            from_=Cell(color1, marker1),
-            to=Cell(color2, marker2),
+            a=Cell(color1, marker1),
+            b=Cell(color2, marker2),
             orientation=orientation,
         )
 
-    def serialize(self) -> np.uint64:
-        f = self.from_
-        t = self.to
+    def to_engine(self) -> np.uint64:
+        f = self.a
+        t = self.b
         # This memory layout must match Permutation::from_buffer in the Rust code
         return np.uint64(
             f.color |
@@ -253,7 +265,7 @@ class Group(Node):
 
         return group
 
-    def serialize(self, buffer: 'Buffer') -> np.uint64:
+    def to_engine(self, buffer: 'Buffer') -> np.uint64:
         assert (self.flags & Flag.GroupType.value)
         assert not (self.flags & Flag.RuleType.value)
         assert len(self.children) < 256, "The memory layout supports up to 255 child per group"
@@ -267,7 +279,7 @@ class Group(Node):
 
         if self.permutations:
             permutations_index = buffer.permutation_index
-            buffer.append_permutations(p.serialize() for p in self.permutations)
+            buffer.append_permutations(p.to_engine() for p in self.permutations)
         else:
             permutations_index = 65002
 
@@ -494,7 +506,7 @@ class Engine:
         self.buffer = buffer = Buffer(program)
         nodes = buffer.nodes
         for node_index, node in enumerate(self.program.root.iter_nodes()):
-            nodes[node_index] = node.serialize(buffer)
+            nodes[node_index] = node.to_engine(buffer)
 
     def batch(self, inputs: List[Grid], options: Optional[Options] = None) -> List[Response]:
         # FIXME: Introduce opaque state in the Rust module, so the program does not have to be loaded every time.

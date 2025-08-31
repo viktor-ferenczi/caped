@@ -4,10 +4,10 @@ use crate::cap::grid::Grid;
 use crate::cap::matches::Matches;
 use crate::cap::node::Node;
 use crate::cap::permutation::Permutation;
-use crate::cap::rule::Rule;
+use crate::cap::rule::{Condition, Rule};
 use bytemuck::cast_slice;
 use numpy::ndarray::ArrayView;
-use numpy::{Ix1, PyArray1, PyArray3};
+use numpy::{Ix1, PyArray1, PyArray2, PyArray3};
 use pyo3::types::{PyDict, PyList};
 use pyo3::{IntoPy, Py, Python};
 use std::convert::TryInto;
@@ -65,8 +65,17 @@ pub fn python_from_rule(py: Python, node_index: u16, r: &Rule) -> Py<PyDict> {
     d.set_item("flags", r.flags).unwrap();
     d.set_item("output_color", r.output.color.as_u8()).unwrap();
     d.set_item("output_marker", r.output.marker.as_u8()).unwrap();
-    d.set_item("neighborhood", grid_to_numpy(py, &r.neighborhood)).unwrap();
+    d.set_item("neighborhood", grid_to_numpy(py, &r.conditions_to_grid())).unwrap();
+    d.set_item("conditions", conditions_to_numpy(py, &r.conditions)).unwrap();
     d.into_py(py)
+}
+
+#[allow(deprecated)]
+pub fn conditions_to_numpy(py: Python, conditions: &Vec<Condition>) -> Py<PyArray2<u8>> {
+    let bytes: &[u8] = cast_slice(&conditions);
+    let array = unsafe { PyArray2::<u8>::new(py, [conditions.len(), 4], false) };
+    unsafe { array.as_slice_mut().unwrap().copy_from_slice(bytes) }
+    array.to_owned()
 }
 
 pub fn python_from_permutations(py: Python, permutations: &Vec<Permutation>) -> Py<PyList> {
@@ -79,10 +88,10 @@ pub fn python_from_permutations(py: Python, permutations: &Vec<Permutation>) -> 
 
 pub fn python_from_permutation(py: Python, p: &Permutation) -> Py<PyDict> {
     let d = PyDict::new(py);
-    d.set_item("color1", p.from.color.as_u8()).unwrap();
-    d.set_item("marker1", p.from.marker.as_u8()).unwrap();
-    d.set_item("color2", p.to.color.as_u8()).unwrap();
-    d.set_item("marker2", p.to.marker.as_u8()).unwrap();
+    d.set_item("color1", p.a.color.as_u8()).unwrap();
+    d.set_item("marker1", p.a.marker.as_u8()).unwrap();
+    d.set_item("color2", p.b.color.as_u8()).unwrap();
+    d.set_item("marker2", p.b.marker.as_u8()).unwrap();
     d.set_item("orientation", p.orientation.as_u8()).unwrap();
     d.into_py(py)
 }

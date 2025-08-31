@@ -95,10 +95,10 @@ pub struct MarkerShape(u8);
 impl MarkerShape {
     pub const CHARACTERS: &'static str = r"0123456789←→↑↓↖↗↙↘-|+/\XO";
 
-    #[inline(always)]
-    pub fn new(value: u8) -> Option<Self> {
-        if value < 25 { Some(MarkerShape(value)) } else { None }
-    }
+    // #[inline(always)]
+    // pub fn new(value: u8) -> Option<Self> {
+    //     if value < 25 { Some(MarkerShape(value)) } else { None }
+    // }
 
     #[inline(always)]
     pub fn as_u8(self) -> u8 {
