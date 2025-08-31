@@ -8,6 +8,20 @@ pub struct Grid {
     size: Vec2,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SparseCell {
+    pub position: Vec2,
+    pub cell: Cell,
+}
+
+#[derive(Debug, Clone)]
+pub struct Sparse {
+    pub occupied_cells: Vec<SparseCell>,
+    pub density: f32,
+    pub occupied_count: u16,
+    pub empty: Cell,
+}
+
 impl Grid {
     pub const MIN_SIZE: Vec2 = Vec2 { x: 1, y: 1 };
     pub const MAX_SIZE: Vec2 = Vec2 { x: 32, y: 32 };
@@ -64,25 +78,25 @@ impl Grid {
     pub fn get_cell(&self, p: Vec2) -> Cell {
         let size = self.size;
         assert!(self.is_valid_position(p), "Invalid grid position: {p}; size: {size}");
-        self.cells[(p.y as i32 * self.size.x as i32 + p.x as i32) as usize]
+        self.cells[(p.y as i32 * size.x as i32 + p.x as i32) as usize]
     }
 
     #[inline(always)]
     pub fn set_cell(&mut self, p: Vec2, c: Cell) {
         let size = self.size;
         assert!(self.is_valid_position(p), "Invalid grid position: {p}; size: {size}");
-        self.cells[(p.y as i32 * self.size.x as i32 + p.x as i32) as usize] = c;
+        self.cells[(p.y as i32 * size.x as i32 + p.x as i32) as usize] = c;
     }
 
     pub fn has_same_content(&self, other: &Grid) -> bool {
         if self.size != other.size {
             return false;
         }
-    
+
         if std::ptr::eq(&self.cells, &other.cells) {
             return true;
         }
-    
+
         self.cells == other.cells
     }
 
@@ -402,6 +416,48 @@ impl Grid {
                 }
             }
         }
+    }
+
+    pub(crate) fn sparse(&self, empty: Cell, threshold: f32) -> Option<Sparse> {
+        let (density, occupied_count) = self.calculate_density(empty);
+        if density >= threshold {
+            return None;
+        }
+
+        let occupied_cells = self.collect_occupied_cells(empty, occupied_count);
+
+        Some(Sparse {
+            occupied_cells,
+            density,
+            occupied_count,
+            empty,
+        })
+    }
+
+    pub fn calculate_density(&self, empty_cell: Cell) -> (f32, u16) {
+        let mut occupied: u16 = 0;
+        for cell in self.cells.iter() {
+            if *cell != empty_cell {
+                occupied += 1;
+            }
+        }
+        let density = occupied as f32 / self.cells.len() as f32;
+        (density, occupied)
+    }
+
+    pub(crate) fn collect_occupied_cells(&self, empty_cell: Cell, capacity: u16) -> Vec<SparseCell> {
+        let mut occupied_cells = Vec::<SparseCell>::with_capacity(capacity as usize);
+        let s = self.size;
+        for y in 0..s.y {
+            for x in 0..s.x {
+                let position = Vec2::new(x, y);
+                let cell = self.get_cell(position);
+                if cell != empty_cell {
+                    occupied_cells.push(SparseCell { position, cell });
+                }
+            }
+        }
+        occupied_cells
     }
 }
 

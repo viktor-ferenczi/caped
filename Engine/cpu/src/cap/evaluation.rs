@@ -1,7 +1,7 @@
 use crate::cap::cell::{Cell, Color, Marker};
 use crate::cap::evaluation::EvaluationResult::{MaxDepthExceeded, MaxIterationsReached, MaxStepsReached};
 use crate::cap::flag::Flag;
-use crate::cap::grid::Grid;
+use crate::cap::grid::{Grid, Sparse};
 use crate::cap::group::Group;
 use crate::cap::matches::Matches;
 use crate::cap::node::Node;
@@ -131,8 +131,8 @@ impl Program {
                 // Group is not configured to be repeated
                 return;
             }
-            
-            // Please see the note above where the checkpoint variables are defined 
+
+            // Please see the note above where the checkpoint variables are defined
             if state.step_count == checkpoint_step_count || state.grid.has_same_content(&checkpoint_grid) {
                 // Group halted
                 return;
@@ -163,6 +163,9 @@ impl Program {
         }
     }
 
+    // Optimization: Below this density the neighborhood is considered to be sparse
+    const NEIGHBORHOOD_DENSITY_THRESHOLD: f32 = 0.5;
+
     fn apply_rule(&self, rule: &Rule, state: &mut EvaluationState, node_index: u16) {
         let rule = if state.permutation_stack.is_empty() {
             rule
@@ -170,11 +173,16 @@ impl Program {
             &rule.apply_permutation_stack(&state.permutation_stack)
         };
 
+        // Optimization: Store sparse neighborhoods in a more efficient layout
+        // This happens AFTER the permutations are applied, because orientation can change it.
+        // FIXME: Optimize further by caching the sparse information for the grid by orientation.
+        let sparse_neighborhood = rule.neighborhood.sparse(Cell::UNCONSTRAINED, Self::NEIGHBORHOOD_DENSITY_THRESHOLD);
+
         // Rule repetition
         let repeat = rule.has_flag(Flag::Repeat);
         for _ in 0..state.options.max_repetitions {
-            if !rule.apply(state, node_index) {
-                // Rule halted
+            if !rule.apply(state, node_index, &sparse_neighborhood) {
+                // Rule halted if there has been no change to the grid
                 return;
             }
 
@@ -201,12 +209,13 @@ impl Rule {
         effective_rule
     }
 
-    pub fn apply(&self, state: &mut EvaluationState, node_index: u16) -> bool {
+    pub fn apply(&self, state: &mut EvaluationState, node_index: u16, sparse_neighborhood: &Option<Sparse>) -> bool {
         state.iteration_count += 1;
         if state.iteration_count >= state.options.max_iterations {
             state.result = MaxIterationsReached;
         }
 
+        // Debug/UI recording
         let record = state.options.record_steps || self.has_flag(Flag::RecordSteps);
         if record {
             state.matches.clear();
@@ -217,16 +226,27 @@ impl Rule {
         assert!(input.size().is_valid_grid_size());
         let mut output = input.clone();
 
-        // Loop over the target cells
+        // Flags
+        let invert = self.has_flag(Flag::Invert);
         let single = self.has_flag(Flag::Single);
+
+        // Need to find the matches and keep notice of any changes made to the target grid
         let mut matched = false;
         let mut changed = false;
+
+        // Loop over the target cells
         let ts = input.size();
         for ty in 0..ts.y {
             for tx in 0..ts.x {
                 let tp = Vec2::new(tx, ty);
-                let invert = self.has_flag(Flag::Invert);
-                if self.is_matching(&self.neighborhood, input, tp) != invert {
+
+                let matching = if let Some(sparse) = sparse_neighborhood {
+                    self.is_matching_sparse(&self.neighborhood, sparse, input, tp)
+                } else {
+                    self.is_matching(&self.neighborhood, input, tp)
+                };
+
+                if matching != invert {
                     matched = true;
                     changed = self.apply_to_target_cell(&mut output, tp) || changed;
                     if record {
@@ -237,6 +257,7 @@ impl Rule {
                     }
                 }
             }
+
             if single && matched {
                 break;
             }
@@ -258,10 +279,13 @@ impl Rule {
             }
         }
 
+        // If not changed, then it counts as an iteration, but not as a step
         if !changed {
+            // The current grid has NOT CHANGED
             return false;
         }
 
+        // Debug/UI recording
         if record {
             state.steps.push(Step {
                 input: input.clone(),
@@ -273,11 +297,16 @@ impl Rule {
             });
         }
 
+        // Store the output grid as the current one
         state.grid = output;
+
+        // Step counting
         state.step_count += 1;
         if state.step_count >= state.options.max_steps {
             state.result = MaxStepsReached;
         }
+
+        // The current grid HAS CHANGED
         true
     }
 
@@ -295,49 +324,57 @@ impl Rule {
                 if n == Cell::UNCONSTRAINED {
                     continue;
                 }
-
-                // Input position
-                let mut ip = op.add(np);
-                if self.has_flag(Flag::Wrap) {
-                    ip = ip.modulo(is);
-                } else if !input.is_valid_position(ip) {
-                    // Match outside the input grid
-                    if n == Cell::EMPTY {
-                        continue;
-                    }
+                if !self.is_matching_cell(input, is, op, np, n) {
                     return false;
-                }
-
-                // Input cell
-                let i = input.get_cell(ip);
-
-                // Check color
-                match n.color {
-                    Color::NONE => {}
-                    _ => {
-                        if i.color != n.color {
-                            return false;
-                        }
-                    }
-                }
-
-                // Check marker
-                match n.marker {
-                    Marker::NONE => {}
-                    Marker::MISSING => {
-                        if i.marker.is_present() {
-                            return false;
-                        }
-                    }
-                    _ => {
-                        if i.marker != n.marker {
-                            return false;
-                        }
-                    }
                 }
             }
         }
         true
+    }
+
+    #[inline(always)]
+    fn is_matching_sparse(&self, nb: &Grid, sparse: &Sparse, input: &Grid, tp: Vec2) -> bool {
+        // Loop over the rule cells (naive approach, will be optimized)
+        let is = input.size();
+        let ns = nb.size();
+        let op = tp.sub(ns.shr(1));
+        for sc in sparse.occupied_cells.iter() {
+            // Neighborhood cell
+            let np = sc.position;
+            if !self.is_matching_cell(input, is, op, np, sc.cell) {
+                return false;
+            }
+        }
+        true
+    }
+
+    #[inline(always)]
+    fn is_matching_cell(&self, input: &Grid, is: Vec2, op: Vec2, np: Vec2, n: Cell) -> bool {
+        // Input position
+        let mut ip = op.add(np);
+        if self.has_flag(Flag::Wrap) {
+            ip = ip.modulo(is);
+        } else if !input.is_valid_position(ip) {
+            // Cells outside the input grid are considered as empty
+            return n == Cell::EMPTY;
+        }
+
+        // Match with the input cell
+        let i = input.get_cell(ip);
+        (
+            // Check color
+            match n.color {
+                Color::NONE => true,
+                _ => i.color == n.color,
+            }
+        ) && (
+            // Check marker
+            match n.marker {
+                Marker::NONE => true,
+                Marker::MISSING => !i.marker.is_present(),
+                _ => i.marker == n.marker,
+            }
+        )
     }
 
     #[inline(always)]
