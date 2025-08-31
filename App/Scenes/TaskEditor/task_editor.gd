@@ -134,6 +134,14 @@ func run_and_reload() -> void:
 func reload_group_or_rule():
 	var node := task.program.get_selected_node()
 	
+	# Null check required because of call stack:
+	# > reload_group_or_rule
+	# > _on_program_tree_rule_selected
+	# > notify_rule_selected
+	# > _on_item_selected	
+	if node == null:
+		return
+	
 	if node is Group:
 		rule_editor.unload()	
 		if node.is_root or not node.enabled:
