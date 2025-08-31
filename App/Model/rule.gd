@@ -266,18 +266,18 @@ func pad(grid: Grid) -> Grid:
 	var sz := Vector2i(grid.size)
 	var offset : =Vector2i.ZERO
 	
-	if sz.x < 31 and not grid.has_empty_left_edge():
+	if sz.x < 32 and not grid.has_empty_left_edge():
 		sz.x += 1
 		offset.x += 1
 		
-	if sz.x < 31 and not grid.has_empty_right_edge():
+	if sz.x < 32 and not grid.has_empty_right_edge():
 		sz.x += 1
 
-	if sz.y < 31 and not grid.has_empty_top_edge():
+	if sz.y < 32 and not grid.has_empty_top_edge():
 		sz.y += 1
 		offset.y += 1
 		
-	if sz.y < 31 and not grid.has_empty_bottom_edge():
+	if sz.y < 32 and not grid.has_empty_bottom_edge():
 		sz.y += 1
 
 	if sz == grid.size:
