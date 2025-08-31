@@ -109,6 +109,8 @@ func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	var constraints := get_constraints()
 	
 	for iteration in range(Application.max_iteration_count + 1):
+		evaluator.iteration_count += 1
+		
 		var previous := grid
 		var result = apply_with_cache(grid, constraints)
 		
@@ -331,9 +333,13 @@ class ApplicationCache:
 	func lookup(key: String) -> ApplyResult:
 		return cache.get(key)
 		
+	func clear() -> void:
+		cache.clear()
+		cache_size = 0
+		
 	func store(key: String, result: ApplyResult):
 		if cache_size > Application.max_rule_application_cache_size:
-			clean()
+			cleanup()
 		
 		var size := 256
 		if result.matched:
@@ -349,7 +355,7 @@ class ApplicationCache:
 			@warning_ignore("integer_division")
 			print("Evaluation cache: %d items, %d MB, avg %d B/item" % [len(cache), cache_size >> 20, cache_size / max(1, len(cache))])
 
-	func clean():
+	func cleanup():
 		if Application.DEBUG:
 			print("Evaluation cache before cleanup:")
 			@warning_ignore("integer_division")

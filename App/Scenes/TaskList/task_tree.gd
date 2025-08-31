@@ -7,6 +7,7 @@ signal task_activated(task: Task)
 var first_load = true
 var root_item: TreeItem
 var current_source: int = -1
+var taskset_filename: String
 var tasks: Dictionary[String, Task] = {}
 var items: Dictionary[String, TreeItem] = {}
 var best_program_complexities: Dictionary[String, int] = {}
@@ -95,6 +96,7 @@ func select_task(tid: String) -> void:
 func load_taskset(filename: String):
 	tasks.clear()
 	
+	taskset_filename = filename
 	var text := FileAccess.get_file_as_string("res://Resources/Data/TaskSets/" + filename)
 	var data: Dictionary = JSON.parse_string(text)
 	
@@ -201,3 +203,57 @@ func _on_item_activated() -> void:
 	var tree_item := get_selected()
 	var tid := tree_item.get_metadata(0) as String
 	task_activated.emit(tasks[tid])
+
+
+func run_tests() -> void:
+	print('Testing on the example programs in %s mode:' % ("DEBUG" if Application.DEBUG else "RELEASE"))
+	
+	var tids: Array[String] = []
+	for task: Task in tasks.values():
+		if task.program != null and task.has_example():
+			tids.push_back(task.tid)
+		
+	tids.sort()
+	var count = len(tids)
+	
+	var failed_task = null
+	var complexities_good := true
+	var total_duration := 0
+	for tid in tids:
+		var task := tasks[tid]
+		if not task.try_load_example():
+			assert(false, "Impossible")
+			
+		var program := task.program
+		var stored_complexity = program.complexity
+		program.calculate_complexity()
+		if program.complexity != stored_complexity:
+			print("- %s: ERROR: Failed to recalculate complexity" % task.tid)
+			complexities_good = false
+			
+		Rule.cache.clear()
+		
+		var started := Time.get_ticks_msec()
+		var task_evaluator := TaskEvaluator.new()
+		task_evaluator.evaluate(task)
+		var finished := Time.get_ticks_msec()
+		var duration := finished - started
+		total_duration += duration
+	
+		if task_evaluator.solved:
+			var ic := task_evaluator.get_total_iteration_count()
+			print("- %s: PASSED in %5dms, %4.3fms/iteration, %6d iterations" % [task.tid, duration, float(duration) / ic, ic])
+		else:
+			print("- %s: FAILED" % task.tid)
+			failed_task = task
+			
+	print("%d tasks in %dms" % [count, total_duration])
+	print("%d ms/task" % (total_duration / max(1, count)))
+		
+	if failed_task == null:
+		if complexities_good:
+			print('PASSED')
+		else:
+			print('FAILED: Complexity calculation is wrong')
+
+	load_taskset(taskset_filename)

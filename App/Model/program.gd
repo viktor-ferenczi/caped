@@ -71,7 +71,7 @@ func calculate_complexity() -> void:
 	var cc = ComplexityCalculation.new()
 	cc.count_colors_and_markers(root)
 	complexity = int(ceil(root.sum_complexity(cc)))
-	if Application.DEBUG:
+	if Application.TRACE:
 		print("Complexity: %d" % complexity)
 
 

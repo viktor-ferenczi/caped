@@ -13,7 +13,10 @@ var sort_column: int
 var sort_reverse: bool
 
 @onready var row_count_label := $RowCount
+@onready var test_button := $Test
 
+func _ready() -> void:
+	test_button.visible = Application.DEBUG
 
 func is_task_visible(task: Task) -> bool:
 	if size_kind != 0 and size_kind != task.size_kind:

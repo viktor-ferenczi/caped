@@ -48,3 +48,12 @@ func find_sample_evaluator_by_sample(sample: Sample) -> SampleEvaluator:
 			return evaluator
 			
 	return null
+
+
+func get_total_iteration_count() -> int:
+	var ic := 0
+	for se in train_evaluators:
+		ic += se.iteration_count
+	for se in test_evaluators:
+		ic += se.iteration_count
+	return ic

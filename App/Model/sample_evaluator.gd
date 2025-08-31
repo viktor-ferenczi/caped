@@ -4,6 +4,7 @@ class_name SampleEvaluator
 var sample: Sample
 var permutation_stack: Array[Permutation] = []
 var node_evals: Dictionary[int, Array] = {}  # Dictionary[int, Array[Evaluation]]
+var iteration_count: int
 var reached_maximum_iteration: bool
 var solved: bool
 
