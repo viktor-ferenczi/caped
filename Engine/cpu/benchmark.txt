@@ -1,290 +1,290 @@
 Benchmarking sample: 00576224-0-0
 Iterations: 448
-Iteration: 5.776µs
-Duration: 2.588054ms
+Iteration: 1.294µs
+Duration: 579.899µs
 ---
 Benchmarking sample: 00576224-0-1
 Iterations: 448
-Iteration: 5.797µs
-Duration: 2.597384ms
+Iteration: 1.297µs
+Duration: 581.229µs
 ---
 Benchmarking sample: 00576224-0-2
 Iterations: 448
-Iteration: 5.788µs
-Duration: 2.593464ms
+Iteration: 1.299µs
+Duration: 582.37µs
 ---
 Benchmarking sample: 007bbfb7-0-0
 Iterations: 727
-Iteration: 47.086µs
-Duration: 34.231796ms
+Iteration: 5.485µs
+Duration: 3.988176ms
 ---
 Benchmarking sample: 007bbfb7-0-1
 Iterations: 727
-Iteration: 46.928µs
-Duration: 34.117076ms
+Iteration: 5.586µs
+Duration: 4.061625ms
 ---
 Benchmarking sample: 007bbfb7-0-2
 Iterations: 727
-Iteration: 46.937µs
-Duration: 34.123856ms
+Iteration: 5.573µs
+Duration: 4.052196ms
 ---
 Benchmarking sample: 007bbfb7-0-3
 Iterations: 727
-Iteration: 47.037µs
-Duration: 34.196327ms
+Iteration: 5.502µs
+Duration: 4.000455ms
 ---
 Benchmarking sample: 007bbfb7-0-4
 Iterations: 727
-Iteration: 47.438µs
-Duration: 34.487536ms
+Iteration: 5.569µs
+Duration: 4.049106ms
 ---
 Benchmarking sample: 007bbfb7-0-5
 Iterations: 727
-Iteration: 47.054µs
-Duration: 34.208467ms
+Iteration: 5.583µs
+Duration: 4.059345ms
 ---
 Benchmarking sample: 009d5c81-0-0
 Iterations: 42
-Iteration: 54.34µs
-Duration: 2.282284ms
+Iteration: 18.021µs
+Duration: 756.91µs
 ---
 Benchmarking sample: 009d5c81-0-1
 Iterations: 42
-Iteration: 53.533µs
-Duration: 2.248394ms
+Iteration: 17.945µs
+Duration: 753.719µs
 ---
 Benchmarking sample: 009d5c81-0-2
 Iterations: 42
-Iteration: 53.497µs
-Duration: 2.246884ms
+Iteration: 17.991µs
+Duration: 755.64µs
 ---
 Benchmarking sample: 009d5c81-0-3
 Iterations: 42
-Iteration: 53.58µs
-Duration: 2.250394ms
+Iteration: 17.973µs
+Duration: 754.899µs
 ---
 Benchmarking sample: 009d5c81-0-4
 Iterations: 42
-Iteration: 53.449µs
-Duration: 2.244884ms
+Iteration: 17.993µs
+Duration: 755.719µs
 ---
 Benchmarking sample: 009d5c81-0-5
 Iterations: 42
-Iteration: 53.635µs
-Duration: 2.252673ms
+Iteration: 17.801µs
+Duration: 747.67µs
 ---
 Benchmarking sample: 00d62c1b-0-0
 Iterations: 35
-Iteration: 37.241µs
-Duration: 1.303452ms
+Iteration: 8.115µs
+Duration: 284.049µs
 ---
 Benchmarking sample: 00d62c1b-0-1
 Iterations: 39
-Iteration: 31.782µs
-Duration: 1.239502ms
+Iteration: 8.388µs
+Duration: 327.17µs
 ---
 Benchmarking sample: 00d62c1b-0-2
 Iterations: 35
-Iteration: 38.023µs
-Duration: 1.330822ms
+Iteration: 8.093µs
+Duration: 283.289µs
 ---
 Benchmarking sample: 00d62c1b-0-3
 Iterations: 63
-Iteration: 104.726µs
-Duration: 6.59779ms
+Iteration: 30.746µs
+Duration: 1.937037ms
 ---
 Benchmarking sample: 00d62c1b-0-4
 Iterations: 19
-Iteration: 10.669µs
-Duration: 202.721µs
+Iteration: 3.277µs
+Duration: 62.27µs
 ---
 Benchmarking sample: 00d62c1b-0-5
 Iterations: 67
-Iteration: 104.247µs
-Duration: 6.984591ms
+Iteration: 30.944µs
+Duration: 2.073278ms
 ---
 Benchmarking sample: 00dbd492-0-0
 Iterations: 50
-Iteration: 56.411µs
-Duration: 2.820554ms
+Iteration: 14.679µs
+Duration: 733.999µs
 ---
 Benchmarking sample: 00dbd492-0-1
 Iterations: 34
-Iteration: 21.062µs
-Duration: 716.131µs
+Iteration: 5.843µs
+Duration: 198.69µs
 ---
 Benchmarking sample: 00dbd492-0-2
 Iterations: 46
-Iteration: 42.969µs
-Duration: 1.976594ms
+Iteration: 11.078µs
+Duration: 509.589µs
 ---
 Benchmarking sample: 00dbd492-0-3
 Iterations: 30
-Iteration: 13.273µs
-Duration: 398.19µs
+Iteration: 3.661µs
+Duration: 109.84µs
 ---
 Benchmarking sample: 00dbd492-0-4
 Iterations: 66
-Iteration: 99.822µs
-Duration: 6.58829ms
+Iteration: 25.148µs
+Duration: 1.659798ms
 ---
 Benchmarking sample: 017c7c7b-0-0
 Iterations: 34
-Iteration: 7.405µs
-Duration: 251.79µs
+Iteration: 2.605µs
+Duration: 88.59µs
 ---
 Benchmarking sample: 017c7c7b-0-1
 Iterations: 41
-Iteration: 7.593µs
-Duration: 311.34µs
+Iteration: 2.535µs
+Duration: 103.969µs
 ---
 Benchmarking sample: 017c7c7b-0-2
 Iterations: 41
-Iteration: 7.08µs
-Duration: 290.28µs
+Iteration: 2.422µs
+Duration: 99.31µs
 ---
 Benchmarking sample: 017c7c7b-0-3
 Iterations: 41
-Iteration: 7.417µs
-Duration: 304.13µs
+Iteration: 2.5µs
+Duration: 102.529µs
 ---
 Benchmarking sample: 025d127b-0-0
 Iterations: 93
-Iteration: 16.588µs
-Duration: 1.542743ms
+Iteration: 4.702µs
+Duration: 437.3µs
 ---
 Benchmarking sample: 025d127b-0-1
 Iterations: 93
-Iteration: 28.105µs
-Duration: 2.613804ms
+Iteration: 7.882µs
+Duration: 733.059µs
 ---
 Benchmarking sample: 025d127b-0-2
 Iterations: 96
-Iteration: 22.582µs
-Duration: 2.167924ms
+Iteration: 6.36µs
+Duration: 610.639µs
 ---
 Benchmarking sample: 03560426-0-0
 Iterations: 1257
-Iteration: 26.405µs
-Duration: 33.191855ms
+Iteration: 7.907µs
+Duration: 9.939199ms
 ---
 Benchmarking sample: 03560426-0-1
 Iterations: 1390
-Iteration: 26.823µs
-Duration: 37.284152ms
+Iteration: 8.044µs
+Duration: 11.182018ms
 ---
 Benchmarking sample: 03560426-0-2
 Iterations: 1296
-Iteration: 26.425µs
-Duration: 34.247716ms
+Iteration: 7.893µs
+Duration: 10.229799ms
 ---
 Benchmarking sample: 03560426-0-3
 Iterations: 1384
-Iteration: 26.798µs
-Duration: 37.088591ms
+Iteration: 8.042µs
+Duration: 11.130797ms
 ---
 Benchmarking sample: 05a7bcf2-0-0
 Iterations: 165
-Iteration: 206.948µs
-Duration: 34.146456ms
+Iteration: 57.898µs
+Duration: 9.55324ms
 ---
 Benchmarking sample: 05a7bcf2-0-1
 Iterations: 167
-Iteration: 206.77µs
-Duration: 34.530727ms
+Iteration: 58.286µs
+Duration: 9.733789ms
 ---
 Benchmarking sample: 05a7bcf2-0-2
 Iterations: 158
-Iteration: 200.332µs
-Duration: 31.652552ms
+Iteration: 57.618µs
+Duration: 9.10377ms
 ---
 Benchmarking sample: 05a7bcf2-0-3
 Iterations: 194
-Iteration: 215.794µs
-Duration: 41.864209ms
+Iteration: 58.746µs
+Duration: 11.396867ms
 ---
 Benchmarking sample: 06df4c85-0-0
 Iterations: 1624
-Iteration: 109.715µs
-Duration: 178.178564ms
+Iteration: 32.382µs
+Duration: 52.589212ms
 ---
 Benchmarking sample: 06df4c85-0-1
 Iterations: 1544
-Iteration: 83.413µs
-Duration: 128.789932ms
+Iteration: 24.707µs
+Duration: 38.148307ms
 ---
 Benchmarking sample: 06df4c85-0-2
 Iterations: 1562
-Iteration: 109.554µs
-Duration: 171.123642ms
+Iteration: 32.566µs
+Duration: 50.868874ms
 ---
 Benchmarking sample: 06df4c85-0-3
 Iterations: 1597
-Iteration: 139.738µs
-Duration: 223.163138ms
+Iteration: 41.244µs
+Duration: 65.867157ms
 ---
 Benchmarking sample: 09629e4f-0-0
 Iterations: 699
-Iteration: 39.773µs
-Duration: 27.801526ms
+Iteration: 9.154µs
+Duration: 6.399223ms
 ---
 Benchmarking sample: 09629e4f-0-1
 Iterations: 699
-Iteration: 39.702µs
-Duration: 27.751966ms
+Iteration: 9.131µs
+Duration: 6.383253ms
 ---
 Benchmarking sample: 09629e4f-0-2
 Iterations: 699
-Iteration: 39.811µs
-Duration: 27.828336ms
+Iteration: 9.164µs
+Duration: 6.406123ms
 ---
 Benchmarking sample: 09629e4f-0-3
 Iterations: 699
-Iteration: 39.782µs
-Duration: 27.808046ms
+Iteration: 9.175µs
+Duration: 6.413853ms
 ---
 Benchmarking sample: 09629e4f-0-4
 Iterations: 699
-Iteration: 39.753µs
-Duration: 27.787886ms
+Iteration: 9.16µs
+Duration: 6.403503ms
 ---
 Benchmarking sample: 09c534e7-0-0
 Iterations: 936
-Iteration: 111.24µs
-Duration: 104.121302ms
+Iteration: 26.804µs
+Duration: 25.088903ms
 ---
 Benchmarking sample: 09c534e7-0-1
 Iterations: 994
-Iteration: 238.199µs
-Duration: 236.769961ms
+Iteration: 59.134µs
+Duration: 58.779285ms
 ---
 Benchmarking sample: 09c534e7-0-2
 Iterations: 962
-Iteration: 90.25µs
-Duration: 86.820593ms
+Iteration: 22.198µs
+Duration: 21.354967ms
 ---
 Benchmarking sample: 09c534e7-0-3
 Iterations: 1234
-Iteration: 238.873µs
-Duration: 294.770467ms
+Iteration: 61.619µs
+Duration: 76.038227ms
 ---
 Benchmarking sample: 0a1d4ef5-0-0
 Iterations: 1376
-Iteration: 202.41µs
-Duration: 278.516291ms
+Iteration: 62.018µs
+Duration: 85.337018ms
 ---
 Benchmarking sample: 0a1d4ef5-0-1
 Iterations: 1471
-Iteration: 202.457µs
-Duration: 297.814654ms
+Iteration: 62.723µs
+Duration: 92.265761ms
 ---
 Benchmarking sample: 0a1d4ef5-0-2
 Iterations: 1489
-Iteration: 202.421µs
-Duration: 301.405659ms
+Iteration: 62.163µs
+Duration: 92.56123ms
 ---
 Benchmarking sample: 0a1d4ef5-0-3
 Iterations: 1659
-Iteration: 203.881µs
-Duration: 338.239811ms
+Iteration: 62.38µs
+Duration: 103.489829ms
 ---

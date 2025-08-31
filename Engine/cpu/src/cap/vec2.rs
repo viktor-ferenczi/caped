@@ -23,11 +23,6 @@ impl Vec2 {
     }
 
     #[inline(always)]
-    pub fn neg(self) -> Self {
-        Self { x: -self.x, y: -self.y }
-    }
-
-    #[inline(always)]
     pub fn is_valid_grid_size(self) -> bool {
         self.x > 0 && self.x <= 32 && self.y > 0 && self.y <= 32
     }
@@ -83,6 +78,11 @@ impl Vec2 {
             x: self.x >> bits,
             y: self.y >> bits,
         }
+    }
+
+    #[inline(always)]
+    pub fn neg(self) -> Self {
+        Self { x: -self.x, y: -self.y }
     }
 }
 

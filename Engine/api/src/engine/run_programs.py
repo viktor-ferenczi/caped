@@ -67,8 +67,7 @@ def show_response(tid: str, sample_index: int, sample_input: Grid, sample_output
 
     for step_index, step in enumerate(steps):
         if step.input.shape == step.output.shape and np.all(step.input == step.output):
-            continue
-        print(f'ERROR: Step [{step_index}] makes no change to the grid, but was still recorded as a step. This should not happen:')
+            print(f'ERROR: Step [{step_index}] makes no change to the grid, but was still recorded as a step. This should not happen:')
         print_step(step)
         break
 
@@ -82,12 +81,12 @@ def show_response(tid: str, sample_index: int, sample_input: Grid, sample_output
     renderer.grid32(sample_output)
     renderer.grid32(actual_output)
 
-    def render_steps(s: List[Step]):
+    def render_steps(step_list: List[Step]):
         renderer.next_row()
         renderer.next_row()
         renderer.next_row()
 
-        for step in steps[:50]:
+        for step in step_list:
             renderer.grid(step.input)
             renderer.grid(step.output)
             renderer.separator(max(step.input.shape[0], step.output.shape[0]))

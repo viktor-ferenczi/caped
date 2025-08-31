@@ -13,57 +13,85 @@ mod tests {
     use crate::utils::conversion::convert_binary;
     use std::collections::BTreeSet;
     use std::io::Error;
-    use std::{env, fs};
     use std::time::{Duration, Instant};
+    use std::{env, fs};
 
     const TEST_DATA_DIR: &str = "test_data";
 
     #[rustfmt::skip]
-    const TEST_ORIENTATIONS: [u8; 32] = [
-    	1, 2, 3, 4,
-        4, 1, 2, 3,
-        3, 4, 1, 2,
-        2, 3, 4, 1,
-        // --------
-        2, 1, 4, 3,
-        3, 2, 1, 4,
-        4, 3, 2, 1,
-        1, 4, 3, 2,
-    ];
+    const CORRECT_ORIENTATIONS: &'static str = "\
+1  •  2  |  1↖ •• 2↗ 
+•  0  •  |  •• 0X •• 
+4  •  3  |  4↙ •• 3↘ 
+
+4  •  1  |  4↖ •• 1↗ 
+•  0  •  |  •• 0X •• 
+3  •  2  |  3↙ •• 2↘ 
+
+3  •  4  |  3↖ •• 4↗ 
+•  0  •  |  •• 0X •• 
+2  •  1  |  2↙ •• 1↘ 
+
+2  •  3  |  2↖ •• 3↗ 
+•  0  •  |  •• 0X •• 
+1  •  4  |  1↙ •• 4↘ 
+
+2  •  1  |  2↖ •• 1↗ 
+•  0  •  |  •• 0X •• 
+3  •  4  |  3↙ •• 4↘ 
+
+3  •  2  |  3↖ •• 2↗ 
+•  0  •  |  •• 0X •• 
+4  •  1  |  4↙ •• 1↘ 
+
+4  •  3  |  4↖ •• 3↗ 
+•  0  •  |  •• 0X •• 
+1  •  2  |  1↙ •• 2↘ 
+
+1  •  4  |  1↖ •• 4↗ 
+•  0  •  |  •• 0X •• 
+2  •  3  |  2↙ •• 3↘ 
+";
 
     #[test]
-    fn test_reorientation() {
-        let t = TEST_ORIENTATIONS;
+    fn test_permutation() {
+        let s = 3;
+        let mut original = Grid::create(Vec2::new(s, s), Cell::UNCONSTRAINED);
 
-        for size in 0..1 {
-            for orientation in 0..8 {
-                eprintln!("Orientation: {}", orientation);
+        original.set_cell(Vec2::new(1, 1), Cell::from_u8_pair(0, 23).unwrap());
 
-                let s = 3 + 2 * size;
-                let h = s >> 1;
-                let m = s - 1;
-                let z = 0; // Because of IDE alignment issues when 0 is used (RustRover)
+        original.set_cell(Vec2::new(0, 0), Cell::from_u8_pair(1, 1 * 25 + 14).unwrap());
+        original.set_cell(Vec2::new(2, 0), Cell::from_u8_pair(2, 2 * 25 + 15).unwrap());
+        original.set_cell(Vec2::new(2, 2), Cell::from_u8_pair(3, 3 * 25 + 17).unwrap());
+        original.set_cell(Vec2::new(0, 2), Cell::from_u8_pair(4, 4 * 25 + 16).unwrap());
 
-                let mut g = Grid::create(Vec2::new(s, s), Cell::EMPTY);
+        println!("Size: {}x{}", s, s);
+        println!("");
+        println!("Original:");
+        println!("{}", original);
 
-                g.set_cell(Vec2::new(h, h), Cell::from_u8_pair(9, 99).unwrap());
+        let mut verification: Vec<String> = vec![];
+        for orientation in 0..8 {
+            let mut rule = Rule::new(0, original.clone(), Cell::EMPTY);
 
-                g.set_cell(Vec2::new(z, z), Cell::from_u8_pair(1, 21).unwrap());
-                g.set_cell(Vec2::new(m, z), Cell::from_u8_pair(2, 22).unwrap());
-                g.set_cell(Vec2::new(m, m), Cell::from_u8_pair(3, 23).unwrap());
-                g.set_cell(Vec2::new(z, m), Cell::from_u8_pair(4, 24).unwrap());
+            let permutation = Permutation {
+                a: Cell::EMPTY,
+                b: Cell::EMPTY,
+                orientation: Orientation::from_u8(orientation).unwrap(),
+            };
 
-                g.reorient(Orientation::from_u8(orientation).unwrap());
+            rule.apply_permutation(&permutation);
 
-                assert_eq!(g.get_cell(Vec2::new(h, h)), Cell::from_u8_pair(9, 99).unwrap());
+            let reoriented = rule.conditions_to_grid();
 
-                let i = 4 * orientation as usize;
-                assert_eq!(g.get_cell(Vec2::new(z, z)), Cell::from_u8_pair(t[i + 0], 20 + t[i + 0]).unwrap());
-                assert_eq!(g.get_cell(Vec2::new(m, z)), Cell::from_u8_pair(t[i + 1], 20 + t[i + 1]).unwrap());
-                assert_eq!(g.get_cell(Vec2::new(m, m)), Cell::from_u8_pair(t[i + 2], 20 + t[i + 2]).unwrap());
-                assert_eq!(g.get_cell(Vec2::new(z, m)), Cell::from_u8_pair(t[i + 3], 20 + t[i + 3]).unwrap());
-            }
+            println!("Reoriented [{}]:", orientation);
+            println!("{}", reoriented);
+
+            verification.push(format!("{}", reoriented))
         }
+
+        let verification = verification.join("\n");
+        assert_eq!(verification.trim_end(), CORRECT_ORIENTATIONS.trim_end());
     }
 
     #[test]
@@ -89,47 +117,47 @@ mod tests {
             }),
             // 2..8: Rules
             // Unconstrained rule, output does nothing => no change, only matches
-            Node::Rule(Rule {
-                flags: Flag::RuleType as u16,
-                neighborhood: Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(0xf, 0xff).unwrap()),
-                output: Cell::from_u8_pair(0xf, 0xff).unwrap(),
-            }),
+            Node::Rule(Rule::new(
+                Flag::RuleType as u16,
+                Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(0xf, 0xff).unwrap()),
+                Cell::from_u8_pair(0xf, 0xff).unwrap(),
+            )),
             // Rule does not match anywhere => no change, no matches
-            Node::Rule(Rule {
-                flags: Flag::RuleType as u16,
-                neighborhood: Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(0xf, 234).unwrap()),
-                output: Cell::from_u8_pair(7, 77).unwrap(),
-            }),
+            Node::Rule(Rule::new(
+                Flag::RuleType as u16,
+                Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(0xf, 234).unwrap()),
+                Cell::from_u8_pair(7, 77).unwrap(),
+            )),
             // Color 5 => 4, single match
-            Node::Rule(Rule {
-                flags: Flag::RuleType as u16 | Flag::Single as u16,
-                neighborhood: Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(5, 0xff).unwrap()),
-                output: Cell::from_u8_pair(4, 0xff).unwrap(),
-            }),
+            Node::Rule(Rule::new(
+                Flag::RuleType as u16 | Flag::Single as u16,
+                Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(5, 0xff).unwrap()),
+                Cell::from_u8_pair(4, 0xff).unwrap(),
+            )),
             // Marker 24 => 23
-            Node::Rule(Rule {
-                flags: Flag::RuleType as u16,
-                neighborhood: Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(0xf, 24).unwrap()),
-                output: Cell::from_u8_pair(0xf, 23).unwrap(),
-            }),
+            Node::Rule(Rule::new(
+                Flag::RuleType as u16,
+                Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(0xf, 24).unwrap()),
+                Cell::from_u8_pair(0xf, 23).unwrap(),
+            )),
             // Color empty => 9
-            Node::Rule(Rule {
-                flags: Flag::RuleType as u16,
-                neighborhood: Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(0xe, 0xff).unwrap()),
-                output: Cell::from_u8_pair(9, 24).unwrap(),
-            }),
+            Node::Rule(Rule::new(
+                Flag::RuleType as u16,
+                Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(0xe, 0xff).unwrap()),
+                Cell::from_u8_pair(9, 24).unwrap(),
+            )),
             // Color 4 without marker => color 6 marker 22
-            Node::Rule(Rule {
-                flags: Flag::RuleType as u16,
-                neighborhood: Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(4, 0xfe).unwrap()),
-                output: Cell::from_u8_pair(6, 22).unwrap(),
-            }),
+            Node::Rule(Rule::new(
+                Flag::RuleType as u16,
+                Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(4, 0xfe).unwrap()),
+                Cell::from_u8_pair(6, 22).unwrap(),
+            )),
             // Color 5 and marker 23 => color 8 and delete marker
-            Node::Rule(Rule {
-                flags: Flag::RuleType as u16,
-                neighborhood: Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(5, 23).unwrap()),
-                output: Cell::from_u8_pair(8, 0xfd).unwrap(),
-            }),
+            Node::Rule(Rule::new(
+                Flag::RuleType as u16,
+                Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(5, 23).unwrap()),
+                Cell::from_u8_pair(8, 0xfd).unwrap(),
+            )),
         ];
 
         let permutations = vec![];

@@ -1,6 +1,6 @@
-use crate::cap::cell::{Cell, Color, Marker, MarkerShape};
-use crate::cap::permutation::Orientation;
+use crate::cap::cell::Cell;
 use crate::cap::vec2::Vec2;
+use std::fmt::{Display, Formatter, Write};
 
 #[derive(Debug, Clone)]
 pub struct Grid {
@@ -9,6 +9,10 @@ pub struct Grid {
 }
 
 impl Grid {
+    const COLORS: &'static str = r"0123456789abcde•"; // 0..0xf
+    const MARKER_SHAPES: &'static str = r"0123456789←→↑↓↖↗↙↘-|+/\XO"; // 0..24
+    const MARKER_SPECIALS: &'static str = r"ABCDM•"; // 250..255
+
     pub const MIN_SIZE: Vec2 = Vec2 { x: 1, y: 1 };
     pub const MAX_SIZE: Vec2 = Vec2 { x: 32, y: 32 };
 
@@ -64,25 +68,25 @@ impl Grid {
     pub fn get_cell(&self, p: Vec2) -> Cell {
         let size = self.size;
         assert!(self.is_valid_position(p), "Invalid grid position: {p}; size: {size}");
-        self.cells[(p.y as i32 * self.size.x as i32 + p.x as i32) as usize]
+        self.cells[(p.y as i32 * size.x as i32 + p.x as i32) as usize]
     }
 
     #[inline(always)]
     pub fn set_cell(&mut self, p: Vec2, c: Cell) {
         let size = self.size;
         assert!(self.is_valid_position(p), "Invalid grid position: {p}; size: {size}");
-        self.cells[(p.y as i32 * self.size.x as i32 + p.x as i32) as usize] = c;
+        self.cells[(p.y as i32 * size.x as i32 + p.x as i32) as usize] = c;
     }
 
     pub fn has_same_content(&self, other: &Grid) -> bool {
         if self.size != other.size {
             return false;
         }
-    
+
         if std::ptr::eq(&self.cells, &other.cells) {
             return true;
         }
-    
+
         self.cells == other.cells
     }
 
@@ -102,235 +106,6 @@ impl Grid {
             }
         }
         true
-    }
-
-    pub fn reorient(&mut self, o: Orientation) {
-        let v = o.as_u8();
-        match v {
-            0 => {
-                // Identity
-            }
-            1 => {
-                // CW 90'
-                self.transpose();
-                self.mirror_x();
-            }
-            2 => {
-                // CW 180'
-                self.mirror_x();
-                self.mirror_y();
-            }
-            3 => {
-                // CW 270'
-                self.transpose();
-                self.mirror_y();
-            }
-            4 => {
-                // Mirror X
-                self.mirror_x();
-            }
-            5 => {
-                // Mirror X + CW 90'
-                self.transpose();
-                self.mirror_x();
-                self.mirror_y();
-            }
-            6 => {
-                // Mirror X + CW 180'
-                self.mirror_y();
-            }
-            7 => {
-                // Mirror X + CW 270'
-                self.transpose();
-            }
-            _ => panic!("Invalid orientation value: {v}"),
-        }
-    }
-
-    fn transpose(&mut self) {
-        let s = self.size;
-        assert_eq!(s.x, s.y, "Transpose works only on square shaped grids");
-
-        for y in 0..s.y {
-            for x in 0..s.x {
-                if x <= y {
-                    // Process only half of the grid, otherwise it will flip everything back!
-                    continue;
-                }
-
-                let ap = Vec2::new(x, y);
-                let bp = Vec2::new(y, x);
-
-                let ac = self.get_cell(ap);
-                let bc = self.get_cell(bp);
-
-                self.set_cell(ap, bc);
-                self.set_cell(bp, ac);
-            }
-        }
-    }
-
-    fn mirror_x(&mut self) {
-        let s = self.size;
-        let m = s.x - 1;
-        let h = s.x >> 1;
-
-        for y in 0..s.y {
-            // Process only half of the grid, otherwise it will flip everything back!
-            for x in 0..h {
-                let ap = Vec2::new(x, y);
-                let bp = Vec2::new(m - x, y);
-
-                let ac = self.get_cell(ap);
-                let bc = self.get_cell(bp);
-
-                self.set_cell(ap, bc);
-                self.set_cell(bp, ac);
-            }
-        }
-    }
-
-    fn mirror_y(&mut self) {
-        let s = self.size;
-        let m = s.y - 1;
-        let h = s.y >> 1;
-
-        for y in 0..h {
-            for x in 0..s.x {
-                let ap = Vec2::new(x, y);
-                let bp = Vec2::new(x, m - y);
-
-                let ac = self.get_cell(ap);
-                let bc = self.get_cell(bp);
-
-                self.set_cell(ap, bc);
-                self.set_cell(bp, ac);
-            }
-        }
-    }
-
-    // Keep this in sync with what is printed out by draw_grid_cells.py
-    #[rustfmt::skip]
-    const MARKER_ROTATIONS: [u8; 200] = [
-    	0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24,
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 11, 10, 15, 17, 14, 16, 19, 18, 20, 22, 21, 23, 24,
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 13, 12, 17, 16, 15, 14, 18, 19, 20, 21, 22, 23, 24,
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 12, 10, 11, 16, 14, 17, 15, 19, 18, 20, 22, 21, 23, 24,
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 12, 13, 15, 14, 17, 16, 18, 19, 20, 22, 21, 23, 24,
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 13, 12, 11, 10, 17, 15, 16, 14, 19, 18, 20, 21, 22, 23, 24,
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 12, 16, 17, 14, 15, 18, 19, 20, 22, 21, 23, 24,
-        0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 10, 11, 14, 16, 15, 17, 19, 18, 20, 21, 22, 23, 24,
-    ];
-
-    #[inline(always)]
-    pub fn reorient_marker(m: Marker, o: Orientation) -> Option<Marker> {
-        let c = m.color()?;
-        let s = m.shape()?;
-        let r = MarkerShape::new(Self::MARKER_ROTATIONS[(o.as_u8() * 25 + s.as_u8()) as usize])?;
-        Some(Marker::from_shape_and_color(r, c))
-    }
-
-    pub fn reorient_markers(&mut self, o: Orientation) {
-        let count = self.cell_count() as usize;
-        for i in 0..count {
-            let mut cell = self.cells[i];
-            let original = cell;
-            if let Some(marker) = Self::reorient_marker(cell.marker, o) {
-                cell.marker = marker;
-                if cell != original {
-                    self.cells[i] = cell;
-                }
-            }
-        }
-    }
-
-    pub fn swap_marker_colors(&mut self, c1: Color, c2: Color) {
-        let count = self.cell_count() as usize;
-        for i in 0..count {
-            let mut cell = self.cells[i];
-            let original = cell;
-            cell.marker = Self::swap_marker_color(cell.marker, c1, c2);
-            if cell != original {
-                self.cells[i] = cell;
-            }
-        }
-    }
-
-    pub fn swap_marker_shapes(&mut self, s1: MarkerShape, s2: MarkerShape) {
-        let count = self.cell_count() as usize;
-        for i in 0..count {
-            let mut cell = self.cells[i];
-            let original = cell;
-            cell.marker = Self::swap_marker_shape(cell.marker, s1, s2);
-            if cell != original {
-                self.cells[i] = cell;
-            }
-        }
-    }
-
-    pub fn swap_colors(&mut self, c1: Color, c2: Color) {
-        let count = self.cell_count() as usize;
-        for i in 0..count {
-            let mut cell = self.cells[i];
-            let original = cell;
-            cell.color = Self::swap_color(cell.color, c1, c2);
-            if cell != original {
-                self.cells[i] = cell;
-            }
-        }
-    }
-
-    #[inline(always)]
-    pub fn swap_marker_shape(m: Marker, s1: MarkerShape, s2: MarkerShape) -> Marker {
-        if !m.is_present() {
-            return m;
-        }
-
-        let s = m.shape().unwrap();
-        let c = m.color().unwrap();
-
-        if s == s1 {
-            return Marker::from_shape_and_color(s2, c);
-        }
-
-        if s == s2 {
-            return Marker::from_shape_and_color(s1, c);
-        }
-
-        m
-    }
-
-    #[inline(always)]
-    pub fn swap_marker_color(m: Marker, c1: Color, c2: Color) -> Marker {
-        if !m.is_present() {
-            return m;
-        }
-
-        let s = m.shape().unwrap();
-        let c = m.color().unwrap();
-
-        if c == c1 {
-            return Marker::from_shape_and_color(s, c2);
-        }
-
-        if c == c2 {
-            return Marker::from_shape_and_color(s, c1);
-        }
-
-        m
-    }
-
-    #[inline(always)]
-    pub fn swap_color(c: Color, c1: Color, c2: Color) -> Color {
-        if c == c1 {
-            return c2;
-        }
-
-        if c == c2 {
-            return c1;
-        }
-
-        c
     }
 
     fn detect_empty_edges(&self) -> EmptyEdges {
@@ -441,5 +216,42 @@ impl EmptyEdges {
     #[inline(always)]
     pub fn get_occupied_bottom_right(&self) -> Vec2 {
         Vec2::ONE.sub(self.get_empty_bottom_right())
+    }
+}
+
+impl Display for Grid {
+
+    fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
+        for y in 0..self.size.y {
+            // Colors
+            for x in 0..self.size.x {
+                let p = Vec2::new(x, y);
+                let c = self.get_cell(p).color;
+                f.write_char(Grid::COLORS.chars().nth(c.as_u8() as usize).unwrap_or('?'))?;
+                f.write_char(' ')?;
+                f.write_char(' ')?;
+            }
+
+            // Spacer
+            f.write_str("|  ")?;
+
+            // Markers
+            for x in 0..self.size.x {
+                let p = Vec2::new(x, y);
+                let m = self.get_cell(p).marker;
+                match m.color() {
+                    None => f.write_char(Grid::COLORS.chars().nth(0xf).unwrap_or('?')),
+                    Some(c) => f.write_char(Grid::COLORS.chars().nth(c.as_u8() as usize).unwrap_or('?')),
+                }?;
+                match m.shape() {
+                    None => f.write_char(Grid::MARKER_SPECIALS.chars().nth((m.as_u8() - 250) as usize).unwrap_or('?')),
+                    Some(s) => f.write_char(Grid::MARKER_SHAPES.chars().nth(s.as_u8() as usize).unwrap_or('?')),
+                }?;
+                f.write_char(' ')?;
+            }
+
+            f.write_char('\n')?;
+        }
+        Ok(())
     }
 }
