@@ -117,7 +117,13 @@ func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 		if result.modified:
 			grid = result.output
 
-		if result.modified:
+		# Record the first evaluation of a rule when the player has already
+		# filled in some of the neighborhood, but the output is still empty.
+		# It displays the first match of the rule, even if it has no effect yet.
+		# This change makes for a much less confusing UI for new players.
+		var first_eval = result.matched and not constraints.is_empty() and evaluator.node_evals[pnid].is_empty()
+		
+		if first_eval or result.modified:
 			var input_with_match_flags = result.match_flags if result.matched else previous
 			evaluator.record_evaluation_details(pnid, input_with_match_flags, grid, self)
 			if evaluator.reached_maximum_iteration:
