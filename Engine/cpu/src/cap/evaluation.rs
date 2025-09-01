@@ -7,8 +7,8 @@ use crate::cap::matches::Matches;
 use crate::cap::node::Node;
 use crate::cap::permutation::Permutation;
 use crate::cap::program::Program;
+use crate::cap::recording::Record;
 use crate::cap::rule::{Condition, Rule};
-use crate::cap::step::Step;
 use crate::cap::vec2::Vec2;
 use std::cmp::min;
 
@@ -18,7 +18,7 @@ pub struct EvaluationOptions {
     pub max_repetitions: u16,
     pub max_depth: u16,
     pub max_iterations: u32,
-    pub record_steps: bool,
+    pub allow_recording: bool,
 }
 
 #[derive(Debug, Clone)]
@@ -65,22 +65,27 @@ pub struct EvaluationState {
     pub result: EvaluationResult,
     pub matches: Matches,
     pub permutation_stack: Vec<Permutation>,
-    pub steps: Vec<Step>,
-    pub step_count: u32,
+    pub recording: Vec<Record>,
     pub iteration_count: u32,
+    pub match_count: u32,
+    pub change_count: u32,
 }
 
 impl EvaluationState {
     pub fn new(input: Grid, options: EvaluationOptions) -> Self {
+        let buffer_size = if options.allow_recording { min(1024, options.max_steps) } else { 0 };
+        let recording = Vec::with_capacity(buffer_size as usize);
+
         Self {
             options,
             grid: Box::new(input),
             result: EvaluationResult::Running,
             matches: Matches::new(),
-            permutation_stack: Vec::with_capacity(options.max_depth as usize),
-            steps: Vec::with_capacity(min(1024, options.max_steps) as usize),
-            step_count: 0,
+            permutation_stack: Vec::with_capacity(1 + options.max_depth as usize),
+            recording,
             iteration_count: 0,
+            match_count: 0,
+            change_count: 0,
         }
     }
 }
@@ -106,7 +111,7 @@ impl Program {
             // Therefore, we cannot detect halting by the step count, we must check the grid contents.
             // However, the step count can still be used to optimize out the actual cell level check.
             let checkpoint_grid = state.grid.clone();
-            let checkpoint_step_count = state.step_count;
+            let checkpoint_step_count = state.change_count;
 
             if group.permutation_count == 0 {
                 self.evaluate_children(group, state, depth + 1);
@@ -133,7 +138,7 @@ impl Program {
             }
 
             // Please see the note above where the checkpoint variables are defined
-            if state.step_count == checkpoint_step_count || state.grid.has_same_content(&checkpoint_grid) {
+            if state.change_count == checkpoint_step_count || state.grid.has_same_content(&checkpoint_grid) {
                 // Group halted
                 return;
             }
@@ -169,12 +174,20 @@ impl Program {
         for _ in 0..state.options.max_repetitions {
             // Apply the rule, while also considering the current stack of rule permutations
             let changed = if state.permutation_stack.is_empty() {
-                rule.apply(state, node_index)
+                rule.apply_with_recording(state, node_index)
             } else {
                 let mut permuted_rule = rule.clone();
                 permuted_rule.apply_permutations(&state.permutation_stack);
-                permuted_rule.apply(state, node_index)
+                permuted_rule.apply_with_recording(state, node_index)
             };
+
+            // Count iterations and enforce limit
+            // IMPORTANT: Count iterations AFTER rule application.
+            // This is required by the recording, otherwise the iteration_index would be one off.
+            state.iteration_count += 1;
+            if state.iteration_count >= state.options.max_iterations {
+                state.result = MaxIterationsReached;
+            }
 
             if !changed {
                 // Rule halted if there has been no change to the grid
@@ -196,25 +209,50 @@ impl Program {
 }
 
 impl Rule {
-    pub fn apply(&self, state: &mut EvaluationState, node_index: u16) -> bool {
-        state.iteration_count += 1;
-        if state.iteration_count >= state.options.max_iterations {
-            state.result = MaxIterationsReached;
-        }
-
-        // Debug/UI recording
-        let record = state.options.record_steps || self.has_flag(Flag::RecordSteps);
-        if record {
+    pub fn apply_with_recording(&self, state: &mut EvaluationState, node_index: u16) -> bool {
+        // Optional recording for debugging and to provide data for a UI (lowers performance)
+        let record_match = self.has_flag(Flag::RecordMatch);
+        let record_change = self.has_flag(Flag::RecordChange);
+        let record = state.options.allow_recording && (record_match || record_change);
+        let recorded_input = if record {
             state.matches.clear();
+            Some(state.grid.clone())
+        } else {
+            None
+        };
+
+        let input_stats = state.grid.collect_stats();
+        let (matched, changed) = self.apply(state, input_stats, record);
+        
+        // Record if enabled, this must be done before increasing the counts, 
+        // otherwise the indices recorded would be off by one
+        if record && ((record_match && matched) || (record_change && changed)) {
+            let input = recorded_input.expect("Recording is enabled");
+            state.recording.push(Record::new(state, input, self, node_index, changed));
+        }
+        
+        if matched {
+            // Count matches (no separate limit)
+            state.match_count += 1;
+        }
+        
+        if changed {
+            // Count changes and enforce limit
+            state.change_count += 1;
+            if state.change_count >= state.options.max_steps {
+                state.result = MaxStepsReached;
+            }
         }
 
+        changed
+    }
+
+    pub fn apply(&self, state: &mut EvaluationState, input_stats: GridStats, record: bool) -> (bool, bool) {
         // Input check
         let input = &state.grid;
-        assert!(input.size().is_valid_grid_size());
-        let input_stats = input.collect_stats();
         let may_match = self.broad_input_check(input_stats);
         if !may_match {
-            return false;
+            return (false, false);
         }
 
         // Output grid
@@ -259,46 +297,25 @@ impl Rule {
         let crop = self.has_flag(Flag::Crop);
         if pad && !crop {
             if let Some(grid) = output.pad() {
+                assert!(grid.size().is_valid_grid_size());
                 output = Box::new(grid);
                 changed = true;
             }
         }
         if crop {
             if let Some(grid) = output.crop() {
+                assert!(grid.size().is_valid_grid_size());
                 output = Box::new(grid);
                 changed = true;
             }
         }
 
-        // If not changed, then it counts as an iteration, but not as a step
-        if !changed {
-            // The current grid has NOT CHANGED
-            return false;
+        if changed {
+            // Store the output grid as the current one
+            state.grid = output;
         }
 
-        // Debug/UI recording
-        if record {
-            state.steps.push(Step {
-                input: input.clone(),
-                output: output.clone(),
-                matches: state.matches.clone(),
-                permuted_rule: self.clone(),
-                permutations_applied: state.permutation_stack.clone(),
-                node_index,
-            });
-        }
-
-        // Store the output grid as the current one
-        state.grid = output;
-
-        // Step counting
-        state.step_count += 1;
-        if state.step_count >= state.options.max_steps {
-            state.result = MaxStepsReached;
-        }
-
-        // The current grid HAS CHANGED
-        true
+        (matched, changed)
     }
 
     #[inline(always)]
@@ -333,28 +350,28 @@ impl Rule {
         let cc = condition.cell;
 
         // Input position
-        let mut input_position = target_position.add(condition.position);
-        if self.has_flag(Flag::Wrap) {
-            input_position = input_position.modulo(input.size());
-        } else if !input.is_valid_position(input_position) {
-            // Cells outside the input grid are considered as empty
-            return cc == Cell::EMPTY;
-        }
+        let input_position = target_position.add(condition.position);
+        let input_cell = if self.has_flag(Flag::Wrap) {
+            input.get_cell(input_position.modulo(input.size()))
+        } else if input.is_valid_position(input_position) {
+            input.get_cell(input_position)
+        } else {
+            Cell::EMPTY
+        };
 
         // Match with the input cell
-        let i = input.get_cell(input_position);
         (
             // Check color
             match cc.color {
                 Color::NONE => true,
-                _ => i.color == cc.color,
+                _ => input_cell.color == cc.color,
             }
         ) && (
             // Check marker
             match cc.marker {
                 Marker::NONE => true,
-                Marker::MISSING => i.marker == Marker::NONE,
-                _ => i.marker == cc.marker,
+                Marker::MISSING => input_cell.marker == Marker::NONE,
+                _ => input_cell.marker == cc.marker,
             }
         )
     }

@@ -8,7 +8,7 @@ pub mod node;
 pub mod permutation;
 pub mod program;
 pub mod rule;
-pub mod step;
+pub mod recording;
 mod tests;
 
 pub mod vec2;

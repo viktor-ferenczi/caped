@@ -1,15 +1,17 @@
 #![allow(deprecated)]
 
+use crate::cap::evaluation::EvaluationState;
 use crate::cap::grid::Grid;
 use crate::cap::matches::Matches;
 use crate::cap::node::Node;
 use crate::cap::permutation::Permutation;
+use crate::cap::recording::Record;
 use crate::cap::rule::{Condition, Rule};
 use bytemuck::cast_slice;
 use numpy::ndarray::ArrayView;
 use numpy::{Ix1, PyArray1, PyArray2, PyArray3};
 use pyo3::types::{PyDict, PyList};
-use pyo3::{IntoPy, Py, Python};
+use pyo3::{IntoPy, Py, PyErr, Python};
 use std::convert::TryInto;
 use std::mem::size_of;
 
@@ -65,7 +67,7 @@ pub fn python_from_rule(py: Python, node_index: u16, r: &Rule) -> Py<PyDict> {
     d.set_item("flags", r.flags).unwrap();
     d.set_item("output_color", r.output.color.as_u8()).unwrap();
     d.set_item("output_marker", r.output.marker.as_u8()).unwrap();
-    d.set_item("neighborhood", grid_to_numpy(py, &r.conditions_to_grid())).unwrap();
+    d.set_item("neighborhood", grid_to_numpy(py, &r.get_neighborhood())).unwrap();
     d.set_item("conditions", conditions_to_numpy(py, &r.conditions)).unwrap();
     d.into_py(py)
 }
@@ -94,6 +96,33 @@ pub fn python_from_permutation(py: Python, p: &Permutation) -> Py<PyDict> {
     d.set_item("marker2", p.b.marker.as_u8()).unwrap();
     d.set_item("orientation", p.orientation.as_u8()).unwrap();
     d.into_py(py)
+}
+
+pub fn python_from_record(py: Python<'_>, record: &Record) -> Py<PyDict> {
+    let d = PyDict::new(py);
+    d.set_item("input", grid_to_numpy(py, &record.input)).unwrap();
+    d.set_item("output", grid_to_numpy(py, &record.output)).unwrap();
+    d.set_item("matches", matches_to_numpy(py, &record.matches)).unwrap();
+    d.set_item("permuted_rule", python_from_rule(py, record.node_index, &record.permuted_rule)).unwrap();
+    d.set_item("permutations_applied", python_from_permutations(py, &record.permutations_applied)).unwrap();
+    d.set_item("iteration_index", record.iteration_index).unwrap();
+    d.set_item("change_index", record.change_index).unwrap();
+    d.set_item("match_index", record.match_index).unwrap();
+    d.set_item("node_index", record.node_index).unwrap();
+    d.set_item("changed", record.changed).unwrap();
+    d.into_py(py)
+}
+
+pub fn python_from_evaluation_state(py: Python, state: &EvaluationState) -> Result<Py<PyDict>, PyErr> {
+    let recording: Vec<Py<PyDict>> = state.recording.iter().map(|step| python_from_record(py, &step)).collect();
+
+    let d = PyDict::new(py);
+    d.set_item("result", &state.result.name())?;
+    d.set_item("output", grid_to_numpy(py, &state.grid))?;
+    d.set_item("recording", PyList::new(py, recording))?;
+    d.set_item("iteration_count", state.iteration_count)?;
+    d.set_item("change_count", state.change_count)?;
+    Ok(d.into_py(py))
 }
 
 pub fn hex_dump_u64(v: u64) -> String {

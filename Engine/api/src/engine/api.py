@@ -1,3 +1,7 @@
+# This is a single Python file API wrapper for the CAP Engine.
+# It is designed to have minimal dependencies and a drop-in solution.
+# That's why it has not been split up nicely into multiple source files.
+
 from dataclasses import dataclass
 from enum import Enum
 from typing import Tuple, List, Union, Iterable, Optional, Dict
@@ -5,12 +9,14 @@ from typing import Tuple, List, Union, Iterable, Optional, Dict
 import cap_engine
 import numpy as np
 
-# These only serve as defaults
+# These serve only as defaults
 MAX_STEPS = 1024
 MAX_REPETITIONS = 1024
 MAX_DEPTH = 15
 MAX_ITERATIONS = 1000000000
-RECORD_STEPS = False
+ALLOW_RECORDING = False
+
+# Types
 
 Grid = np.ndarray
 Conditions = np.ndarray
@@ -22,6 +28,8 @@ Marker = int
 MarkerShape = int
 NodeMap = Dict[int, 'Node']
 
+# Constants
+
 COLOR_EMPTY = 0xe
 COLOR_NONE = 0xf
 
@@ -29,9 +37,9 @@ MARKER_DELETE = 0xfd
 MARKER_MISSING = 0xfe
 MARKER_NONE = 0xff
 
-COLORS = r"0123456789abcde•" # 0..0xf
-MARKER_SHAPES = r"0123456789←→↑↓↖↗↙↘-|+/\XO" # 0..24
-MARKER_SPECIALS = r"ABCDM•" # 250..255
+COLORS = r"0123456789abcde•"  # 0..0xf
+MARKER_SHAPES = r"0123456789←→↑↓↖↗↙↘-|+/\XO"  # 0..24
+MARKER_SPECIALS = r"ABCDM•"  # 250..255
 
 assert len(COLORS) == 16
 assert len(MARKER_SHAPES) == 25
@@ -105,7 +113,8 @@ class Flag(Enum):
     Repeat = 1 << 5
     RuleType = 1 << 6
     GroupType = 1 << 7
-    RecordSteps = 1 << 8
+    RecordMatch = 1 << 8
+    RecordChange = 1 << 9
 
 
 @dataclass
@@ -114,12 +123,12 @@ class Node:
     flags: int = 0  # Binary OR combination of values from the Flag enum
 
     @classmethod
-    def from_json(cls, d) -> Optional['Node']:
+    def from_json(cls, d: Dict[str, any], options: 'ProgramLoadOptions') -> Optional['Node']:
         type_ = d["type"]
         if type_ == 'Rule':
-            return Rule.from_json(d)
+            return Rule.from_json(d, options)
         if type_ == 'Group':
-            return Group.from_json(d)
+            return Group.from_json(d, options)
         raise ValueError(f"Unknown object type: {type_}")
 
     def to_engine(self, buffer: 'Buffer') -> np.uint64:
@@ -151,7 +160,7 @@ class Rule(Node):
         )
 
     @classmethod
-    def from_json(cls, d) -> Optional['Rule']:
+    def from_json(cls, d: Dict[str, any], options: 'ProgramLoadOptions') -> Optional['Rule']:
         assert d["type"] == 'Rule'
         if not d["enabled"]:
             return None
@@ -164,7 +173,9 @@ class Rule(Node):
                     (Flag.Single.value if d["single"] else 0) |
                     (Flag.Pad.value if d["resize"] == 1 else 0) |
                     (Flag.Crop.value if d["resize"] == 2 else 0) |
-                    (Flag.Repeat.value if d["repeat"] else 0)
+                    (Flag.Repeat.value if d["repeat"] else 0) |
+                    (Flag.RecordMatch.value if options.record_match else 0) |
+                    (Flag.RecordChange.value if options.record_change else 0)
             ),
             output=Cell(int(d["output_color"]), int(d["output_marker"])),
             neighborhood=grid_from_caped_hex_format(d["neighborhood"]),
@@ -247,14 +258,14 @@ class Group(Node):
     permutations: List[Permutation] = lambda: []
 
     @classmethod
-    def from_json(cls, d) -> Optional['Group']:
+    def from_json(cls, d, options: 'ProgramLoadOptions') -> Optional['Group']:
         assert d["type"] == 'Group'
         if not d["enabled"] or not d["children"]:
             return None
 
         group = Group(
             flags=Flag.GroupType.value | (Flag.Repeat.value if d["repeat"] else 0),
-            children=[node for node in (Node.from_json(c) for c in d["children"]) if node is not None],
+            children=[node for node in (Node.from_json(c, options) for c in d["children"]) if node is not None],
             permutations=[Permutation.from_json(p) for p in d["permutations"]],
         )
 
@@ -318,6 +329,12 @@ class Group(Node):
 
 
 @dataclass
+class ProgramLoadOptions:
+    record_match: bool = False
+    record_change: bool = False
+
+
+@dataclass
 class Program:
     root: Group
     solved: bool
@@ -328,12 +345,16 @@ class Program:
         self.solved = False
 
     @classmethod
-    def from_json(cls, d) -> 'Program':
+    def from_json(cls, d: Dict[str, any], options: Optional[ProgramLoadOptions] = None) -> 'Program':
         assert d.get("application") == "CAPED", "Wrong application"
         assert d.get("format_version") == "caped-0.1", "Wrong format version"
         assert d.get("type") == "Program", "Wrong type"
+
+        if options is None:
+            options = ProgramLoadOptions()
+
         p = Program()
-        p.root = Group.from_json(d["root"])
+        p.root = Group.from_json(d["root"], options)
         p.solved = d["solved"]
         return p
 
@@ -365,8 +386,13 @@ class Result(Enum):
 
 
 @dataclass
-class Step:
+class RecordedIteration:
+    iteration_index: int
+    match_index: int
+    change_index: int
     node_index: int
+    matched: bool
+    changed: bool
     node: Node
     input: Grid
     output: Grid
@@ -375,9 +401,14 @@ class Step:
     permutations_applied: List[Permutation]
 
     @classmethod
-    def from_engine(cls, node_map: NodeMap, input: Grid, output: Grid, matches: Matches, permuted_rule: Dict[str, any], permutations_applied: List[Dict[str, any]], node_index: int):
+    def from_engine(cls, node_map: NodeMap, input: Grid, output: Grid, matches: Matches, permuted_rule: Dict[str, any], permutations_applied: List[Dict[str, any]], node_index: int, iteration_index: int, match_index: int, change_index: int, matched: bool, changed: bool):
         return cls(
+            iteration_index=iteration_index,
+            change_index=change_index,
+            match_index=match_index,
             node_index=node_index,
+            matched=matched,
+            changed=changed,
             node=node_map[node_index],
             input=input,
             output=output,
@@ -391,20 +422,24 @@ class Step:
 class Response:
     result: Result
     output: Optional[Grid]
-    steps: Optional[List[Step]]
+    recording: Optional[List[RecordedIteration]]
+    iteration_count: int
+    change_count: int
 
     @classmethod
-    def from_engine(cls, node_map: NodeMap, result: str, output: Grid, steps: List[Dict[str, any]]):
+    def from_engine(cls, node_map: NodeMap, result: str, output: Grid, recording: List[Dict[str, any]], iteration_count: int, change_count: int):
         output = Response(
             result=Result(result),
             output=output[:, :, 0],
-            steps=[Step.from_engine(node_map, **s) for s in steps] if steps is not None else None
+            recording=[RecordedIteration.from_engine(node_map, **s) for s in recording] if recording is not None else None,
+            iteration_count=iteration_count,
+            change_count=change_count,
         )
         return output
 
 
 @dataclass
-class Options:
+class EvaluationOptions:
     # These are the iterations which modify the grid and can be recorded as steps
     max_steps: int = MAX_STEPS
 
@@ -417,8 +452,8 @@ class Options:
     # Maximum number of rule evaluations, including the ones not matching, nor changing anything
     max_iterations: int = MAX_ITERATIONS
 
-    # Enables recording information on each iteration, which changes the grid (steps)
-    record_steps: bool = RECORD_STEPS
+    # Enables recording information on rule matches and changes if the corresponding flags are also set on the rule
+    allow_recording: bool = ALLOW_RECORDING
 
 
 class Buffer:
@@ -509,7 +544,7 @@ class Engine:
         for node_index, node in enumerate(self.program.root.iter_nodes()):
             nodes[node_index] = node.to_engine(buffer)
 
-    def batch(self, inputs: List[Grid], options: Optional[Options] = None) -> List[Response]:
+    def batch(self, inputs: List[Grid], options: Optional[EvaluationOptions] = None) -> List[Response]:
         # FIXME: Introduce opaque state in the Rust module, so the program does not have to be loaded every time.
         # Alternatively introduce parallel processing of multiple samples.
         # For now it is just a simple single-threaded loop with reloading the program for each image.
@@ -518,9 +553,9 @@ class Engine:
         # Collect the `EvaluationOutput` from each of them once the threads completed and the GIL is locked again.
         return [self.run(input, options) for input in inputs]
 
-    def run(self, input: Grid, options: Optional[Options] = None) -> Response:
+    def run(self, input: Grid, options: Optional[EvaluationOptions] = None) -> Response:
         if options is None:
-            options = Options()
+            options = EvaluationOptions()
 
         assert int(options.max_steps)
         assert int(options.max_repetitions)
@@ -534,5 +569,5 @@ class Engine:
         b = self.buffer
         b.store_grid(input)
 
-        d = cap_engine.run_cap(b.nodes, b.permutations, b.children, b.grids, b.input_grid_offset, int(options.max_steps), int(options.max_repetitions), int(options.max_depth), int(options.max_iterations), bool(options.record_steps))
+        d = cap_engine.run_cap(b.nodes, b.permutations, b.children, b.grids, b.input_grid_offset, int(options.max_steps), int(options.max_repetitions), int(options.max_depth), int(options.max_iterations), bool(options.allow_recording))
         return Response.from_engine(self.buffer.node_map, **d)

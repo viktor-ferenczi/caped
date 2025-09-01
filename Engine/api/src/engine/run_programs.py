@@ -5,7 +5,7 @@ from typing import Dict, List
 
 import numpy as np
 
-from src.engine.api import Program, Engine, Result, Grid, Step, Options
+from src.engine.api import Program, Engine, Result, Grid, RecordedIteration, EvaluationOptions
 from src.common.constants import C
 from src.model.data import TaskSet, Sample
 from src.graphics.renderer import Renderer
@@ -27,8 +27,8 @@ def main():
         task = taskset[tid]
         print(f'Task {tid}:')
 
-        options = Options(
-            record_steps=True
+        options = EvaluationOptions(
+            allow_recording=True
         )
 
         for program_index, program in enumerate(solutions):
@@ -52,22 +52,21 @@ def main():
                         print(f'  [{sample_index}] FAIL: Wrong evaluation result: {response.result}')
 
                 if not passed:
-                    show_response(tid, sample_index, sample.input, sample.output, response.output, response.steps)
+                    show_response(tid, sample_index, sample.input, sample.output, response.output, response.recording)
 
 
-def show_response(tid: str, sample_index: int, sample_input: Grid, sample_output: Grid, actual_output: Grid, steps: List[Step]):
+def show_response(tid: str, sample_index: int, sample_input: Grid, sample_output: Grid, actual_output: Grid, steps: List[RecordedIteration]):
     print(f'Recorded steps: {len(steps) if steps else 0}')
     print()
 
-    def print_step(s: Step):
+    def print_step(s: RecordedIteration):
         print(f'[{s.node_index}]')
         print(f'  Permutations applied: {s.permutations_applied}')
         print(f'  Rule: {s.permuted_rule}')
         print()
 
-    for step_index, step in enumerate(steps):
-        if step.input.shape == step.output.shape and np.all(step.input == step.output):
-            print(f'ERROR: Step [{step_index}] makes no change to the grid, but was still recorded as a step. This should not happen:')
+    for change_index, step in enumerate(steps):
+        assert step.changed == np.any(step.input != step.output)
         print_step(step)
         break
 
@@ -81,7 +80,7 @@ def show_response(tid: str, sample_index: int, sample_input: Grid, sample_output
     renderer.grid32(sample_output)
     renderer.grid32(actual_output)
 
-    def render_steps(step_list: List[Step]):
+    def render_steps(step_list: List[RecordedIteration]):
         renderer.next_row()
         renderer.next_row()
         renderer.next_row()

@@ -18,7 +18,7 @@ pub struct Color(u8);
 impl Color {
     pub const EMPTY: Color = Color(0xe);
     pub const NONE: Color = Color(0xf);
-    pub const CHARACTERS: &'static str = r"0123456789abcde•";
+    pub const CHARACTERS: &'static str = r"0123456789abcd□•";
 
     #[inline(always)]
     pub fn from_u8(value: u8) -> Result<Self, String> {
@@ -90,6 +90,7 @@ impl Marker {
 pub struct MarkerShape(u8);
 
 impl MarkerShape {
+    pub const INVALID: MarkerShape = MarkerShape(0xff);
     pub const CHARACTERS: &'static str = r"0123456789←→↑↓↖↗↙↘-|+/\XO";
 
     // #[inline(always)]
@@ -138,7 +139,7 @@ impl Cell {
 
 impl Display for Color {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        f.write_char(Color::CHARACTERS.chars().nth(self.0 as usize).unwrap())
+        f.write_char(Color::CHARACTERS.chars().nth(self.0 as usize).unwrap_or('?'))
     }
 }
 
@@ -151,9 +152,9 @@ impl Display for Marker {
             }
             None => {
                 if self.0 == Marker::DELETE.0 {
-                    f.write_char(Marker::SPECIAL_CHARACTERS.chars().nth(0xfd - 250).unwrap())
+                    f.write_char(Marker::SPECIAL_CHARACTERS.chars().nth(0xfd - 250).unwrap_or('?'))
                 } else if self.0 == Marker::MISSING.0 {
-                    f.write_char(Marker::SPECIAL_CHARACTERS.chars().nth(0xfe - 250).unwrap())
+                    f.write_char(Marker::SPECIAL_CHARACTERS.chars().nth(0xfe - 250).unwrap_or('?'))
                 } else {
                     f.write_char(' ')
                 }
@@ -164,7 +165,7 @@ impl Display for Marker {
 
 impl Display for MarkerShape {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        f.write_char(MarkerShape::CHARACTERS.chars().nth(self.0 as usize).unwrap())
+        f.write_char(MarkerShape::CHARACTERS.chars().nth(self.0 as usize).unwrap_or('?'))
     }
 }
 

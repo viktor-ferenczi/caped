@@ -9,5 +9,6 @@ pub enum Flag {
     Repeat = 1 << 5,
     RuleType = 1 << 6,
     GroupType = 1 << 7,
-    RecordSteps = 1 << 8,
+    RecordMatch = 1 << 8,
+    RecordChange = 1 << 9,
 }

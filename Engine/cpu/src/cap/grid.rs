@@ -182,7 +182,7 @@ impl Grid {
     }
 
     #[inline(always)]
-    pub(crate) fn collect_stats(&self) -> GridStats {
+    pub fn collect_stats(&self) -> GridStats {
         let mut gs = GridStats {
             markers_present: [0; 4],
             colors_present: 0,
