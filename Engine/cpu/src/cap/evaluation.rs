@@ -353,7 +353,7 @@ impl Rule {
             // Check marker
             match cc.marker {
                 Marker::NONE => true,
-                Marker::MISSING => !i.marker.is_present(),
+                Marker::MISSING => i.marker == Marker::NONE,
                 _ => i.marker == cc.marker,
             }
         )

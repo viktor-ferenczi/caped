@@ -61,10 +61,11 @@ No cells of the sample input and output grids are empty. Empty cells may only ha
 #### Cell marker
 
 - 0..249: Specific marker
-- 255: No marker
+- 255 (0xff): No marker
 
 Input and output grids have no markers. During program execution some cells may be empty or have markers. Markers are ignored while verifying the program's output, however it is nice to clear the markers at the end of program for easier comprehension by humans.
 
+NOTE: It seems logical to use 254 (0xfe) for the missing marker for consistency. However, then grids and rules cannot be rendered with the same tiles in a meaningful way. This is because the constraint on a missing marker in rules requires an easy to distinguish icon, while the no marker case in grids don't need to be rendered at all (transparent). So we stick with this difference and use 255 (0xff) in grids for the "no marker" case. 
 
 
 ## Rule

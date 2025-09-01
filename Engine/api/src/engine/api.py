@@ -73,7 +73,7 @@ class Cell:
         self.marker = int(marker)
 
     def __str__(self) -> str:
-        return f"[{self.color:x} {MARKER_SHAPES[self.marker % 25] if self.marker < 250 else ('DM '[self.marker - 253])}]"
+        return f"[{self.color:x} {MARKER_SHAPES[self.marker % 25] if self.marker < 250 else MARKER_SPECIALS[self.marker - 250]}]"
 
     def has_no_effect_as_rule_output(self) -> bool:
         return self.color == COLOR_NONE and self.marker == MARKER_NONE
@@ -490,7 +490,8 @@ class Buffer:
                 continue
             with open(f'{base_path}.{suffix}.bin', 'wb') as f:
                 if suffix in ('input', 'output'):
-                    a = np.moveaxis(np.array([a, np.full_like(a, 0xff)]), 0, 2)
+                    no_markers = np.full_like(a, MARKER_NONE)
+                    a = np.moveaxis(np.array([a, no_markers]), 0, 2)
                     h, w, _ = a.shape
                     data = np.concatenate([np.array([w, h], np.uint8), a.ravel('C')]).tobytes()
                 else:

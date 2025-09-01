@@ -231,7 +231,7 @@ mod tests {
         let sample_input = load_test_grid(base_name, "input").expect("Valid grid image");
         let sample_output = load_test_grid(base_name, "output").expect("Valid grid image");
 
-        let mut state = EvaluationState::new(sample_input, options);
+        let mut state = EvaluationState::new(sample_input.clone(), options);
         program.run(&mut state);
 
         println!("  Steps: {}", state.step_count);
@@ -244,7 +244,15 @@ mod tests {
 
         let output = &state.grid;
         assert_eq!(output.size(), sample_output.size(), "Wrong output size");
-        assert!(output.has_same_colors(&sample_output), "Wrong output colors");
+
+        let has_same_colors = output.has_same_colors(&sample_output);
+        if !has_same_colors {
+            println!("Actual:\n{}", output);
+            println!();
+            println!("Expected:\n{}", sample_input);
+            println!();
+        }
+        assert!(has_same_colors, "Wrong output colors");
 
         println!("  PASSED");
         println!("---");
@@ -264,6 +272,7 @@ mod tests {
         println!("Benchmarking sample: {}", base_name);
         let program = load_test_program(base_name).expect("Valid test program");
         let sample_input = load_test_grid(base_name, "input").expect("Valid grid image");
+        let sample_output = load_test_grid(base_name, "output").expect("Valid grid image");
 
         let mut options = EvaluationOptions {
             max_steps: 1024,
@@ -287,6 +296,7 @@ mod tests {
             program.run(&mut state);
             let finished = Instant::now();
             assert!(state.result.has_halted(), "FAILED: {}", state.result.name());
+            assert!(state.grid.has_same_colors(&sample_output), "Wrong output colors");
             let duration = finished.duration_since(started);
             if duration < min_duration {
                 min_duration = duration;

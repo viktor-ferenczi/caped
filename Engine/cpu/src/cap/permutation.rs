@@ -42,12 +42,12 @@ impl Permutation {
         let mut b = Cell::from_u16((d >> 16) as u16)?;
         let orientation = Orientation::from_u8((d >> 32) as u8)?;
 
-        if !a.color.is_present() || !b.color.is_present() || a.color == b.color {
+        if a.color == Color::NONE || b.color == Color::NONE || a.color == b.color {
             a.color = Color::NONE;
             b.color = Color::NONE;
         }
 
-        if !a.marker.is_present() || !b.marker.is_present() || a.marker == b.marker {
+        if a.marker == Marker::NONE || a.marker == Marker::NONE || a.marker == b.marker {
             a.marker = Marker::NONE;
             b.marker = Marker::NONE;
         }
@@ -78,7 +78,7 @@ impl Permutation {
 
     #[inline(always)]
     pub fn permute_color(&self, c: Color) -> Color {
-        if !self.a.color.is_present() {
+        if self.a.color == Color::NONE {
             return c;
         }
 
@@ -95,7 +95,7 @@ impl Permutation {
 
     #[inline(always)]
     pub fn permute_marker_color(&self, m: Marker) -> Marker {
-        if !m.is_present() || !self.a.color.is_present() {
+        if self.a.color == Color::NONE || !m.has_shape_and_color() {
             return m;
         }
 
@@ -115,7 +115,7 @@ impl Permutation {
 
     #[inline(always)]
     pub fn permute_marker_shape(&self, m: Marker) -> Marker {
-        if !m.is_present() || !self.a.marker.is_present() {
+        if !self.a.marker.has_shape_and_color() || !m.has_shape_and_color() {
             return m;
         }
 

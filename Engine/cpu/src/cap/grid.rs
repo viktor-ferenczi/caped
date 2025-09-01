@@ -1,4 +1,4 @@
-use crate::cap::cell::{Cell, Color, Marker};
+use crate::cap::cell::{Cell, Color, Marker, MarkerShape};
 use crate::cap::vec2::Vec2;
 use std::fmt::{Display, Formatter, Write};
 
@@ -15,10 +15,6 @@ pub struct GridStats {
 }
 
 impl Grid {
-    const COLORS: &'static str = r"0123456789abcde•"; // 0..0xf
-    const MARKER_SHAPES: &'static str = r"0123456789←→↑↓↖↗↙↘-|+/\XO"; // 0..24
-    const MARKER_SPECIALS: &'static str = r"ABCDM•"; // 250..255
-
     pub const MIN_SIZE: Vec2 = Vec2 { x: 1, y: 1 };
     pub const MAX_SIZE: Vec2 = Vec2 { x: 32, y: 32 };
 
@@ -293,7 +289,7 @@ impl Display for Grid {
             for x in 0..self.size.x {
                 let p = Vec2::new(x, y);
                 let c = self.get_cell(p).color;
-                f.write_char(Grid::COLORS.chars().nth(c.as_u8() as usize).unwrap_or('?'))?;
+                f.write_char(Color::CHARACTERS.chars().nth(c.as_u8() as usize).unwrap_or('?'))?;
                 f.write_char(' ')?;
                 f.write_char(' ')?;
             }
@@ -306,12 +302,12 @@ impl Display for Grid {
                 let p = Vec2::new(x, y);
                 let m = self.get_cell(p).marker;
                 match m.color() {
-                    None => f.write_char(Grid::COLORS.chars().nth(0xf).unwrap_or('?')),
-                    Some(c) => f.write_char(Grid::COLORS.chars().nth(c.as_u8() as usize).unwrap_or('?')),
+                    None => f.write_char(Color::CHARACTERS.chars().nth(0xf).unwrap_or('?')),
+                    Some(c) => f.write_char(Color::CHARACTERS.chars().nth(c.as_u8() as usize).unwrap_or('?')),
                 }?;
                 match m.shape() {
-                    None => f.write_char(Grid::MARKER_SPECIALS.chars().nth((m.as_u8() - 250) as usize).unwrap_or('?')),
-                    Some(s) => f.write_char(Grid::MARKER_SHAPES.chars().nth(s.as_u8() as usize).unwrap_or('?')),
+                    None => f.write_char(Marker::SPECIAL_CHARACTERS.chars().nth((m.as_u8() - 250) as usize).unwrap_or('?')),
+                    Some(s) => f.write_char(MarkerShape::CHARACTERS.chars().nth(s.as_u8() as usize).unwrap_or('?')),
                 }?;
                 f.write_char(' ')?;
             }
