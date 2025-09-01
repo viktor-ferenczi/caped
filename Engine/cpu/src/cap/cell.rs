@@ -18,6 +18,7 @@ pub struct Color(u8);
 impl Color {
     pub const EMPTY: Color = Color(0xe);
     pub const NONE: Color = Color(0xf);
+    pub const CHARACTERS: &'static str = r"0123456789abcde•";
 
     #[inline(always)]
     pub fn from_u8(value: u8) -> Result<Self, String> {
@@ -31,11 +32,6 @@ impl Color {
     #[inline(always)]
     pub fn as_u8(self) -> u8 {
         self.0
-    }
-
-    #[inline(always)]
-    pub fn is_present(&self) -> bool {
-        self.0 < 10
     }
 }
 
@@ -51,6 +47,7 @@ impl Marker {
     pub const DELETE: Marker = Marker(0xfd);
     pub const MISSING: Marker = Marker(0xfe);
     pub const NONE: Marker = Marker(0xff);
+    pub const SPECIAL_CHARACTERS: &'static str = r"ABCD-•"; // 250..255
 
     #[inline(always)]
     pub fn from_u8(value: u8) -> Result<Self, String> {
@@ -72,18 +69,18 @@ impl Marker {
     }
 
     #[inline(always)]
-    pub fn is_present(self) -> bool {
+    pub fn has_shape_and_color(self) -> bool {
         self.0 < 250
     }
 
     #[inline(always)]
     pub fn shape(self) -> Option<MarkerShape> {
-        if self.is_present() { Some(MarkerShape(self.0 % 25)) } else { None }
+        if self.has_shape_and_color() { Some(MarkerShape(self.0 % 25)) } else { None }
     }
 
     #[inline(always)]
     pub fn color(self) -> Option<Color> {
-        if self.is_present() { Some(Color(self.0 / 25)) } else { None }
+        if self.has_shape_and_color() { Some(Color(self.0 / 25)) } else { None }
     }
 }
 
@@ -141,8 +138,7 @@ impl Cell {
 
 impl Display for Color {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        let v = self.as_u8();
-        f.write_str(format!("{v:x}").as_str())
+        f.write_char(Color::CHARACTERS.chars().nth(self.0 as usize).unwrap())
     }
 }
 
@@ -155,11 +151,11 @@ impl Display for Marker {
             }
             None => {
                 if self.0 == Marker::DELETE.0 {
-                    Display::fmt("D", f)
+                    f.write_char(Marker::SPECIAL_CHARACTERS.chars().nth(0xfd - 250).unwrap())
                 } else if self.0 == Marker::MISSING.0 {
-                    Display::fmt("M", f)
+                    f.write_char(Marker::SPECIAL_CHARACTERS.chars().nth(0xfe - 250).unwrap())
                 } else {
-                    Display::fmt(" ", f)
+                    f.write_char(' ')
                 }
             }
         }
@@ -174,11 +170,9 @@ impl Display for MarkerShape {
 
 impl Display for Cell {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
-        f.write_str("[")?;
         Display::fmt(&self.color, f)?;
         f.write_str(" ")?;
-        Display::fmt(&self.marker, f)?;
-        f.write_str("]")
+        Display::fmt(&self.marker, f)
     }
 }
 

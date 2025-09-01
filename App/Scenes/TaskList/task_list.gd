@@ -103,3 +103,8 @@ func _on_download_pressed() -> void:
 func refresh_best_complexities() -> void:
 	task_tree.download_best_complexities()
 	
+
+
+func _on_test_pressed() -> void:
+	task_tree.run_tests()
+	

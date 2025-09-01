@@ -109,13 +109,21 @@ func evaluate_with_repeat(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 	var constraints := get_constraints()
 	
 	for iteration in range(Application.max_iteration_count + 1):
+		evaluator.iteration_count += 1
+		
 		var previous := grid
 		var result = apply_with_cache(grid, constraints)
 		
 		if result.modified:
 			grid = result.output
 
-		if result.modified:
+		# Record the first evaluation of a rule when the player has already
+		# filled in some of the neighborhood, but the output is still empty.
+		# It displays the first match of the rule, even if it has no effect yet.
+		# This change makes for a much less confusing UI for new players.
+		var first_eval = result.matched and not constraints.is_empty() and evaluator.node_evals[pnid].is_empty()
+		
+		if first_eval or result.modified:
 			var input_with_match_flags = result.match_flags if result.matched else previous
 			evaluator.record_evaluation_details(pnid, input_with_match_flags, grid, self)
 			if evaluator.reached_maximum_iteration:
@@ -152,33 +160,38 @@ func apply_with_cache(input: Grid, constraints: Array[Vector4i]) -> ApplyResult:
 
 
 func apply(input: Grid, constraints: Array[Vector4i]) -> ApplyResult:
+	var may_match = broad_input_check(input, constraints)
+	if not may_match and resize == 0:
+		return ApplyResult.new()
+	
 	var output = input.clone()
 	var match_flags = input.clone()
 	
 	var matched := false
 	var modified := false
-	for ty in range(input.size.y):
-		if single and matched:
-			break
-		for tx in range(input.size.x):
-			var tp := Vector2i(tx, ty)
-			if is_matching(constraints, input, tp) != invert:
-				matched = true
-				match_flags.set_flag(tp, Grid.Flags.Match)
-				
-				if output_color != 0xf:
-					if output.set_color(tp, output_color):
-						modified = true
-				
-				if output_marker == 0xfd:
-					if output.set_marker(tp, 0xff):
-						modified = true
-				elif output_marker != 0xff:
-					if output.set_marker(tp, output_marker):
-						modified = true
-						
-				if single:
-					break
+	if may_match:
+		for ty in range(input.size.y):
+			if single and matched:
+				break
+			for tx in range(input.size.x):
+				var tp := Vector2i(tx, ty)
+				if is_matching(constraints, input, tp) != invert:
+					matched = true
+					match_flags.set_flag(tp, Grid.Flags.Match)
+					
+					if output_color != 0xf:
+						if output.set_color(tp, output_color):
+							modified = true
+					
+					if output_marker == 0xfd:
+						if output.set_marker(tp, 0xff):
+							modified = true
+					elif output_marker != 0xff:
+						if output.set_marker(tp, output_marker):
+							modified = true
+							
+					if single:
+						break
 	
 	match resize:
 		1:
@@ -214,6 +227,37 @@ func get_constraints() -> Array[Vector4i]:
 			constraints.append(Vector4i(x, y, p.r8, p.g8))
 	return constraints
 	
+
+func broad_input_check(input: Grid, constraints: Array[Vector4i]) -> bool:
+	if invert or constraints.is_empty():
+		return true
+	
+	var input_colors: Array[bool] = []
+	input_colors.resize(16)
+	
+	var input_markers: Array[bool] = []
+	input_markers.resize(256)
+
+	# The rule can always match outside the grid
+	input_colors[0xe] = true
+	input_markers[0xfe] = true
+
+	var sz := input.size
+	var cells := input.cells
+	for y in range(sz.y):
+		for x in range(sz.x):
+			var p := cells.get_pixel(x, y)
+			input_colors[p.r8 & 15] = true
+			input_markers[p.g8] = true
+	
+	for c in constraints:
+		if c.z != 15 and not input_colors[c.z & 15]:
+			return false
+		if c.w != 255 and not input_markers[c.w]:
+			return false
+		
+	return true
+
 
 func is_matching(constraints: Array[Vector4i], grid: Grid, tp: Vector2i) -> bool:
 	var h := neighborhood.size / 2
@@ -264,18 +308,18 @@ func pad(grid: Grid) -> Grid:
 	var sz := Vector2i(grid.size)
 	var offset : =Vector2i.ZERO
 	
-	if sz.x < 31 and not grid.has_empty_left_edge():
+	if sz.x < 32 and not grid.has_empty_left_edge():
 		sz.x += 1
 		offset.x += 1
 		
-	if sz.x < 31 and not grid.has_empty_right_edge():
+	if sz.x < 32 and not grid.has_empty_right_edge():
 		sz.x += 1
 
-	if sz.y < 31 and not grid.has_empty_top_edge():
+	if sz.y < 32 and not grid.has_empty_top_edge():
 		sz.y += 1
 		offset.y += 1
 		
-	if sz.y < 31 and not grid.has_empty_bottom_edge():
+	if sz.y < 32 and not grid.has_empty_bottom_edge():
 		sz.y += 1
 
 	if sz == grid.size:
@@ -331,9 +375,13 @@ class ApplicationCache:
 	func lookup(key: String) -> ApplyResult:
 		return cache.get(key)
 		
+	func clear() -> void:
+		cache.clear()
+		cache_size = 0
+		
 	func store(key: String, result: ApplyResult):
 		if cache_size > Application.max_rule_application_cache_size:
-			clean()
+			cleanup()
 		
 		var size := 256
 		if result.matched:
@@ -349,7 +397,7 @@ class ApplicationCache:
 			@warning_ignore("integer_division")
 			print("Evaluation cache: %d items, %d MB, avg %d B/item" % [len(cache), cache_size >> 20, cache_size / max(1, len(cache))])
 
-	func clean():
+	func cleanup():
 		if Application.DEBUG:
 			print("Evaluation cache before cleanup:")
 			@warning_ignore("integer_division")

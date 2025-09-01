@@ -7,6 +7,7 @@ PROJECT_DIR="$BUILD_DIR/.."
 cd "$PROJECT_DIR/App/Export"
 
 # Provide pre-compressed files for Apache2 to serve directly
+echo "Compressing"
 cd Web
 for EXT in wasm pck js; do
   rm -f CAPED.$EXT.gz 2>/dev/null || true
@@ -17,6 +18,7 @@ done
 cd ..
 
 # Sync to server
+echo "Uploading"
 rsync -av Web/* fviktor@www.ferenczi.eu:~/caped.ferenczi.eu/
 
 # Downloadable binaries
