@@ -154,33 +154,38 @@ func apply_with_cache(input: Grid, constraints: Array[Vector4i]) -> ApplyResult:
 
 
 func apply(input: Grid, constraints: Array[Vector4i]) -> ApplyResult:
+	var may_match = broad_input_check(input, constraints)
+	if not may_match and resize == 0:
+		return ApplyResult.new()
+	
 	var output = input.clone()
 	var match_flags = input.clone()
 	
 	var matched := false
 	var modified := false
-	for ty in range(input.size.y):
-		if single and matched:
-			break
-		for tx in range(input.size.x):
-			var tp := Vector2i(tx, ty)
-			if is_matching(constraints, input, tp) != invert:
-				matched = true
-				match_flags.set_flag(tp, Grid.Flags.Match)
-				
-				if output_color != 0xf:
-					if output.set_color(tp, output_color):
-						modified = true
-				
-				if output_marker == 0xfd:
-					if output.set_marker(tp, 0xff):
-						modified = true
-				elif output_marker != 0xff:
-					if output.set_marker(tp, output_marker):
-						modified = true
-						
-				if single:
-					break
+	if may_match:
+		for ty in range(input.size.y):
+			if single and matched:
+				break
+			for tx in range(input.size.x):
+				var tp := Vector2i(tx, ty)
+				if is_matching(constraints, input, tp) != invert:
+					matched = true
+					match_flags.set_flag(tp, Grid.Flags.Match)
+					
+					if output_color != 0xf:
+						if output.set_color(tp, output_color):
+							modified = true
+					
+					if output_marker == 0xfd:
+						if output.set_marker(tp, 0xff):
+							modified = true
+					elif output_marker != 0xff:
+						if output.set_marker(tp, output_marker):
+							modified = true
+							
+					if single:
+						break
 	
 	match resize:
 		1:
@@ -216,6 +221,37 @@ func get_constraints() -> Array[Vector4i]:
 			constraints.append(Vector4i(x, y, p.r8, p.g8))
 	return constraints
 	
+
+func broad_input_check(input: Grid, constraints: Array[Vector4i]) -> bool:
+	if invert or constraints.is_empty():
+		return true
+	
+	var input_colors: Array[bool] = []
+	input_colors.resize(16)
+	
+	var input_markers: Array[bool] = []
+	input_markers.resize(256)
+
+	# The rule can always match outside the grid
+	input_colors[0xe] = true
+	input_markers[0xfe] = true
+
+	var sz := input.size
+	var cells := input.cells
+	for y in range(sz.y):
+		for x in range(sz.x):
+			var p := cells.get_pixel(x, y)
+			input_colors[p.r8 & 15] = true
+			input_markers[p.g8] = true
+	
+	for c in constraints:
+		if c.z != 15 and not input_colors[c.z & 15]:
+			return false
+		if c.w != 255 and not input_markers[c.w]:
+			return false
+		
+	return true
+
 
 func is_matching(constraints: Array[Vector4i], grid: Grid, tp: Vector2i) -> bool:
 	var h := neighborhood.size / 2

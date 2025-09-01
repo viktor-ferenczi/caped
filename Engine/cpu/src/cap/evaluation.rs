@@ -1,7 +1,7 @@
 use crate::cap::cell::{Cell, Color, Marker};
 use crate::cap::evaluation::EvaluationResult::{MaxDepthExceeded, MaxIterationsReached, MaxStepsReached};
 use crate::cap::flag::Flag;
-use crate::cap::grid::Grid;
+use crate::cap::grid::{Grid, GridStats};
 use crate::cap::group::Group;
 use crate::cap::matches::Matches;
 use crate::cap::node::Node;
@@ -208,9 +208,16 @@ impl Rule {
             state.matches.clear();
         }
 
-        // Grids
+        // Input check
         let input = &state.grid;
         assert!(input.size().is_valid_grid_size());
+        let input_stats = input.collect_stats();
+        let may_match = self.broad_input_check(input_stats);
+        if !may_match {
+            return false;
+        }
+
+        // Output grid
         let mut output = input.clone();
 
         // Flags
@@ -221,26 +228,29 @@ impl Rule {
         let mut matched = false;
         let mut changed = false;
 
-        // Loop over the target cells
-        let target_size = input.size();
-        for ty in 0..target_size.y {
-            for tx in 0..target_size.x {
-                let target_position = Vec2::new(tx, ty);
-                let found = self.is_matching(input, target_position);
-                if found != invert {
-                    matched = true;
-                    changed = self.apply_to_target_cell(&mut output, target_position) || changed;
-                    if record {
-                        state.matches.mark(target_position);
-                    }
-                    if single {
-                        break;
+        // Broad check whether the rule can match at all anywhere on the input grid
+        if may_match {
+            // Loop over the target cells
+            let target_size = input.size();
+            for ty in 0..target_size.y {
+                for tx in 0..target_size.x {
+                    let target_position = Vec2::new(tx, ty);
+                    let found = self.is_matching(input, target_position);
+                    if found != invert {
+                        matched = true;
+                        changed = self.apply_to_target_cell(&mut output, target_position) || changed;
+                        if record {
+                            state.matches.mark(target_position);
+                        }
+                        if single {
+                            break;
+                        }
                     }
                 }
-            }
 
-            if single && matched {
-                break;
+                if single && matched {
+                    break;
+                }
             }
         }
 
@@ -288,6 +298,21 @@ impl Rule {
         }
 
         // The current grid HAS CHANGED
+        true
+    }
+
+    #[inline(always)]
+    fn broad_input_check(&self, gs: GridStats) -> bool {
+        if self.has_flag(Flag::Invert) || self.conditions.is_empty() {
+            return true;
+        }
+
+        for c in self.conditions.iter() {
+            if !gs.may_rule_cell_match(c.cell) {
+                return false;
+            }
+        }
+
         true
     }
 

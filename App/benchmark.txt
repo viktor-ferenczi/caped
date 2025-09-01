@@ -1,15 +1,15 @@
 Testing on the example programs in DEBUG mode:
-- 00576224: PASSED in    52ms, 0.039ms/iteration,   1344 iterations
-- 007bbfb7: PASSED in   443ms, 0.102ms/iteration,   4362 iterations
-- 009d5c81: PASSED in    48ms, 0.190ms/iteration,    252 iterations
-- 00d62c1b: PASSED in    67ms, 0.260ms/iteration,    258 iterations
-- 00dbd492: PASSED in    47ms, 0.208ms/iteration,    226 iterations
+- 00576224: PASSED in    45ms, 0.033ms/iteration,   1344 iterations
+- 007bbfb7: PASSED in   232ms, 0.053ms/iteration,   4362 iterations
+- 009d5c81: PASSED in    44ms, 0.175ms/iteration,    252 iterations
+- 00d62c1b: PASSED in    72ms, 0.279ms/iteration,    258 iterations
+- 00dbd492: PASSED in    48ms, 0.212ms/iteration,    226 iterations
 - 017c7c7b: PASSED in     8ms, 0.051ms/iteration,    157 iterations
-- 025d127b: PASSED in    27ms, 0.096ms/iteration,    282 iterations
-- 03560426: PASSED in   636ms, 0.119ms/iteration,   5327 iterations
-- 05a7bcf2: PASSED in   550ms, 0.804ms/iteration,    684 iterations
-- 06df4c85: PASSED in  1337ms, 0.211ms/iteration,   6327 iterations
-- 0a1d4ef5: PASSED in  4747ms, 0.792ms/iteration,   5995 iterations
-11 tasks in 7962ms
-723 ms/task
+- 025d127b: PASSED in    16ms, 0.057ms/iteration,    282 iterations
+- 03560426: PASSED in   452ms, 0.085ms/iteration,   5327 iterations
+- 05a7bcf2: PASSED in   489ms, 0.715ms/iteration,    684 iterations
+- 06df4c85: PASSED in   674ms, 0.107ms/iteration,   6327 iterations
+- 0a1d4ef5: PASSED in  3216ms, 0.536ms/iteration,   5995 iterations
+11 tasks in 5296ms
+481 ms/task
 PASSED

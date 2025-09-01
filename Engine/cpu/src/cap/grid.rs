@@ -1,4 +1,4 @@
-use crate::cap::cell::Cell;
+use crate::cap::cell::{Cell, Color, Marker};
 use crate::cap::vec2::Vec2;
 use std::fmt::{Display, Formatter, Write};
 
@@ -6,6 +6,12 @@ use std::fmt::{Display, Formatter, Write};
 pub struct Grid {
     cells: Vec<Cell>,
     size: Vec2,
+}
+
+#[derive(Debug, Clone)]
+pub struct GridStats {
+    pub markers_present: [u64; 4],
+    pub colors_present: u16,
 }
 
 impl Grid {
@@ -178,6 +184,67 @@ impl Grid {
             }
         }
     }
+
+    #[inline(always)]
+    pub(crate) fn collect_stats(&self) -> GridStats {
+        let mut gs = GridStats {
+            markers_present: [0; 4],
+            colors_present: 0,
+        };
+
+        // Empty cells can always match outside the grid
+        gs.record_color(Color::EMPTY);
+        gs.record_marker(Marker::MISSING);
+
+        for cell in &self.cells {
+            gs.record_grid_cell(*cell);
+        }
+
+        gs
+    }
+}
+
+impl GridStats {
+    #[inline(always)]
+    pub fn record_grid_cell(&mut self, cell: Cell) {
+        self.record_color(cell.color);
+        self.record_marker(cell.marker);
+    }
+
+    #[inline(always)]
+    pub fn record_color(&mut self, color: Color) {
+        self.colors_present |= 1u16 << color.as_u8();
+    }
+
+    #[inline(always)]
+    pub fn record_marker(&mut self, marker: Marker) {
+        let m = marker.as_u8();
+        self.markers_present[(m >> 6) as usize] |= 1u64 << (m & 63)
+    }
+
+    #[inline(always)]
+    pub fn may_rule_cell_match(&self, cell: Cell) -> bool {
+        if cell.color != Color::NONE && !self.is_color_present(cell.color) {
+            return false;
+        }
+
+        if cell.marker != Marker::NONE && !self.is_marker_present(cell.marker) {
+            return false;
+        }
+
+        true
+    }
+
+    #[inline(always)]
+    pub fn is_color_present(&self, color: Color) -> bool {
+        self.colors_present & (1u16 << color.as_u8()) != 0
+    }
+
+    #[inline(always)]
+    pub fn is_marker_present(&self, marker: Marker) -> bool {
+        let m = marker.as_u8();
+        self.markers_present[(m >> 6) as usize] & (1u64 << (m & 63)) != 0
+    }
 }
 
 struct EmptyEdges {
@@ -220,7 +287,6 @@ impl EmptyEdges {
 }
 
 impl Display for Grid {
-
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         for y in 0..self.size.y {
             // Colors
