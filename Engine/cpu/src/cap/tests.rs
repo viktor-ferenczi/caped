@@ -263,12 +263,15 @@ mod tests {
         let base_names = get_test_base_names().expect("Found tests in the test_data folder");
         assert_ne!(base_names.len(), 0, "No test data has been saved yet. Run the Python test suite first!");
 
+        let mut total_duration = Duration::new(0, 0);
         for base_name in base_names.iter() {
-            test_benchmark_sample(base_name);
+            total_duration += test_benchmark_sample(base_name);
         }
+        println!();
+        println!("Total minimum duration: {:?}", total_duration);
     }
 
-    fn test_benchmark_sample(base_name: &str) {
+    fn test_benchmark_sample(base_name: &str) -> Duration {
         println!("Benchmarking sample: {}", base_name);
         let program = load_test_program(base_name).expect("Valid test program");
         let sample_input = load_test_grid(base_name, "input").expect("Valid grid image");
@@ -307,6 +310,8 @@ mod tests {
         println!("Iteration: {:?}", min_duration / iteration_count);
         println!("Duration: {:?}", min_duration);
         println!("---");
+        
+        min_duration
     }
 
     fn load_test_grid(base_name: &str, suffix: &str) -> Result<Grid, Error> {
