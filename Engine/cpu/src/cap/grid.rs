@@ -80,6 +80,12 @@ impl Grid {
         self.cells[(p.y as i32 * size.x as i32 + p.x as i32) as usize] = c;
     }
 
+    #[inline(always)]
+    pub fn copy_cells_from(&mut self, other: &Self) {
+        assert_eq!(self.size, other.size, "Cannot copy cells from a grid of different size");
+        self.cells = other.cells.clone();
+    }
+
     pub fn has_same_content(&self, other: &Grid) -> bool {
         if self.size != other.size {
             return false;
@@ -92,6 +98,7 @@ impl Grid {
         self.cells == other.cells
     }
 
+    #[cfg(test)]
     pub fn has_same_colors(&self, other: &Grid) -> bool {
         if self.size != other.size {
             return false;
@@ -111,12 +118,7 @@ impl Grid {
     }
 
     fn detect_empty_edges(&self) -> EmptyEdges {
-        let mut e = EmptyEdges {
-            l: true,
-            r: true,
-            t: true,
-            b: true,
-        };
+        let mut e = EmptyEdges { l: true, r: true, t: true, b: true };
 
         let s = self.size;
         let m = s.sub(Vec2::ONE);
@@ -182,7 +184,7 @@ impl Grid {
     }
 
     #[inline(always)]
-    pub(crate) fn collect_stats(&self) -> GridStats {
+    pub fn collect_stats(&self) -> GridStats {
         let mut gs = GridStats {
             markers_present: [0; 4],
             colors_present: 0,

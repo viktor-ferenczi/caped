@@ -7,8 +7,8 @@ use bytemuck::{Pod, Zeroable};
 
 #[derive(Debug, Clone)]
 pub struct Rule {
-    pub neighborhood: Grid,
     pub conditions: Vec<Condition>,
+    pub size: Vec2,
     pub output: Cell,
     pub flags: u16, // Bits are mapped to the Flag enum, Rule is set
 }
@@ -32,12 +32,13 @@ impl Rule {
 
     #[inline(always)]
     pub fn new(flags: u16, neighborhood: Grid, output: Cell) -> Self {
+        let size = neighborhood.size();
         let conditions = Rule::collect_conditions(&neighborhood);
         Self {
-            flags,
-            output,
-            neighborhood,
             conditions,
+            size,
+            output,
+            flags,
         }
     }
 
@@ -60,9 +61,9 @@ impl Rule {
         conditions
     }
 
-    pub(crate) fn conditions_to_grid(&self) -> Grid {
-        let mut grid = Grid::create(self.neighborhood.size(), Cell::UNCONSTRAINED);
-        let target_position = self.neighborhood.size().shr(1);
+    pub fn get_neighborhood(&self) -> Grid {
+        let mut grid = Grid::create(self.size, Cell::UNCONSTRAINED);
+        let target_position = self.size.shr(1);
         for condition in self.conditions.iter() {
             grid.set_cell(target_position.add(condition.position), condition.cell);
         }
@@ -86,7 +87,7 @@ impl Rule {
         if permutation.is_identity() {
             return;
         }
-        
+
         self.output = permutation.permute_cell(self.output);
 
         let nb = &mut self.conditions;

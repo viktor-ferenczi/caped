@@ -101,13 +101,6 @@ def iter_deduplicate_by_hash(iterable: Iterable[T], hash_function: Callable[[T],
             yield obj
 
 
-def pretty_format_grid(grid: np.ndarray) -> str:
-    chars = np.array(list('0123456789'), dtype='S1')
-    mapped = chars[grid]
-    text_bytes = b'\n'.join(b''.join(row) for row in mapped)
-    return text_bytes.decode('ascii')
-
-
 def grid_to_json(grid: np.ndarray) -> List[List[int]]:
     rows: List[List[int]] = []
     for row in grid:

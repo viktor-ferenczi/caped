@@ -52,6 +52,9 @@ class Renderer:
         self.rows.append([])
         self.width = 0
 
+    def pop(self):
+        self.rows[-1].pop()
+
     def next_row(self):
         self.rows.append([])
         self.width = 0

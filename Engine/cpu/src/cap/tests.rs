@@ -82,8 +82,7 @@ mod tests {
 
             rule.apply_permutation(&permutation);
 
-            let reoriented = rule.conditions_to_grid();
-
+            let reoriented = rule.get_neighborhood();
             println!("Reoriented [{}]:", orientation);
             println!("{}", reoriented);
 
@@ -115,46 +114,45 @@ mod tests {
                 permutation_count: 0,
                 child_count: 7,
             }),
-            // 2..8: Rules
-            // Unconstrained rule, output does nothing => no change, only matches
+            // 2: Unconstrained rule, output does nothing => no change, only matches
             Node::Rule(Rule::new(
-                Flag::RuleType as u16,
+                Flag::RuleType as u16 | Flag::RecordMatch as u16,
                 Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(0xf, 0xff).unwrap()),
                 Cell::from_u8_pair(0xf, 0xff).unwrap(),
             )),
-            // Rule does not match anywhere => no change, no matches
+            // 3: Rule does not match anywhere => no change, no matches
             Node::Rule(Rule::new(
-                Flag::RuleType as u16,
+                Flag::RuleType as u16 | Flag::RecordMatch as u16 | Flag::RecordChange as u16,
                 Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(0xf, 234).unwrap()),
                 Cell::from_u8_pair(7, 77).unwrap(),
             )),
-            // Color 5 => 4, single match
+            // 4: Color 5 => 4, single match
             Node::Rule(Rule::new(
                 Flag::RuleType as u16 | Flag::Single as u16,
                 Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(5, 0xff).unwrap()),
                 Cell::from_u8_pair(4, 0xff).unwrap(),
             )),
-            // Marker 24 => 23
+            // 5: Marker 24 => 23
             Node::Rule(Rule::new(
                 Flag::RuleType as u16,
                 Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(0xf, 24).unwrap()),
                 Cell::from_u8_pair(0xf, 23).unwrap(),
             )),
-            // Color empty => 9
+            // 6: Color empty => 9
             Node::Rule(Rule::new(
                 Flag::RuleType as u16,
                 Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(0xe, 0xff).unwrap()),
                 Cell::from_u8_pair(9, 24).unwrap(),
             )),
-            // Color 4 without marker => color 6 marker 22
+            // 7: Color 4 without marker => color 6 marker 22
             Node::Rule(Rule::new(
                 Flag::RuleType as u16,
                 Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(4, 0xfe).unwrap()),
                 Cell::from_u8_pair(6, 22).unwrap(),
             )),
-            // Color 5 and marker 23 => color 8 and delete marker
+            // 8: Color 5 and marker 23 => color 8 and delete marker
             Node::Rule(Rule::new(
-                Flag::RuleType as u16,
+                Flag::RuleType as u16 | Flag::RecordChange as u16,
                 Grid::create(Vec2::new(1, 1), Cell::from_u8_pair(5, 23).unwrap()),
                 Cell::from_u8_pair(8, 0xfd).unwrap(),
             )),
@@ -167,11 +165,11 @@ mod tests {
         let program = Program { nodes, permutations, children };
 
         let options = EvaluationOptions {
+            max_iterations: 99,
             max_steps: 99,
             max_repetitions: 99,
             max_depth: 99,
-            max_iterations: 99,
-            record_steps: true,
+            allow_recording: true,
         };
 
         let mut input = Grid::create(Vec2::new(3, 2), Cell::from_u8_pair(0xe, 0xff).unwrap());
@@ -193,11 +191,24 @@ mod tests {
             }
         }
 
-        assert_eq!(state.step_count, 5);
+        assert_eq!(state.change_count, 5);
         assert_eq!(state.iteration_count, 7);
+        assert_eq!(state.recording.len(), 2);
 
-        let last = state.steps.last().unwrap();
-        let out = &last.output;
+        let matched = state.recording.first().unwrap();
+        let changed = state.recording.last().unwrap();
+
+        assert_eq!(matched.changed, false);
+        assert_eq!(matched.rule_index, 2);
+        assert_eq!(matched.iteration_index, 0);
+        assert_eq!(matched.change_index, 0);
+
+        assert_eq!(changed.changed, true);
+        assert_eq!(changed.rule_index, 8);
+        assert_eq!(changed.iteration_index, 6);
+        assert_eq!(changed.change_index, 4);
+
+        let out = &changed.output;
         assert_eq!(out.get_cell(Vec2::new(0, 0)), Cell::from_u8_pair(0, 0xff).unwrap());
         assert_eq!(out.get_cell(Vec2::new(1, 0)), Cell::from_u8_pair(6, 22).unwrap());
         assert_eq!(out.get_cell(Vec2::new(2, 0)), Cell::from_u8_pair(9, 24).unwrap());
@@ -221,11 +232,11 @@ mod tests {
         let program = load_test_program(base_name).expect("Valid test program");
 
         let options = EvaluationOptions {
-            max_steps: 1024,
-            max_repetitions: 1024,
-            max_depth: 15,
             max_iterations: 1000000,
-            record_steps: true,
+            max_steps: 4096,
+            max_repetitions: 4096,
+            max_depth: 15,
+            allow_recording: true,
         };
 
         let sample_input = load_test_grid(base_name, "input").expect("Valid grid image");
@@ -234,7 +245,7 @@ mod tests {
         let mut state = EvaluationState::new(sample_input.clone(), options);
         program.run(&mut state);
 
-        println!("  Steps: {}", state.step_count);
+        println!("  Steps: {}", state.change_count);
         println!("  Iterations: {}", state.iteration_count);
 
         if !state.result.has_halted() {
@@ -242,17 +253,20 @@ mod tests {
             assert!(false, "Not halted: {}", state.result.name());
         }
 
-        let output = &state.grid;
+        let output = state.buffer.current();
         assert_eq!(output.size(), sample_output.size(), "Wrong output size");
 
         let has_same_colors = output.has_same_colors(&sample_output);
         if !has_same_colors {
+            println!("Wrong output colors");
+            println!();
             println!("Actual:\n{}", output);
             println!();
-            println!("Expected:\n{}", sample_input);
+            println!("Expected:\n{}", sample_output);
             println!();
         }
-        assert!(has_same_colors, "Wrong output colors");
+        
+        assert_eq!(format!("{}", output), format!("{}", sample_output), "Wrong output colors");
 
         println!("  PASSED");
         println!("---");
@@ -263,23 +277,26 @@ mod tests {
         let base_names = get_test_base_names().expect("Found tests in the test_data folder");
         assert_ne!(base_names.len(), 0, "No test data has been saved yet. Run the Python test suite first!");
 
+        let mut total_duration = Duration::new(0, 0);
         for base_name in base_names.iter() {
-            test_benchmark_sample(base_name);
+            total_duration += test_benchmark_sample(base_name);
         }
+        println!();
+        println!("Total minimum duration: {:?}", total_duration);
     }
 
-    fn test_benchmark_sample(base_name: &str) {
+    fn test_benchmark_sample(base_name: &str) -> Duration {
         println!("Benchmarking sample: {}", base_name);
         let program = load_test_program(base_name).expect("Valid test program");
         let sample_input = load_test_grid(base_name, "input").expect("Valid grid image");
         let sample_output = load_test_grid(base_name, "output").expect("Valid grid image");
 
         let mut options = EvaluationOptions {
-            max_steps: 1024,
-            max_repetitions: 1024,
-            max_depth: 15,
             max_iterations: 1000000,
-            record_steps: true,
+            max_steps: 4096,
+            max_repetitions: 4096,
+            max_depth: 15,
+            allow_recording: true,
         };
 
         // Warm up the CPU cache and determine the iteration count
@@ -288,7 +305,7 @@ mod tests {
         let iteration_count = state.iteration_count;
 
         // Find the minimum duration of multiple runs
-        options.record_steps = false;
+        options.allow_recording = false;
         let mut min_duration: Duration = Duration::from_secs(999);
         for _ in 0..10 {
             let mut state = EvaluationState::new(sample_input.clone(), options);
@@ -296,7 +313,7 @@ mod tests {
             program.run(&mut state);
             let finished = Instant::now();
             assert!(state.result.has_halted(), "FAILED: {}", state.result.name());
-            assert!(state.grid.has_same_colors(&sample_output), "Wrong output colors");
+            assert!(state.buffer.current().has_same_colors(&sample_output), "Wrong output colors");
             let duration = finished.duration_since(started);
             if duration < min_duration {
                 min_duration = duration;
@@ -307,6 +324,8 @@ mod tests {
         println!("Iteration: {:?}", min_duration / iteration_count);
         println!("Duration: {:?}", min_duration);
         println!("---");
+        
+        min_duration
     }
 
     fn load_test_grid(base_name: &str, suffix: &str) -> Result<Grid, Error> {

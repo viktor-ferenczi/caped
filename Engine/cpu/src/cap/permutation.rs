@@ -1,4 +1,5 @@
-use crate::cap::cell::{Cell, Color, Marker};
+use std::fmt::{Display, Formatter, Write};
+use crate::cap::cell::{Cell, Color, Marker, MarkerShape};
 use crate::cap::rule::Condition;
 use crate::cap::vec2::Vec2;
 
@@ -24,6 +25,11 @@ impl Orientation {
     #[inline(always)]
     pub fn is_identity(self) -> bool {
         self.0 == 0
+    }
+
+    #[inline(always)]
+    pub fn is_mirroring(self) -> bool {
+        (self.0 & 4) != 0
     }
 }
 
@@ -57,9 +63,17 @@ impl Permutation {
 
     #[inline(always)]
     pub fn is_identity(&self) -> bool {
-        (self.a.color == Color::NONE || self.b.color == Color::NONE || self.a.color == self.b.color)
-            && (self.a.marker == Marker::NONE || self.b.marker == Marker::NONE || self.a.marker == self.b.marker)
-            && self.orientation.is_identity()
+        self.is_color_identity() && self.is_marker_identity() && self.orientation.is_identity()
+    }
+
+    #[inline(always)]
+    pub fn is_color_identity(&self) -> bool {
+        self.a.color == Color::NONE || self.b.color == Color::NONE || self.a.color == self.b.color
+    }
+
+    #[inline(always)]
+    pub fn is_marker_identity(&self) -> bool {
+        self.a.marker == Marker::NONE || self.b.marker == Marker::NONE || self.a.marker == self.b.marker
     }
 
     pub fn permute_condition(&self, condition: Condition) -> Condition {
@@ -99,8 +113,8 @@ impl Permutation {
             return m;
         }
 
-        let s = m.shape().unwrap();
-        let c = m.color().unwrap();
+        let s = m.shape().expect("See the guard condition above");
+        let c = m.color().expect("See the guard condition above");
 
         if c == self.a.color {
             return Marker::from_shape_and_color(s, self.b.color);
@@ -119,11 +133,11 @@ impl Permutation {
             return m;
         }
 
-        let s = m.shape().unwrap();
-        let c = m.color().unwrap();
+        let s = m.shape().expect("See the guard condition above");
+        let c = m.color().expect("See the guard condition above");
 
-        let s1 = self.a.marker.shape().unwrap();
-        let s2 = self.b.marker.shape().unwrap();
+        let s1 = self.a.marker.shape().expect("See the guard condition above");
+        let s2 = self.b.marker.shape().expect("See the guard condition above");
 
         if s == s1 {
             return Marker::from_shape_and_color(s2, c);
@@ -177,7 +191,36 @@ impl Permutation {
     pub fn reorient_marker(&self, m: Marker) -> Marker {
         match m.shape() {
             None => m,
-            Some(s) => Marker::from_u8(m.as_u8() - s.as_u8() + Self::MARKER_ROTATIONS[(25 * self.orientation.as_u8() + s.as_u8()) as usize]).unwrap(),
+            Some(s) => Marker::from_u8(m.as_u8() - s.as_u8() + Self::MARKER_ROTATIONS[(25 * self.orientation.as_u8() + s.as_u8()) as usize]).expect("Must succeed if the marker had a shape"),
         }
+    }
+}
+
+impl Display for Permutation {
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), std::fmt::Error> {
+        if self.is_marker_identity() {
+            f.write_str(" = ")?;
+        } else {
+            Display::fmt(&self.a.marker.shape().unwrap_or(MarkerShape::INVALID), f)?;
+            f.write_char('→')?;
+            Display::fmt(&self.b.marker.shape().unwrap_or(MarkerShape::INVALID), f)?;
+        }
+        f.write_char(' ')?;
+        if self.is_color_identity() {
+            f.write_str(" = ")?;
+        } else {
+            Display::fmt(&self.a.color, f)?;
+            f.write_char('→')?;
+            Display::fmt(&self.b.color, f)?;
+        }
+        f.write_char(' ')?;
+        Display::fmt(&self.orientation, f)
+    }
+}
+
+impl Display for Orientation {
+    fn fmt(&self, f: &mut Formatter<'_>) -> Result<(), std::fmt::Error> {
+        f.write_char(if self.is_mirroring() {'M'} else {'R'})?;
+        f.write_char("0123".chars().nth(self.as_u8() as usize & 3).expect("Modulo 4"))
     }
 }

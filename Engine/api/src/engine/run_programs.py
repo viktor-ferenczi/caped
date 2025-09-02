@@ -1,14 +1,19 @@
 import itertools
 import json
 import os.path
+import time
+from concurrent.futures import as_completed
+from concurrent.futures.thread import ThreadPoolExecutor
 from typing import Dict, List
 
 import numpy as np
 
-from src.engine.api import Program, Engine, Result, Grid, Step, Options
+from src.engine.api import Program, Engine, Result, Grid, Record, Options, Response, Flag
 from src.common.constants import C
-from src.model.data import TaskSet, Sample
+from src.model.data import TaskSet, Sample, Task
 from src.graphics.renderer import Renderer
+
+MAX_ITERATIONS_TO_SHOW = 20
 
 
 def main():
@@ -19,6 +24,8 @@ def main():
     taskset.load_kaggle_challenges(C.KAGGLE_TRAINING_CHALLENGES_PATH)
     taskset.load_kaggle_solutions(C.KAGGLE_TRAINING_SOLUTIONS_PATH)
 
+    executor = ThreadPoolExecutor(os.cpu_count())
+
     for tid in taskset.tasks:
         solutions = programs.get(tid)
         if not solutions:
@@ -26,79 +33,156 @@ def main():
 
         task = taskset[tid]
         print(f'Task {tid}:')
-
-        options = Options(
-            record_steps=True
-        )
-
+        print()
         for program_index, program in enumerate(solutions):
-            engine = Engine(program)
-            for sample_index, sample in enumerate(itertools.chain(task.train, task.test)):
-                if C.DUMP_TEST_DATA_FOR_RUST:
+            test_json_serialization(program)
+            program.root.set_flag_recursive(Flag.RecordChange)
+
+            if C.DUMP_TEST_DATA_FOR_RUST:
+                for sample_index, sample in enumerate(itertools.chain(task.train, task.test)):
+                    engine = Engine(program)
                     dump_test_data(engine, tid, program_index, sample_index, sample)
 
-                response = engine.run(sample.input, options)
+            # Warmup
+            Engine(program)
+            started = time.perf_counter()
+            engine = Engine(program)
+            duration = time.perf_counter() - started
+            print(f'Program loading: {duration * 1e3:.3f}ms')
+            print()
+            del engine
 
-                passed = False
-                if response.output.shape != sample.output.shape:
-                    print(f'  [{sample_index}] FAIL: Wrong output shape: actual={response.output.shape!r}, expected={sample.output.shape!r}')
-                elif np.any(response.output != sample.output):
-                    print(f'  [{sample_index}] FAIL: Wrong output cell values')
-                else:
-                    if response.result == Result.Halted:
-                        print(f'  [{sample_index}] PASS')
-                        passed = True
-                    else:
-                        print(f'  [{sample_index}] FAIL: Wrong evaluation result: {response.result}')
-
-                if not passed:
-                    show_response(tid, sample_index, sample.input, sample.output, response.output, response.steps)
-
-
-def show_response(tid: str, sample_index: int, sample_input: Grid, sample_output: Grid, actual_output: Grid, steps: List[Step]):
-    print(f'Recorded steps: {len(steps) if steps else 0}')
-    print()
-
-    def print_step(s: Step):
-        print(f'[{s.node_index}]')
-        print(f'  Permutations applied: {s.permutations_applied}')
-        print(f'  Rule: {s.permuted_rule}')
+            print('Sequential:')
+            if run_program(program, task, True):
+                run_program(program, task, False)
+                print()
+                print('Parallel:')
+                run_program_in_parallel(program, task, executor, True)
+                run_program_in_parallel(program, task, executor, False)
+        print()
+        print('======')
         print()
 
-    for step_index, step in enumerate(steps):
-        if step.input.shape == step.output.shape and np.all(step.input == step.output):
-            print(f'ERROR: Step [{step_index}] makes no change to the grid, but was still recorded as a step. This should not happen:')
-        print_step(step)
-        break
+def test_json_serialization(program: Program):
+    program_json = program.to_json()
+    restored = Program.from_json(program_json)
+    assert program == restored
+    assert restored.to_json() == program_json
 
-    print('Last 3 steps:')
-    for step in steps[-3:]:
-        print_step(step)
+
+def run_program(program: Program, task: Task, record: bool):
+    good = True
+    engine = Engine(program)
+    for sample_index, sample in enumerate(itertools.chain(task.train, task.test)):
+        options = Options(allow_recording=record)
+        response = engine.run(sample.input, options=options, metadata=sample_index)
+        assert response.metadata == sample_index
+
+        output_is_good = False
+        if response.output.shape != sample.output.shape:
+            print(f'  [{sample_index}] FAILED: Wrong output shape: actual={response.output.shape!r}, expected={sample.output.shape!r}')
+        elif np.any(response.output != sample.output):
+            print(f'  [{sample_index}] FAILED: Wrong output cell values')
+        else:
+            output_is_good = True
+            if response.result == Result.Halted:
+                if record:
+                    print(f'  [{sample_index}] PASSED with recording in {response.duration * 1e3:.3f}ms')
+                else:
+                    print(f'  [{sample_index}] PASSED without recording in {response.duration * 1e3:.3f}ms')
+            else:
+                print(f'  [{sample_index}] FAILED: Wrong evaluation result: {response.result}')
+
+        if record and not output_is_good:
+            show_response(task.tid, sample_index, sample.input, sample.output, response)
+
+        good = good and output_is_good
+
+    return good
+
+
+def run_program_in_parallel(program: Program, task: Task, executor: ThreadPoolExecutor, record: bool):
+    options = Options(allow_recording=record)
+    inputs = [sample.input for sample in itertools.chain(task.train, task.test)]
+    outputs = [sample.output for sample in itertools.chain(task.train, task.test)]
+    engine = Engine(program, len(inputs))
+
+    started = time.perf_counter()
+    futures = engine.batch(executor, inputs, options=options, metadata=outputs)
+    responses = [future.result() for future in as_completed(futures)]
+    duration = time.perf_counter() - started
+    print(f'  Processed {len(inputs)} samples in {duration * 1e3:.3f}ms: {duration * 1e3 / len(inputs):.3f}ms/sample')
+
+    for response in responses:
+        assert isinstance(response, Response)
+        assert isinstance(response.metadata, np.ndarray)
+        output = response.metadata
+        if response.output.shape != output.shape:
+            print(f'  - FAILED: Wrong output shape: actual={response.output.shape!r}, expected={output.shape!r}')
+        elif np.any(response.output != output):
+            print(f'  - FAILED: Wrong output cell values')
+        else:
+            if response.result == Result.Halted:
+                if record:
+                    print(f'  - PASSED with recording in {response.duration * 1e3:.3f}ms')
+                else:
+                    print(f'  - PASSED without recording in {response.duration * 1e3:.3f}ms')
+            else:
+                print(f'  - FAILED: Wrong evaluation result: {response.result}')
+
+
+def show_response(tid: str, sample_index: int, sample_input: Grid, sample_output: Grid, response: Response):
+    print(f'Duration: {response.duration * 1e3:.3f}ms')
+    print(f'Performance: {response.duration * 1e6 / max(1, response.iteration_count):.3f}µs / iteration')
+    print(f'Iterations: {response.iteration_count}')
+    print(f'Changes: {response.change_count}')
+
+    recording = response.recording or ()
+    print(f'Recorded: {len(recording)} iterations')
+
+    for record in recording:
+        if not record.resized:
+            if record.input.shape != record.output.shape:
+                print(f"ERROR [{record.iteration_index}]: The size of the input and output grids must be the same if there has been no padding, nor cropping done; input: {record.input.shape}, output: {record.output.shape}")
+            elif record.changed and np.all(record.input == record.output):
+                print(f"ERROR [{record.iteration_index}]: The change was recorded, but the input and output grids have the same contents")
+            elif not record.changed and np.any(record.input != record.output):
+                print(f"ERROR [{record.iteration_index}]: The change was NOT recorded, but the input and output grids differ in contents")
+
+    if recording:
+        print('Last recorded iteration:')
+        print()
+        print(recording[-1])
 
     renderer = Renderer(8, 0)
 
     renderer.grid32(sample_input)
     renderer.grid32(sample_output)
-    renderer.grid32(actual_output)
+    renderer.grid32(response.output)
 
-    def render_steps(step_list: List[Step]):
+    def render_iterations(record_list: List[Record]):
         renderer.next_row()
         renderer.next_row()
         renderer.next_row()
 
-        for step in step_list:
-            renderer.grid(step.input)
-            renderer.grid(step.output)
-            renderer.separator(max(step.input.shape[0], step.output.shape[0]))
+        for r in record_list:
+            renderer.grid(r.input)
+            renderer.grid(r.output)
             if renderer.width > 1900:
+                renderer.pop()
+                renderer.pop()
                 renderer.next_row()
+                renderer.grid(r.input)
+                renderer.grid(r.output)
+            else:
+                renderer.separator(max(r.input.shape[0], r.output.shape[0]))
 
-    print('First up to 50 steps shown')
-    render_steps(steps[:50])
-
-    if len(steps) > 50:
-        print('Last up to 50 steps are also shown')
-        render_steps(steps[max(50, len(steps) - 50):])
+    limit = MAX_ITERATIONS_TO_SHOW
+    print(f'First up to {limit} steps shown')
+    render_iterations(recording[:limit])
+    if len(recording) > limit:
+        print(f'Last up to {limit} steps are also shown')
+        render_iterations(recording[max(limit, len(recording) - limit):])
 
     renderer.show(f'{tid} [{sample_index}]')
 
