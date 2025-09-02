@@ -36,7 +36,7 @@ def main():
         print()
         for program_index, program in enumerate(solutions):
             test_json_serialization(program)
-            program.root.set_flag_recursive(Flag.RecordChange)
+            program.root.set_record_flags_recursively(record_change=True)
 
             if C.DUMP_TEST_DATA_FOR_RUST:
                 for sample_index, sample in enumerate(itertools.chain(task.train, task.test)):

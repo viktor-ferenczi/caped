@@ -177,9 +177,12 @@ FLAGS = {
 @dataclass
 class Node:
     node_index: int = -1
-    flags: int = 0  # Binary OR combination of values from the Flag enum
-    enabled: bool = True  # We send only enabled nodes to the engine
     title: str = ''  # Purely informative, the engine does not process this
+    enabled: bool = True  # We send only enabled nodes to the engine
+    repeat: bool = False
+
+    def get_flags(self) -> int:
+        raise NotImplementedError()
 
     def to_json(self) -> JsonData:
         return dict(
@@ -199,18 +202,18 @@ class Node:
     def to_engine(self, buffer: 'Buffer') -> np.uint64:
         raise NotImplementedError()
 
-    def has_flag(self, flag: Flag) -> bool:
-        return (self.flags & flag.value) != 0
-
-    def set_flag(self, flag: Flag):
-        self.flags |= flag.value
-
-    def clear_flag(self, flag: Flag):
-        self.flags &= ~flag.value
-
 
 @dataclass
 class Rule(Node):
+    invert: bool = False
+    wrap: bool = False
+    single: bool = False
+    pad: bool = False
+    crop: bool = False
+
+    record_match: bool = False
+    record_change: bool = False
+
     output: Cell = lambda: Cell.unconstrained_rule_cell()
     neighborhood: Grid = None
 
@@ -225,6 +228,18 @@ class Rule(Node):
                 self.neighborhood.shape == other.neighborhood.shape and
                 np.all(self.neighborhood == other.neighborhood))
 
+    def get_flags(self) -> int:
+        flags = Flag.RuleType.value
+        if self.invert: flags |= Flag.Invert.value
+        if self.wrap: flags |= Flag.Wrap.value
+        if self.single: flags |= Flag.Single.value
+        if self.pad: flags |= Flag.Pad.value
+        if self.crop: flags |= Flag.Crop.value
+        if self.repeat: flags |= Flag.Repeat.value
+        if self.record_match: flags |= Flag.RecordMatch.value
+        if self.record_change: flags |= Flag.RecordChange.value
+        return flags
+
     @classmethod
     def default(cls):
         neighborhood = np.full((3, 3, 2), COLOR_NONE, np.uint8)
@@ -237,31 +252,28 @@ class Rule(Node):
     def to_json(self) -> JsonData:
         return dict(
             type="Rule",
-            title=self.title,
-            enabled=self.enabled,
+            title=str(self.title),
+            enabled=bool(self.enabled),
             output_color=self.output.color,
             output_marker=self.output.marker,
             neighborhood=grid_to_caped_hex_format(self.neighborhood),
-            invert=self.has_flag(Flag.Invert),
-            wrap=self.has_flag(Flag.Wrap),
-            single=self.has_flag(Flag.Single),
-            resize=1 if self.has_flag(Flag.Pad) else (2 if self.has_flag(Flag.Crop) else 0),
-            repeat=self.has_flag(Flag.Repeat),
+            invert=bool(self.invert),
+            wrap=bool(self.wrap),
+            single=bool(self.single),
+            resize=1 if self.pad else (2 if self.crop else 0),
+            repeat=bool(self.repeat),
         )
 
     @classmethod
     def from_json(cls, d: JsonData) -> 'Rule':
         assert d["type"] == 'Rule'
         return Rule(
-            flags=(
-                    Flag.RuleType.value |
-                    (Flag.Invert.value if d["invert"] else 0) |
-                    (Flag.Wrap.value if d["wrap"] else 0) |
-                    (Flag.Single.value if d["single"] else 0) |
-                    (Flag.Pad.value if d["resize"] == 1 else 0) |
-                    (Flag.Crop.value if d["resize"] == 2 else 0) |
-                    (Flag.Repeat.value if d["repeat"] else 0)
-            ),
+            invert=d["invert"],
+            wrap=d["wrap"],
+            single=d["single"],
+            pad=d["resize"] == 1,
+            crop=d["resize"] == 2,
+            repeat=d["repeat"],
             output=Cell(int(d["output_color"]), int(d["output_marker"])),
             neighborhood=grid_from_caped_hex_format(d["neighborhood"]),
         )
@@ -270,20 +282,24 @@ class Rule(Node):
     def from_engine(cls, node_index: int, flags: int, output_color: int, output_marker: int, neighborhood: Grid, conditions: Conditions):
         return cls(
             node_index=node_index,
-            flags=flags,
+            invert=(flags & Flag.Invert.value) != 0,
+            wrap=(flags & Flag.Wrap.value) != 0,
+            single=(flags & Flag.Single.value) != 0,
+            pad=(flags & Flag.Pad.value) != 0,
+            crop=(flags & Flag.Crop.value) != 0,
+            repeat=(flags & Flag.Repeat.value) != 0,
             output=Cell(output_color, output_marker),
             neighborhood=neighborhood,
             conditions=conditions,
         )
 
     def to_engine(self, buffer: 'Buffer') -> np.uint64:
-        assert (self.flags & Flag.RuleType.value)
-        assert not (self.flags & Flag.GroupType.value)
         grid_offset = buffer.append_grid(self.neighborhood)
         assert 0 <= grid_offset < 0x100000000
         # This memory layout must match Rule::from_buffer in the Rust code
+        flags = self.get_flags()
         return np.uint64(
-            self.flags |
+            flags |
             (self.output.as_uint16() << 16) |
             (grid_offset << 32)
         )
@@ -297,7 +313,7 @@ Neighborhood of {size}x{size}:
 {format_grid(self.neighborhood)}'''
 
     def format_flags(self) -> str:
-        flags = self.flags
+        flags = self.get_flags()
         return ', '.join(
             name
             for value, name in FLAGS.items()
@@ -364,6 +380,11 @@ class Group(Node):
     children: List[Node] = lambda: []
     permutations: List[Permutation] = lambda: []
 
+    def get_flags(self) -> int:
+        flags = Flag.GroupType.value
+        if self.repeat: flags |= Flag.Repeat.value
+        return flags
+
     def get_enabled_child_count(self) -> int:
         return sum(1 for child in self.children if child.enabled)
 
@@ -377,26 +398,24 @@ class Group(Node):
             type="Group",
             children=[child.to_json() for child in self.children],
             permutations=[permutation.to_json() for permutation in self.permutations],
-            enabled=self.enabled,
-            title=self.title,
-            repeat=self.has_flag(Flag.Repeat),
+            enabled=bool(self.enabled),
+            title=str(self.title),
+            repeat=bool(self.repeat),
         )
 
     @classmethod
     def from_json(cls, d: JsonData) -> 'Group':
         assert d["type"] == 'Group'
         group = Group(
-            flags=Flag.GroupType.value | (Flag.Repeat.value if d["repeat"] else 0),
-            enabled=d["enabled"],
             title=d["title"],
+            enabled=d["enabled"],
+            repeat=d["repeat"],
             children=[node for node in (Node.from_json(c) for c in d["children"]) if node is not None],
             permutations=[Permutation.from_json(p) for p in d["permutations"]],
         )
         return group
 
     def to_engine(self, buffer: 'Buffer') -> np.uint64:
-        assert (self.flags & Flag.GroupType.value)
-        assert not (self.flags & Flag.RuleType.value)
         assert len(self.children) < 256, "The memory layout supports up to 255 child per group"
         assert len(self.permutations) < 256, "The memory layout supports up to 255 permutations per group"
 
@@ -417,31 +436,36 @@ class Group(Node):
             permutations_index = 64202
 
         # This memory layout must match Group::from_buffer in the Rust code
+        flags = self.get_flags()
         return np.uint64(
-            self.flags |
+            flags |
             (permutations_index << 16) |
             (children_index << 32) |
             (len(permutations) << 48) |
             (len(children) << 56)
         )
 
-    def set_flag_recursive(self, flag: Flag):
+    def set_record_flags_recursively(self, record_match: Optional[bool] = None, record_change: Optional[bool] = None):
         for node in self.children:
             if isinstance(node, Group):
                 assert isinstance(node, Group)
-                node.set_flag_recursive(flag)
+                node.set_record_flags_recursively(record_match, record_change)
             else:
                 assert isinstance(node, Rule)
-                node.set_flag(flag)
+                if record_match is not None:
+                    node.record_match = bool(record_match)
+                if record_change is not None:
+                    node.record_change = bool(record_change)
 
-    def clear_flag_recursive(self, flag: Flag):
-        for node in self.children:
+    def iter_nodes(self) -> Iterable[Node]:
+        stack: List[Node] = [self]
+        while stack:
+            node = stack.pop()
+            assert isinstance(node, Node)
+            yield node
             if isinstance(node, Group):
                 assert isinstance(node, Group)
-                node.clear_flag_recursive(flag)
-            else:
-                assert isinstance(node, Rule)
-                node.clear_flag(flag)
+                stack.extend(node.children[::-1])
 
     def iter_enabled_nodes(self) -> Iterable[Node]:
         stack: List[Node] = [self]
@@ -548,11 +572,11 @@ class Record:
 
     @property
     def padded(self) -> bool:
-        return self.resized and self.permuted_rule.has_flag(Flag.Pad)
+        return self.resized and self.permuted_rule.pad
 
     @property
     def cropped(self) -> bool:
-        return self.resized and self.permuted_rule.has_flag(Flag.Crop)
+        return self.resized and self.permuted_rule.crop
 
     @classmethod
     def from_engine(cls, node_map: NodeMap, input: Grid, output: Grid, matches: Matches, permuted_rule: JsonData, permutations_applied: List[Dict[str, any]], rule_index: int, iteration_index: int, match_index: int, change_index: int, matched: bool, changed: bool, resized: bool):
