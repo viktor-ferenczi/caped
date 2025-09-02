@@ -1,6 +1,6 @@
 [package]
 name = "cap-engine"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 
 [lib]
@@ -12,8 +12,14 @@ crate-type = ["cdylib"]
 pyo3 = { version = "0.21", features = ["extension-module"] }
 numpy = "0.21"
 bytemuck = "1.23.2"
-dashmap = "6.1.0"
 
 [features]
 debug-print = []
 trace-print = []
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"

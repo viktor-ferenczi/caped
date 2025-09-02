@@ -7,8 +7,9 @@ pub mod matches;
 pub mod node;
 pub mod permutation;
 pub mod program;
-pub mod rule;
 pub mod recording;
-mod tests;
-
+pub mod rule;
 pub mod vec2;
+
+mod swap_buffer;
+mod tests;

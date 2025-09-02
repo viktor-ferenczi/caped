@@ -16,15 +16,16 @@ mod utils;
 #[pyfunction]
 fn run_cap<'py>(
     py: Python,
+    metadata: PyObject,
     nodes: Bound<'py, PyArray1<u64>>,
     permutations: Bound<'py, PyArray1<u64>>,
     children: Bound<'py, PyArray1<u16>>,
     grids: Bound<'py, PyArray1<u8>>,
     input_grid_offset: u32,
+    max_iterations: u32,
     max_steps: u32,
     max_repetitions: u16,
     max_depth: u16,
-    max_iterations: u32,
     allow_recording: bool,
 ) -> PyResult<Py<PyDict>> {
     let nodes = unsafe { nodes.as_array() };
@@ -49,8 +50,8 @@ fn run_cap<'py>(
     let input = Grid::from_buffer(&grids, input_grid_offset).expect("Valid input grid");
     let state = EvaluationState::new(input, options);
     let state = run_in_worker_thread(program, state);
+    let response = python_from_evaluation_state(py, metadata, &state)?;
 
-    let response = python_from_evaluation_state(py, &state)?;
     Ok(response.into())
 }
 

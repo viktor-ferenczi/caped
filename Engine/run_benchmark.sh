@@ -8,9 +8,10 @@ SCRIPT_DIR=$(pwd)
 cd cpu
 
 echo "Running tests:"
-cargo test -- --skip test_benchmark_programs
+cargo test --release -- --skip test_benchmark_programs
 
 echo "Running benchmark:"
-cargo test test_benchmark_programs -- --nocapture
+cargo test --release -- test_benchmark_programs --nocapture | tee benchmark.txt
+
 
 echo 'DONE'

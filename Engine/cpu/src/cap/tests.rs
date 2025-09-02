@@ -165,10 +165,10 @@ mod tests {
         let program = Program { nodes, permutations, children };
 
         let options = EvaluationOptions {
+            max_iterations: 99,
             max_steps: 99,
             max_repetitions: 99,
             max_depth: 99,
-            max_iterations: 99,
             allow_recording: true,
         };
 
@@ -199,12 +199,12 @@ mod tests {
         let changed = state.recording.last().unwrap();
 
         assert_eq!(matched.changed, false);
-        assert_eq!(matched.node_index, 2);
+        assert_eq!(matched.rule_index, 2);
         assert_eq!(matched.iteration_index, 0);
         assert_eq!(matched.change_index, 0);
 
         assert_eq!(changed.changed, true);
-        assert_eq!(changed.node_index, 8);
+        assert_eq!(changed.rule_index, 8);
         assert_eq!(changed.iteration_index, 6);
         assert_eq!(changed.change_index, 4);
 
@@ -232,10 +232,10 @@ mod tests {
         let program = load_test_program(base_name).expect("Valid test program");
 
         let options = EvaluationOptions {
-            max_steps: 1024,
-            max_repetitions: 1024,
-            max_depth: 15,
             max_iterations: 1000000,
+            max_steps: 4096,
+            max_repetitions: 4096,
+            max_depth: 15,
             allow_recording: true,
         };
 
@@ -253,7 +253,7 @@ mod tests {
             assert!(false, "Not halted: {}", state.result.name());
         }
 
-        let output = &state.grid;
+        let output = state.buffer.current();
         assert_eq!(output.size(), sample_output.size(), "Wrong output size");
 
         let has_same_colors = output.has_same_colors(&sample_output);
@@ -292,10 +292,10 @@ mod tests {
         let sample_output = load_test_grid(base_name, "output").expect("Valid grid image");
 
         let mut options = EvaluationOptions {
-            max_steps: 1024,
-            max_repetitions: 1024,
-            max_depth: 15,
             max_iterations: 1000000,
+            max_steps: 4096,
+            max_repetitions: 4096,
+            max_depth: 15,
             allow_recording: true,
         };
 
@@ -313,7 +313,7 @@ mod tests {
             program.run(&mut state);
             let finished = Instant::now();
             assert!(state.result.has_halted(), "FAILED: {}", state.result.name());
-            assert!(state.grid.has_same_colors(&sample_output), "Wrong output colors");
+            assert!(state.buffer.current().has_same_colors(&sample_output), "Wrong output colors");
             let duration = finished.duration_since(started);
             if duration < min_duration {
                 min_duration = duration;
