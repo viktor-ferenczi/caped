@@ -5,6 +5,6 @@ __pycache__
 
 # Project
 cpu/target/
-cpu/test_data/
-api/data/images/
-api/data/output/
+data/test_data/
+data/images/
+data/output/

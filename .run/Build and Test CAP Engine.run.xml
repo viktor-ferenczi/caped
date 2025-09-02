@@ -9,12 +9,12 @@
       <env name="RUST_BACKTRACE" value="1" />
     </envs>
     <option name="SDK_HOME" value="" />
-    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Engine/api/src/engine" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Engine/src/engine" />
     <option name="IS_MODULE_SDK" value="true" />
     <option name="ADD_CONTENT_ROOTS" value="true" />
     <option name="ADD_SOURCE_ROOTS" value="true" />
     <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
-    <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Engine/api/src/engine/run_programs.py" />
+    <option name="SCRIPT_NAME" value="$PROJECT_DIR$/Engine/src/engine/run_programs.py" />
     <option name="PARAMETERS" value="" />
     <option name="SHOW_COMMAND_LINE" value="false" />
     <option name="EMULATE_TERMINAL" value="false" />

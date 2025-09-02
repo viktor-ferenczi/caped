@@ -16,7 +16,7 @@ mod tests {
     use std::time::{Duration, Instant};
     use std::{env, fs};
 
-    const TEST_DATA_DIR: &str = "test_data";
+    const TEST_DATA_DIR: &str = "../data/test_data";
 
     #[rustfmt::skip]
     const CORRECT_ORIENTATIONS: &'static str = "\

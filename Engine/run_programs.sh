@@ -12,9 +12,6 @@ fi
 
 . .venv/bin/activate
 
-API_ROOT="$SCRIPT_DIR/api"
-cd "$API_ROOT"
-
-export PYTHONPATH="$API_ROOT"
+export PYTHONPATH="$SCRIPT_DIR"
 echo $PYTHONPATH
 python -OO -u src/engine/run_programs.py
