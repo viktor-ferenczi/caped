@@ -243,6 +243,16 @@ Autosave locations:
 `%APPDATA%\CAPED\Programs\`
 
 
+## Turing completeness
+
+The CAP specification above is Turing complete:
+- The Rule 110 elementary cellular automata is know to be Turing complete: https://en.wikipedia.org/wiki/Rule_110
+- We can emulate Rule 110 with 2 colors and 8 rules, with these rules in a group set to repeat.
+- It will evaluate Rule 110 row-by-row, therefore the CAP can emulate it.
+
+Group to paste into CAPED: [Rule-110.group.caped.json](https://github.com/viktor-ferenczi/caped-private/tree/main/App/Resources/Data/Patterns/Rule-110.group.caped.json)
+
+(The rules in the preparation group will only clear and extend the grid, then put down a seed cell for Rule 110 to grow from.) 
 
 ## CLI/API
 
