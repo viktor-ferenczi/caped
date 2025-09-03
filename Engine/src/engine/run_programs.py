@@ -4,11 +4,11 @@ import os.path
 import time
 from concurrent.futures import as_completed
 from concurrent.futures.thread import ThreadPoolExecutor
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 import numpy as np
 
-from src.engine.api import Program, Engine, Result, Grid, Record, Options, Response, Flag
+from src.engine.api import Program, Engine, Result, Grid, Record, Options, Response, Flag, add_marker_layer
 from src.common.constants import C
 from src.model.data import TaskSet, Sample, Task
 from src.graphics.renderer import Renderer
@@ -35,7 +35,10 @@ def main():
         print(f'Task {tid}:')
         print()
         for program_index, program in enumerate(solutions):
+
             test_json_serialization(program)
+            test_complexity_calculation(program)
+
             program.root.set_record_flags_recursively(record_change=True)
 
             if C.DUMP_TEST_DATA_FOR_RUST:
@@ -63,11 +66,18 @@ def main():
         print('======')
         print()
 
+
 def test_json_serialization(program: Program):
     program_json = program.to_json()
     restored = Program.from_json(program_json)
     assert program == restored
     assert restored.to_json() == program_json
+
+
+def test_complexity_calculation(program: Program):
+    caped_complexity = program.complexity
+    program.calculate_complexity()
+    assert caped_complexity == program.complexity, f"Wrong complexity calculation: CAPED {caped_complexity} != {program.complexity} Python"
 
 
 def run_program(program: Program, task: Task, record: bool):
@@ -79,9 +89,9 @@ def run_program(program: Program, task: Task, record: bool):
         assert response.metadata == sample_index
 
         output_is_good = False
-        if response.output.shape != sample.output.shape:
-            print(f'  [{sample_index}] FAILED: Wrong output shape: actual={response.output.shape!r}, expected={sample.output.shape!r}')
-        elif np.any(response.output != sample.output):
+        if response.output.shape[:2] != sample.output.shape:
+            print(f'  [{sample_index}] FAILED: Wrong output shape: actual={response.output.shape[:2]!r}, expected={sample.output.shape!r}')
+        elif np.any(response.output[:, :, 0] != sample.output):
             print(f'  [{sample_index}] FAILED: Wrong output cell values')
         else:
             output_is_good = True
@@ -94,7 +104,7 @@ def run_program(program: Program, task: Task, record: bool):
                 print(f'  [{sample_index}] FAILED: Wrong evaluation result: {response.result}')
 
         if record and not output_is_good:
-            show_response(task.tid, sample_index, sample.input, sample.output, response)
+            show_response(response, f'{task.tid} [{sample_index}]:', sample)
 
         good = good and output_is_good
 
@@ -108,8 +118,8 @@ def run_program_in_parallel(program: Program, task: Task, executor: ThreadPoolEx
     engine = Engine(program, len(inputs))
 
     started = time.perf_counter()
-    futures = engine.batch(executor, inputs, options=options, metadata=outputs)
-    responses = [future.result() for future in as_completed(futures)]
+    iter_futures = engine.batch(executor, inputs, options=options, metadata=outputs)
+    responses = [future.result() for future in as_completed(iter_futures)]
     duration = time.perf_counter() - started
     print(f'  Processed {len(inputs)} samples in {duration * 1e3:.3f}ms: {duration * 1e3 / len(inputs):.3f}ms/sample')
 
@@ -131,7 +141,7 @@ def run_program_in_parallel(program: Program, task: Task, executor: ThreadPoolEx
                 print(f'  - FAILED: Wrong evaluation result: {response.result}')
 
 
-def show_response(tid: str, sample_index: int, sample_input: Grid, sample_output: Grid, response: Response):
+def show_response(response: Response, title: str = 'CAP Engine Response', sample: Optional[Sample] = None):
     print(f'Duration: {response.duration * 1e3:.3f}ms')
     print(f'Performance: {response.duration * 1e6 / max(1, response.iteration_count):.3f}µs / iteration')
     print(f'Iterations: {response.iteration_count}')
@@ -156,8 +166,8 @@ def show_response(tid: str, sample_index: int, sample_input: Grid, sample_output
 
     renderer = Renderer(8, 0)
 
-    renderer.grid32(sample_input)
-    renderer.grid32(sample_output)
+    renderer.grid32(add_marker_layer(sample.input))
+    renderer.grid32(add_marker_layer(sample.output))
     renderer.grid32(response.output)
 
     def render_iterations(record_list: List[Record]):
@@ -184,7 +194,7 @@ def show_response(tid: str, sample_index: int, sample_input: Grid, sample_output
         print(f'Last up to {limit} steps are also shown')
         render_iterations(recording[max(limit, len(recording) - limit):])
 
-    renderer.show(f'{tid} [{sample_index}]')
+    renderer.show(title)
 
 
 def load_programs() -> Dict[str, List[Program]]:

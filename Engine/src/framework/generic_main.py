@@ -38,7 +38,7 @@ class GenericMain:
             task = self.tasks[tid]
 
             path = os.path.join(C.IMAGE_DIR, f'{tid}')
-            if os.path.exists(f'{path}.1'):
+            if self.solver_cls.skip_already_done and os.path.exists(f'{path}.1'):
                 print(f'Task {tid}: SKIP (already done)')
                 continue
 
@@ -46,11 +46,11 @@ class GenericMain:
                 if os.path.exists(f'{path}.{suffix}'):
                     os.remove(f'{path}.{suffix}')
 
-            print(f'Task {tid}:')
             solver = self.solver_cls(task, path)
             if not solver.is_task_enabled(task):
                 continue
 
+            print(f'Task {tid}:')
             try:
                 solver.solve()
             except exceptions_to_catch:
