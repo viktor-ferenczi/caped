@@ -37,6 +37,13 @@ class Sample:
             attempts=[],
         )
 
+    def clone(self) -> 'Sample':
+        return Sample(
+            input=self.input.copy(),
+            output=None if self.output is None else self.output.copy(),
+            attempts=[attempt.copy() for attempt in self.attempts],
+        )
+
 
 @dataclass
 class Task:

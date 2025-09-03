@@ -4,6 +4,7 @@ from src.model.data import Task, Sample
 
 
 class GenericSolver:
+    skip_already_done: bool = True
 
     def __init__(self, task: Task, path: str):
         self.task = task

@@ -4,6 +4,7 @@
 # If the package your need is not listed there, then we will have to deploy it in a dataset.
 # Add ONLY Kaggle notebook compatible package versions:
 numpy~=1.26.4
+scipy~=1.16.1
 
 # Test and development requirements
 maturin~=1.9.4

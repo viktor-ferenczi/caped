@@ -10,9 +10,11 @@ Cellular Automata Program model: https://caped.ferenczi.eu
 
 """
 from concurrent.futures import ThreadPoolExecutor, Future
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
-from typing import Tuple, List, Union, Iterable, Optional, Dict
+from hashlib import sha256
+from math import log2, ceil
+from typing import Tuple, List, Union, Iterable, Optional, Dict, Set
 
 import cap_engine
 import numpy as np
@@ -59,6 +61,11 @@ assert len(MARKER_SHAPES) == 25
 assert len(MARKER_SPECIALS) == 6
 
 LARGEST_GRID_MEMORY_USAGE = 2 + 2048  # bytes
+
+# Program object hashes are 256-bits and consider only the fields affecting CA logic. Disabled nodes are not hashed.
+# It should only be used to identify programs of the same functionality.
+HASH_PRIME = 104729  # 10000th prime
+HASH_MASK = (1 << 256) - 1
 
 CAPED_JSON_HEADER = dict(
     application="CAPED",
@@ -109,6 +116,31 @@ def grid_to_caped_hex_format(grid: np.ndarray) -> JsonData:
     )
 
 
+class ComplexityCalculation:
+    rule_base_complexity = 4.0 + log2(48)  # 9.584962500721156
+
+    def __init__(self):
+        self.cell_complexity: float = 0.0
+        self.permutation_complexity: float = 0.0
+        self.used_colors: Set[int] = set()
+        self.used_markers: Set[int] = set()
+
+    def count_colors_and_markers(self, root: 'Group') -> None:
+        root.count_colors_and_markers(self)
+
+        if 0xfd in self.used_markers and 0xfe in self.used_markers:
+            self.used_markers.remove(0xfd)
+
+        different_colors_count = max(1, len(self.used_colors))
+        different_markers_count = max(1, len(self.used_markers))
+
+        color_complexity = log2(different_colors_count) if different_colors_count > 1 else 0.0
+        marker_complexity = log2(different_markers_count) if different_markers_count > 1 else 0.0
+
+        self.cell_complexity = color_complexity + marker_complexity
+        self.permutation_complexity = self.cell_complexity + 3.0
+
+
 @dataclass
 class Cell:
     color: Color = COLOR_NONE
@@ -120,8 +152,17 @@ class Cell:
         self.color = int(color)
         self.marker = int(marker)
 
+    def clone(self) -> 'Cell':
+        return Cell(
+            color=self.color,
+            marker=self.marker,
+        )
+
     def __str__(self) -> str:
         return f'{COLORS[self.color]}{format_marker(self.marker)}'
+
+    def __hash__(self) -> int:
+        return self.color + HASH_PRIME * self.marker
 
     def format_as_rule_output(self) -> str:
         return f'{COLORS[self.color]}{format_marker(self.marker, True)}'
@@ -173,6 +214,8 @@ FLAGS = {
     (1 << 9): 'RecordChange',
 }
 
+HASHABLE_LOGIC_FLAGS_MASK = 0x003f
+
 
 @dataclass
 class Node:
@@ -180,6 +223,9 @@ class Node:
     title: str = ''  # Purely informative, the engine does not process this
     enabled: bool = True  # We send only enabled nodes to the engine
     repeat: bool = False
+
+    def __hash__(self) -> int:
+        raise NotImplementedError()
 
     def get_flags(self) -> int:
         raise NotImplementedError()
@@ -189,6 +235,9 @@ class Node:
             enabled=self.enabled,
             title=self.title,
         )
+
+    def clone(self) -> 'Node':
+        raise NotImplementedError()
 
     @classmethod
     def from_json(cls, d: JsonData) -> 'Node':
@@ -214,7 +263,7 @@ class Rule(Node):
     record_match: bool = False
     record_change: bool = False
 
-    output: Cell = lambda: Cell.unconstrained_rule_cell()
+    output: Cell = field(default_factory=Cell.unconstrained_rule_cell)
     neighborhood: Grid = None
 
     # This is returned by the engine as part of recordings for debugging/verification purposes only.
@@ -228,6 +277,12 @@ class Rule(Node):
                 self.neighborhood.shape == other.neighborhood.shape and
                 np.all(self.neighborhood == other.neighborhood))
 
+    def __hash__(self) -> int:
+        h = self.get_flags() & HASHABLE_LOGIC_FLAGS_MASK
+        h = (h * HASH_PRIME + hash(self.output)) & HASH_MASK
+        h = (h * HASH_PRIME + int(sha256(self.neighborhood.tobytes()).hexdigest(), 16)) & HASH_MASK
+        return h
+
     def get_flags(self) -> int:
         flags = Flag.RuleType.value
         if self.invert: flags |= Flag.Invert.value
@@ -239,6 +294,23 @@ class Rule(Node):
         if self.record_match: flags |= Flag.RecordMatch.value
         if self.record_change: flags |= Flag.RecordChange.value
         return flags
+
+    def clone(self) -> 'Rule':
+        return Rule(
+            node_index=self.node_index,
+            title=self.title,
+            enabled=self.enabled,
+            repeat=self.repeat,
+            invert=self.invert,
+            wrap=self.wrap,
+            single=self.single,
+            pad=self.pad,
+            crop=self.crop,
+            record_match=self.record_match,
+            record_change=self.record_change,
+            output=self.output.clone(),
+            neighborhood=self.neighborhood.copy(),
+        )
 
     @classmethod
     def default(cls):
@@ -327,6 +399,16 @@ class Permutation:
     b: Cell
     orientation: Orientation
 
+    def __hash__(self) -> int:
+        return ((hash(self.a) * HASH_PRIME + hash(self.b)) * HASH_PRIME + self.orientation) & HASH_MASK
+
+    def clone(self) -> 'Permutation':
+        return Permutation(
+            a=self.a.clone(),
+            b=self.b.clone(),
+            orientation=self.orientation,
+        )
+
     def is_identity(self) -> bool:
         return (
                 (self.a.color == COLOR_NONE or self.b.color == COLOR_NONE or self.a.color == self.b.color) and
@@ -377,8 +459,27 @@ class Permutation:
 
 @dataclass
 class Group(Node):
-    children: List[Node] = lambda: []
-    permutations: List[Permutation] = lambda: []
+    children: List[Node] = field(default_factory=list)
+    permutations: List[Permutation] = field(default_factory=list)
+
+    def clone(self) -> 'Group':
+        return Group(
+            node_index=self.node_index,
+            title=self.title,
+            enabled=self.enabled,
+            repeat=self.repeat,
+            children=[child.clone() for child in self.children],
+            permutations=[permutation.clone() for permutation in self.permutations],
+        )
+
+    def __hash__(self) -> int:
+        h = self.get_flags() & HASHABLE_LOGIC_FLAGS_MASK
+        for child in self.children:
+            if child.enabled:
+                h = (h * HASH_PRIME + hash(child)) & HASH_MASK
+        for permutation in self.permutations:
+            h = (h * HASH_PRIME + hash(permutation)) & HASH_MASK
+        return h
 
     def get_flags(self) -> int:
         flags = Flag.GroupType.value
@@ -416,7 +517,7 @@ class Group(Node):
         return group
 
     def to_engine(self, buffer: 'Buffer') -> np.uint64:
-        assert len(self.children) < 256, "The memory layout supports up to 255 child per group"
+        assert len(self.children) < 256, "The memory layout supports up to 255 children per group"
         assert len(self.permutations) < 256, "The memory layout supports up to 255 permutations per group"
 
         children = list(self.iter_enabled_children())
@@ -448,10 +549,8 @@ class Group(Node):
     def set_record_flags_recursively(self, record_match: Optional[bool] = None, record_change: Optional[bool] = None):
         for node in self.children:
             if isinstance(node, Group):
-                assert isinstance(node, Group)
                 node.set_record_flags_recursively(record_match, record_change)
             else:
-                assert isinstance(node, Rule)
                 if record_match is not None:
                     node.record_match = bool(record_match)
                 if record_change is not None:
@@ -461,29 +560,24 @@ class Group(Node):
         stack: List[Node] = [self]
         while stack:
             node = stack.pop()
-            assert isinstance(node, Node)
             yield node
             if isinstance(node, Group):
-                assert isinstance(node, Group)
                 stack.extend(node.children[::-1])
 
     def iter_enabled_nodes(self) -> Iterable[Node]:
         stack: List[Node] = [self]
         while stack:
             node = stack.pop()
-            assert isinstance(node, Node)
             # Do NOT send disabled nodes to the engine, because the flags don't encode this
-            if node.enabled:
-                yield node
+            if not node.enabled:
+                continue
+            yield node
             if isinstance(node, Group):
-                assert isinstance(node, Group)
                 stack.extend(node.children[::-1])
 
     def iter_enabled_non_empty_groups(self) -> Iterable['Group']:
         for node in self.iter_enabled_nodes():
-            assert isinstance(node, Node)
             if isinstance(node, Group):
-                assert isinstance(node, Group)
                 # Do NOT send groups with no children to the engine, they are pointless
                 if node.children:
                     yield node
@@ -495,17 +589,49 @@ class Group(Node):
                 assert isinstance(node, Rule)
                 yield node
 
+    def count_colors_and_markers(self, cc: ComplexityCalculation):
+        for node in self.iter_enabled_nodes():
+            if isinstance(node, Group):
+                for p in node.permutations:
+                    # NOTE: color2 and marker 2 are intentionally not counted
+                    cc.used_colors.add(p.a.color)
+                    cc.used_markers.add(p.a.marker)
+            elif isinstance(node, Rule):
+                if node.output.color != COLOR_NONE:
+                    cc.used_colors.add(node.output.color)
+                if node.output.marker != MARKER_NONE:
+                    if node.output.marker == MARKER_DELETE:
+                        cc.used_markers.add(MARKER_MISSING)
+                    else:
+                        cc.used_markers.add(node.output.marker)
+                nb: np.ndarray = node.neighborhood
+                # noinspection PyTypeChecker
+                cc.used_colors.update(map(int, np.unique(nb[:, :, 0])))
+                # noinspection PyTypeChecker
+                cc.used_markers.update(map(int, np.unique(nb[:, :, 1])))
+
 
 @dataclass
 class Program:
     root: Group
     solved: bool
+    complexity: int
 
-    def __init__(self):
+    def __init__(self, root: Group = None, solved: bool = False, complexity: int = 0):
         super().__init__()
-        self.root = Group()
-        self.solved = False
-        self.complexity = 0
+        self.root = Group() if root is None else root
+        self.solved = solved
+        self.complexity = complexity
+
+    def __hash__(self) -> int:
+        return hash(self.root)
+
+    def clone(self) -> 'Program':
+        return Program(
+            root=self.root.clone(),
+            solved=self.solved,
+            complexity=self.complexity,
+        )
 
     def to_json(self) -> JsonData:
         return dict(
@@ -543,6 +669,30 @@ class Program:
         p.root.children.append(rule)
         p.solved = False
         return p
+
+    def calculate_complexity(self):
+        cc = ComplexityCalculation()
+        cc.count_colors_and_markers(self.root)
+
+        complexity = 0.0
+        for node in self.root.iter_enabled_nodes():
+
+            if isinstance(node, Group):
+                if node.repeat:
+                    complexity += 1
+                if node.permutations:
+                    complexity += len(node.permutations) * cc.permutation_complexity
+
+            elif isinstance(node, Rule):
+                # Flags
+                complexity += cc.rule_base_complexity
+                # Output cell
+                complexity += cc.cell_complexity
+                # Neighborhood
+                h, w, _ = node.neighborhood.shape
+                complexity += h * w * cc.cell_complexity
+
+        self.complexity = int(ceil(complexity))
 
 
 class Result(Enum):
@@ -672,6 +822,14 @@ def format_matches(matches: Optional[np.ndarray], input_shape: Tuple[int, ...]) 
     return '\n'.join(text)
 
 
+def add_marker_layer(grid: np.ndarray) -> np.ndarray:
+    if len(grid.shape) == 3:
+        if grid.shape[2] == 2:
+            return grid.copy()
+    h, w = grid.shape[:2]
+    return np.concatenate([grid.reshape((h, w, 1)), np.full((h, w, 1), MARKER_NONE, np.uint8)], axis=2)
+
+
 @dataclass
 class Response:
     metadata: object
@@ -688,7 +846,7 @@ class Response:
         output = Response(
             metadata=metadata,
             result=Result(result),
-            output=output[:, :, 0],
+            output=output,
             recording=[Record.from_engine(node_map, **s) for s in recording] if recording is not None else None,
             iteration_count=iteration_count,
             match_count=match_count,
@@ -729,9 +887,9 @@ class Options:
 
 class Buffer:
 
-    def __init__(self, program: Program, max_concurrency: int = 8):
-        assert 1 <= max_concurrency <= 65536
-        self.max_concurrency = max_concurrency
+    def __init__(self, program: Program, max_batch_size: int = 8):
+        assert 1 <= max_batch_size <= 65536
+        self.max_batch_size = max_batch_size
 
         # Calculate the memory needed
         node_count = 0
@@ -746,18 +904,16 @@ class Buffer:
             node.node_index = node_index
             node_count += 1
             if isinstance(node, Group):
-                assert isinstance(node, Group)
                 child_count += node.get_enabled_child_count()
                 permutation_count += len(node.permutations)
             elif isinstance(node, Rule):
-                assert isinstance(node, Rule)
                 total_grid_size += 2 + node.neighborhood.size
             else:
                 raise ValueError(f"Unknown node type: {type(node)}")
 
         # Allocate maximum space for the input grid, because it may change with each re-run of the same program loaded once
         self.first_input_grid_offset = total_grid_size
-        total_grid_size += LARGEST_GRID_MEMORY_USAGE * max_concurrency
+        total_grid_size += LARGEST_GRID_MEMORY_USAGE * max_batch_size
 
         # Allocate buffers which will be read by the Rust code
         self.nodes: np.ndarray = np.zeros(node_count, np.uint64)
@@ -812,10 +968,10 @@ class Buffer:
 
 class Engine:
 
-    def __init__(self, program: Program, max_concurrency: int = 1):
+    def __init__(self, program: Program, max_batch_size: int = 1):
         assert isinstance(program, Program)
         self.program = program
-        self.buffer = buffer = Buffer(program, max_concurrency)
+        self.buffer = buffer = Buffer(program, max_batch_size)
         nodes = buffer.nodes
         for node_index, node in enumerate(self.program.root.iter_enabled_nodes()):
             nodes[node_index] = node.to_engine(buffer)
@@ -824,16 +980,13 @@ class Engine:
         options = Options.validate(options)
         return self.__run_once(self.buffer, 0, input, options, metadata)
 
-    def batch(self, executor: ThreadPoolExecutor, inputs: List[Grid], *, options: Optional[Options] = None, metadata: List[object] = None) -> List[Future]:
+    def batch(self, executor: ThreadPoolExecutor, inputs: List[Grid], *, options: Optional[Options] = None, metadata: List[object] = None) -> Iterable[Future]:
         assert metadata is None or len(metadata) == len(inputs)
         options = Options.validate(options)
-        if len(inputs) > self.buffer.max_concurrency:
-            raise ValueError(f'Increase the max_concurrency passed to the {Engine.__name__} constructor to at least the number of inputs ({len(inputs)}) you plan to process in parallel. This is required to allocate the input grid buffers. The program will still be loaded only once, then evaluated in parallel for all input grids submitted.')
-        futures: List[Future] = [
-            executor.submit(self.__run_once, self.buffer, thread_index, input, options, None if metadata is None else metadata[thread_index])
-            for thread_index, input in enumerate(inputs)
-        ]
-        return futures
+        if len(inputs) > self.buffer.max_batch_size:
+            raise ValueError(f'Increase the max_batch_size passed to the {Engine.__name__} constructor to the maximum number of inputs ({len(inputs)}) you plan to submit as a batch. This is required to allocate the input grid buffers. The program will still be loaded only once, then evaluated in parallel for all input grids submitted.')
+        for thread_index, input in enumerate(inputs):
+            yield executor.submit(self.__run_once, self.buffer, thread_index, input, options, None if metadata is None else metadata[thread_index])
 
     def __run_once(self, buffer: Buffer, thread_index: int, input: Grid, options: Options, metadata: object) -> Response:
         # Add a marker layer to the input grid if it is not present already
@@ -841,8 +994,7 @@ class Engine:
             h, w = input.shape
             input = input.reshape((h, w, 1))
         if input.shape[2] == 1:
-            input = np.concatenate([input, np.zeros_like(input)], axis=2)
-            input[:, :, 1] = MARKER_NONE
+            input = add_marker_layer(input)
 
         assert len(input.shape) == 3
         assert input.shape[2] == 2
