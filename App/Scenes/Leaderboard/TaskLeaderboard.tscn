@@ -1,11 +1,11 @@
 [gd_scene load_steps=5 format=3 uid="uid://d1p338f368pla"]
 
-[ext_resource type="Script" uid="uid://i74muuhx3ola" path="res://Scenes/Leaderboard/leaderboard.gd" id="1_fyh68"]
-[ext_resource type="Texture2D" uid="uid://df71f1mecbvyk" path="res://Resources/Icons/Node.png" id="2_l5pwd"]
-[ext_resource type="Texture2D" uid="uid://csr41d5lskr7d" path="res://Resources/Icons/NodeCollapsedMirrored.png" id="3_vdepy"]
-[ext_resource type="Texture2D" uid="uid://cnmnfmfmfhesb" path="res://Resources/Icons/NodeCollapsed.png" id="4_yem2f"]
+[ext_resource type="Script" uid="uid://i74muuhx3ola" path="res://Scenes/Leaderboard/task_leaderboard.gd" id="1_6syg1"]
+[ext_resource type="Texture2D" uid="uid://csr41d5lskr7d" path="res://Resources/Icons/NodeCollapsedMirrored.png" id="2_m50t3"]
+[ext_resource type="Texture2D" uid="uid://cnmnfmfmfhesb" path="res://Resources/Icons/NodeCollapsed.png" id="3_hmp11"]
+[ext_resource type="Texture2D" uid="uid://df71f1mecbvyk" path="res://Resources/Icons/Node.png" id="4_m3r43"]
 
-[node name="Leaderboard" type="MarginContainer"]
+[node name="TaskLeaderboard" type="MarginContainer"]
 custom_minimum_size = Vector2(250, 156)
 anchors_preset = 15
 anchor_right = 1.0
@@ -18,7 +18,7 @@ theme_override_constants/margin_left = 0
 theme_override_constants/margin_top = 0
 theme_override_constants/margin_right = 0
 theme_override_constants/margin_bottom = 0
-script = ExtResource("1_fyh68")
+script = ExtResource("1_6syg1")
 
 [node name="HTTPRequest" type="HTTPRequest" parent="."]
 
@@ -35,9 +35,9 @@ theme_override_constants/children_hl_line_width = 4
 theme_override_constants/parent_hl_line_margin = 4
 theme_override_font_sizes/font_size = 18
 theme_override_font_sizes/title_button_font_size = 18
-theme_override_icons/arrow_collapsed_mirrored = ExtResource("3_vdepy")
-theme_override_icons/arrow_collapsed = ExtResource("4_yem2f")
-theme_override_icons/arrow = ExtResource("2_l5pwd")
+theme_override_icons/arrow_collapsed_mirrored = ExtResource("2_m50t3")
+theme_override_icons/arrow_collapsed = ExtResource("3_hmp11")
+theme_override_icons/arrow = ExtResource("4_m3r43")
 columns = 4
 column_titles_visible = true
 hide_root = true

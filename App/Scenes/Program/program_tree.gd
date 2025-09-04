@@ -34,6 +34,7 @@ func load_root_group(root_group: Group) -> void:
 	items.clear()
 	self.root = root_group
 	load_group(null, root, true)
+	get_root().set_editable(0, false)
 
 
 func load_group(parent: TreeItem, group: Group, enabled: bool):
@@ -250,6 +251,8 @@ func _on_item_icon_double_clicked() -> void:
 
 func start_editing():
 	var item := get_selected()
+	if item.get_parent() == null:
+		return
 	item.set_editable(0, true)
 	editable_item = item	
 	edit_selected(true)

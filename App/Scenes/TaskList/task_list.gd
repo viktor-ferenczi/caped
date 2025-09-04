@@ -9,7 +9,7 @@ signal task_activated(task: Task, downloaded_program: Program)
 @onready var train_box := $VBox/HBox/Scroll/Preview/Train
 @onready var train_preview := $VBox/HBox/Scroll/Preview/Train/Samples as SampleGrid
 @onready var test_vsplit := $VBox/HBox/Scroll/Preview/Test
-@onready var leaderboard := $VBox/HBox/Scroll/Preview/Test/Leaderboard as Leaderboard
+@onready var leaderboard := $VBox/HBox/Scroll/Preview/Test/Leaderboard as TaskLeaderboard
 @onready var test_preview := $VBox/HBox/Scroll/Preview/Test/VBox/Samples as SampleGrid
 
 @onready var config_dialog := get_tree().root.get_node("/root/Application/ConfigDialog") as CapedConfigDialog

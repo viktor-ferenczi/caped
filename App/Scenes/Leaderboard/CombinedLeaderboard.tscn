@@ -1,0 +1,145 @@
+[gd_scene load_steps=16 format=3 uid="uid://d2be6pgsjhvxh"]
+
+[ext_resource type="Script" uid="uid://dyl54y1geesht" path="res://Scenes/Leaderboard/combined_leaderboard.gd" id="1_rh0d2"]
+[ext_resource type="Texture2D" uid="uid://clev1720ghjhs" path="res://Resources/Icons/CAPED-512x512.png" id="2_win6v"]
+[ext_resource type="Script" uid="uid://dbap0gqox0ty1" path="res://addons/markdownlabel/markdownlabel.gd" id="3_5lr4t"]
+[ext_resource type="Script" uid="uid://dcx7crs23nf4" path="res://addons/markdownlabel/header_formats/h1_format.gd" id="4_evvr0"]
+[ext_resource type="Script" uid="uid://d0sin64i4v3op" path="res://addons/markdownlabel/header_formats/h2_format.gd" id="5_ncdfj"]
+[ext_resource type="Script" uid="uid://dlok0dv1tq2bf" path="res://addons/markdownlabel/header_formats/h3_format.gd" id="6_j5wpy"]
+[ext_resource type="Script" uid="uid://bayuh2vafablg" path="res://addons/markdownlabel/header_formats/h4_format.gd" id="7_nbm8q"]
+[ext_resource type="Script" uid="uid://dfr1w7u3jgni3" path="res://addons/markdownlabel/header_formats/h5_format.gd" id="8_y6ugt"]
+[ext_resource type="Script" uid="uid://bsi6dexoofpe6" path="res://addons/markdownlabel/header_formats/h6_format.gd" id="9_ubdhn"]
+
+[sub_resource type="Resource" id="Resource_g02ai"]
+resource_local_to_scene = true
+script = ExtResource("4_evvr0")
+font_size = 2.285
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_5u5uj"]
+resource_local_to_scene = true
+script = ExtResource("5_ncdfj")
+font_size = 1.714
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_yh4hj"]
+resource_local_to_scene = true
+script = ExtResource("6_j5wpy")
+font_size = 1.428
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_72fly"]
+resource_local_to_scene = true
+script = ExtResource("7_nbm8q")
+font_size = 1.142
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_m3jke"]
+resource_local_to_scene = true
+script = ExtResource("8_y6ugt")
+font_size = 1.0
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[sub_resource type="Resource" id="Resource_pckpd"]
+resource_local_to_scene = true
+script = ExtResource("9_ubdhn")
+font_size = 0.857
+is_bold = false
+is_italic = false
+is_underlined = false
+override_font_color = false
+font_color = Color(1, 1, 1, 1)
+
+[node name="CombinedLeaderboard" type="MarginContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rh0d2")
+
+[node name="HTTPRequest" type="HTTPRequest" parent="."]
+
+[node name="HBox" type="HBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="VBox1" type="VBoxContainer" parent="HBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HBox/VBox1"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Leaderboard"
+horizontal_alignment = 1
+
+[node name="Tree" type="Tree" parent="HBox/VBox1"]
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/title_button_font_size = 24
+columns = 4
+column_titles_visible = true
+hide_folding = true
+hide_root = true
+select_mode = 1
+scroll_horizontal_enabled = false
+
+[node name="VBox2" type="VBoxContainer" parent="HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Center" type="CenterContainer" parent="HBox/VBox2"]
+layout_mode = 2
+
+[node name="Logo" type="TextureRect" parent="HBox/VBox2/Center"]
+layout_mode = 2
+texture = ExtResource("2_win6v")
+
+[node name="Title" type="Label" parent="HBox/VBox2"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Thank you for playing CAPED!"
+horizontal_alignment = 1
+
+[node name="FAQ" type="RichTextLabel" parent="HBox/VBox2"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/bold_italics_font_size = 20
+theme_override_font_sizes/italics_font_size = 20
+theme_override_font_sizes/mono_font_size = 20
+theme_override_font_sizes/normal_font_size = 20
+theme_override_font_sizes/bold_font_size = 20
+bbcode_enabled = true
+script = ExtResource("3_5lr4t")
+h1 = SubResource("Resource_g02ai")
+h2 = SubResource("Resource_5u5uj")
+h3 = SubResource("Resource_yh4hj")
+h4 = SubResource("Resource_72fly")
+h5 = SubResource("Resource_m3jke")
+h6 = SubResource("Resource_pckpd")
+metadata/_custom_type_script = "uid://dbap0gqox0ty1"
+
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="request_completed" from="HTTPRequest" to="." method="_on_http_request_request_completed"]

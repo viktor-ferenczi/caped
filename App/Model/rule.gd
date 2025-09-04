@@ -420,6 +420,9 @@ static var cache: ApplicationCache = ApplicationCache.new()
 
 
 func count_colors_and_markers(cc: ComplexityCalculation):
+	if not enabled:
+		return
+		
 	if output_color != 0xf:
 		cc.used_colors[output_color] = true
 	

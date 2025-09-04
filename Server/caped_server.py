@@ -1,7 +1,6 @@
 import asyncio
 import datetime
 import hashlib
-import json
 import os
 
 import quart
@@ -9,9 +8,10 @@ import quart_cors
 from flask import Response
 from quart import request
 
+from combined_leaderboard import CombinedLeaderboard
 from utils import log, async_timer, is_valid_player_name
 from constants import CAPED_PORT, DATA_DIR, PLAYERS_DIR, PROGRAMS_DIR, RX_TASK_ID, RX_SHA256
-from leaderboard import leaderboard_table
+from task_leaderboard import task_leaderboard_table
 from players import player_table
 from programs import program_table
 from data_dump import zip_all_data_of_player
@@ -61,7 +61,7 @@ async def change_player_name():
         return 'No such player', 404
 
     await player_table.save(player_hash, player_name)
-    leaderboard_table.invalidate_all()
+    task_leaderboard_table.invalidate_all()
 
     log('change-player-name', 'Updated player name', player_hash=player_hash, player_name=player_name)
     return 'We are sad to see you go', 200
@@ -118,7 +118,7 @@ async def submit_program():
 
     await program_table.save(task_id, player_hash, program_hash, program_json)
     await player_table.save(player_hash, player_name)
-    leaderboard_table.invalidate(task_id)
+    task_leaderboard_table.invalidate(task_id)
 
     log('submit-program', 'OK', task_id=task_id, player_hash=player_hash, player_name=player_name, program_hash=program_hash)
     return 'Submitted', 200
@@ -147,14 +147,21 @@ async def download_program():
     return program_json, 200
 
 
+@app.get("/combined-leaderboard")
+async def combined_leaderboard():
+    leaderboard_json = await CombinedLeaderboard.get_cached()
+    log('combined-leaderboard', 'OK')
+    return leaderboard_json, 200
+
+
 @app.get("/leaderboard")
-async def leaderboard():
+async def task_leaderboard():
     task_id = request.args.get("task_id")
     if task_id is None or not RX_TASK_ID.match(task_id):
         log('leaderboard', 'Invalid parameters', task_id=task_id)
         return 'Invalid parameters', 400
 
-    leaderboard_json = await leaderboard_table.lookup(task_id)
+    leaderboard_json = await task_leaderboard_table.lookup(task_id)
     if leaderboard_json is None:
         log('leaderboard', 'Task not found', task_id=task_id)
         return 'Task not found', 404
@@ -220,7 +227,7 @@ async def delete_player_data():
         return 'Invalid parameters', 400
 
     player_table.drop(player_hash)
-    leaderboard_table.invalidate_all()
+    task_leaderboard_table.invalidate_all()
     program_table.refresh_best_complexities()
 
     log('delete-player-data', 'Deleted all player data as requested', player_hash=player_hash, player_name=player_name)

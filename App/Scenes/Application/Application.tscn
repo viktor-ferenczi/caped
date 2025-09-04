@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://4wo8r5ytwhl8"]
+[gd_scene load_steps=8 format=3 uid="uid://4wo8r5ytwhl8"]
 
 [ext_resource type="Script" uid="uid://ds1opi7qgjm2x" path="res://Scenes/Application/application.gd" id="1_bpx1g"]
 [ext_resource type="PackedScene" uid="uid://jybvwuinnvsc" path="res://Scenes/Config/ConfigDialog.tscn" id="2_jdc5k"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cklbmjhmiih0c" path="res://Scenes/TaskList/TaskList.tscn" id="2_q3nw3"]
 [ext_resource type="PackedScene" uid="uid://d18p80xtm83em" path="res://Scenes/Application/WelcomeDialog.tscn" id="2_xnhp7"]
 [ext_resource type="PackedScene" uid="uid://bach1nqvaiixw" path="res://Scenes/Picker/Picker.tscn" id="3_pi3eu"]
+[ext_resource type="PackedScene" uid="uid://d2be6pgsjhvxh" path="res://Scenes/Leaderboard/CombinedLeaderboard.tscn" id="7_d8vc6"]
 
 [node name="Application" type="MarginContainer"]
 anchors_preset = 15
@@ -51,6 +52,11 @@ current_tab = 0
 [node name="Tasks" parent="TabContainer" instance=ExtResource("2_q3nw3")]
 layout_mode = 2
 metadata/_tab_index = 0
+
+[node name="Leaderboard" parent="TabContainer" instance=ExtResource("7_d8vc6")]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 1
 
 [connection signal="tab_button_pressed" from="TabContainer" to="." method="_on_tab_button_pressed"]
 [connection signal="tab_selected" from="TabContainer" to="." method="_on_tab_selected"]

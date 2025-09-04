@@ -14,6 +14,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _ready() -> void:
 	load_markdown($TabContainer/Overview/MarkdownLabel, "Overview.md")
 	load_markdown($TabContainer/Complexity/MarkdownLabel, "Complexity.md")
+	load_markdown($TabContainer/FAQ/MarkdownLabel, "FAQ.md")
 	
 	
 func load_markdown(markdown_label: MarkdownLabel, filename: String) -> void:
