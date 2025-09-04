@@ -4,7 +4,7 @@ set -euo pipefail
 BUILD_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$BUILD_DIR/.."
 
-cd "$PROJECT_DIR/App/Export"
+cd "$PROJECT_DIR/Export"
 
 # Provide pre-compressed files for Apache2 to serve directly
 echo "Compressing"

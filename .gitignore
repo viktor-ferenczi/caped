@@ -28,5 +28,5 @@ __pycache__
 # Project
 *.bak
 /Temp/
-/App/Export/
+/Export/
 /App/Resource/Icons/Generated/
