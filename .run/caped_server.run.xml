@@ -5,17 +5,18 @@
     <option name="INTERPRETER_OPTIONS" value="" />
     <option name="PARENT_ENVS" value="true" />
     <envs>
+      <env name="PYTHONUNBUFFERED" value="1" />
       <env name="CAPED_BACKUP_DIR" value="$USER_HOME$/tmp/caped/backup" />
       <env name="CAPED_DATA_DIR" value="$USER_HOME$/tmp/caped/data" />
       <env name="CAPED_LOG_DIR" value="$USER_HOME$/tmp/caped/log" />
       <env name="CAPED_SERVER_DIR" value="$USER_HOME$/tmp/caped/server" />
       <env name="CAPED_BASE_URI" value="http://127.0.0.1:5010/api" />
       <env name="CAPED_PORT" value="5010" />
-      <env name="PYTHONUNBUFFERED" value="1" />
     </envs>
     <option name="SDK_HOME" value="" />
+    <option name="SDK_NAME" value="Python 3.12 virtualenv at ~/dev/caped/Server/.venv" />
     <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/Server" />
-    <option name="IS_MODULE_SDK" value="true" />
+    <option name="IS_MODULE_SDK" value="false" />
     <option name="ADD_CONTENT_ROOTS" value="true" />
     <option name="ADD_SOURCE_ROOTS" value="true" />
     <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
