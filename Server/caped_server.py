@@ -1,7 +1,6 @@
 import asyncio
 import datetime
 import hashlib
-import json
 import os
 
 import quart
@@ -9,6 +8,7 @@ import quart_cors
 from flask import Response
 from quart import request
 
+from combined_leaderboard import CombinedLeaderboard
 from utils import log, async_timer, is_valid_player_name
 from constants import CAPED_PORT, DATA_DIR, PLAYERS_DIR, PROGRAMS_DIR, RX_TASK_ID, RX_SHA256
 from task_leaderboard import task_leaderboard_table
@@ -147,8 +147,15 @@ async def download_program():
     return program_json, 200
 
 
+@app.get("/combined-leaderboard")
+async def combined_leaderboard():
+    leaderboard_json = await CombinedLeaderboard.get_cached()
+    log('combined-leaderboard', 'OK')
+    return leaderboard_json, 200
+
+
 @app.get("/leaderboard")
-async def leaderboard():
+async def task_leaderboard():
     task_id = request.args.get("task_id")
     if task_id is None or not RX_TASK_ID.match(task_id):
         log('leaderboard', 'Invalid parameters', task_id=task_id)

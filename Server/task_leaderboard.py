@@ -9,7 +9,6 @@ from table import Table
 from constants import PROGRAMS_DIR
 from players import player_table
 
-
 Value = Union[str, float, int, List['Value'], Dict[str, 'Value']]
 Entry = Tuple[str, ...]
 Solution = Dict[str, Value]
@@ -19,7 +18,7 @@ Submission = Dict[str, Value]
 Submissions = List[Submission]
 
 
-async def format_task_leaderboard(task_id: str) -> Optional[str]:
+async def get_task_leaderboard_data(task_id: str) -> Dict[str, any]:
     task_dir = os.path.join(PROGRAMS_DIR, task_id)
 
     entries: List[Entry] = [
@@ -72,7 +71,7 @@ async def format_task_leaderboard(task_id: str) -> Optional[str]:
         players=players,
     )
 
-    return json.dumps(data)
+    return data
 
 
 async def format_player(player_hash: str, solutions: Solutions) -> Dict:
@@ -89,9 +88,20 @@ async def format_player(player_hash: str, solutions: Solutions) -> Dict:
 
 class TaskLeaderboardTable(Table[str, str]):
 
-    async def load_or_produce(self, key: str) -> Optional[str]:
+    def invalidate(self, key: str):
+        super().invalidate(key)
+        from combined_leaderboard import CombinedLeaderboard
+        CombinedLeaderboard.invalidate_cache()
+
+    def invalidate_all(self):
+        super().invalidate_all()
+        from combined_leaderboard import CombinedLeaderboard
+        CombinedLeaderboard.invalidate_cache()
+
+    async def load_or_produce(self, task_id: str) -> Optional[str]:
         with timer('Leaderboard', 'Format'):
-            return await format_task_leaderboard(key)
+            tlb = await get_task_leaderboard_data(task_id)
+            return json.dumps(tlb)
 
 
 task_leaderboard_table = TaskLeaderboardTable(max_in_memory=1000)
