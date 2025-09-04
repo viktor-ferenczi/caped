@@ -426,10 +426,48 @@ h5 = SubResource("Resource_iq3xj")
 h6 = SubResource("Resource_a0eus")
 metadata/_custom_type_script = "uid://dbap0gqox0ty1"
 
-[node name="About" type="MarginContainer" parent="TabContainer"]
+[node name="FAQ" type="MarginContainer" parent="TabContainer"]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 2
+
+[node name="MarkdownLabel" type="RichTextLabel" parent="TabContainer/FAQ"]
+layout_mode = 2
+focus_mode = 2
+bbcode_enabled = true
+text = "[font_size=27]Cellular Automata Program Editor (CAPED)[/font_size]
+
+(C) 2025 Viktor Ferenczi - All right reserved
+
+Contact: [url=mailto:viktor@ferenczi.eu]viktor@ferenczi.eu[/url]
+
+[url=https://www.linkedin.com/in/viktorferenczi/]LinkedIn[/url]
+
+Thank you for playing or researching!"
+context_menu_enabled = true
+selection_enabled = true
+script = ExtResource("3_wxqxd")
+markdown_text = "## Cellular Automata Program Editor (CAPED)
+
+(C) 2025 Viktor Ferenczi - All right reserved
+
+Contact: [viktor@ferenczi.eu](mailto:viktor@ferenczi.eu)
+
+[LinkedIn](https://www.linkedin.com/in/viktorferenczi/)
+
+Thank you for playing or researching!"
+h1 = SubResource("Resource_wxqxd")
+h2 = SubResource("Resource_av2h8")
+h3 = SubResource("Resource_whc2l")
+h4 = SubResource("Resource_bm0nd")
+h5 = SubResource("Resource_gibjr")
+h6 = SubResource("Resource_khek6")
+metadata/_custom_type_script = "uid://dbap0gqox0ty1"
+
+[node name="About" type="MarginContainer" parent="TabContainer"]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 3
 
 [node name="TabContainer" type="TabContainer" parent="TabContainer/About"]
 layout_mode = 2
