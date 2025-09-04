@@ -51,6 +51,8 @@ class CombinedLeaderboard:
 
         for task_id in os.listdir(PROGRAMS_DIR):
             tlb = await get_task_leaderboard_data(task_id)
+            if tlb is None:
+                continue
 
             rank = 0
             score_table = [10, 5, 3, 2, 1]
