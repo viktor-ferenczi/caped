@@ -19,7 +19,7 @@ Submission = Dict[str, Value]
 Submissions = List[Submission]
 
 
-async def format_leaderboard(task_id: str) -> Optional[str]:
+async def format_task_leaderboard(task_id: str) -> Optional[str]:
     task_dir = os.path.join(PROGRAMS_DIR, task_id)
 
     entries: List[Entry] = [
@@ -87,11 +87,11 @@ async def format_player(player_hash: str, solutions: Solutions) -> Dict:
     )
 
 
-class LeaderboardTable(Table[str, str]):
+class TaskLeaderboardTable(Table[str, str]):
 
     async def load_or_produce(self, key: str) -> Optional[str]:
         with timer('Leaderboard', 'Format'):
-            return await format_leaderboard(key)
+            return await format_task_leaderboard(key)
 
 
-leaderboard_table = LeaderboardTable(max_in_memory=1000)
+task_leaderboard_table = TaskLeaderboardTable(max_in_memory=1000)

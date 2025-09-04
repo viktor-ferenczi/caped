@@ -58,7 +58,6 @@ class ProgramTable(Table[K, bytes]):
             for filename in os.listdir(task_dir):
                 if not filename.endswith('.json') or filename.count('.') != 3:
                     continue
-                print(filename)
                 program_hash, player_hash, _, _ = filename.split('.')
                 yield task_id, program_hash
 

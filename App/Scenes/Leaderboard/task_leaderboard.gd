@@ -1,5 +1,5 @@
 extends MarginContainer
-class_name Leaderboard
+class_name TaskLeaderboard
 
 signal program_downloaded(task: Task, program: Program)
 
@@ -54,7 +54,7 @@ func _on_request_completed(result, response_code, _headers, body):
 		if response_code == 404:
 			prepare_empty_leaderboard()
 		if Application.DEBUG:
-			print("WARNING: Leaderboard HTTP request failed [%d]: %s" % [response_code, body.get_string_from_utf8()])
+			print("WARNING: Task leaderboard HTTP request failed [%d]: %s" % [response_code, body.get_string_from_utf8()])
 		return
 		
 	var json := body.get_string_from_utf8() as String
