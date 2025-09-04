@@ -227,6 +227,9 @@ func evaluate_children(evaluator: SampleEvaluator, grid: Grid) -> Grid:
 
 
 func count_colors_and_markers(cc: ComplexityCalculation):
+	if not enabled:
+		return
+		
 	# NOTE: color2 and marker 2 are intentionally not counted
 	for permutation in permutations:
 		cc.used_colors[permutation.color1] = true
