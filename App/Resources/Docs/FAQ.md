@@ -7,7 +7,7 @@
 **A:** [ˈkɛpid]
 
 **Q:** Who "put this together"?
-**A:** Viktor Ferenczi
+**A:** Viktor Ferenczi - [viktor@ferenczi.eu](mailto:viktor@ferenczi.eu) -  [LinkedIn](https://www.linkedin.com/in/viktorferenczi/)
 
 **Q:** What is this "ugly" logo?  
 **A:** It was made in CAPED itself and is supposed to depict a "cat in a party hat," as is commonly said by Stephen Wolfram when speaking about vision models and machine learning in general. It was intended as a pun, but no one has gotten it so far.
