@@ -8,7 +8,7 @@ const desktop_app_download_url: String = "https://caped.ferenczi.eu/download/"
 
 static var DEBUG = OS.is_debug_build()
 static var TRACE = DEBUG and false
-static var CONNECT_TO_ONLINE_SERVER_IN_DEBUG = false #true
+static var CONNECT_TO_ONLINE_SERVER_IN_DEBUG = true
 
 static var config := ConfigFile.new()
 static var ui_scale_override: float
