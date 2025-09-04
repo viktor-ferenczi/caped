@@ -153,7 +153,7 @@ class Cell:
         self.marker = int(marker)
 
     def clone(self) -> 'Cell':
-        return Cell(
+        return self.__class__(
             color=self.color,
             marker=self.marker,
         )
@@ -296,7 +296,7 @@ class Rule(Node):
         return flags
 
     def clone(self) -> 'Rule':
-        return Rule(
+        return self.__class__(
             node_index=self.node_index,
             title=self.title,
             enabled=self.enabled,
@@ -403,7 +403,7 @@ class Permutation:
         return ((hash(self.a) * HASH_PRIME + hash(self.b)) * HASH_PRIME + self.orientation) & HASH_MASK
 
     def clone(self) -> 'Permutation':
-        return Permutation(
+        return self.__class__(
             a=self.a.clone(),
             b=self.b.clone(),
             orientation=self.orientation,
@@ -463,7 +463,7 @@ class Group(Node):
     permutations: List[Permutation] = field(default_factory=list)
 
     def clone(self) -> 'Group':
-        return Group(
+        return self.__class__(
             node_index=self.node_index,
             title=self.title,
             enabled=self.enabled,
@@ -627,7 +627,7 @@ class Program:
         return hash(self.root)
 
     def clone(self) -> 'Program':
-        return Program(
+        return self.__class__(
             root=self.root.clone(),
             solved=self.solved,
             complexity=self.complexity,

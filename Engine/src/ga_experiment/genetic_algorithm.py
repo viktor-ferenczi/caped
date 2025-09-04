@@ -230,7 +230,7 @@ class Generation:
             self.population = list(genomes)
 
     def clone(self) -> 'Generation':
-        return Generation(
+        return self.__class__(
             rng=self.rng,
             hyper=self.hyper,
             genomes=(genome.clone() for genome in self.population)
@@ -248,15 +248,13 @@ class Generation:
         g2 = Generation(self.rng, self.hyper, self.population[cut:])
         return g1, g2
 
-    def crossover(self):
+    def fill(self):
         while len(self.population) < self.hyper.population_size:
-            a = self.rng.choice(self.population)
-            b = self.rng.choice(self.population)
-            c = a.crossover(self.rng, b, self.hyper)
-            if c.get_size() <= self.hyper.max_genome_size:
-                self.population.append(c)
-            else:
-                self.population.append(Genome())
+            p = self.rng.choice(self.population).clone()
+            ch = p.root.children
+            if ch:
+                del ch[self.rng.randrange(len(ch)):]
+            self.population.append(p)
 
     def mutate(self, samples: List[Sample]):
         probability = self.hyper.mutate_probability
@@ -434,7 +432,7 @@ class GeneticAlgorithm:
 
     def step(self, samples: List[Sample]):
         self.generation.eliminate_weak_genomes()
-        self.generation.crossover()
+        self.generation.fill()
         self.generation.mutate(samples)
         # solutions = self.generation.evaluate_sequentially(self.cost_function, samples)
         solutions = self.generation.evaluate_in_parallel(self.cost_function, samples, self.executor)

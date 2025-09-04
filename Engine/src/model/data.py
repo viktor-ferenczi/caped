@@ -38,7 +38,7 @@ class Sample:
         )
 
     def clone(self) -> 'Sample':
-        return Sample(
+        return self.__class__(
             input=self.input.copy(),
             output=None if self.output is None else self.output.copy(),
             attempts=[attempt.copy() for attempt in self.attempts],
