@@ -38,7 +38,7 @@ func load_loaderboard(data: Variant):
 
 func _ready() -> void:
 	var faq_text := FileAccess.get_file_as_string("res://Resources/Docs/FAQ.md")
-	faq_label.markdown_text = faq_label.markdown_text.replace("<FAQ>", faq_text)
+	faq_label.markdown_text = faq_text.replace("# FAQ", "## FAQ")
 	
 	tree.columns = len(COLUMNS)
 	for c in range(tree.columns):

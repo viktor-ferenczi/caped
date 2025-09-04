@@ -19,4 +19,4 @@
 **A:** CAPs (Cellular Automata Programs) are well-specified, easy to interpret and reason about, and have a well-defined DML program complexity. They are also shorter than the equivalent Python programs in general, if you don't allow the use of a shared DSL library in Python. I personally think this is a better approach than Google's.
 
 **Q:** Will you release it as open-source?
-**A:** Yes, in November 2025, once the competition ends. The release will also include the CA programs collected for research purposes. I intend to keep it online as long as possible. After that, you can always find [CAPED on Itch](https://ferenczi.itch.io/caped).
+**A:** Yes, in November 2025, after the ARC AGI 2 Kaggle competition ends. The release will also include the CA programs collected for research purposes. I intend to keep it online as long as possible. After that, you can always find [CAPED on Itch](https://ferenczi.itch.io/caped).
