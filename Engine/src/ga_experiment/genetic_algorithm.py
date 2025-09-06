@@ -22,32 +22,29 @@ class HyperParameters:
     random_seed: int = 42
 
     # Limits
-    max_child_per_group: int = 5
-    max_group_depth: int = 2
-    max_genome_size: int = 12
+    max_child_per_group: int = 999
+    max_group_depth: int = 0
+    max_genome_size: int = 100
 
     # Population
-    population_size: int = 10000
+    population_size: int = 2000
 
     # Population reduction
-    kill_weakest: float = 0.05
-
-    # Crossover
-    crossover_probability: float = 0.05
+    kill_weakest: float = 0.1
 
     # Mutation
     mutate_probability: float = 0.2
-    descent_probability: float = 0.1
+    descent_probability: float = 0.0
 
     # Random node generation
-    add_group_probability: float = 0.2
-    group_repetition_probability: float = 0.05
-    rule_flag_invert: float = 0.01
-    rule_flag_wrap: float = 0.01
-    rule_flag_single: float = 0.01
-    rule_flag_pad: float = 0.01
-    rule_flag_crop: float = 0.01
-    rule_flag_repeat_probability: float = 0.03
+    add_group_probability: float = 0.0
+    group_repetition_probability: float = 0.0
+    rule_flag_invert: float = 0.005
+    rule_flag_wrap: float = 0.005
+    rule_flag_single: float = 0.005
+    rule_flag_pad: float = 0.002
+    rule_flag_crop: float = 0.002
+    rule_flag_repeat_probability: float = 0.02
     rule_nb_size_probabilities: List[float] = (0.1, 0.6, 0.2, 0.1)
     rule_nb_cell_probabilities: List[float] = (0.1, 0.2, 0.2, 0.15, 0.1, 0.05)
 
@@ -148,38 +145,25 @@ class Genome(Program):
             group.children.append(new_group)
             return
 
-        # Colors and input_markers present on the input grid (meaningful choices)
-        input_colors_set: Set[int] = set()
-        input_markers_set: Set[int] = set()
-        input_markers_set.add(MARKER_MISSING)
-        for sample in samples:
-            input = sample.input
-            # noinspection PyArgumentList
-            input_colors_set.update(map(int, np.unique(input[:, :, 0])))
-            # noinspection PyArgumentList
-            input_markers_set.update(map(int, np.unique(input[:, :, 1])))
-        input_colors: List[int] = list(input_colors_set)
-        input_markers: List[int] = list(input_markers_set)
+        # Restrict the choices available to the meaningful ones, allow for known colors and 1 new marker only
+        available_colors: Set[int] = set()
+        available_colors.add(COLOR_EMPTY)
+        available_markers: Set[int] = set()
+        for sample, response in zip(samples, self.responses):
+            available_colors.update(map(int, np.unique(sample.output[:, :, 0])))
+            available_colors.update(map(int, np.unique(response.output[:, :, 0])))
+            available_markers.update(map(int, np.unique(response.output[:, :, 1])))
 
-        # Restricted set of output markers to choose, based on heuristics from human CAPED gameplay
-        output_markers_set: Set[int] = set()
-        output_markers_set.update(input_markers)
-        output_markers_set.remove(MARKER_MISSING)
-        output_markers_set.add(MARKER_DELETE)
-        for c in input_colors_set:
-            m = c * 25
-            output_markers_set.update([m, m + 10, m + 14, m + 18, m + 20, m + 23, m + 24])
-        output_markers_set: List[int] = list(output_markers_set)
+        available_colors: List[int] = list(available_colors)
+        available_markers: List[int] = list(available_markers)
 
         output_color = COLOR_NONE
         if rng.random() < 0.5:
-            output_color = rng.randint(0, 10)
-            if output_color == 10:
-                output_color = COLOR_EMPTY
+            output_color = rng.choice(available_colors)
 
         output_marker = MARKER_NONE
         if rng.random() < 0.5:
-            output_marker = rng.choice(output_markers_set)
+            output_marker = rng.choice(available_markers + [MARKER_DELETE])
 
         sizes = [1 + 2 * i for i in range(len(hyper.rule_nb_size_probabilities))]
         s: int = rng.choices(sizes, weights=hyper.rule_nb_size_probabilities, k=1)[0]
@@ -189,7 +173,7 @@ class Genome(Program):
 
         nb = np.full((s, s, 2), [COLOR_NONE, MARKER_NONE], np.uint8)
         for _ in range(n):
-            nb[rng.randrange(s), rng.randrange(s), :] = [rng.choice(input_colors), rng.choice(input_markers)]
+            nb[rng.randrange(s), rng.randrange(s), :] = [rng.choice(available_colors), rng.choice(available_markers + [MARKER_MISSING])]
 
         new_rule = Rule(
             invert=rng.random() < hyper.rule_flag_invert,
@@ -252,8 +236,8 @@ class Generation:
         while len(self.population) < self.hyper.population_size:
             p = self.rng.choice(self.population).clone()
             ch = p.root.children
-            if ch:
-                del ch[self.rng.randrange(len(ch)):]
+            if len(ch) > 3:
+                del ch[-self.rng.randrange(1, 4):]
             self.population.append(p)
 
     def mutate(self, samples: List[Sample]):
@@ -276,7 +260,7 @@ class Generation:
             engine = Engine(genome)
             for sample_index, sample in enumerate(samples):
                 response = engine.run(sample.input, options=options)
-                cost = cost_function.get_cost(genome, sample, response, not genome_index and not sample_index)
+                cost = cost_function.get_cost(genome, sample, response)
                 if cost is not None:
                     genome.cost += cost
                     genome.solved = False
@@ -298,8 +282,8 @@ class Generation:
         for genome_index, genome in enumerate(self.population):
             genome.cost = 0
             genome.solved = True
-            genome.root.set_record_flags_recursively(record_change=True)
             genome.responses.clear()
+            genome.root.set_record_flags_recursively(record_change=True)
             engine = Engine(genome, max_batch_size=len(samples))
             metadata = [(genome_index, sample_index) for sample_index in range(len(samples))]
             futures.extend(engine.batch(executor, [sample.input for sample in samples], options=options, metadata=metadata))
@@ -310,11 +294,14 @@ class Generation:
             genome_index, sample_index = response.metadata
             genome = self.population[genome_index]
             sample = samples[sample_index]
-            cost = cost_function.get_cost(genome, sample, response, not genome_index and not sample_index)
+            cost = cost_function.get_cost(genome, sample, response)
             if cost is not None:
                 genome.cost += cost
                 genome.solved = False
             genome.responses.append(response)
+
+        for genome in self.population:
+             genome.responses.sort(key=lambda r: r.metadata)
 
         for genome in self.population:
             if genome.solved:
@@ -397,7 +384,6 @@ class GeneticAlgorithm:
 
         deadline = time.time() + stop_condition.max_duration
         for generation_index in range(stop_condition.max_steps):
-            print(f'Generation {generation_index}')
             if time.time() > deadline:
                 return StopReason.MaxDuration
             self.step(samples)
@@ -419,7 +405,11 @@ class GeneticAlgorithm:
                     worst_cost=worst_cost,
                 )
                 self.records.append(record)
-                print(record)
+                print(f'Generation {generation_index:5d}, best cost {record.best_cost:8.3f}, worst cost {record.worst_cost:8.3f}, min size {record.min_genome_size:3d}, max size {record.max_genome_size:3d}')
+
+            if generation_index % 500 == 499:
+                show_response(self.generation.population[0].responses[0], 'Best genome sample 0', samples[0])
+                show_response(self.generation.population[-1].responses[0], 'Worst genome sample 0', samples[0])
 
             if len(self.solutions) >= stop_condition.min_solutions:
 

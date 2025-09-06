@@ -130,6 +130,11 @@ impl Cell {
     }
 
     #[inline(always)]
+    pub fn as_u16(self) -> u16 {
+        self.color.as_u8() as u16 | (self.marker.as_u8() as u16) << 8
+    }
+
+    #[inline(always)]
     pub fn from_u8_pair(c: u8, m: u8) -> Result<Self, String> {
         let color = Color::from_u8(c)?;
         let marker = Marker::from_u8(m)?;

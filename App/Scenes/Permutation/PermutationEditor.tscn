@@ -69,6 +69,11 @@ layout_mode = 2
 tooltip_text = "Delete the selected rule permutation(s)"
 icon = ExtResource("4_5otcx")
 
+[node name="DelAllPermutations" type="Button" parent="Buttons1"]
+layout_mode = 2
+tooltip_text = "Delete all rule permutations"
+icon = ExtResource("10_oxttu")
+
 [node name="Buttons2" type="VBoxContainer" parent="."]
 layout_mode = 2
 size_flags_horizontal = 0
@@ -84,15 +89,6 @@ layout_mode = 2
 tooltip_text = "Rotate the colors in the selected rule permutation(s)"
 icon = ExtResource("9_tvth6")
 
-[node name="Spacer" type="Control" parent="Buttons2"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="DelAllPermutations" type="Button" parent="Buttons2"]
-layout_mode = 2
-tooltip_text = "Delete all rule permutations"
-icon = ExtResource("10_oxttu")
-
 [connection signal="button_clicked" from="Permutations" to="." method="_on_permutations_button_clicked"]
 [connection signal="cell_selected" from="Permutations" to="." method="_on_permutations_cell_selected"]
 [connection signal="empty_clicked" from="Permutations" to="." method="_on_permutations_empty_clicked"]
@@ -104,6 +100,6 @@ icon = ExtResource("10_oxttu")
 [connection signal="pressed" from="Buttons1/AddDirectionPermutations" to="." method="_on_add_direction_permutations_pressed"]
 [connection signal="pressed" from="Buttons1/AddPermutation" to="." method="_on_add_permutation_pressed"]
 [connection signal="pressed" from="Buttons1/DelPermutation" to="." method="_on_del_permutation_pressed"]
+[connection signal="pressed" from="Buttons1/DelAllPermutations" to="." method="_on_del_all_permutations_pressed"]
 [connection signal="pressed" from="Buttons2/RotateColors" to="." method="_on_rotate_colors_pressed"]
 [connection signal="pressed" from="Buttons2/RotateDigits" to="." method="_on_rotate_digits_pressed"]
-[connection signal="pressed" from="Buttons2/DelAllPermutations" to="." method="_on_del_all_permutations_pressed"]

@@ -20,6 +20,7 @@ pub struct EvaluationOptions {
     pub max_steps: u32,
     pub max_repetitions: u16,
     pub max_depth: u16,
+    pub max_grid_size: Vec2,
     pub allow_recording: bool,
 }
 
@@ -52,7 +53,6 @@ impl EvaluationResult {
         }
     }
 
-    #[cfg(test)]
     pub fn has_halted(&self) -> bool {
         match self {
             Self::Halted => true,
@@ -239,7 +239,7 @@ impl Rule {
             state.matches.clear()
         }
 
-        let (matched, changed, resized) = self.apply(state, record);
+        let (matched, changed, resized) = self.apply(state);
 
         // Record if enabled, this must be done before increasing the counts,
         // otherwise the indices recorded would be off by one.
@@ -270,14 +270,14 @@ impl Rule {
         changed || resized
     }
 
-    pub fn apply(&self, state: &mut EvaluationState, record: bool) -> (bool, bool, bool) {
+    pub fn apply(&self, state: &mut EvaluationState) -> (bool, bool, bool) {
         // Broad check whether the rule can match at all anywhere on the input grid
         let input_stats = state.buffer.current().collect_stats();
         let may_match = self.broad_match(input_stats);
 
         // Exact match only if the possibility of a match could not be excluded
         let (matched, changed) = if may_match {
-            state.buffer.with_buffers(|input, output| self.exact_match(input, output, record, &mut state.matches))
+            state.buffer.with_buffers(|input, output| self.exact_match(input, output, &mut state.matches))
         } else {
             (false, false)
         };
@@ -305,7 +305,7 @@ impl Rule {
                 return None;
             }
 
-            if let Some(padded_output) = output.pad() {
+            if let Some(padded_output) = output.pad(state.options.max_grid_size) {
                 assert!(padded_output.size().is_valid_grid_size());
                 Some(padded_output)
             } else {
@@ -315,7 +315,7 @@ impl Rule {
     }
 
     #[inline(always)]
-    fn exact_match(&self, input: &Grid, output: &mut Grid, record: bool, matches: &mut Matches) -> (bool, bool) {
+    fn exact_match(&self, input: &Grid, output: &mut Grid, matches: &mut Matches) -> (bool, bool) {
         // Flags
         let invert = self.has_flag(Flag::Invert);
         let single = self.has_flag(Flag::Single);
@@ -334,9 +334,10 @@ impl Rule {
                 if found != invert {
                     matched = true;
                     changed = self.apply_to_target_cell(output, target_position) || changed;
-                    if record {
-                        matches.mark(target_position);
-                    }
+                    // Matches are collected, even if recording is disabled.
+                    // This is to support the batch interface with match information.
+                    // It is a very cheap operation anyway, so basically there is no overhead.
+                    matches.mark(target_position);
                     if single {
                         break;
                     }

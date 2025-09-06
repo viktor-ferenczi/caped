@@ -2,9 +2,11 @@ import hashlib
 import json
 import sys
 from itertools import chain, combinations
-from typing import Iterable, TypeVar, Callable, List, Optional
+from typing import Iterable, TypeVar, Callable, List, Optional, Tuple, Set
 
 import numpy as np
+
+from src.engine.api import COLOR_EMPTY, MARKER_DELETE, MARKER_MISSING, MARKER_NONE
 
 T = TypeVar('T')
 
@@ -124,3 +126,60 @@ def blend(base: np.ndarray, overlay: np.ndarray, alpha: Optional[np.ndarray] = N
 
 def multiply(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return (((a.astype(np.uint16) * b.astype(np.uint16)) + 128) // 255).astype(np.uint8)
+
+
+def is_valid_grid(grid: np.ndarray) -> bool:
+    if grid.dtype != np.uint8 or len(grid.shape) != 3:
+        return False
+    h, w, c = grid.shape
+    return 1 <= h <= 32 and 1 <= w <= 32 and c in (1, 2)
+
+
+def pad(grid: np.ndarray, target_shape: Tuple[int, int, int] = (32, 32, 2), offset: Tuple[int, int] = (0, 0), fill: Tuple[int, ...] = ()) -> np.ndarray:
+    from src.engine.api import COLOR_EMPTY, MARKER_NONE
+    if not fill:
+        fill = (COLOR_EMPTY, MARKER_NONE)
+
+    assert is_valid_grid(grid)
+    gh, gw, gc = grid.shape
+    th, tx, tc = target_shape
+    oy, ox = offset
+
+    if gc == 2 and tc == 1:
+        grid = grid[:, :, 0]
+
+    if gc == 1 and tc == 2:
+        grid = np.concatenate([grid, np.full_like(grid, MARKER_NONE)], axis=2)
+
+    padded = np.full(target_shape, list(fill), np.uint8)
+    padded[oy:oy + gh, ox:ox + gw] = grid
+
+    return padded
+
+
+def collect_colors(grids: Iterable[np.ndarray]) -> Set[int]:
+    """Returns the set of colors which are meaningful choices for a rule, based on the current grids
+
+    It always returns COLOR_EMPTY.
+
+    """
+    colors: Set[int] = set()
+    colors.add(COLOR_EMPTY)
+    for grid in grids:
+        if len(grid.shape) == 3:
+            grid = grid[:, :, 0]
+        colors.update(map(int, np.unique(grid)))
+    return colors
+
+
+def collect_markers(grids: Iterable[np.ndarray]) -> Set[int]:
+    """Returns the set of markers which are meaningful choices for a rule, based on the current grids
+
+    It never returns MARKER_DELETE or MARKER_MISSING, add them based on the use case (output or neighborhood).
+
+    """
+    markers: Set[int] = set()
+    for grid in grids:
+        markers.update(map(int, np.unique(grid[:, :, 1])))
+    markers.discard(MARKER_NONE)
+    return markers

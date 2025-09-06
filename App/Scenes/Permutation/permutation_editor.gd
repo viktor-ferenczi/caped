@@ -21,9 +21,9 @@ signal changed()
 @onready var add_digit_permutations_button := $Buttons1/AddDigitPermutations
 @onready var add_permutation := $Buttons1/AddPermutation
 @onready var del_permutation := $Buttons1/DelPermutation
+@onready var del_all_permutations := $Buttons1/DelAllPermutations
 @onready var rotate_colors_button := $Buttons2/RotateColors
 @onready var rotate_digits_button := $Buttons2/RotateDigits
-@onready var del_all_permutations := $Buttons2/DelAllPermutations
 
 @onready var empty_icon := preload("res://Resources/Icons/Generated/Empty.png")
 @onready var swap_arrow_icon := preload("res://Resources/Icons/Generated/SwapArrow.png")

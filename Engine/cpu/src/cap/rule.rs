@@ -33,32 +33,8 @@ impl Rule {
     #[inline(always)]
     pub fn new(flags: u16, neighborhood: Grid, output: Cell) -> Self {
         let size = neighborhood.size();
-        let conditions = Rule::collect_conditions(&neighborhood);
-        Self {
-            conditions,
-            size,
-            output,
-            flags,
-        }
-    }
-
-    pub fn collect_conditions(grid: &Grid) -> Vec<Condition> {
-        let mut conditions = Vec::<Condition>::with_capacity(grid.cell_count());
-        let s = grid.size();
-        let h = s.shr(1);
-        for y in 0..s.y {
-            for x in 0..s.x {
-                let position = Vec2::new(x, y);
-                let cell = grid.get_cell(position);
-                if cell != Cell::UNCONSTRAINED {
-                    conditions.push(Condition {
-                        position: position.sub(h),
-                        cell,
-                    });
-                }
-            }
-        }
-        conditions
+        let conditions = neighborhood.to_conditions();
+        Self { conditions, size, output, flags }
     }
 
     pub fn get_neighborhood(&self) -> Grid {
@@ -95,5 +71,23 @@ impl Rule {
         for i in 0..count {
             nb[i] = permutation.permute_condition(nb[i]);
         }
+    }
+}
+
+impl Grid {
+    pub fn to_conditions(&self) -> Vec<Condition> {
+        let mut conditions = Vec::<Condition>::with_capacity(self.cell_count());
+        let s = self.size();
+        let h = s.shr(1);
+        for y in 0..s.y {
+            for x in 0..s.x {
+                let position = Vec2::new(x, y);
+                let cell = self.get_cell(position);
+                if cell != Cell::UNCONSTRAINED {
+                    conditions.push(Condition { position: position.sub(h), cell });
+                }
+            }
+        }
+        conditions
     }
 }

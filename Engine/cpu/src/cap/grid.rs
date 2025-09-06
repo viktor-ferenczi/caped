@@ -4,8 +4,8 @@ use std::fmt::{Display, Formatter, Write};
 
 #[derive(Debug, Clone)]
 pub struct Grid {
-    cells: Vec<Cell>,
-    size: Vec2,
+    pub(crate) cells: Vec<Cell>,
+    pub(crate) size: Vec2,
 }
 
 #[derive(Debug, Clone)]
@@ -15,9 +15,6 @@ pub struct GridStats {
 }
 
 impl Grid {
-    pub const MIN_SIZE: Vec2 = Vec2 { x: 1, y: 1 };
-    pub const MAX_SIZE: Vec2 = Vec2 { x: 32, y: 32 };
-
     pub fn create(size: Vec2, fill_value: Cell) -> Self {
         let size = Vec2::new_size(size.x, size.y);
         let count = size.x as usize * size.y as usize;
@@ -146,10 +143,10 @@ impl Grid {
         e
     }
 
-    pub fn pad(&self) -> Option<Grid> {
+    pub fn pad(&self, max_grid_size: Vec2) -> Option<Grid> {
         let ee = self.detect_empty_edges();
         if ee.is_there_any_occupied_edge() {
-            let padded_size = Self::MAX_SIZE.min(self.size.add(ee.get_occupied_top_left()).add(ee.get_occupied_bottom_right()));
+            let padded_size = max_grid_size.min(self.size.add(ee.get_occupied_top_left()).add(ee.get_occupied_bottom_right()));
             let mut grid = Self::create(padded_size, Cell::EMPTY);
             grid.blit(self, ee.get_occupied_top_left());
             Some(grid)
@@ -161,7 +158,7 @@ impl Grid {
     pub fn crop(&self) -> Option<Grid> {
         let ee = self.detect_empty_edges();
         if ee.is_there_any_empty_edge() {
-            let cropped_size = Self::MIN_SIZE.max(self.size.sub(ee.get_empty_top_left()).sub(ee.get_empty_bottom_right()));
+            let cropped_size = Vec2::ONE.max(self.size.sub(ee.get_empty_top_left()).sub(ee.get_empty_bottom_right()));
             let mut grid = Self::create(cropped_size, Cell::EMPTY);
             grid.blit(self, Vec2::neg(ee.get_empty_top_left()));
             Some(grid)

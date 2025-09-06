@@ -1,9 +1,5 @@
 """ CAP Engine Python API Wrapper
 
-This is a single Python file API wrapper for the CAP Engine.
-It is designed to have minimal dependencies and a drop-in solution.
-That's why it has not been split up nicely into multiple source files.
-
 Cellular Automata Program model: https://caped.ferenczi.eu
 
 (C) 2025 - Viktor Ferenczi - All rights reserved.
@@ -14,10 +10,14 @@ from dataclasses import dataclass, field
 from enum import Enum
 from hashlib import sha256
 from math import log2, ceil
-from typing import Tuple, List, Union, Iterable, Optional, Dict, Set
+from typing import Tuple, List, Union, Iterable, Optional, Dict, Set, Any
 
 import cap_engine
 import numpy as np
+
+if 0:
+    # Type only
+    from src.model.data import Sample
 
 # These serve only as defaults
 MAX_ITERATIONS = 1000000
@@ -51,6 +51,8 @@ COLOR_NONE = 0xf
 MARKER_DELETE = 0xfd
 MARKER_MISSING = 0xfe
 MARKER_NONE = 0xff
+
+ARRAY_PADDING = (0xb, 0xfb)
 
 COLORS = r"0123456789abcde•"  # 0..0xf
 MARKER_SHAPES = r"0123456789←→↑↓↖↗↙↘-|+/\XO"  # 0..24
@@ -94,6 +96,12 @@ def is_valid_grid(grid: Grid) -> bool:
             1 <= grid.shape[1] <= 32 and
             grid.shape[2] == 2
     )
+
+
+def add_marker_layer(grid: Grid) -> Grid:
+    h, w = grid.shape
+    grid = grid.reshape((h, w, 1))
+    return np.concatenate([grid, np.full_like(grid, MARKER_NONE)], axis=2)
 
 
 # CAPED stores the grids as hex dumps of RGBA images for game engine reasons
@@ -141,7 +149,7 @@ class ComplexityCalculation:
         self.permutation_complexity = self.cell_complexity + 3.0
 
 
-@dataclass
+@dataclass(slots=True)
 class Cell:
     color: Color = COLOR_NONE
     marker: Marker = MARKER_NONE
@@ -217,7 +225,7 @@ FLAGS = {
 HASHABLE_LOGIC_FLAGS_MASK = 0x003f
 
 
-@dataclass
+@dataclass(slots=True)
 class Node:
     node_index: int = -1
     title: str = ''  # Purely informative, the engine does not process this
@@ -252,7 +260,7 @@ class Node:
         raise NotImplementedError()
 
 
-@dataclass
+@dataclass(slots=True)
 class Rule(Node):
     invert: bool = False
     wrap: bool = False
@@ -392,8 +400,15 @@ Neighborhood of {size}x{size}:
             if (flags & value) != 0
         )
 
+    def is_effective(self) -> bool:
+        if self.pad or self.crop:
+            return True
+        if self.invert and np.all(self.neighborhood[:, :] == [COLOR_NONE, MARKER_NONE]):
+            return False
+        return self.output.color != COLOR_NONE or self.output.marker != MARKER_NONE
 
-@dataclass
+
+@dataclass(slots=True)
 class Permutation:
     a: Cell
     b: Cell
@@ -457,7 +472,7 @@ class Permutation:
         return f'{COLORS[self.a.color]}→{COLORS[self.b.color]} {format_marker_shape(self.a.marker)}→{format_marker_shape(self.b.marker)} R{self.orientation}'
 
 
-@dataclass
+@dataclass(slots=True)
 class Group(Node):
     children: List[Node] = field(default_factory=list)
     permutations: List[Permutation] = field(default_factory=list)
@@ -704,7 +719,7 @@ class Result(Enum):
     MaxRepetitionsReached = "MaxRepetitionsReached"
 
 
-@dataclass
+@dataclass(slots=True)
 class Record:
     iteration_index: int
     match_index: int
@@ -822,17 +837,9 @@ def format_matches(matches: Optional[np.ndarray], input_shape: Tuple[int, ...]) 
     return '\n'.join(text)
 
 
-def add_marker_layer(grid: np.ndarray) -> np.ndarray:
-    if len(grid.shape) == 3:
-        if grid.shape[2] == 2:
-            return grid.copy()
-    h, w = grid.shape[:2]
-    return np.concatenate([grid.reshape((h, w, 1)), np.full((h, w, 1), MARKER_NONE, np.uint8)], axis=2)
-
-
 @dataclass
 class Response:
-    metadata: object
+    metadata: Any
     result: Result
     output: Optional[Grid]
     recording: Optional[List[Record]]
@@ -842,7 +849,7 @@ class Response:
     duration: float
 
     @classmethod
-    def from_engine(cls, node_map: NodeMap, result: str, output: Grid, recording: List[Dict[str, any]], iteration_count: int, match_count: int, change_count: int, duration: float, metadata: object):
+    def from_engine(cls, node_map: NodeMap, result: str, output: Grid, recording: List[Dict[str, any]], iteration_count: int, match_count: int, change_count: int, duration: float, metadata: Any):
         output = Response(
             metadata=metadata,
             result=Result(result),
@@ -869,6 +876,9 @@ class Options:
 
     # Maximum nesting level of groups, counted from the root node
     max_depth: int = MAX_DEPTH
+
+    # Maximum size of the grid, it only limits padding
+    max_grid_size: Tuple[int, int] = (32, 32)
 
     # Enables recording information on rule matches and changes if the corresponding flags are also set on the rule
     allow_recording: bool = ALLOW_RECORDING
@@ -976,11 +986,11 @@ class Engine:
         for node_index, node in enumerate(self.program.root.iter_enabled_nodes()):
             nodes[node_index] = node.to_engine(buffer)
 
-    def run(self, input: Grid, *, options: Optional[Options] = None, metadata: object = None) -> Response:
+    def run(self, input: Grid, metadata: Any = None, options: Optional[Options] = None) -> Response:
         options = Options.validate(options)
         return self.__run_once(self.buffer, 0, input, options, metadata)
 
-    def batch(self, executor: ThreadPoolExecutor, inputs: List[Grid], *, options: Optional[Options] = None, metadata: List[object] = None) -> Iterable[Future]:
+    def batch(self, executor: ThreadPoolExecutor, inputs: List[Grid], metadata: List[object] = None, options: Optional[Options] = None) -> Iterable[Future]:
         assert metadata is None or len(metadata) == len(inputs)
         options = Options.validate(options)
         if len(inputs) > self.buffer.max_batch_size:
@@ -988,12 +998,8 @@ class Engine:
         for thread_index, input in enumerate(inputs):
             yield executor.submit(self.__run_once, self.buffer, thread_index, input, options, None if metadata is None else metadata[thread_index])
 
-    def __run_once(self, buffer: Buffer, thread_index: int, input: Grid, options: Options, metadata: object) -> Response:
-        # Add a marker layer to the input grid if it is not present already
+    def __run_once(self, buffer: Buffer, thread_index: int, input: Grid, options: Options, metadata: Any) -> Response:
         if len(input.shape) == 2:
-            h, w = input.shape
-            input = input.reshape((h, w, 1))
-        if input.shape[2] == 1:
             input = add_marker_layer(input)
 
         assert len(input.shape) == 3
@@ -1001,6 +1007,8 @@ class Engine:
 
         input_grid_offset = buffer.first_input_grid_offset + thread_index * LARGEST_GRID_MEMORY_USAGE
         buffer.store_grid(input_grid_offset, input)
+
+        max_grid_height, max_grid_width = options.max_grid_size
 
         response_dict = cap_engine.run_cap(
             metadata,
@@ -1013,7 +1021,45 @@ class Engine:
             int(options.max_steps),
             int(options.max_repetitions),
             int(options.max_depth),
+            int(max_grid_width),
+            int(max_grid_height),
             bool(options.allow_recording)
         )
 
         return Response.from_engine(self.buffer.node_map, **response_dict)
+
+
+class Batch:
+
+    def __init__(self, samples: List['Sample'], batch_size: int, rule_count: int, max_grid_size: int, max_nb_size: int):
+        super().__init__()
+        self.samples = samples
+        self.batch_size = bs = batch_size
+        self.rule_count = rc = rule_count
+        self.max_grid_size = gs = max_grid_size
+        self.max_nb_size = ns = max_nb_size
+
+        sc = len(samples)
+
+        self.grids = np.zeros((bs, sc, gs, gs, 2), np.uint8)
+        self.expected = np.zeros((sc, gs, gs, 2), np.uint8)
+        self.rules = np.zeros((bs, rc), np.uint32)
+        self.nbs = np.zeros((bs, rc, ns, ns, 2), np.uint8)
+        self.matches = np.zeros((bs, sc, 32), np.uint32)
+        self.costs = np.zeros((bs, sc, 4), np.float32)
+
+    def run(self, options: Optional[Options] = None):
+        if options is None:
+            options = Options()
+
+        cap_engine.run_batch(
+            self.grids.view(np.uint16).reshape(self.grids.shape[:-1]),
+            self.expected.view(np.uint16).reshape(self.expected.shape[:-1]),
+            self.rules,
+            self.nbs.view(np.uint16).reshape(self.nbs.shape[:-1]),
+            self.matches,
+            self.costs,
+            options.max_iterations,
+            options.max_steps,
+            options.max_repetitions,
+        )

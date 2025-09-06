@@ -169,6 +169,7 @@ mod tests {
             max_steps: 99,
             max_repetitions: 99,
             max_depth: 99,
+            max_grid_size: Vec2::new(32, 32),
             allow_recording: true,
         };
 
@@ -236,6 +237,7 @@ mod tests {
             max_steps: 4096,
             max_repetitions: 4096,
             max_depth: 15,
+            max_grid_size: Vec2::new(32, 32),
             allow_recording: true,
         };
 
@@ -296,6 +298,7 @@ mod tests {
             max_steps: 4096,
             max_repetitions: 4096,
             max_depth: 15,
+            max_grid_size: Vec2::new(32, 32),
             allow_recording: true,
         };
 
