@@ -9,7 +9,7 @@ class GeneticAlgorithmExperimentSolver(GenericSolver):
     skip_already_done = False
 
     def is_task_enabled(self, task: Task) -> bool:
-        return task.tid == '00d62c1b'
+        return task.tid == '070dd51e'
 
     def train(self, samples: List[Sample]):
         hyper = HyperParameters()

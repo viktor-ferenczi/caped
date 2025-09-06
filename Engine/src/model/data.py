@@ -147,6 +147,7 @@ class TaskSet:
     def load_kaggle_solutions(self, path: str):
         data = load_json(path)
         for tid, outputs in data.items():
+            assert tid in self.tasks, "Call load_kaggle_challenges() before load_kaggle_solutions()"
             for sample, output in zip(self.tasks[tid].test, outputs):
                 sample.output = np.array(output, np.uint8)
 

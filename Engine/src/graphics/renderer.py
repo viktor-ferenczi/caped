@@ -6,6 +6,7 @@ import numpy as np
 
 from src.common.constants import C
 from src.common.utils import blend
+from src.engine.api import Batch
 from src.model.data import Task, Grid
 from src.graphics.helpers import show_img_with_panning
 
@@ -25,7 +26,7 @@ class Renderer:
 
     @classmethod
     def get_atlas(cls, cell_size: int) -> np.ndarray:
-        assert 2 <= cell_size <= 64, 'Valid cell sizes: [2..64]'
+        assert 1 <= cell_size <= 64, 'Valid cell sizes: [2..64]'
 
         if cls.original_atlas is None:
             cls.original_atlas = cv2.imread(C.GRID_ATLAS_PATH, cv2.IMREAD_UNCHANGED)
@@ -82,6 +83,20 @@ class Renderer:
 
     def grid32(self, grid: Grid):
         self.array(self.draw_grid_32x32(grid))
+
+    def batch(self, batch: Batch):
+        bs, sc, gs, gs, _ = batch.grids.shape
+        bs, rc, ns, ns, _ = batch.nbs.shape
+        self.grid(np.moveaxis(batch.expected, 1, 0).reshape((gs, sc * gs, 2)))
+        self.next_row()
+        self.grid(np.moveaxis(batch.grids, 2, 1).reshape((bs * gs, sc * gs, 2)))
+        self.next_row()
+        bytes_view = batch.matches.view(np.uint8).reshape(bs, sc, 32, 4)
+        mask = np.unpackbits(bytes_view, axis=-1, bitorder='little').astype(bool)
+        mask = mask[:, :, :gs, :gs]
+        self.mask(np.moveaxis(mask, 2, 1).reshape((bs * gs, sc * gs)))
+        self.next_row()
+        self.grid(np.moveaxis(batch.nbs, 2, 1).reshape((bs * ns, rc * ns, 2)))
 
     def task(self, task: Task):
         for sample in task.train:
@@ -252,7 +267,7 @@ class Renderer:
 
 def test():
     grid = np.full((32, 32, 2), 0xf, np.uint8)
-    grid[:,:,1] = 0xff
+    grid[:, :, 1] = 0xff
 
     for x in range(32):
         for y in range(30, 32):

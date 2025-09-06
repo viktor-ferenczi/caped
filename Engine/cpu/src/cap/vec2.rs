@@ -8,7 +8,7 @@ pub struct Vec2 {
 }
 
 impl Vec2 {
-    // pub const ZERO: Self = Self { x: 0, y: 0 };
+    pub const ZERO: Self = Self { x: 0, y: 0 };
     pub const ONE: Self = Self { x: 1, y: 1 };
 
     #[inline(always)]

@@ -11,5 +11,7 @@ pub mod recording;
 pub mod rule;
 pub mod vec2;
 
-mod swap_buffer;
+pub mod array;
+pub mod costs;
+pub mod swap_buffer;
 mod tests;

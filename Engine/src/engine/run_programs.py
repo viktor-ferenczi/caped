@@ -85,7 +85,7 @@ def run_program(program: Program, task: Task, record: bool):
     engine = Engine(program)
     for sample_index, sample in enumerate(itertools.chain(task.train, task.test)):
         options = Options(allow_recording=record)
-        response = engine.run(sample.input, options=options, metadata=sample_index)
+        response = engine.run(sample.input, sample_index, options)
         assert response.metadata == sample_index
 
         output_is_good = False
@@ -118,7 +118,7 @@ def run_program_in_parallel(program: Program, task: Task, executor: ThreadPoolEx
     engine = Engine(program, len(inputs))
 
     started = time.perf_counter()
-    iter_futures = engine.batch(executor, inputs, options=options, metadata=outputs)
+    iter_futures = engine.batch(executor, inputs, outputs, options)
     responses = [future.result() for future in as_completed(iter_futures)]
     duration = time.perf_counter() - started
     print(f'  Processed {len(inputs)} samples in {duration * 1e3:.3f}ms: {duration * 1e3 / len(inputs):.3f}ms/sample')
@@ -127,9 +127,9 @@ def run_program_in_parallel(program: Program, task: Task, executor: ThreadPoolEx
         assert isinstance(response, Response)
         assert isinstance(response.metadata, np.ndarray)
         output = response.metadata
-        if response.output.shape != output.shape:
-            print(f'  - FAILED: Wrong output shape: actual={response.output.shape!r}, expected={output.shape!r}')
-        elif np.any(response.output != output):
+        if response.output.shape[:2] != output.shape:
+            print(f'  - FAILED: Wrong output shape: actual={response.output.shape[:2]!r}, expected={output.shape!r}')
+        elif np.any(response.output[:,:,0] != output):
             print(f'  - FAILED: Wrong output cell values')
         else:
             if response.result == Result.Halted:
