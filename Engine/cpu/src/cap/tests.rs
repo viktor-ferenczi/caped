@@ -255,7 +255,7 @@ mod tests {
             assert!(false, "Not halted: {}", state.result.name());
         }
 
-        let output = state.buffer.current();
+        let output = state.grid;
         assert_eq!(output.size(), sample_output.size(), "Wrong output size");
 
         let has_same_colors = output.has_same_colors(&sample_output);
@@ -316,7 +316,7 @@ mod tests {
             program.run(&mut state);
             let finished = Instant::now();
             assert!(state.result.has_halted(), "FAILED: {}", state.result.name());
-            assert!(state.buffer.current().has_same_colors(&sample_output), "Wrong output colors");
+            assert!(state.grid.has_same_colors(&sample_output), "Wrong output colors");
             let duration = finished.duration_since(started);
             if duration < min_duration {
                 min_duration = duration;

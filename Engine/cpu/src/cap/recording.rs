@@ -6,8 +6,8 @@ use crate::cap::rule::Rule;
 
 #[derive(Debug)]
 pub struct Record {
-    pub input: Box<Grid>,
-    pub output: Box<Grid>,
+    pub input: Grid,
+    pub output: Grid,
     pub matches: Matches,
     pub permuted_rule: Rule,
     pub permutations_applied: Vec<Permutation>,
@@ -21,10 +21,10 @@ pub struct Record {
 }
 
 impl Record {
-    pub fn new(state: &EvaluationState, permuted_rule: &Rule, rule_index: u16, matched: bool, changed: bool, resized: bool) -> Self {
+    pub fn new(state: &EvaluationState, recorded_input: Grid, permuted_rule: &Rule, rule_index: u16, matched: bool, changed: bool, resized: bool) -> Self {
         Self {
-            input: state.buffer.input.clone().unwrap(),
-            output: state.buffer.output.clone().unwrap(),
+            input: recorded_input,
+            output: state.grid.clone(),
             matches: state.matches.clone(),
             permuted_rule: permuted_rule.clone(),
             permutations_applied: state.permutation_stack.clone(),

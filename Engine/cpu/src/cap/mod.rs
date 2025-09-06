@@ -13,5 +13,4 @@ pub mod vec2;
 
 pub mod array;
 pub mod costs;
-pub mod swap_buffer;
 mod tests;

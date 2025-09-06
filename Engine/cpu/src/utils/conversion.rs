@@ -6,7 +6,7 @@ use crate::cap::matches::Matches;
 use crate::cap::node::Node;
 use crate::cap::permutation::Permutation;
 use crate::cap::recording::Record;
-use crate::cap::rule::{Condition, Rule};
+use crate::cap::rule::{LocatedCell, Rule};
 use bytemuck::cast_slice;
 use numpy::ndarray::ArrayView;
 use numpy::{Ix1, PyArray1, PyArray2, PyArray3, PyArray4};
@@ -76,7 +76,7 @@ pub fn python_from_rule(py: Python, node_index: u16, r: &Rule) -> Py<PyDict> {
 }
 
 #[allow(deprecated)]
-pub fn conditions_to_numpy(py: Python, conditions: &Vec<Condition>) -> Py<PyArray2<u8>> {
+pub fn conditions_to_numpy(py: Python, conditions: &Vec<LocatedCell>) -> Py<PyArray2<u8>> {
     let bytes: &[u8] = cast_slice(&conditions);
     let array = unsafe { PyArray2::<u8>::new(py, [conditions.len(), 4], false) };
     unsafe { array.as_slice_mut().unwrap().copy_from_slice(bytes) }
@@ -124,7 +124,7 @@ pub fn python_from_evaluation_state(py: Python, metadata: PyObject, state: &Eval
     let d = PyDict::new(py);
     d.set_item("metadata", metadata)?;
     d.set_item("result", &state.result.name())?;
-    d.set_item("output", grid_to_numpy(py, &state.buffer.current()))?;
+    d.set_item("output", grid_to_numpy(py, &state.grid))?;
     d.set_item("recording", PyList::new(py, recording))?;
     d.set_item("iteration_count", state.iteration_count)?;
     d.set_item("match_count", state.match_count)?;

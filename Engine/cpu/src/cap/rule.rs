@@ -7,17 +7,17 @@ use bytemuck::{Pod, Zeroable};
 
 #[derive(Debug, Clone)]
 pub struct Rule {
-    pub conditions: Vec<Condition>,
+    pub conditions: Vec<LocatedCell>,
     pub size: Vec2,
     pub output: Cell,
     pub flags: u16, // Bits are mapped to the Flag enum, Rule is set
 }
 
-unsafe impl Pod for Condition {}
-unsafe impl Zeroable for Condition {}
+unsafe impl Pod for LocatedCell {}
+unsafe impl Zeroable for LocatedCell {}
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Condition {
+pub struct LocatedCell {
     pub position: Vec2,
     pub cell: Cell,
 }
@@ -75,8 +75,8 @@ impl Rule {
 }
 
 impl Grid {
-    pub fn to_conditions(&self) -> Vec<Condition> {
-        let mut conditions = Vec::<Condition>::with_capacity(self.cell_count());
+    pub fn to_conditions(&self) -> Vec<LocatedCell> {
+        let mut conditions = Vec::<LocatedCell>::with_capacity(self.cell_count());
         let s = self.size();
         let h = s.shr(1);
         for y in 0..s.y {
@@ -84,7 +84,7 @@ impl Grid {
                 let position = Vec2::new(x, y);
                 let cell = self.get_cell(position);
                 if cell != Cell::UNCONSTRAINED {
-                    conditions.push(Condition { position: position.sub(h), cell });
+                    conditions.push(LocatedCell { position: position.sub(h), cell });
                 }
             }
         }

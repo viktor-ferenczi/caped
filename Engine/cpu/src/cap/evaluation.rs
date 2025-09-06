@@ -8,8 +8,7 @@ use crate::cap::node::Node;
 use crate::cap::permutation::Permutation;
 use crate::cap::program::Program;
 use crate::cap::recording::Record;
-use crate::cap::rule::{Condition, Rule};
-use crate::cap::swap_buffer::SwapBuffer;
+use crate::cap::rule::{LocatedCell, Rule};
 use crate::cap::vec2::Vec2;
 use std::cmp::min;
 use std::time::{Duration, Instant};
@@ -65,9 +64,11 @@ impl EvaluationResult {
 pub struct EvaluationState {
     pub options: EvaluationOptions,
 
-    // Use a swap buffer of two grids to avoid allocation on rule application
-    // Allocation still happens after grid resizing and for each group, but not for each rule.
-    pub buffer: SwapBuffer,
+    // Current input grid
+    pub grid: Grid,
+
+    // Changes proposed by the currently evaluated rule
+    pub changes: Vec<LocatedCell>,
 
     // The program runs at least the result is Running
     pub result: EvaluationResult,
@@ -89,12 +90,13 @@ pub struct EvaluationState {
 
 impl EvaluationState {
     pub fn new(input: Grid, options: EvaluationOptions) -> Self {
-        let buffer_size = if options.allow_recording { min(1024, options.max_steps) } else { 0 };
-        let recording = Vec::with_capacity(buffer_size as usize);
+        let capacity = Self::get_recording_buffer_capacity(options);
+        let recording = Vec::with_capacity(capacity as usize);
 
         Self {
             options,
-            buffer: SwapBuffer::new(input),
+            grid: input,
+            changes: Vec::<LocatedCell>::with_capacity(16),
             result: EvaluationResult::Running,
             matches: Matches::new(),
             permutation_stack: Vec::with_capacity(1 + options.max_depth as usize),
@@ -105,6 +107,18 @@ impl EvaluationState {
             started: Instant::now(),
             duration: Duration::new(0, 0),
         }
+    }
+
+    fn get_recording_buffer_capacity(options: EvaluationOptions) -> u32 {
+        if options.allow_recording { min(1024, options.max_steps) } else { 0 }
+    }
+
+    pub fn apply_changes(&mut self) {
+        let grid = &mut self.grid;
+        for lc in self.changes.iter() {
+            grid.set_cell(lc.position, lc.cell);
+        }
+        self.changes.clear();
     }
 }
 
@@ -131,7 +145,7 @@ impl Program {
             // Therefore, we cannot detect halting by the change count, we must check the grid contents.
             // However, the change count can still be used to optimize out the actual cell level check.
             // We must clone the input grid here, because groups can be nested. FIXME: Use a Grid pool
-            let checkpoint_grid = if repeat { Some(state.buffer.current().clone()) } else { None };
+            let checkpoint_grid = if repeat { Some(state.grid.clone()) } else { None };
             let checkpoint_change_count = state.change_count;
 
             if group.permutation_count == 0 {
@@ -159,7 +173,7 @@ impl Program {
             }
 
             // Please see the note above where the checkpoint variables are defined
-            if state.change_count == checkpoint_change_count || state.buffer.current().has_same_content(&checkpoint_grid.expect("Has a value if repeat is true")) {
+            if state.change_count == checkpoint_change_count || state.grid.has_same_content(&checkpoint_grid.expect("Has a value if repeat is true")) {
                 // Group halted
                 return;
             }
@@ -235,9 +249,12 @@ impl Rule {
         let record_match = self.has_flag(Flag::RecordMatch);
         let record_change = self.has_flag(Flag::RecordChange);
         let record = state.options.allow_recording && (record_match || record_change);
-        if record {
-            state.matches.clear()
-        }
+        let saved_input = if record {
+            state.matches.clear();
+            Some(state.grid.clone())
+        } else {
+            None
+        };
 
         let (matched, changed, resized) = self.apply(state);
 
@@ -245,13 +262,10 @@ impl Rule {
         // otherwise the indices recorded would be off by one.
         // Recording must happen before the buffers are swapped,
         // because it needs both the input and the output of the rule application.
-        if record && ((record_match && matched) || (record_change && (changed || resized))) {
-            state.recording.push(Record::new(state, self, rule_index, matched, changed, resized));
-        }
-
-        // Make the output grid the current one (swap buffer logic) if its size or contents differ from the input
-        if changed || resized {
-            state.buffer.swap();
+        if let Some(saved_input) = saved_input {
+            if (record_match && matched) || (record_change && (changed || resized)) {
+                state.recording.push(Record::new(state, saved_input, self, rule_index, matched, changed, resized));
+            }
         }
 
         if matched {
@@ -272,15 +286,20 @@ impl Rule {
 
     pub fn apply(&self, state: &mut EvaluationState) -> (bool, bool, bool) {
         // Broad check whether the rule can match at all anywhere on the input grid
-        let input_stats = state.buffer.current().collect_stats();
+        let input_stats = state.grid.collect_stats();
         let may_match = self.broad_match(input_stats);
 
         // Exact match only if the possibility of a match could not be excluded
         let (matched, changed) = if may_match {
-            state.buffer.with_buffers(|input, output| self.exact_match(input, output, &mut state.matches))
+            self.exact_match(&mut state.grid, &mut state.changes, &mut state.matches)
         } else {
             (false, false)
         };
+
+        // Apply changes
+        if changed {
+            state.apply_changes();
+        }
 
         // Resize (pad and crop) as specified, even if there has been no matches (by design)
         let resized = self.apply_resize(state);
@@ -296,26 +315,27 @@ impl Rule {
         }
 
         // Returns true if the grid has been resized
-        state.buffer.process_output(|output| {
-            if crop {
-                if let Some(cropped_output) = output.crop() {
-                    assert!(cropped_output.size().is_valid_grid_size());
-                    return Some(cropped_output);
-                }
-                return None;
+        if crop {
+            if let Some(cropped_output) = state.grid.crop() {
+                assert!(cropped_output.size().is_valid_grid_size());
+                state.grid = cropped_output;
+                return true;
             }
+        }
 
-            if let Some(padded_output) = output.pad(state.options.max_grid_size) {
+        if pad {
+            if let Some(padded_output) = state.grid.pad(state.options.max_grid_size) {
                 assert!(padded_output.size().is_valid_grid_size());
-                Some(padded_output)
-            } else {
-                None
+                state.grid = padded_output;
+                return true;
             }
-        })
+        }
+
+        false
     }
 
     #[inline(always)]
-    fn exact_match(&self, input: &Grid, output: &mut Grid, matches: &mut Matches) -> (bool, bool) {
+    fn exact_match(&self, grid: &Grid, changes: &mut Vec<LocatedCell>, matches: &mut Matches) -> (bool, bool) {
         // Flags
         let invert = self.has_flag(Flag::Invert);
         let single = self.has_flag(Flag::Single);
@@ -325,15 +345,14 @@ impl Rule {
         let mut changed = false;
 
         // Loop over the target cells
-        assert_eq!(input.size(), output.size(), "The input and output grids must be of the same size");
-        let target_size = input.size();
-        for ty in 0..target_size.y {
-            for tx in 0..target_size.x {
+        let sz = grid.size();
+        for ty in 0..sz.y {
+            for tx in 0..sz.x {
                 let target_position = Vec2::new(tx, ty);
-                let found = self.is_matching(input, target_position);
+                let found = self.is_matching(grid, target_position);
                 if found != invert {
                     matched = true;
-                    changed = self.apply_to_target_cell(output, target_position) || changed;
+                    changed = self.apply_to_target_cell(grid, changes, target_position) || changed;
                     // Matches are collected, even if recording is disabled.
                     // This is to support the batch interface with match information.
                     // It is a very cheap operation anyway, so basically there is no overhead.
@@ -378,7 +397,7 @@ impl Rule {
     }
 
     #[inline(always)]
-    fn is_matching_condition(&self, input: &Grid, target_position: Vec2, condition: Condition) -> bool {
+    fn is_matching_condition(&self, input: &Grid, target_position: Vec2, condition: LocatedCell) -> bool {
         let cc = condition.cell;
 
         // Input position
@@ -409,28 +428,27 @@ impl Rule {
     }
 
     #[inline(always)]
-    fn apply_to_target_cell(&self, output: &mut Grid, target_position: Vec2) -> bool {
+    fn apply_to_target_cell(&self, input: &Grid, changes: &mut Vec<LocatedCell>, position: Vec2) -> bool {
         let rule_output = self.output;
 
-        let mut target = output.get_cell(target_position);
-        let original = target.clone();
+        let mut cell = input.get_cell(position);
+        let original = cell.clone();
 
         if rule_output.color != Color::NONE {
-            target.color = rule_output.color;
+            cell.color = rule_output.color;
         }
 
         if rule_output.marker == Marker::DELETE {
-            target.marker = Marker::NONE;
+            cell.marker = Marker::NONE;
         } else if rule_output.marker != Marker::NONE {
-            target.marker = rule_output.marker;
+            cell.marker = rule_output.marker;
         }
 
-        if target == original {
-            // No change
+        if cell == original {
             return false;
         }
 
-        output.set_cell(target_position, target);
+        changes.push(LocatedCell { position, cell });
         true
     }
 }

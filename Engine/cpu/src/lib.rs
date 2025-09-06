@@ -172,14 +172,9 @@ pub fn run_batch<'py>(
         let costs_chunks = costs_slice.par_chunks_mut(costs_stride);
 
         // Zip the parallel iterators together
-        grids_chunks
-            .zip(rules_chunks)
-            .zip(nbs_chunks)
-            .zip(matches_chunks)
-            .zip(costs_chunks)
-            .for_each(|((((g, r), n), m), c) | {
-                process_program(evaluation_options, batch_options, g, expected_slice, r, n, m, c);
-            });
+        grids_chunks.zip(rules_chunks).zip(nbs_chunks).zip(matches_chunks).zip(costs_chunks).for_each(|((((g, r), n), m), c)| {
+            process_program(evaluation_options, batch_options, g, expected_slice, r, n, m, c);
+        });
     });
 
     Ok(())
@@ -241,9 +236,8 @@ fn process_program(
 
         let grid = &mut a_grids[grid_offset..grid_offset + grid_area];
         if state.result.has_halted() {
-            let output = state.buffer.current();
-            output.to_array_top_left_aligned(grid, batch_options.max_grid_size as i8);
-            update_cost(batch_options, a_expected, a_costs, grid_area, &mut program, sample_index, output);
+            state.grid.to_array_top_left_aligned(grid, batch_options.max_grid_size as i8);
+            update_cost(batch_options, a_expected, a_costs, grid_area, &mut program, sample_index, &state.grid);
             store_matches(a_matches, sample_index, &mut state);
         } else {
             // Signal a broken program by invalidating the output grid's size
@@ -252,7 +246,7 @@ fn process_program(
     }
 }
 
-fn update_cost(batch_options: BatchOptions, a_expected: &[u16], a_costs: &mut [f32], grid_area: usize, program: &mut Program, sample_index: u8, output: &Box<Grid>) {
+fn update_cost(batch_options: BatchOptions, a_expected: &[u16], a_costs: &mut [f32], grid_area: usize, program: &mut Program, sample_index: u8, output: &Grid) {
     let eo = sample_index as usize * grid_area;
     let expected = Grid::from_array_top_left_aligned(&a_expected[eo..eo + grid_area], batch_options.max_grid_size as i8).expect("All cells are valid");
     let co = 4 * sample_index as usize;
