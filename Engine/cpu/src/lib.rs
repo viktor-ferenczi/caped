@@ -57,7 +57,7 @@ pub fn run_cap<'py>(
     };
 
     let input = Grid::from_buffer(&grids, input_grid_offset).expect("Valid input grid");
-    let state = EvaluationState::new(input, options);
+    let state = EvaluationState::new(input, Vec2::ZERO, options);
     let state = run_in_worker_thread(program, state);
     let response = python_from_evaluation_state(py, metadata, &state)?;
 
@@ -194,15 +194,15 @@ fn process_program(
     a_costs: &mut [f32],   // (S, 4) updated in place
 ) {
     let grid_area = batch_options.max_grid_size as usize * batch_options.max_grid_size as usize;
-    let nb = Grid::from_array(&a_nb, batch_options.max_nb_size as i8).expect("All cells are valid");
+    let (nb, _) = Grid::from_array(&a_nb, batch_options.max_nb_size as i8).expect("All cells are valid");
     let rule = Rule::from_array(a_rule, nb).expect("Serialized rule is valid");
 
     for sample_index in 0..batch_options.sample_count {
         let grid_offset = grid_area * sample_index as usize;
         let a_grid = &a_grids[grid_offset..grid_offset + grid_area];
-        let input = Grid::from_array(a_grid, batch_options.max_grid_size as i8).expect("All cells are valid");
+        let (input, array_offset) = Grid::from_array(a_grid, batch_options.max_grid_size as i8).expect("All cells are valid");
 
-        let mut state = EvaluationState::new(input, evaluation_options);
+        let mut state = EvaluationState::new(input, array_offset, evaluation_options);
         let (matched, changed, resized) = rule.apply(&mut state);
 
         if state.result.is_error() {
@@ -226,7 +226,7 @@ fn process_program(
 fn update_cost(batch_options: BatchOptions, a_expected: &[u16], a_costs: &mut [f32], grid_area: usize, sample_index: u8, output: &Grid, rule: &Rule) {
     let eo = sample_index as usize * grid_area;
     let a_grid = &a_expected[eo..eo + grid_area];
-    let expected = Grid::from_array(a_grid, batch_options.max_grid_size as i8).expect("All cells are valid");
+    let (expected, _) = Grid::from_array(a_grid, batch_options.max_grid_size as i8).expect("All cells are valid");
     let co = 4 * sample_index as usize;
     let mut cost = Cost::from_array(&a_costs[co..co + 4]);
     cost.add_rule_complexity(output, &expected, rule);

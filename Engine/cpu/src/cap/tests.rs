@@ -180,7 +180,7 @@ mod tests {
         input.set_cell(Vec2::new(0, 1), Cell::from_u8_pair(0, 24).unwrap());
         input.set_cell(Vec2::new(1, 1), Cell::from_u8_pair(5, 24).unwrap());
         input.set_cell(Vec2::new(2, 1), Cell::from_u8_pair(0xe, 24).unwrap());
-        let mut state = EvaluationState::new(input, options);
+        let mut state = EvaluationState::new(input, Vec2::ZERO, options);
         program.run(&mut state);
 
         match state.result {
@@ -244,7 +244,7 @@ mod tests {
         let sample_input = load_test_grid(base_name, "input").expect("Valid grid image");
         let sample_output = load_test_grid(base_name, "output").expect("Valid grid image");
 
-        let mut state = EvaluationState::new(sample_input.clone(), options);
+        let mut state = EvaluationState::new(sample_input.clone(), Vec2::ZERO, options);
         program.run(&mut state);
 
         println!("  Steps: {}", state.change_count);
@@ -303,7 +303,7 @@ mod tests {
         };
 
         // Warm up the CPU cache and determine the iteration count
-        let mut state = EvaluationState::new(sample_input.clone(), options);
+        let mut state = EvaluationState::new(sample_input.clone(), Vec2::ZERO, options);
         program.run(&mut state);
         let iteration_count = state.iteration_count;
 
@@ -311,7 +311,7 @@ mod tests {
         options.allow_recording = false;
         let mut min_duration: Duration = Duration::from_secs(999);
         for _ in 0..10 {
-            let mut state = EvaluationState::new(sample_input.clone(), options);
+            let mut state = EvaluationState::new(sample_input.clone(), Vec2::ZERO, options);
             let started = Instant::now();
             program.run(&mut state);
             let finished = Instant::now();

@@ -60,6 +60,7 @@ impl EvaluationResult {
         }
     }
 
+    #[cfg(test)]
     pub fn has_halted(&self) -> bool {
         match self {
             Self::Halted => true,
@@ -97,7 +98,8 @@ pub struct EvaluationState {
 }
 
 impl EvaluationState {
-    pub fn new(input: Grid, options: EvaluationOptions) -> Self {
+    // FIXME: The array_offset is a hack here. It will move inside Grid once we use the arrays directly to back grids.
+    pub fn new(input: Grid, array_offset: Vec2, options: EvaluationOptions) -> Self {
         let capacity = Self::get_recording_buffer_capacity(options);
         let recording = Vec::with_capacity(capacity as usize);
 
@@ -106,7 +108,7 @@ impl EvaluationState {
             grid: input,
             changes: Vec::<LocatedCell>::with_capacity(16),
             result: EvaluationResult::Running,
-            matches: Matches::new(),
+            matches: Matches::new(array_offset),
             permutation_stack: Vec::with_capacity(1 + options.max_depth as usize),
             recording,
             iteration_count: 0,

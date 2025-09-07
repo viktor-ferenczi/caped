@@ -2,8 +2,8 @@
 Task: 55059096
 
 Benchmark:
-- 0.234ms/iteration
-- 4384525 rules/s
+- 0.239ms/iteration
+- 4283054 rules/s
 
 Array shapes and sizes:
 - grids: (1024, 3, 16, 16) [786432] of uint16

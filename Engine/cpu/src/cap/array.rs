@@ -27,11 +27,11 @@ impl Grid {
         }
     }
 
-    pub fn from_array(a: &[u16], m: i8) -> Result<Grid, String> {
+    pub fn from_array(a: &[u16], m: i8) -> Result<(Grid, Vec2), String> {
         let gs = Self::detect_grid_size(a, m);
         let of = Vec2::new(m, m).sub(gs).shr(1);
         let cells = Self::cells_from_array(a, m, gs, of)?;
-        Ok(Self { cells, size: gs })
+        Ok((Self { cells, size: gs }, of))
     }
 
     fn detect_grid_size(a: &[u16], m: i8) -> Vec2 {

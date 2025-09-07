@@ -3,295 +3,295 @@ running 1 test
 Benchmarking sample: 00576224-0-0
 Iterations: 448
 Iteration: 38ns
-Duration: 17.39µs
+Duration: 17.03µs
 ---
 Benchmarking sample: 00576224-0-1
 Iterations: 448
-Iteration: 37ns
-Duration: 16.83µs
+Iteration: 36ns
+Duration: 16.24µs
 ---
 Benchmarking sample: 00576224-0-2
 Iterations: 448
 Iteration: 38ns
-Duration: 17.21µs
+Duration: 17.05µs
 ---
 Benchmarking sample: 007bbfb7-0-0
 Iterations: 727
-Iteration: 115ns
-Duration: 84.1µs
+Iteration: 116ns
+Duration: 84.721µs
 ---
 Benchmarking sample: 007bbfb7-0-1
 Iterations: 727
-Iteration: 107ns
-Duration: 78.08µs
+Iteration: 110ns
+Duration: 80.66µs
 ---
 Benchmarking sample: 007bbfb7-0-2
 Iterations: 727
-Iteration: 111ns
-Duration: 80.871µs
+Iteration: 109ns
+Duration: 79.831µs
 ---
 Benchmarking sample: 007bbfb7-0-3
 Iterations: 727
-Iteration: 117ns
-Duration: 85.14µs
+Iteration: 118ns
+Duration: 85.861µs
 ---
 Benchmarking sample: 007bbfb7-0-4
 Iterations: 727
-Iteration: 116ns
-Duration: 84.6µs
+Iteration: 115ns
+Duration: 84.3µs
 ---
 Benchmarking sample: 007bbfb7-0-5
 Iterations: 727
-Iteration: 117ns
-Duration: 85.25µs
+Iteration: 116ns
+Duration: 84.471µs
 ---
 Benchmarking sample: 009d5c81-0-0
 Iterations: 42
-Iteration: 621ns
-Duration: 26.12µs
+Iteration: 630ns
+Duration: 26.48µs
 ---
 Benchmarking sample: 009d5c81-0-1
 Iterations: 42
-Iteration: 646ns
-Duration: 27.15µs
+Iteration: 647ns
+Duration: 27.18µs
 ---
 Benchmarking sample: 009d5c81-0-2
 Iterations: 42
-Iteration: 652ns
-Duration: 27.41µs
+Iteration: 657ns
+Duration: 27.61µs
 ---
 Benchmarking sample: 009d5c81-0-3
 Iterations: 42
-Iteration: 653ns
-Duration: 27.43µs
+Iteration: 655ns
+Duration: 27.51µs
 ---
 Benchmarking sample: 009d5c81-0-4
 Iterations: 42
-Iteration: 654ns
-Duration: 27.47µs
+Iteration: 655ns
+Duration: 27.55µs
 ---
 Benchmarking sample: 009d5c81-0-5
 Iterations: 42
-Iteration: 629ns
-Duration: 26.42µs
+Iteration: 634ns
+Duration: 26.63µs
 ---
 Benchmarking sample: 00d62c1b-0-0
 Iterations: 35
-Iteration: 348ns
-Duration: 12.21µs
+Iteration: 360ns
+Duration: 12.62µs
 ---
 Benchmarking sample: 00d62c1b-0-1
 Iterations: 39
-Iteration: 409ns
-Duration: 15.96µs
+Iteration: 374ns
+Duration: 14.6µs
 ---
 Benchmarking sample: 00d62c1b-0-2
 Iterations: 35
-Iteration: 385ns
-Duration: 13.49µs
+Iteration: 354ns
+Duration: 12.42µs
 ---
 Benchmarking sample: 00d62c1b-0-3
 Iterations: 63
-Iteration: 1.303µs
-Duration: 82.13µs
+Iteration: 1.344µs
+Duration: 84.73µs
 ---
 Benchmarking sample: 00d62c1b-0-4
 Iterations: 19
-Iteration: 157ns
-Duration: 2.99µs
+Iteration: 151ns
+Duration: 2.87µs
 ---
 Benchmarking sample: 00d62c1b-0-5
 Iterations: 67
-Iteration: 1.285µs
-Duration: 86.13µs
+Iteration: 1.341µs
+Duration: 89.87µs
 ---
 Benchmarking sample: 00dbd492-0-0
 Iterations: 50
-Iteration: 466ns
-Duration: 23.31µs
+Iteration: 463ns
+Duration: 23.15µs
 ---
 Benchmarking sample: 00dbd492-0-1
 Iterations: 34
-Iteration: 187ns
-Duration: 6.391µs
+Iteration: 177ns
+Duration: 6.02µs
 ---
 Benchmarking sample: 00dbd492-0-2
 Iterations: 46
-Iteration: 382ns
-Duration: 17.59µs
+Iteration: 355ns
+Duration: 16.36µs
 ---
 Benchmarking sample: 00dbd492-0-3
 Iterations: 30
-Iteration: 108ns
-Duration: 3.25µs
+Iteration: 100ns
+Duration: 3.01µs
 ---
 Benchmarking sample: 00dbd492-0-4
 Iterations: 66
-Iteration: 844ns
-Duration: 55.76µs
+Iteration: 836ns
+Duration: 55.18µs
 ---
 Benchmarking sample: 017c7c7b-0-0
 Iterations: 34
-Iteration: 87ns
-Duration: 2.96µs
+Iteration: 88ns
+Duration: 3µs
 ---
 Benchmarking sample: 017c7c7b-0-1
 Iterations: 41
-Iteration: 109ns
-Duration: 4.48µs
+Iteration: 108ns
+Duration: 4.441µs
 ---
 Benchmarking sample: 017c7c7b-0-2
 Iterations: 41
 Iteration: 91ns
-Duration: 3.75µs
+Duration: 3.76µs
 ---
 Benchmarking sample: 017c7c7b-0-3
 Iterations: 41
-Iteration: 96ns
-Duration: 3.94µs
+Iteration: 94ns
+Duration: 3.89µs
 ---
 Benchmarking sample: 025d127b-0-0
 Iterations: 93
-Iteration: 93ns
-Duration: 8.68µs
+Iteration: 92ns
+Duration: 8.6µs
 ---
 Benchmarking sample: 025d127b-0-1
 Iterations: 93
-Iteration: 193ns
-Duration: 17.95µs
+Iteration: 187ns
+Duration: 17.44µs
 ---
 Benchmarking sample: 025d127b-0-2
 Iterations: 96
 Iteration: 144ns
-Duration: 13.89µs
+Duration: 13.86µs
 ---
 Benchmarking sample: 03560426-0-0
 Iterations: 1257
-Iteration: 245ns
-Duration: 308.701µs
+Iteration: 244ns
+Duration: 306.761µs
 ---
 Benchmarking sample: 03560426-0-1
 Iterations: 1390
 Iteration: 280ns
-Duration: 389.98µs
+Duration: 389.291µs
 ---
 Benchmarking sample: 03560426-0-2
 Iterations: 1296
 Iteration: 248ns
-Duration: 321.48µs
+Duration: 321.441µs
 ---
 Benchmarking sample: 03560426-0-3
 Iterations: 1384
 Iteration: 277ns
-Duration: 384.601µs
+Duration: 383.651µs
 ---
 Benchmarking sample: 05a7bcf2-0-0
 Iterations: 165
-Iteration: 2.105µs
-Duration: 347.47µs
+Iteration: 2.095µs
+Duration: 345.801µs
 ---
 Benchmarking sample: 05a7bcf2-0-1
 Iterations: 167
-Iteration: 1.918µs
-Duration: 320.32µs
+Iteration: 1.937µs
+Duration: 323.491µs
 ---
 Benchmarking sample: 05a7bcf2-0-2
 Iterations: 158
-Iteration: 1.88µs
-Duration: 297.04µs
+Iteration: 1.894µs
+Duration: 299.38µs
 ---
 Benchmarking sample: 05a7bcf2-0-3
 Iterations: 194
-Iteration: 2.374µs
-Duration: 460.71µs
+Iteration: 2.38µs
+Duration: 461.812µs
 ---
 Benchmarking sample: 06df4c85-0-0
 Iterations: 1624
-Iteration: 450ns
-Duration: 732.141µs
+Iteration: 449ns
+Duration: 730.042µs
 ---
 Benchmarking sample: 06df4c85-0-1
 Iterations: 1544
-Iteration: 302ns
-Duration: 467.131µs
+Iteration: 305ns
+Duration: 472.271µs
 ---
 Benchmarking sample: 06df4c85-0-2
 Iterations: 1562
-Iteration: 402ns
-Duration: 629.131µs
+Iteration: 400ns
+Duration: 625.272µs
 ---
 Benchmarking sample: 06df4c85-0-3
 Iterations: 1597
-Iteration: 535ns
-Duration: 855.301µs
+Iteration: 534ns
+Duration: 853.932µs
 ---
 Benchmarking sample: 09629e4f-0-0
 Iterations: 699
-Iteration: 356ns
-Duration: 249.401µs
+Iteration: 339ns
+Duration: 237.411µs
 ---
 Benchmarking sample: 09629e4f-0-1
 Iterations: 699
-Iteration: 242ns
-Duration: 169.4µs
+Iteration: 243ns
+Duration: 170.54µs
 ---
 Benchmarking sample: 09629e4f-0-2
 Iterations: 699
-Iteration: 340ns
-Duration: 237.76µs
+Iteration: 334ns
+Duration: 233.91µs
 ---
 Benchmarking sample: 09629e4f-0-3
 Iterations: 699
-Iteration: 346ns
-Duration: 241.88µs
+Iteration: 341ns
+Duration: 238.45µs
 ---
 Benchmarking sample: 09629e4f-0-4
 Iterations: 699
-Iteration: 351ns
-Duration: 245.4µs
+Iteration: 341ns
+Duration: 238.661µs
 ---
 Benchmarking sample: 09c534e7-0-0
 Iterations: 936
-Iteration: 711ns
-Duration: 666.111µs
+Iteration: 708ns
+Duration: 662.991µs
 ---
 Benchmarking sample: 09c534e7-0-1
 Iterations: 994
-Iteration: 1.554µs
-Duration: 1.545032ms
+Iteration: 1.547µs
+Duration: 1.537753ms
 ---
 Benchmarking sample: 09c534e7-0-2
 Iterations: 962
-Iteration: 594ns
-Duration: 571.961µs
+Iteration: 592ns
+Duration: 570.241µs
 ---
 Benchmarking sample: 09c534e7-0-3
 Iterations: 1234
-Iteration: 1.796µs
-Duration: 2.216684ms
+Iteration: 1.791µs
+Duration: 2.210186ms
 ---
 Benchmarking sample: 0a1d4ef5-0-0
 Iterations: 1376
-Iteration: 1.438µs
-Duration: 1.979453ms
+Iteration: 1.44µs
+Duration: 1.981624ms
 ---
 Benchmarking sample: 0a1d4ef5-0-1
 Iterations: 1471
-Iteration: 1.528µs
-Duration: 2.248004ms
+Iteration: 1.533µs
+Duration: 2.256325ms
 ---
 Benchmarking sample: 0a1d4ef5-0-2
 Iterations: 1489
-Iteration: 1.523µs
-Duration: 2.268613ms
+Iteration: 1.537µs
+Duration: 2.288745ms
 ---
 Benchmarking sample: 0a1d4ef5-0-3
 Iterations: 1659
-Iteration: 1.719µs
-Duration: 2.851995ms
+Iteration: 1.735µs
+Duration: 2.879687ms
 ---
 
-Total minimum duration: 22.092032ms
+Total minimum duration: 22.108614ms
 test cap::tests::tests::test_benchmark_programs ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.25s
