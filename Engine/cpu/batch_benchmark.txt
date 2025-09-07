@@ -1,0 +1,14 @@
+
+Task: 55059096
+
+Benchmark:
+- 0.234ms/iteration
+- 4384525 rules/s
+
+Array shapes and sizes:
+- grids: (1024, 3, 16, 16) [786432] of uint16
+- expected: (3, 16, 16) [768] of uint16
+- rules: (1024,) [1024] of uint32
+- nbs: (1024, 5, 5) [25600] of uint16
+- matches: (1024, 3, 32) [98304] of uint32
+- costs: (1024, 3, 4) [12288] of float32

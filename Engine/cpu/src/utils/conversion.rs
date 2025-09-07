@@ -189,7 +189,7 @@ where
     result
 }
 
-pub fn verify_contiguous(grids: &PyArray4<u16>, expected: &PyArray3<u16>, rules: &PyArray2<u32>, nbs: &PyArray4<u16>, matches: &PyArray3<u32>, costs: &PyArray3<f32>) -> Option<PyResult<()>> {
+pub fn verify_contiguous(grids: &PyArray4<u16>, expected: &PyArray3<u16>, rules: &PyArray1<u32>, nbs: &PyArray3<u16>, matches: &PyArray3<u32>, costs: &PyArray3<f32>) -> Option<PyResult<()>> {
     if !grids.is_c_contiguous() {
         return Some(Err(pyo3::exceptions::PyValueError::new_err("grids must be C-contiguous")));
     }
@@ -211,7 +211,7 @@ pub fn verify_contiguous(grids: &PyArray4<u16>, expected: &PyArray3<u16>, rules:
     None
 }
 
-pub fn verify_array_sizes(grids: &PyArray4<u16>, expected: &PyArray3<u16>, rules: &PyArray2<u32>, nbs: &PyArray4<u16>, matches: &PyArray3<u32>, costs: &PyArray3<f32>, options: BatchOptions) {
+pub fn verify_array_sizes(grids: &PyArray4<u16>, expected: &PyArray3<u16>, rules: &PyArray1<u32>, nbs: &PyArray3<u16>, matches: &PyArray3<u32>, costs: &PyArray3<f32>, options: BatchOptions) {
     assert_eq!(grids.shape()[0], options.batch_size as usize);
     assert_eq!(grids.shape()[1], options.sample_count as usize);
     assert_eq!(grids.shape()[2], options.max_grid_size as usize);
@@ -222,12 +222,10 @@ pub fn verify_array_sizes(grids: &PyArray4<u16>, expected: &PyArray3<u16>, rules
     assert_eq!(expected.shape()[2], options.max_grid_size as usize);
 
     assert_eq!(rules.shape()[0], options.batch_size as usize);
-    assert_eq!(rules.shape()[1], options.rule_count as usize);
 
     assert_eq!(nbs.shape()[0], options.batch_size as usize);
-    assert_eq!(nbs.shape()[1], options.rule_count as usize);
+    assert_eq!(nbs.shape()[1], options.max_nb_size as usize);
     assert_eq!(nbs.shape()[2], options.max_nb_size as usize);
-    assert_eq!(nbs.shape()[3], options.max_nb_size as usize);
 
     assert_eq!(matches.shape()[0], options.batch_size as usize);
     assert_eq!(matches.shape()[1], options.sample_count as usize);

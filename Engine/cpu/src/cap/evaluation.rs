@@ -45,6 +45,14 @@ impl EvaluationResult {
         }
     }
 
+    pub fn is_error(&self) -> bool {
+        match self {
+            EvaluationResult::Running => false,
+            EvaluationResult::Halted => false,
+            _ => true,
+        }
+    }
+
     pub fn is_running(&self) -> bool {
         match self {
             Self::Running => true,

@@ -128,35 +128,6 @@ def multiply(a: np.ndarray, b: np.ndarray) -> np.ndarray:
     return (((a.astype(np.uint16) * b.astype(np.uint16)) + 128) // 255).astype(np.uint8)
 
 
-def is_valid_grid(grid: np.ndarray) -> bool:
-    if grid.dtype != np.uint8 or len(grid.shape) != 3:
-        return False
-    h, w, c = grid.shape
-    return 1 <= h <= 32 and 1 <= w <= 32 and c in (1, 2)
-
-
-def pad(grid: np.ndarray, target_shape: Tuple[int, int, int] = (32, 32, 2), offset: Tuple[int, int] = (0, 0), fill: Tuple[int, ...] = ()) -> np.ndarray:
-    from src.engine.api import COLOR_EMPTY, MARKER_NONE
-    if not fill:
-        fill = (COLOR_EMPTY, MARKER_NONE)
-
-    assert is_valid_grid(grid)
-    gh, gw, gc = grid.shape
-    th, tx, tc = target_shape
-    oy, ox = offset
-
-    if gc == 2 and tc == 1:
-        grid = grid[:, :, 0]
-
-    if gc == 1 and tc == 2:
-        grid = np.concatenate([grid, np.full_like(grid, MARKER_NONE)], axis=2)
-
-    padded = np.full(target_shape, list(fill), np.uint8)
-    padded[oy:oy + gh, ox:ox + gw] = grid
-
-    return padded
-
-
 def collect_colors(grids: Iterable[np.ndarray]) -> Set[int]:
     """Returns the set of colors which are meaningful choices for a rule, based on the current grids
 

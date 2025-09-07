@@ -1,10 +1,10 @@
+import os.path
 import time
 
 import numpy as np
 
 from src.common.constants import C
-from src.common.utils import pad
-from src.engine.api import add_marker_layer, Rule, COLOR_NONE, MARKER_NONE, Batch, ARRAY_PADDING, Options
+from src.engine.api import Rule, COLOR_NONE, MARKER_NONE, Batch, center_in_array, BatchOptions, prepare_for_array
 from src.graphics.renderer import Renderer
 from src.model.data import TaskSet, Sample, Task
 
@@ -13,7 +13,8 @@ SHOW = True
 
 def test_batch():
     task = load_task()
-    batch = Batch(task.train, 2, 2, 16, 5)
+    options = BatchOptions(batch_size=2, max_grid_size=16, max_nb_size=5)
+    batch = Batch(task.train, options)
     populate_test_batch(batch, task.train)
     batch.run()
 
@@ -27,7 +28,8 @@ def test_batch():
 
 def test_batch_benchmark():
     task = load_task()
-    batch = Batch(task.train, 1024, 2, 16, 5)
+    options = BatchOptions(batch_size=1024, max_grid_size=16, max_nb_size=5)
+    batch = Batch(task.train, options)
     populate_test_batch(batch, task.train)
 
     # Warmup
@@ -42,18 +44,26 @@ def test_batch_benchmark():
         batch.run()
         count += 1
 
-    print()
-    print(f'{duration / count * 1e3 :.3f}ms / iteration')
-    print(f'{int(count * batch.batch_size / duration)} programs/s')
-    print()
-    print('Array shapes and sizes:')
-    print()
-    print(f'grids.shape: {batch.grids.shape}, size: {batch.grids.size}')
-    print(f'expected.shape: {batch.expected.shape}, size: {batch.expected.size}')
-    print(f'rules.shape: {batch.rules.shape}, size: {batch.rules.size}')
-    print(f'nbs.shape: {batch.nbs.shape}, size: {batch.nbs.size}')
-    print(f'matches.shape: {batch.matches.shape}, size: {batch.matches.size}')
-    print(f'costs.shape: {batch.costs.shape}, size: {batch.costs.size}')
+    text = f"""
+Task: {task.tid}
+
+Benchmark:
+- {duration / count * 1e3 :.3f}ms/iteration
+- {int(count * batch.batch_size / duration)} rules/s
+
+Array shapes and sizes:
+- grids: {batch.grids.shape} [{batch.grids.size}] of {batch.grids.dtype}
+- expected: {batch.expected.shape} [{batch.expected.size}] of {batch.expected.dtype}
+- rules: {batch.rules.shape} [{batch.rules.size}] of {batch.rules.dtype}
+- nbs: {batch.nbs.shape} [{batch.nbs.size}] of {batch.nbs.dtype}
+- matches: {batch.matches.shape} [{batch.matches.size}] of {batch.matches.dtype}
+- costs: {batch.costs.shape} [{batch.costs.size}] of {batch.costs.dtype}
+"""
+
+    print(text)
+
+    with open(os.path.join(C.BASE_DIR, 'cpu', 'batch_benchmark.txt'), 'wt') as f:
+        f.write(text)
 
 
 def load_task() -> Task:
@@ -65,29 +75,23 @@ def load_task() -> Task:
 
 
 def populate_test_batch(batch: Batch, samples: list[Sample]):
-    gs = batch.max_grid_size
-    ns = batch.max_nb_size
-
     for si, sample in enumerate(samples):
-        inp = add_marker_layer(sample.input)
-        exp = add_marker_layer(sample.output)
-
-        batch.expected[si] = pad(exp, (gs, gs, 2), (0, 0), ARRAY_PADDING)
-
+        sample_input = prepare_for_array(sample.input)
+        sample_output = prepare_for_array(sample.output)
+        center_in_array(batch.expected[si], sample_output)
         for bi in range(batch.batch_size):
-            batch.grids[bi, si] = pad(inp, (gs, gs, 2), (0, 0), ARRAY_PADDING)
+            center_in_array(batch.grids[bi, si], sample_input)
 
     for bi in range(batch.batch_size):
-        for ri in range(batch.rule_count):
-            nh, nw = 3, 3
-            nb = np.full((nh, nw, 2), (COLOR_NONE, MARKER_NONE), np.uint8)
-            nb[1, 1, 0] = 0
-            nb[1, 0, 0] = 3
-            rule = Rule()
-            rule.output.marker = (5 * 25 + 24 - bi) % 250
-            rule.neighborhood = nb
-            batch.rules[bi, ri] = (rule.get_flags() << 16) | rule.output.as_uint16()
-            batch.nbs[bi, ri] = pad(rule.neighborhood, (ns, ns, 2), ((ns - nh) // 2, (ns - nw) // 2), ARRAY_PADDING)
+        nh, nw = 3, 3
+        nb = np.full((nh, nw, 2), (COLOR_NONE, MARKER_NONE), np.uint8)
+        nb[1, 1, 0] = 0
+        nb[1, 0, 0] = 3
+        rule = Rule()
+        rule.output.marker = (5 * 25 + 24 - bi) % 250
+        rule.neighborhood = nb
+        batch.rules[bi] = (rule.get_flags() << 16) | rule.output.as_uint16()
+        center_in_array(batch.nbs[bi], prepare_for_array(rule.neighborhood))
 
 
 if __name__ == "__main__":

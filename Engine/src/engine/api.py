@@ -15,10 +15,6 @@ from typing import Tuple, List, Union, Iterable, Optional, Dict, Set, Any
 import cap_engine
 import numpy as np
 
-if 0:
-    # Type only
-    from src.model.data import Sample
-
 # These serve only as defaults
 MAX_ITERATIONS = 1000000
 MAX_STEPS = 4096
@@ -52,7 +48,7 @@ MARKER_DELETE = 0xfd
 MARKER_MISSING = 0xfe
 MARKER_NONE = 0xff
 
-ARRAY_PADDING = (0xb, 0xfb)
+ARRAY_PADDING = 0xfb0b
 
 COLORS = r"0123456789abcde•"  # 0..0xf
 MARKER_SHAPES = r"0123456789←→↑↓↖↗↙↘-|+/\XO"  # 0..24
@@ -104,6 +100,13 @@ def add_marker_layer(grid: Grid) -> Grid:
     return np.concatenate([grid, np.full_like(grid, MARKER_NONE)], axis=2)
 
 
+def prepare_for_array(grid: Grid) -> Grid:
+    if len(grid.shape) == 2:
+        grid = add_marker_layer(grid)
+    h, w, _ = grid.shape
+    return grid.view(np.uint16).reshape((h, w))
+
+
 # CAPED stores the grids as hex dumps of RGBA images for game engine reasons
 
 def grid_from_caped_hex_format(d) -> np.ndarray:
@@ -122,6 +125,13 @@ def grid_to_caped_hex_format(grid: np.ndarray) -> JsonData:
         cells=image.tobytes().hex(),
         size=dict(x=w, y=h),
     )
+
+
+def center_in_array(a: np.ndarray, grid: np.ndarray):
+    ah, aw = a.shape
+    gh, gw = grid.shape
+    oy, ox = (ah - gh) // 2, (aw - gw) // 2
+    a[oy:oy + gh, ox:ox + gw] = grid
 
 
 class ComplexityCalculation:
@@ -1029,22 +1039,34 @@ class Engine:
         return Response.from_engine(self.buffer.node_map, **response_dict)
 
 
+if 0:
+    # Type only
+    from src.model.data import Sample
+
+
+@dataclass
+class BatchOptions:
+    batch_size: int = 1024
+    max_grid_size: int = 32
+    max_nb_size: int = 31
+
+
 class Batch:
 
-    def __init__(self, samples: List['Sample'], batch_size: int, rule_count: int, max_grid_size: int, max_nb_size: int):
+    def __init__(self, samples: List['Sample'], options: BatchOptions):
         super().__init__()
         self.samples = samples
-        self.batch_size = bs = batch_size
-        self.rule_count = rc = rule_count
-        self.max_grid_size = gs = max_grid_size
-        self.max_nb_size = ns = max_nb_size
+        self.options = options
+        self.batch_size = bs = options.batch_size
+        self.max_grid_size = gs = options.max_grid_size
+        self.max_nb_size = ns = options.max_nb_size
 
         sc = len(samples)
 
-        self.grids = np.zeros((bs, sc, gs, gs, 2), np.uint8)
-        self.expected = np.zeros((sc, gs, gs, 2), np.uint8)
-        self.rules = np.zeros((bs, rc), np.uint32)
-        self.nbs = np.zeros((bs, rc, ns, ns, 2), np.uint8)
+        self.grids = np.full((bs, sc, gs, gs), ARRAY_PADDING, np.uint16)
+        self.expected = np.full((sc, gs, gs), ARRAY_PADDING, np.uint16)
+        self.rules = np.zeros(bs, np.uint32)
+        self.nbs = np.full((bs, ns, ns), ARRAY_PADDING, np.uint16)
         self.matches = np.zeros((bs, sc, 32), np.uint32)
         self.costs = np.zeros((bs, sc, 4), np.float32)
 
@@ -1053,10 +1075,10 @@ class Batch:
             options = Options()
 
         cap_engine.run_batch(
-            self.grids.view(np.uint16).reshape(self.grids.shape[:-1]),
-            self.expected.view(np.uint16).reshape(self.expected.shape[:-1]),
+            self.grids,
+            self.expected,
             self.rules,
-            self.nbs.view(np.uint16).reshape(self.nbs.shape[:-1]),
+            self.nbs,
             self.matches,
             self.costs,
             options.max_iterations,

@@ -11,7 +11,7 @@ echo "Running tests:"
 cargo test --release -- --skip test_benchmark_programs
 
 echo "Running benchmark:"
-cargo test --release -- test_benchmark_programs --nocapture | tee benchmark.txt
+cargo test --release -- test_benchmark_programs --nocapture | tee program_benchmark.txt
 
 
 echo 'DONE'

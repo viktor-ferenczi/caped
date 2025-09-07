@@ -1,6 +1,5 @@
 use crate::cap::grid::Grid;
-use crate::cap::node::Node;
-use crate::cap::program::Program;
+use crate::cap::rule::Rule;
 use crate::cap::vec2::Vec2;
 
 #[derive(Debug, Clone, Copy)]
@@ -35,34 +34,23 @@ impl Cost {
         a[3] = self.wrong_cells as f32;
     }
 
-    pub fn update(&mut self, actual: &Grid, expected: &Grid, program: &Program) {
-        self.program_complexity += program.calculate_complexity();
-        self.program_length += program.nodes.len() as u16 - 1;
+    pub fn add_rule_complexity(&mut self, actual: &Grid, expected: &Grid, rule: &Rule) {
+        self.program_complexity += rule.calculate_complexity();
+        self.program_length += 1;
         self.size_difference = expected.cell_count() as i16 - actual.cell_count() as i16;
         self.wrong_cells = actual.count_wrong_cells(expected);
     }
 }
 
-impl Program {
+impl Rule {
     const RULE_BASE_COMPLEXITY: f32 = 9.584962500721156; // 4.0 + log(48) / log(2)
 
+    // Incomplete, approximate implementation, NOT compatible with CAPED!
     fn calculate_complexity(&self) -> f32 {
-        // Incomplete, approximate implementation, NOT compatible with CAPED!
-        let mut complexity = Self::RULE_BASE_COMPLEXITY * (self.nodes.len() - 1) as f32;
-
-        for node in &self.nodes {
-            match node {
-                Node::Rule(rule) => {
-                    // Counting only the active neighborhood cells as:
-                    // 2*3 bits coordinate (up to 7x7 neighborhood size)
-                    // 3.5 bits for the color and 2.5 bits for the marker
-                    complexity += 12.0 * rule.conditions.len() as f32
-                }
-                Node::Group(_) => {}
-            }
-        }
-
-        complexity
+        // Counting only the active neighborhood cells as:
+        // 2*3 bits coordinate (up to 7x7 neighborhood size)
+        // 3.5 bits for the color and 2.5 bits for the marker
+        Self::RULE_BASE_COMPLEXITY + 12.0 * self.conditions.len() as f32
     }
 }
 

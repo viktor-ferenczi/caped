@@ -85,18 +85,27 @@ class Renderer:
         self.array(self.draw_grid_32x32(grid))
 
     def batch(self, batch: Batch):
-        bs, sc, gs, gs, _ = batch.grids.shape
-        bs, rc, ns, ns, _ = batch.nbs.shape
-        self.grid(np.moveaxis(batch.expected, 1, 0).reshape((gs, sc * gs, 2)))
+        grids = batch.grids
+        expected = batch.expected
+        nbs = batch.nbs
+
+        bs, sc, gs, gs = grids.shape
+        bs, ns, ns = nbs.shape
+
+        grids = grids.view(np.uint8).reshape((bs, sc, gs, gs, 2))
+        expected = expected.view(np.uint8).reshape((sc, gs, gs, 2))
+        nbs = nbs.view(np.uint8).reshape((bs, ns, ns, 2))
+
+        self.grid(np.moveaxis(expected, 1, 0).reshape((gs, sc * gs, 2)))
         self.next_row()
-        self.grid(np.moveaxis(batch.grids, 2, 1).reshape((bs * gs, sc * gs, 2)))
+        self.grid(np.moveaxis(grids, 2, 1).reshape((bs * gs, sc * gs, 2)))
         self.next_row()
         bytes_view = batch.matches.view(np.uint8).reshape(bs, sc, 32, 4)
         mask = np.unpackbits(bytes_view, axis=-1, bitorder='little').astype(bool)
         mask = mask[:, :, :gs, :gs]
         self.mask(np.moveaxis(mask, 2, 1).reshape((bs * gs, sc * gs)))
         self.next_row()
-        self.grid(np.moveaxis(batch.nbs, 2, 1).reshape((bs * ns, rc * ns, 2)))
+        self.grid(np.moveaxis(nbs, 1, 0).reshape((ns, bs * ns, 2)))
 
     def task(self, task: Task):
         for sample in task.train:
@@ -225,6 +234,8 @@ class Renderer:
                 color = empty
                 if c < 10:
                     color = atlas[c, 0]
+                elif c == 0xb:
+                    color = np.full_like(empty, C.ARRAY_PADDING_COLOR)
                 elif c == 0xe:
                     color = atlas[10, 1]
 
