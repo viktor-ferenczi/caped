@@ -39,5 +39,7 @@ class C:
     GRID_ATLAS_SHAPE_IN_CELLS = (11, 27)
     GRID_ATLAS_INTERPOLATION = cv2.INTER_AREA
 
+    ARRAY_PADDING_COLOR = (64, 0, 64, 255) # BGRA
+
     IMAGE_DIR = os.path.join(DATA_DIR, 'images')
     CAPED_DATA_DIR = os.path.join(OUTPUT_DIR, 'caped')

@@ -6,7 +6,7 @@ use crate::cap::matches::Matches;
 use crate::cap::node::Node;
 use crate::cap::permutation::Permutation;
 use crate::cap::recording::Record;
-use crate::cap::rule::{Condition, Rule};
+use crate::cap::rule::{LocatedCell, Rule};
 use bytemuck::cast_slice;
 use numpy::ndarray::ArrayView;
 use numpy::{Ix1, PyArray1, PyArray2, PyArray3, PyArray4};
@@ -76,7 +76,7 @@ pub fn python_from_rule(py: Python, node_index: u16, r: &Rule) -> Py<PyDict> {
 }
 
 #[allow(deprecated)]
-pub fn conditions_to_numpy(py: Python, conditions: &Vec<Condition>) -> Py<PyArray2<u8>> {
+pub fn conditions_to_numpy(py: Python, conditions: &Vec<LocatedCell>) -> Py<PyArray2<u8>> {
     let bytes: &[u8] = cast_slice(&conditions);
     let array = unsafe { PyArray2::<u8>::new(py, [conditions.len(), 4], false) };
     unsafe { array.as_slice_mut().unwrap().copy_from_slice(bytes) }
@@ -124,7 +124,7 @@ pub fn python_from_evaluation_state(py: Python, metadata: PyObject, state: &Eval
     let d = PyDict::new(py);
     d.set_item("metadata", metadata)?;
     d.set_item("result", &state.result.name())?;
-    d.set_item("output", grid_to_numpy(py, &state.buffer.current()))?;
+    d.set_item("output", grid_to_numpy(py, &state.grid))?;
     d.set_item("recording", PyList::new(py, recording))?;
     d.set_item("iteration_count", state.iteration_count)?;
     d.set_item("match_count", state.match_count)?;
@@ -189,7 +189,7 @@ where
     result
 }
 
-pub fn verify_contiguous(grids: &PyArray4<u16>, expected: &PyArray3<u16>, rules: &PyArray2<u32>, nbs: &PyArray4<u16>, matches: &PyArray3<u32>, costs: &PyArray3<f32>) -> Option<PyResult<()>> {
+pub fn verify_contiguous(grids: &PyArray4<u16>, expected: &PyArray3<u16>, rules: &PyArray1<u32>, nbs: &PyArray3<u16>, matches: &PyArray3<u32>, costs: &PyArray3<f32>) -> Option<PyResult<()>> {
     if !grids.is_c_contiguous() {
         return Some(Err(pyo3::exceptions::PyValueError::new_err("grids must be C-contiguous")));
     }
@@ -211,7 +211,7 @@ pub fn verify_contiguous(grids: &PyArray4<u16>, expected: &PyArray3<u16>, rules:
     None
 }
 
-pub fn verify_array_sizes(grids: &PyArray4<u16>, expected: &PyArray3<u16>, rules: &PyArray2<u32>, nbs: &PyArray4<u16>, matches: &PyArray3<u32>, costs: &PyArray3<f32>, options: BatchOptions) {
+pub fn verify_array_sizes(grids: &PyArray4<u16>, expected: &PyArray3<u16>, rules: &PyArray1<u32>, nbs: &PyArray3<u16>, matches: &PyArray3<u32>, costs: &PyArray3<f32>, options: BatchOptions) {
     assert_eq!(grids.shape()[0], options.batch_size as usize);
     assert_eq!(grids.shape()[1], options.sample_count as usize);
     assert_eq!(grids.shape()[2], options.max_grid_size as usize);
@@ -222,12 +222,10 @@ pub fn verify_array_sizes(grids: &PyArray4<u16>, expected: &PyArray3<u16>, rules
     assert_eq!(expected.shape()[2], options.max_grid_size as usize);
 
     assert_eq!(rules.shape()[0], options.batch_size as usize);
-    assert_eq!(rules.shape()[1], options.rule_count as usize);
 
     assert_eq!(nbs.shape()[0], options.batch_size as usize);
-    assert_eq!(nbs.shape()[1], options.rule_count as usize);
+    assert_eq!(nbs.shape()[1], options.max_nb_size as usize);
     assert_eq!(nbs.shape()[2], options.max_nb_size as usize);
-    assert_eq!(nbs.shape()[3], options.max_nb_size as usize);
 
     assert_eq!(matches.shape()[0], options.batch_size as usize);
     assert_eq!(matches.shape()[1], options.sample_count as usize);

@@ -1,6 +1,6 @@
 use std::fmt::{Display, Formatter, Write};
 use crate::cap::cell::{Cell, Color, Marker, MarkerShape};
-use crate::cap::rule::Condition;
+use crate::cap::rule::LocatedCell;
 use crate::cap::vec2::Vec2;
 
 #[repr(transparent)]
@@ -76,8 +76,8 @@ impl Permutation {
         self.a.marker == Marker::NONE || self.b.marker == Marker::NONE || self.a.marker == self.b.marker
     }
 
-    pub fn permute_condition(&self, condition: Condition) -> Condition {
-        Condition {
+    pub fn permute_condition(&self, condition: LocatedCell) -> LocatedCell {
+        LocatedCell {
             position: self.permute_position(condition.position),
             cell: self.permute_cell(condition.cell),
         }

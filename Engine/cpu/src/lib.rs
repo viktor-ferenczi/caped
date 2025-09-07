@@ -1,19 +1,15 @@
 #![allow(deprecated)]
 #![allow(unsafe_op_in_unsafe_fn)]
 
-use crate::cap::array::ARRAY_PADDING;
 use crate::cap::costs::Cost;
 use crate::cap::evaluation::{EvaluationOptions, EvaluationState};
-use crate::cap::flag::Flag;
 use crate::cap::grid::Grid;
-use crate::cap::group::Group;
-use crate::cap::node::Node;
 use crate::cap::program::Program;
 use crate::cap::rule::Rule;
 use crate::cap::vec2::Vec2;
 use crate::utils::conversion::{load_children_from_array, load_nodes_from_array, load_permutations_from_array, python_from_evaluation_state, verify_contiguous};
 use crate::utils::inplace::{add_one_inplace_impl, add_one_inplace_parallel_impl};
-use numpy::{PyArray1, PyArray2, PyArray3};
+use numpy::{PyArray1, PyArray3};
 use numpy::{PyArray4, PyArrayMethods};
 use pyo3::prelude::*;
 use pyo3::types::PyDict;
@@ -91,10 +87,10 @@ fn run_in_worker_thread(program: Program, mut state: EvaluationState) -> Evaluat
 #[pyfunction]
 pub fn run_batch<'py>(
     py: Python,
-    grids: Bound<'py, PyArray4<u16>>,    // (B, S, G, G) with top-left aligned grids (input AND output)
-    expected: Bound<'py, PyArray3<u16>>, // (S, G, G) with no markers (0xff) (read only)
-    rules: Bound<'py, PyArray2<u32>>,    // (B, R) for the output and the flags (read only)
-    nbs: Bound<'py, PyArray4<u16>>,      // (B, R, N, N) with center (target cell) aligned grids (read only)
+    grids: Bound<'py, PyArray4<u16>>,    // (B, S, G, G) current grids (updated in place)
+    expected: Bound<'py, PyArray3<u16>>, // (S, G, G) expected output, colors only (read only)
+    rules: Bound<'py, PyArray1<u32>>,    // (B, ) for rule outputs and the flags (read only)
+    nbs: Bound<'py, PyArray3<u16>>,      // (B, N, N) neighborhoods (read only)
     matches: Bound<'py, PyArray3<u32>>,  // (B, S, 32) match bitmap enough for 32x32 grid size, aggregated by boolean OR
     costs: Bound<'py, PyArray3<f32>>,    // (B, S, 4) updated in place
     max_iterations: u32,
@@ -112,7 +108,6 @@ pub fn run_batch<'py>(
     let batch_options = BatchOptions {
         batch_size: grids.shape()[0] as u32,
         sample_count: grids.shape()[1] as u8,
-        rule_count: rules.shape()[1] as u8,
         max_nb_size: nbs.shape()[2] as u8,
         max_grid_size: grids.shape()[2] as u8,
     };
@@ -172,14 +167,9 @@ pub fn run_batch<'py>(
         let costs_chunks = costs_slice.par_chunks_mut(costs_stride);
 
         // Zip the parallel iterators together
-        grids_chunks
-            .zip(rules_chunks)
-            .zip(nbs_chunks)
-            .zip(matches_chunks)
-            .zip(costs_chunks)
-            .for_each(|((((g, r), n), m), c) | {
-                process_program(evaluation_options, batch_options, g, expected_slice, r, n, m, c);
-            });
+        grids_chunks.zip(rules_chunks).zip(nbs_chunks).zip(matches_chunks).zip(costs_chunks).for_each(|((((g, r), n), m), c)| {
+            process_program(evaluation_options, batch_options, g, expected_slice, r[0], n, m, c);
+        });
     });
 
     Ok(())
@@ -190,74 +180,56 @@ struct BatchOptions {
     batch_size: u32,
     sample_count: u8,
     max_grid_size: u8,
-    rule_count: u8,
     max_nb_size: u8,
 }
 
 fn process_program(
     evaluation_options: EvaluationOptions,
     batch_options: BatchOptions,
-    a_grids: &mut [u16],   // (B, S, G, G) with top-left aligned grids (input AND output)
-    a_expected: &[u16],    // (S, G, G) with no markers (0xff) (read only)
-    a_rules: &[u32],       // (B, R) for the output and the flags (read only)
-    a_nbs: &[u16],         // (B, R, N, N) with center (target cell) aligned grids (read only)
-    a_matches: &mut [u32], // (B, S, 32) match bitmap enough for 32x32 grid size, aggregated by boolean OR
-    a_costs: &mut [f32],   // (B, S, 4) updated in place
+    a_grids: &mut [u16],   // (S, G, G) current grids (updated in place)
+    a_expected: &[u16],    // (S, G, G) expected output, colors only (read only)
+    a_rule: u32,           // Rule output and the flags (read only)
+    a_nb: &[u16],          // (N, N) neighborhood (read only)
+    a_matches: &mut [u32], // (S, 32) match bitmap enough for 32x32 grid size, aggregated by boolean OR
+    a_costs: &mut [f32],   // (S, 4) updated in place
 ) {
-    let root = Group {
-        flags: Flag::GroupType as u16,
-        permutations: 0,
-        children: 0,
-        permutation_count: 0,
-        child_count: batch_options.rule_count,
-    };
-
     let grid_area = batch_options.max_grid_size as usize * batch_options.max_grid_size as usize;
-    let nb_area = batch_options.max_nb_size as usize * batch_options.max_nb_size as usize;
-
-    let mut program = Program {
-        nodes: Vec::<Node>::with_capacity(1 + batch_options.rule_count as usize),
-        permutations: vec![], // No groups -> no permutations
-        children: Vec::<u16>::with_capacity(batch_options.rule_count as usize),
-    };
-
-    program.nodes.push(Node::Group(root));
-
-    for rule_index in 0..batch_options.rule_count {
-        let nbo = nb_area * rule_index as usize;
-        let nb = Grid::from_array_center_aligned(&a_nbs[nbo..nbo + nb_area], batch_options.max_nb_size as i8).expect("All cells are valid");
-        let rule = Rule::from_array(a_rules[rule_index as usize], nb).expect("Serialized rule is valid");
-        program.nodes.push(Node::Rule(rule));
-        program.children.push(1 + rule_index as u16);
-    }
+    let nb = Grid::from_array(&a_nb, batch_options.max_nb_size as i8).expect("All cells are valid");
+    let rule = Rule::from_array(a_rule, nb).expect("Serialized rule is valid");
 
     for sample_index in 0..batch_options.sample_count {
         let grid_offset = grid_area * sample_index as usize;
-        let grid = &a_grids[grid_offset..grid_offset + grid_area];
-        let input = Grid::from_array_top_left_aligned(&grid, batch_options.max_grid_size as i8).expect("All cells are valid");
+        let a_grid = &a_grids[grid_offset..grid_offset + grid_area];
+        let input = Grid::from_array(a_grid, batch_options.max_grid_size as i8).expect("All cells are valid");
 
         let mut state = EvaluationState::new(input, evaluation_options);
-        program.run(&mut state);
+        let (matched, changed, resized) = rule.apply(&mut state);
 
-        let grid = &mut a_grids[grid_offset..grid_offset + grid_area];
-        if state.result.has_halted() {
-            let output = state.buffer.current();
-            output.to_array_top_left_aligned(grid, batch_options.max_grid_size as i8);
-            update_cost(batch_options, a_expected, a_costs, grid_area, &mut program, sample_index, output);
+        if state.result.is_error() {
+            // Signal a broken program by invalidating the cost
+            a_costs.fill(f32::INFINITY);
+            continue;
+        }
+
+        if matched {
             store_matches(a_matches, sample_index, &mut state);
-        } else {
-            // Signal a broken program by invalidating the output grid's size
-            grid[0] = ARRAY_PADDING;
+        }
+
+        if changed || resized {
+            let a_grid = &mut a_grids[grid_offset..grid_offset + grid_area];
+            state.grid.copy_to_array(a_grid, batch_options.max_grid_size as i8);
+            update_cost(batch_options, a_expected, a_costs, grid_area, sample_index, &state.grid, &rule);
         }
     }
 }
 
-fn update_cost(batch_options: BatchOptions, a_expected: &[u16], a_costs: &mut [f32], grid_area: usize, program: &mut Program, sample_index: u8, output: &Box<Grid>) {
+fn update_cost(batch_options: BatchOptions, a_expected: &[u16], a_costs: &mut [f32], grid_area: usize, sample_index: u8, output: &Grid, rule: &Rule) {
     let eo = sample_index as usize * grid_area;
-    let expected = Grid::from_array_top_left_aligned(&a_expected[eo..eo + grid_area], batch_options.max_grid_size as i8).expect("All cells are valid");
+    let a_grid = &a_expected[eo..eo + grid_area];
+    let expected = Grid::from_array(a_grid, batch_options.max_grid_size as i8).expect("All cells are valid");
     let co = 4 * sample_index as usize;
     let mut cost = Cost::from_array(&a_costs[co..co + 4]);
-    cost.update(output, &expected, &program);
+    cost.add_rule_complexity(output, &expected, rule);
     cost.to_array(&mut a_costs[co..co + 4]);
 }
 
