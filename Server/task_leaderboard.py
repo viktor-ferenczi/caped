@@ -18,7 +18,7 @@ Submission = Dict[str, Value]
 Submissions = List[Submission]
 
 
-async def get_task_leaderboard_data(task_id: str) -> Dict[str, any]:
+async def get_task_leaderboard_data(task_id: str) -> Optional[Dict[str, any]]:
     task_dir = os.path.join(PROGRAMS_DIR, task_id)
 
     entries: List[Entry] = [
@@ -101,7 +101,7 @@ class TaskLeaderboardTable(Table[str, str]):
     async def load_or_produce(self, task_id: str) -> Optional[str]:
         with timer('Leaderboard', 'Format'):
             tlb = await get_task_leaderboard_data(task_id)
-            return json.dumps(tlb)
+            return json.dumps(tlb) if tlb is not None else None
 
 
 task_leaderboard_table = TaskLeaderboardTable(max_in_memory=1000)

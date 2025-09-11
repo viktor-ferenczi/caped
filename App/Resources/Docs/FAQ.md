@@ -10,7 +10,7 @@
 **A:** Viktor Ferenczi - [viktor@ferenczi.eu](mailto:viktor@ferenczi.eu) -  [LinkedIn](https://www.linkedin.com/in/viktorferenczi/)
 
 **Q:** What is this "ugly" logo?  
-**A:** It was made in CAPED itself and is supposed to depict a "cat in a party hat," as is commonly said by Stephen Wolfram when speaking about vision models and machine learning in general. It was intended as a pun, but no one has gotten it so far.
+**A:** It was made in CAPED itself and is supposed to depict a "cat in a party hat", as is commonly said by Stephen Wolfram when speaking about vision models and machine learning in general. It was intended as a pun, but no one has gotten it so far.
 
 **Q:** Why was it developed?  
 **A:** I am interested in Cellular Automata in general. I wanted to solve ARC AGI 2 in a novel way using CAs. However, I needed to get a "glimpse" of the task first. That's why I developed the first prototype, just to be able to play with it. It turned out to be a fun puzzle game, so I wanted to share it with others. The additional advantage is that I can build a nice collection of CA programs solving actual ARC AGI 2 training and test tasks. It is not enough to properly train any model, but good enough as a test suite.
