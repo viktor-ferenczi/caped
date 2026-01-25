@@ -275,3 +275,18 @@ to edit them only while the program is not running, so your changes are not over
 ### Windows
 
 `%AppData%\CAPED\config.cfg`
+
+
+## Known issues
+
+- Rarely the game crashes
+- The CAP engine is written in GDScript and despite the extensive optimizations it is still slow for heavy programs.
+
+
+## Future work
+
+There is a very fast CAP engine written in Rust in the `Engine` folder. It works well and tested, but has never been
+integrated with the Godot game. The `Engine` has a Python API, which is optimized for research and competition code.
+
+Integrating with the game would be possible by providing a GDExtension binding, possibly by communicating via `Image`
+objects for the binary data instead of the numpy arrays. PRs are welcome.

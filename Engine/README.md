@@ -16,4 +16,4 @@ The `run_programs.sh` script runs the Python test suite, which exports raw task 
 
 The CAP Engine releases the GIL during the whole program evaluation. Recording per-step information lowers performance, therefore do this only during development, debugging or you need to log/display that information. The recording needs to be enabled both in the run options and at a per-rule level. This allows for capturing specific nodes and having only very minimal performance impact on the rest of the program. This mode is especially useful for the UI use case.
 
-The Python API currently consists of nested Python objects which can be created programmatically (self explanatory) or by loading from JSON saved or copied from CAPED. The objects can also save back into JSON accepted by CAPED.
+The Python API currently consists of nested Python objects which can be created programmatically (self-explanatory) or by loading from JSON saved or copied from CAPED. The objects can also save back into JSON accepted by CAPED.
