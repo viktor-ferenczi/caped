@@ -437,7 +437,7 @@ focus_mode = 2
 bbcode_enabled = true
 text = "[font_size=27]Cellular Automata Program Editor (CAPED)[/font_size]
 
-(C) 2025 Viktor Ferenczi - All right reserved
+(C) 2025 Viktor Ferenczi - MIT License
 
 Contact: [url=mailto:viktor@ferenczi.eu]viktor@ferenczi.eu[/url]
 
@@ -449,7 +449,7 @@ selection_enabled = true
 script = ExtResource("3_wxqxd")
 markdown_text = "## Cellular Automata Program Editor (CAPED)
 
-(C) 2025 Viktor Ferenczi - All right reserved
+(C) 2025 Viktor Ferenczi - MIT License
 
 Contact: [viktor@ferenczi.eu](mailto:viktor@ferenczi.eu)
 
@@ -483,7 +483,7 @@ focus_mode = 2
 bbcode_enabled = true
 text = "[font_size=27]Cellular Automata Program Editor (CAPED)[/font_size]
 
-(C) 2025 Viktor Ferenczi - All right reserved
+(C) 2025 Viktor Ferenczi - MIT License
 
 Contact: [url=mailto:viktor@ferenczi.eu]viktor@ferenczi.eu[/url]
 
@@ -495,7 +495,7 @@ selection_enabled = true
 script = ExtResource("3_wxqxd")
 markdown_text = "## Cellular Automata Program Editor (CAPED)
 
-(C) 2025 Viktor Ferenczi - All right reserved
+(C) 2025 Viktor Ferenczi - MIT License
 
 Contact: [viktor@ferenczi.eu](mailto:viktor@ferenczi.eu)
 

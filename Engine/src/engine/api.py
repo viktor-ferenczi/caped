@@ -2,8 +2,6 @@
 
 Cellular Automata Program model: https://caped.ferenczi.eu
 
-(C) 2025 - Viktor Ferenczi - All rights reserved.
-
 """
 from concurrent.futures import ThreadPoolExecutor, Future
 from dataclasses import dataclass, field
