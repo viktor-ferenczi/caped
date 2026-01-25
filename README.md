@@ -2,10 +2,11 @@
 
 **CAPED** is a **puzzle game** and a **research tool** for the manual design and debugging of [Cellular Automata](https://en.wikipedia.org/wiki/Cellular_automaton) (CA) programs solving the tasks from the ARC AGI 2 challenge.
 
+- [Play online](https://caped.ferenczi.eu) on self-hosted server
+- [Play online](https://ferenczi.itch.io/caped) on Itch.io
 - [Tutorial Video](https://www.youtube.com/watch?v=OvytgbT2PYg&list=PL9gL_LOqYFFococNtgs4-LCLQHqR_fNom)
 - [ARC Prize](https://arcprize.org/)
 - [ARC AGI 2](https://www.kaggle.com/competitions/arc-prize-2025) competition on Kaggle 
-- [Please report any bugs here](https://github.com/viktor-ferenczi/caped/issues)
 
 If you like my work, please consider [supporting me](https://www.paypal.com/paypalme/vferenczi/).
 
@@ -16,7 +17,6 @@ Contact: [viktor@ferenczi.eu](mailto:viktor@ferenczi.eu)
 [LinkedIn](https://www.linkedin.com/in/viktorferenczi/)
 
 Thank you for playing or doing your research work! Enjoy!
-
 
 
 ## Task
@@ -40,7 +40,6 @@ Currently, there is no way to load a different set of tasks.
 A pair of input and output grids. Each cell of the input and the output has a valid color and no marker. All cells are part of the grid, there are no holes. 
 
 The size of the input and output grids may differ. Resizing of the grid may be part of the transformation.
-
 
 
 ## Grid
@@ -172,7 +171,6 @@ In order to pad by multiple rows/columns something (a color or marker) has to be
 If enabled, the rule will be applied repeatedly as long as there is a change. There is a sanity limit of 1024 repetitions.
 
 
-
 ## Group
 
 Rules are stored inside a nested tree of groups. There is a root group (the program itself), which cannot be deleted. 
@@ -205,7 +203,6 @@ There are 8 orientations in total:
 The UI provides some convenience in adding the typical list of color, digit marker and direction permutations.
 
 CTRL-click on direction permutations mirror them. Right click resets them.
-
 
 
 ## Program
@@ -261,7 +258,7 @@ An CLI or API is planned to connect this application to an automated program syn
 Please reach out if you're interested in integrating this application as a debugging tool or developing it into a full game.
 
 
-## TBD: Configuration
+## Configuration
 
 Configuration files are saved into the respective folder when the program is first run.
 
@@ -273,8 +270,8 @@ to edit them only while the program is not running, so your changes are not over
 
 ### Linux
 
-`~/.local/share/CAPED/config.toml`
+`~/.local/share/CAPED/config.cfg`
 
 ### Windows
 
-`%AppData%\CAPED\config.toml`
+`%AppData%\CAPED\config.cfg`
